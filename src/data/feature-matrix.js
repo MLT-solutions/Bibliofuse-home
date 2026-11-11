@@ -90,8 +90,8 @@ export const PLATFORMS = [
   { id: 'macos', label: 'macOS', version: '2.1.9', family: 'apple' },
   { id: 'visionos', label: 'visionOS', version: '2.1.15', family: 'apple' },
   { id: 'tvos', label: 'tvOS', version: '2.1.7', family: 'apple' },
-  { id: 'android', label: 'Android', version: '2.0.15', family: 'android' },
-  { id: 'androidtv', label: 'Android TV', version: '2.0.15', family: 'android' },
+  { id: 'android', label: 'Android', version: '2.0.17', family: 'android' },
+  { id: 'androidtv', label: 'Android TV', version: '2.0.17', family: 'android' },
   { id: 'windows', label: 'Windows', version: '1.0.17.0', family: 'desktop' },
   { id: 'nas', label: 'NAS', version: '0.1.12', family: 'server', sublabel: 'Docker / Synology' },
 ];
@@ -141,11 +141,13 @@ export const RELEASES = {
     ['2.0.0', '2026-07-22'], ['2.0.3', '2026-07-23'], ['2.0.6', '2026-07-26'],
     ['2.0.7', '2026-08-12'], ['2.0.9', '2026-08-13'], ['2.0.11', '2026-08-17'],
     ['2.0.13', '2026-09-03'], ['2.0.15', '2026-09-08'], ['2.0.16', '2026-10-09'],
+    ['2.0.17', '2026-11-11'],
   ],
   androidtv: [
     ['2.0.0', '2026-07-22'], ['2.0.3', '2026-07-23'], ['2.0.6', '2026-07-26'],
     ['2.0.7', '2026-08-12'], ['2.0.9', '2026-08-13'], ['2.0.11', '2026-08-17'],
     ['2.0.13', '2026-09-03'], ['2.0.15', '2026-09-08'], ['2.0.16', '2026-10-09'],
+    ['2.0.17', '2026-11-11'],
   ],
   windows: [
     ['1.0.5.0', '2026-07-01'], ['1.0.6.0', '2026-07-02'], ['1.0.8.0', '2026-07-18'],
@@ -393,7 +395,7 @@ export const FEATURES = [
     note: 'Follow one panel at a time in comic archives, comic EPUBs and supported PDFs.',
     pro: false,
     aliases: ['guided view', 'manga', 'PDF'],
-    platforms: { ios: s('2026-11-04') },
+    platforms: { ios: s('2026-11-04'), android: s('2026-11-07') },
   },
   {
     id: 'page-tone',
@@ -402,7 +404,7 @@ export const FEATURES = [
     note: 'Adjust brightness, contrast, text darkness and grayscale per book for PDF and comic pages.',
     pro: true,
     aliases: ['contrast', 'brightness', 'grayscale', 'presets'],
-    platforms: { ios: s('2026-11-04'), visionos: m('2026-11-04') },
+    platforms: { ios: s('2026-11-04'), visionos: m('2026-11-04'), android: s('2026-11-07') },
   },
   {
     id: 'image-cleanup',
@@ -411,7 +413,7 @@ export const FEATURES = [
     note: 'Reduce moiré and noise or sharpen comic archives and comic EPUBs. Includes Smooth Tones (AI).',
     pro: true,
     aliases: ['descreen', 'screentone', 'moire', 'sharpen'],
-    platforms: { ios: s('2026-11-04'), visionos: m('2026-11-04') },
+    platforms: { ios: s('2026-11-04'), visionos: m('2026-11-04'), android: s('2026-11-07') },
   },
   {
     id: 'txt-chapter-controls',
@@ -648,7 +650,7 @@ export const FEATURES = [
     note: 'Browse SMB and OneDrive folders. Supported reading data syncs beside the book.',
     pro: true,
     aliases: ['network share', 'cloud storage', 'sidecar'],
-    platforms: { ios: s('2026-11-04') },
+    platforms: { ios: s('2026-11-04'), android: s('2026-11-11') },
   },
   {
     id: 'folder-download-sync',
@@ -657,7 +659,7 @@ export const FEATURES = [
     note: 'Download and sync folders, browse Downloads by folder and filter for offline copies.',
     pro: true,
     aliases: ['download and sync', 'batch', 'offline'],
-    platforms: { ios: s('2026-11-04') },
+    platforms: { ios: s('2026-11-04'), android: s('2026-11-11') },
   },
   {
     id: 'library-fast-scroll',
