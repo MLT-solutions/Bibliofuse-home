@@ -422,7 +422,7 @@ export const FEATURES = [
     note: 'Recognize headings in more languages and customize chapter labels and detection per book.',
     pro: false,
     aliases: ['plain text', 'contents', 'chapter detection'],
-    platforms: { ios: s('2026-10-24') },
+    platforms: { ios: s('2026-10-24'), android: s('2026-10-24') },
   },
   {
     id: 'live-translation',
@@ -617,7 +617,7 @@ export const FEATURES = [
       macos: na,
       visionos: s('2026-10-11'),
       tvos: na,
-      android: na,
+      android: p('2026-11-07', 'comicFitOnly'),
       androidtv: na,
       windows: na,
       nas: na,
@@ -668,7 +668,7 @@ export const FEATURES = [
     note: 'Drag the scroll handle to move through large libraries across content sources.',
     pro: false,
     aliases: ['scrollbar', 'shelf'],
-    platforms: { ios: s('2026-11-05') },
+    platforms: { ios: s('2026-11-05'), android: s('2026-11-07') },
   },
   {
     id: 'calibre-qr-password',
@@ -677,7 +677,7 @@ export const FEATURES = [
     note: 'Scan a BiblioFuse server QR code to import Calibre login details.',
     pro: true,
     aliases: ['server setup', 'credentials', 'sign-in'],
-    platforms: { ios: s('2026-11-02') },
+    platforms: { ios: s('2026-11-02'), android: s('2026-11-02') },
   },
   {
     id: 'catalog-recent',
@@ -686,7 +686,7 @@ export const FEATURES = [
     note: 'See reading activity from configured catalog servers together in Recent.',
     pro: true,
     aliases: ['continue reading', 'on deck', 'keep reading'],
-    platforms: { ios: s('2026-10-24') },
+    platforms: { ios: s('2026-10-24'), android: s('2026-11-02') },
   },
   {
     id: 'komga-kavita-native',
@@ -731,7 +731,7 @@ export const FEATURES = [
     note: 'Sync supported progress, bookmarks, highlights and notes. Support varies by format and location mapping.',
     pro: true,
     aliases: ['calibre api', 'reading position', 'annotations'],
-    platforms: { ios: s('2026-10-28'), visionos: s('2026-10-28') },
+    platforms: { ios: s('2026-10-28'), visionos: s('2026-10-28'), android: s('2026-10-24') },
   },
   {
     id: 'managed-offline-sync',
@@ -740,7 +740,7 @@ export const FEATURES = [
     note: 'Sync supported offline edits with Kavita, Komga, Calibre and BiblioFuse Host after reconnecting.',
     pro: false,
     aliases: ['managed downloads', 'offline', 'sync now'],
-    platforms: { ios: s('2026-11-01') },
+    platforms: { ios: s('2026-11-01'), android: s('2026-11-07') },
   },
   {
     id: 'kavita-sync',

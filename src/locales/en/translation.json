@@ -2312,7 +2312,8 @@
       "tailscaleServe": "Tailscale Serve and subnet access",
       "nasArchivesOnly": "CBZ/ZIP only",
       "nasNoPdf": "No PDF yet",
-      "tvosPartialLocale": "Partial UI translation"
+      "tvosPartialLocale": "Partial UI translation",
+      "comicFitOnly": "Fit Content and margin crop on comic archives only; no PDF scan clean-up"
     },
     "features": {
       "panel-navigation": {

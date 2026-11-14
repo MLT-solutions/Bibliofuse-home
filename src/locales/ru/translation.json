@@ -2321,7 +2321,8 @@
       "tailscaleServe": "Tailscale Serve и доступ к подсети",
       "nasArchivesOnly": "Только CBZ/ZIP",
       "nasNoPdf": "No PDF yet",
-      "tvosPartialLocale": "Интерфейс переведён частично"
+      "tvosPartialLocale": "Интерфейс переведён частично",
+      "comicFitOnly": "Подгонка по содержимому и обрезка полей только для архивов комиксов; без очистки сканов в PDF"
     },
     "features": {
       "panel-navigation": {
