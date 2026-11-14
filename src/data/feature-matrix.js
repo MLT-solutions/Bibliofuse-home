@@ -85,11 +85,11 @@
 // English (OPDS, RTL, tategaki, CBZ) whatever language the UI is in.
 
 export const PLATFORMS = [
-  { id: 'ios', label: 'iOS / iPadOS', version: '2.1.18', family: 'apple' },
+  { id: 'ios', label: 'iOS / iPadOS', version: '2.1.21', family: 'apple' },
   { id: 'watchos', label: 'Apple Watch', version: '2.1.16', family: 'apple' },
-  { id: 'macos', label: 'macOS', version: '2.1.9', family: 'apple' },
-  { id: 'visionos', label: 'visionOS', version: '2.1.15', family: 'apple' },
-  { id: 'tvos', label: 'tvOS', version: '2.1.7', family: 'apple' },
+  { id: 'macos', label: 'macOS', version: '2.1.17', family: 'apple' },
+  { id: 'visionos', label: 'visionOS', version: '2.1.20', family: 'apple' },
+  { id: 'tvos', label: 'tvOS', version: '2.1.17', family: 'apple' },
   { id: 'android', label: 'Android', version: '2.0.17', family: 'android' },
   { id: 'androidtv', label: 'Android TV', version: '2.0.17', family: 'android' },
   { id: 'windows', label: 'Windows', version: '1.0.17.0', family: 'desktop' },
@@ -119,7 +119,7 @@ export const RELEASES = {
     ['2.1.8', '2026-08-06'], ['2.1.13', '2026-09-09'], ['2.1.14', '2026-10-05'],
     ['2.1.15', '2026-10-12'], ['2.1.16', '2026-10-28'],
     ['2.1.17', '2026-11-01'], ['2.1.18', '2026-11-02'],
-    ['2.1.19', '2026-11-07'],
+    ['2.1.19', '2026-11-07'], ['2.1.20', '2026-11-12'], ['2.1.21', '2026-11-13'],
   ],
   watchos: [['2.1.16', '2026-10-28']],
   macos: [
@@ -127,15 +127,15 @@ export const RELEASES = {
     ['2.0.6', '2026-06-16'], ['2.1.0', '2026-06-26'], ['2.1.1', '2026-06-29'],
     ['2.1.2', '2026-07-02'], ['2.1.3', '2026-07-08'], ['2.1.4', '2026-07-16'],
     ['2.1.7', '2026-07-27'], ['2.1.8', '2026-08-09'], ['2.1.9', '2026-08-18'],
-    ['2.1.15', '2026-10-12'],
+    ['2.1.15', '2026-10-12'], ['2.1.16', '2026-10-28'], ['2.1.17', '2026-11-01'],
   ],
   visionos: [
     ['2.1.4', '2026-07-11'], ['2.1.5', '2026-07-17'], ['2.1.6', '2026-07-23'],
     ['2.1.7', '2026-07-27'], ['2.1.8', '2026-08-09'], ['2.1.9', '2026-08-18'],
-    ['2.1.12', '2026-08-24'], ['2.1.15', '2026-10-13'],
+    ['2.1.12', '2026-08-24'], ['2.1.15', '2026-10-13'], ['2.1.20', '2026-11-12'],
   ],
   tvos: [
-    ['2.1.5', '2026-07-15'], ['2.1.7', '2026-07-27'], ['2.1.15', '2026-10-12'],
+    ['2.1.5', '2026-07-15'], ['2.1.7', '2026-07-27'], ['2.1.15', '2026-10-12'], ['2.1.17', '2026-11-02'],
   ],
   android: [
     ['2.0.0', '2026-07-22'], ['2.0.3', '2026-07-23'], ['2.0.6', '2026-07-26'],
@@ -404,7 +404,7 @@ export const FEATURES = [
     note: 'Adjust brightness, contrast, text darkness and grayscale per book for PDF and comic pages.',
     pro: true,
     aliases: ['contrast', 'brightness', 'grayscale', 'presets'],
-    platforms: { ios: s('2026-11-04'), visionos: m('2026-11-04'), android: s('2026-11-07') },
+    platforms: { ios: s('2026-11-04'), visionos: s('2026-11-04'), android: s('2026-11-07') },
   },
   {
     id: 'image-cleanup',
@@ -413,7 +413,7 @@ export const FEATURES = [
     note: 'Reduce moiré and noise or sharpen comic archives and comic EPUBs. Includes Smooth Tones (AI).',
     pro: true,
     aliases: ['descreen', 'screentone', 'moire', 'sharpen'],
-    platforms: { ios: s('2026-11-04'), visionos: m('2026-11-04'), android: s('2026-11-07') },
+    platforms: { ios: s('2026-11-04'), visionos: s('2026-11-04'), android: s('2026-11-07') },
   },
   {
     id: 'txt-chapter-controls',
@@ -731,7 +731,7 @@ export const FEATURES = [
     note: 'Sync supported progress, bookmarks, highlights and notes. Support varies by format and location mapping.',
     pro: true,
     aliases: ['calibre api', 'reading position', 'annotations'],
-    platforms: { ios: s('2026-10-28'), visionos: m('2026-10-28') },
+    platforms: { ios: s('2026-10-28'), visionos: s('2026-10-28') },
   },
   {
     id: 'managed-offline-sync',
