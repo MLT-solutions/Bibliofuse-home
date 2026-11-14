@@ -650,7 +650,7 @@ export const FEATURES = [
     note: 'Browse SMB and OneDrive folders. Supported reading data syncs beside the book.',
     pro: true,
     aliases: ['network share', 'cloud storage', 'sidecar'],
-    platforms: { ios: s('2026-11-04'), android: s('2026-11-11') },
+    platforms: { ios: s('2026-11-04'), visionos: s('2026-11-12'), android: s('2026-11-11') },
   },
   {
     id: 'folder-download-sync',
