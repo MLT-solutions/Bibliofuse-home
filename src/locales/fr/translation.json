@@ -1507,7 +1507,9 @@
           "resetFilename": "Réinitialiser au premier nom de fichier",
           "processBtn": "Traiter et télécharger",
           "error": "Une erreur s'est produite lors du traitement de votre EPUB.",
-          "disclaimer": "Les images sont réencodées pour les réduire, ce qui entraîne une perte de qualité — conservez l'original si besoin. Tout s'exécute dans cet onglet du navigateur ; aucun fichier n'est envoyé."
+          "disclaimer": "Les images sont réencodées pour les réduire, ce qui entraîne une perte de qualité — conservez l'original si besoin. Tout s'exécute dans cet onglet du navigateur ; aucun fichier n'est envoyé.",
+          "initializing": "Démarrage du processeur d’images…",
+          "mergeWarning": "Les livres ont été fusionnés, mais leurs images sont restées inchangées, car le processeur d’images n’a pas pu démarrer."
         }
       },
       "pdf-to-cbz": {

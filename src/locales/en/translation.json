@@ -1498,7 +1498,9 @@
           "resetFilename": "Reset to first filename",
           "processBtn": "Process & Download",
           "error": "An error occurred while processing your EPUB.",
-          "disclaimer": "Images are re-encoded to shrink them, which is lossy — keep your original if you need it. Everything runs in this browser tab; no file is uploaded."
+          "disclaimer": "Images are re-encoded to shrink them, which is lossy — keep your original if you need it. Everything runs in this browser tab; no file is uploaded.",
+          "initializing": "Starting image processor…",
+          "mergeWarning": "The books were merged, but their images were kept unchanged because the image processor could not start."
         }
       },
       "pdf-to-cbz": {

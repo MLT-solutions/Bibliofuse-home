@@ -1,0 +1,580 @@
+import { BlobReader, BlobWriter, TextReader, TextWriter, ZipReader, ZipWriter } from '@zip.js/zip.js';
+
+const OPF_NS = 'http://www.idpf.org/2007/opf';
+const XHTML_NS = 'http://www.w3.org/1999/xhtml';
+const NCX_NS = 'http://www.daisy.org/z3986/2005/ncx/';
+const EPUB_OPS_NS = 'http://www.idpf.org/2007/ops';
+const CONTAINER_NS = 'urn:oasis:names:tc:opendocument:xmlns:container';
+const EPUB3 = '3.0';
+
+const localName = (node) => node?.localName || node?.nodeName?.split(':').pop() || '';
+const elements = (node, name) => Array.from(node?.getElementsByTagName('*') || []).filter((item) => localName(item) === name);
+const direct = (node, name) => Array.from(node?.children || []).find((item) => localName(item) === name) || null;
+const textOf = (node) => (node?.textContent || '').replace(/\s+/g, ' ').trim();
+
+function parseXML(text, label) {
+  const doc = new DOMParser().parseFromString(text, 'application/xml');
+  if (elements(doc, 'parsererror').length) throw new Error(`Could not read ${label}.`);
+  return doc;
+}
+
+function decodePath(path) {
+  try { return decodeURIComponent(path); } catch { return path; }
+}
+
+function normalizePath(path) {
+  const parts = [];
+  for (const part of path.replace(/^\//, '').split('/')) {
+    if (!part || part === '.') continue;
+    if (part === '..') parts.pop();
+    else parts.push(part);
+  }
+  return parts.join('/');
+}
+
+function resolveArchivePath(baseDir, href) {
+  const cleanHref = decodePath((href || '').split(/[?#]/, 1)[0]);
+  return normalizePath(cleanHref.startsWith('/') ? cleanHref : `${baseDir ? `${baseDir}/` : ''}${cleanHref}`);
+}
+
+function relativePath(fromDir, targetPath) {
+  const from = normalizePath(fromDir).split('/').filter(Boolean);
+  const target = normalizePath(targetPath).split('/').filter(Boolean);
+  let common = 0;
+  while (common < from.length && common < target.length && from[common] === target[common]) common++;
+  return [...Array(from.length - common).fill('..'), ...target.slice(common)].join('/') || '.';
+}
+
+function encodeHref(path) {
+  return path.split('/').map((part) => encodeURIComponent(part)).join('/');
+}
+
+function parseHref(href) {
+  const hashAt = href.indexOf('#');
+  const queryAt = href.indexOf('?');
+  const cutAt = [hashAt, queryAt].filter((i) => i >= 0).reduce((a, b) => Math.min(a, b), href.length);
+  return { path: href.slice(0, cutAt), suffix: href.slice(cutAt) };
+}
+
+function isExternalHref(href) {
+  return /^(?:[a-z][a-z\d+.-]*:|\/\/|data:|mailto:|#)/i.test(href || '');
+}
+
+function packageElements(doc) {
+  const root = elements(doc, 'package')[0];
+  const manifest = direct(root, 'manifest');
+  const spine = direct(root, 'spine');
+  if (!root || !manifest || !spine) throw new Error('An EPUB package document is missing its manifest or reading order.');
+  return { root, manifest, spine };
+}
+
+function itemList(manifest) {
+  return Array.from(manifest.children || []).filter((item) => localName(item) === 'item');
+}
+
+function findNavigationItem(manifest) {
+  return itemList(manifest).find((item) => (item.getAttribute('properties') || '').split(/\s+/).includes('nav')) || null;
+}
+
+function findNCXItem(manifest, spine) {
+  const tocId = spine.getAttribute('toc');
+  return (tocId && itemList(manifest).find((item) => item.getAttribute('id') === tocId))
+    || itemList(manifest).find((item) => item.getAttribute('media-type') === 'application/x-dtbncx+xml')
+    || null;
+}
+
+function packageVersion(root) {
+  const value = root.getAttribute('version') || '2.0';
+  const major = Number.parseInt(value.split('.')[0], 10);
+  if (major !== 2 && major !== 3) throw new Error(`EPUB ${value} is not supported. Choose an EPUB 2 or EPUB 3 file.`);
+  return major;
+}
+
+async function readPackage(file) {
+  const reader = new ZipReader(new BlobReader(file));
+  const entries = await reader.getEntries();
+  const byPath = new Map(entries.filter((entry) => !entry.directory).map((entry) => [entry.filename, entry]));
+  let opfPath = '';
+  const container = byPath.get('META-INF/container.xml');
+  if (container) {
+    const doc = parseXML(await container.getData(new TextWriter()), 'the EPUB container file');
+    opfPath = elements(doc, 'rootfile')[0]?.getAttribute('full-path') || '';
+  }
+  if (!opfPath || !byPath.has(opfPath)) opfPath = entries.find((entry) => entry.filename.toLowerCase().endsWith('.opf'))?.filename || '';
+  if (!opfPath || !byPath.has(opfPath)) throw new Error(`${file.name} is missing its OPF package document.`);
+  const opfDoc = parseXML(await byPath.get(opfPath).getData(new TextWriter()), `${file.name}'s OPF package document`);
+  const { root, manifest, spine } = packageElements(opfDoc);
+  const version = packageVersion(root);
+  const opfDir = opfPath.includes('/') ? opfPath.slice(0, opfPath.lastIndexOf('/')) : '';
+  const items = itemList(manifest).map((item) => ({
+    element: item,
+    id: item.getAttribute('id') || '',
+    href: item.getAttribute('href') || '',
+    mediaType: item.getAttribute('media-type') || '',
+    archivePath: resolveArchivePath(opfDir, item.getAttribute('href') || ''),
+  }));
+  const itemById = new Map(items.map((item) => [item.id, item]));
+  const spineItems = Array.from(spine.children || []).filter((item) => localName(item) === 'itemref')
+    .map((ref) => ({ ref, item: itemById.get(ref.getAttribute('idref')) }))
+    .filter((pair) => pair.item);
+  if (!spineItems.length) throw new Error(`${file.name} has no readable chapters in its spine.`);
+  return { file, reader, entries, byPath, opfDoc, opfPath, opfDir, root, manifest, spine, version, items, itemById, spineItems };
+}
+
+async function extractTOC(book) {
+  if (book.version === 3) {
+    const navItem = findNavigationItem(book.manifest);
+    const navPath = navItem ? resolveArchivePath(book.opfDir, navItem.getAttribute('href')) : '';
+    const navEntry = book.byPath.get(navPath);
+    if (navEntry) {
+      const doc = parseXML(await navEntry.getData(new TextWriter()), `${book.file.name}'s EPUB 3 navigation document`);
+      const tocNav = elements(doc, 'nav').find((nav) => (nav.getAttributeNS(EPUB_OPS_NS, 'type') || nav.getAttribute('epub:type') || '').split(/\s+/).includes('toc'));
+      const list = tocNav && elements(tocNav, 'ol')[0];
+      if (list) return { tree: readNavList(list, navPath), navPath };
+    }
+  }
+
+  const ncxItem = findNCXItem(book.manifest, book.spine);
+  const ncxPath = ncxItem ? resolveArchivePath(book.opfDir, ncxItem.getAttribute('href')) : '';
+  const ncxEntry = book.byPath.get(ncxPath);
+  if (ncxEntry) {
+    const doc = parseXML(await ncxEntry.getData(new TextWriter()), `${book.file.name}'s EPUB 2 NCX`);
+    const navMap = elements(doc, 'navMap')[0];
+    if (navMap) return { tree: readNCXList(navMap, ncxPath), ncxPath };
+  }
+
+  const tree = [];
+  for (const { item } of book.spineItems) {
+    const entry = book.byPath.get(item.archivePath);
+    let label = item.href.split('/').pop() || 'Chapter';
+    if (entry && /(?:xhtml|html|htm)$/i.test(item.href)) {
+      try {
+        const doc = parseXML(await entry.getData(new TextWriter()), 'a chapter');
+        const heading = elements(doc, 'h1')[0] || elements(doc, 'h2')[0] || elements(doc, 'title')[0];
+        if (textOf(heading)) label = textOf(heading);
+      } catch { /* Use the manifest filename for malformed chapter markup. */ }
+    }
+    tree.push({ label, target: item.archivePath, suffix: '', children: [] });
+  }
+  return { tree, navPath: null, ncxPath: null };
+}
+
+function readNavList(list, sourceFilePath) {
+  return Array.from(list.children || []).filter((li) => localName(li) === 'li').map((li) => {
+    const link = Array.from(li.children || []).find((child) => ['a', 'span'].includes(localName(child)));
+    const anchor = link && localName(link) === 'a' ? link.getAttribute('href') : '';
+    const nested = Array.from(li.children || []).find((child) => localName(child) === 'ol');
+    return {
+      label: textOf(link),
+      target: anchor ? resolveArchivePath(sourceFilePath.slice(0, sourceFilePath.lastIndexOf('/')), anchor) : null,
+      suffix: anchor ? parseHref(anchor).suffix : '',
+      children: nested ? readNavList(nested, sourceFilePath) : [],
+    };
+  }).filter((node) => node.label || node.children.length);
+}
+
+function readNCXList(parent, sourceFilePath) {
+  return Array.from(parent.children || []).filter((node) => localName(node) === 'navPoint').map((point) => {
+    const label = elements(point, 'navLabel')[0];
+    const text = label && elements(label, 'text')[0];
+    const content = Array.from(point.children || []).find((child) => localName(child) === 'content');
+    const src = content?.getAttribute('src') || '';
+    const childPoints = Array.from(point.children || []).filter((child) => localName(child) === 'navPoint');
+    const children = childPoints.length ? readNCXList({ children: childPoints }, sourceFilePath) : [];
+    return {
+      label: textOf(text),
+      target: src ? resolveArchivePath(sourceFilePath.slice(0, sourceFilePath.lastIndexOf('/')), src) : null,
+      suffix: src ? parseHref(src).suffix : '',
+      children,
+    };
+  }).filter((node) => node.label || node.children.length);
+}
+
+function mappedTarget(node, pathMap, baseNCXPath) {
+  const targetPath = node.target && pathMap.get(node.target);
+  if (!targetPath) return null;
+  return encodeHref(relativePath(baseNCXPath.slice(0, baseNCXPath.lastIndexOf('/')), targetPath)) + node.suffix;
+}
+
+function remapTOC(nodes, pathMap) {
+  return nodes.map((node) => ({
+    ...node,
+    target: node.target ? (pathMap.get(node.target) || null) : null,
+    children: remapTOC(node.children || [], pathMap),
+  }));
+}
+
+function firstTarget(node, pathMap, baseNCXPath) {
+  return mappedTarget(node, pathMap, baseNCXPath)
+    || (node.children || []).map((child) => firstTarget(child, pathMap, baseNCXPath)).find(Boolean)
+    || '';
+}
+
+function appendNavNodes(list, nodes, pathMap, baseNCXPath, doc, ids) {
+  for (const node of nodes) {
+    const li = doc.createElementNS(XHTML_NS, 'li');
+    const href = mappedTarget(node, pathMap, baseNCXPath);
+    const label = node.label || 'Section';
+    const link = href ? doc.createElementNS(XHTML_NS, 'a') : doc.createElementNS(XHTML_NS, 'span');
+    if (href) link.setAttribute('href', href);
+    link.textContent = label;
+    link.setAttribute('id', `bf-nav-${ids.value++}`);
+    li.appendChild(link);
+    if (node.children.length) {
+      const childList = doc.createElementNS(XHTML_NS, 'ol');
+      appendNavNodes(childList, node.children, pathMap, baseNCXPath, doc, ids);
+      li.appendChild(childList);
+    }
+    list.appendChild(li);
+  }
+}
+
+function appendNCXNodes(navMap, nodes, pathMap, baseNCXPath, doc, counter) {
+  for (const node of nodes) {
+    const point = doc.createElementNS(NCX_NS, 'navPoint');
+    point.setAttribute('id', `bf-navpoint-${counter.value}`);
+    point.setAttribute('playOrder', String(counter.value++));
+    const label = doc.createElementNS(NCX_NS, 'navLabel');
+    const text = doc.createElementNS(NCX_NS, 'text');
+    text.textContent = node.label || 'Section';
+    label.appendChild(text);
+    point.appendChild(label);
+    const content = doc.createElementNS(NCX_NS, 'content');
+    const href = firstTarget(node, pathMap, baseNCXPath);
+    content.setAttribute('src', href);
+    point.appendChild(content);
+    navMap.appendChild(point);
+    if (node.children.length) appendNCXNodes(point, node.children, pathMap, baseNCXPath, doc, counter);
+  }
+}
+
+function makeNavDocument(nodes, pathMap, navPath) {
+  const doc = document.implementation.createDocument(XHTML_NS, 'html');
+  const root = doc.documentElement;
+  root.setAttribute('xmlns:epub', EPUB_OPS_NS);
+  const head = doc.createElementNS(XHTML_NS, 'head');
+  const title = doc.createElementNS(XHTML_NS, 'title');
+  title.textContent = 'Contents';
+  head.appendChild(title);
+  const body = doc.createElementNS(XHTML_NS, 'body');
+  const nav = doc.createElementNS(XHTML_NS, 'nav');
+  nav.setAttributeNS(EPUB_OPS_NS, 'epub:type', 'toc');
+  nav.setAttribute('id', 'toc');
+  const heading = doc.createElementNS(XHTML_NS, 'h1');
+  heading.textContent = 'Contents';
+  nav.appendChild(heading);
+  const list = doc.createElementNS(XHTML_NS, 'ol');
+  appendNavNodes(list, nodes, pathMap, navPath, doc, { value: 1 });
+  nav.appendChild(list);
+  body.appendChild(nav);
+  root.appendChild(head);
+  root.appendChild(body);
+  return new XMLSerializer().serializeToString(doc);
+}
+
+function makeNCX(nodes, pathMap, ncxPath, publicationId) {
+  const doc = document.implementation.createDocument(NCX_NS, 'ncx');
+  const root = doc.documentElement;
+  root.setAttribute('version', '2005-1');
+  const head = doc.createElementNS(NCX_NS, 'head');
+  const meta = doc.createElementNS(NCX_NS, 'meta');
+  meta.setAttribute('name', 'dtb:uid');
+  meta.setAttribute('content', publicationId || 'bibliofuse-merged');
+  head.appendChild(meta);
+  const docTitle = doc.createElementNS(NCX_NS, 'docTitle');
+  const docTitleText = doc.createElementNS(NCX_NS, 'text');
+  docTitleText.textContent = 'Merged contents';
+  docTitle.appendChild(docTitleText);
+  const navMap = doc.createElementNS(NCX_NS, 'navMap');
+  appendNCXNodes(navMap, nodes, pathMap, ncxPath, doc, { value: 1 });
+  root.appendChild(head);
+  root.appendChild(docTitle);
+  root.appendChild(navMap);
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE ncx PUBLIC "-//NISO//DTD ncx 2005-1//EN" "http://www.daisy.org/z3986/2005/ncx-2005-1.dtd">\n${new XMLSerializer().serializeToString(doc)}`;
+}
+
+function fixReferences(text, sourcePath, pathMap) {
+  const sourceOutputPath = pathMap.get(sourcePath) || sourcePath;
+  const sourceDir = sourcePath.slice(0, sourcePath.lastIndexOf('/'));
+  const outputDir = sourceOutputPath.slice(0, sourceOutputPath.lastIndexOf('/'));
+  const replaceHref = (href) => {
+    if (isExternalHref(href)) return href;
+    const { path, suffix } = parseHref(href);
+    if (!path) return href;
+    const target = pathMap.get(resolveArchivePath(sourceDir, path));
+    if (!target) return href;
+    return encodeHref(relativePath(outputDir, target)) + suffix;
+  };
+  let output = text.replace(/\b(href|src|poster)=(['"])([^'"]+)\2/gi, (full, attr, quote, href) => `${attr}=${quote}${replaceHref(href)}${quote}`);
+  output = output.replace(/url\(\s*(['"]?)([^)'"\s]+)\1\s*\)/gi, (full, quote, href) => `url(${quote}${replaceHref(href)}${quote})`);
+  output = output.replace(/(@import\s+)(['"])([^'"]+)\2/gi, (full, prefix, quote, href) => `${prefix}${quote}${replaceHref(href)}${quote}`);
+  return output;
+}
+
+async function compressImage(entry, vips, settings) {
+  const blob = await entry.getData(new BlobWriter());
+  const ext = entry.filename.split('.').pop().toLowerCase();
+  if (!vips || !['jpg', 'jpeg', 'png', 'webp'].includes(ext)) return { blob, ext, changed: false };
+  const buffer = await blob.arrayBuffer();
+  let image;
+  try {
+    image = vips.Image.newFromBuffer(buffer);
+    const shortest = Math.min(image.width, image.height);
+    const needsResize = shortest > Number(settings.maxSize || 0);
+    const needsGray = Boolean(settings.grayscale);
+    if (!needsResize && !needsGray && ext !== 'png') {
+      image.delete();
+      return { blob, ext, changed: false };
+    }
+    if (needsResize) {
+      const previous = image;
+      image = image.resize(Number(settings.maxSize) / shortest, { kernel: vips.Kernel.lanczos3 });
+      previous.delete();
+    }
+    if (needsGray) {
+      const previous = image;
+      image = image.colourspace('b-w');
+      previous.delete();
+    }
+    const out = image.writeToBuffer('.jpg', { Q: 80 });
+    image.delete();
+    return { blob: new Blob([out]), ext: 'jpg', changed: true };
+  } catch {
+    image?.delete?.();
+    return { blob, ext, changed: false };
+  }
+}
+
+export async function processMergeEPUB(files, settings, loadVips, onProgress, onVipsUnavailable = () => {}) {
+  if (files.length < 2) throw new Error('Choose at least two EPUB files to merge.');
+  const books = [];
+  let lastProgress = 0;
+  const reportProgress = (value) => {
+    lastProgress = Math.max(lastProgress, Math.min(100, value));
+    onProgress(lastProgress);
+  };
+  reportProgress(1);
+  for (const file of files) {
+    books.push(await readPackage(file));
+    reportProgress(Math.min(4, books.length));
+  }
+
+  const outputVersion = books.some((book) => book.version === 3) ? 3 : 2;
+  const base = books[0];
+  const { root, manifest: baseManifest, spine: baseSpine } = packageElements(base.opfDoc);
+  const baseToc = await extractTOC(base);
+  const baseNavItem = findNavigationItem(baseManifest);
+  const baseNCXItem = findNCXItem(baseManifest, baseSpine);
+  const occupiedPaths = new Set(base.entries
+    .filter((entry) => !entry.directory && entry.filename !== base.opfPath
+      && entry.filename !== baseToc.navPath && entry.filename !== baseToc.ncxPath)
+    .map((entry) => entry.filename));
+  const defaultDir = base.opfDir ? `${base.opfDir}/` : '';
+  const baseNavigationItem = findNavigationItem(base.manifest);
+  const sourceBaseNavPath = baseNavigationItem
+    ? resolveArchivePath(base.opfDir, baseNavigationItem.getAttribute('href'))
+    : baseToc.navPath;
+  const baseNavPath = sourceBaseNavPath || uniqueArchivePath(`${defaultDir}nav.xhtml`, occupiedPaths);
+  occupiedPaths.add(baseNavPath);
+  const sourceBaseNCXPath = baseNCXItem
+    ? resolveArchivePath(base.opfDir, baseNCXItem.getAttribute('href'))
+    : baseToc.ncxPath;
+  const baseNCXPath = sourceBaseNCXPath || uniqueArchivePath(`${defaultDir}toc.ncx`, occupiedPaths);
+  occupiedPaths.add(baseNCXPath);
+  const outputToc = [];
+  if (baseNavItem) baseManifest.removeChild(baseNavItem);
+  if (baseNCXItem) baseManifest.removeChild(baseNCXItem);
+
+  const writer = new ZipWriter(new BlobWriter('application/epub+zip'));
+  await writer.add('mimetype', new TextReader('application/epub+zip'), { level: 0 });
+
+  // Preserve the first book's archive layout and resources. Its package and TOC are
+  // rewritten below; its chapter and resource paths remain stable.
+  const firstTocPaths = new Set([sourceBaseNavPath, sourceBaseNCXPath].filter(Boolean));
+  for (const entry of base.entries) {
+    if (entry.directory || entry.filename === 'mimetype' || entry.filename === base.opfPath || firstTocPaths.has(entry.filename)) continue;
+    const blob = await entry.getData(new BlobWriter());
+    await writer.add(entry.filename, new BlobReader(blob));
+  }
+
+  const basePathMap = new Map(base.entries.filter((entry) => !entry.directory).map((entry) => [entry.filename, entry.filename]));
+  const mergedResourcePaths = [...basePathMap.values()];
+  outputToc.push(...remapTOC(baseToc.tree, basePathMap));
+
+  const totalResources = books.reduce((sum, book) => sum + book.items.length, 0);
+  let completed = 0;
+  let vips = null;
+  let vipsAttempted = false;
+
+  for (let bookIndex = 1; bookIndex < books.length; bookIndex++) {
+    const book = books[bookIndex];
+    const sourceToc = await extractTOC(book);
+    const folderBase = `${base.opfDir ? `${base.opfDir}/` : ''}BiblioFuseBooks/book-${bookIndex + 1}`;
+    let folder = folderBase;
+    let folderSuffix = 2;
+    while (mergedResourcePaths.some((path) => path.startsWith(`${folder}/`))) {
+      folder = `${folderBase}-${folderSuffix++}`;
+    }
+    const pathMap = new Map();
+    const navItem = findNavigationItem(book.manifest);
+    const ncxItem = findNCXItem(book.manifest, book.spine);
+    const excludedPaths = new Set([book.opfPath]);
+    if (navItem) excludedPaths.add(resolveArchivePath(book.opfDir, navItem.getAttribute('href')));
+    if (ncxItem) excludedPaths.add(resolveArchivePath(book.opfDir, ncxItem.getAttribute('href')));
+
+    // Keep the full source path under a per-book directory. This avoids filename
+    // collisions and leaves relative links between XHTML, stylesheets, fonts, and
+    // images intact. Image-extension changes are rebased after the destination map exists.
+    for (const entry of book.entries) {
+      if (entry.directory || entry.filename === 'mimetype' || entry.filename === 'META-INF/container.xml' || excludedPaths.has(entry.filename)) continue;
+      if (entry.filename.toLowerCase().endsWith('.opf')) continue;
+      pathMap.set(entry.filename, `${folder}/${entry.filename}`);
+    }
+
+    const imageTargets = new Map();
+    let processedImages = 0;
+    for (const item of book.items) {
+      if (!item.archivePath || !item.mediaType.startsWith('image/')) continue;
+      const sourceEntry = book.byPath.get(item.archivePath);
+      if (!sourceEntry) continue;
+      if (!vipsAttempted) {
+        vipsAttempted = true;
+        try {
+          vips = await loadVips();
+        } catch (error) {
+          onVipsUnavailable(error);
+        }
+      }
+      const result = await compressImage(sourceEntry, vips, settings);
+      const oldTarget = pathMap.get(item.archivePath);
+      if (!oldTarget) continue;
+      const newTarget = result.changed ? oldTarget.replace(/\.[^/.]+$/, `.${result.ext}`) : oldTarget;
+      pathMap.set(item.archivePath, newTarget);
+      imageTargets.set(item.archivePath, { ...result, newTarget });
+      processedImages++;
+      reportProgress(4 + ((completed + processedImages) / Math.max(totalResources, 1)) * 90);
+    }
+    mergedResourcePaths.push(...pathMap.values());
+
+    for (const entry of book.entries) {
+      if (entry.directory || entry.filename === 'mimetype' || entry.filename === 'META-INF/container.xml' || excludedPaths.has(entry.filename)) continue;
+      if (entry.filename.toLowerCase().endsWith('.opf')) continue;
+      const target = pathMap.get(entry.filename);
+      if (!target) continue;
+      const image = imageTargets.get(entry.filename);
+      if (image) {
+        await writer.add(target, new BlobReader(image.blob));
+      } else if (/\.(?:xhtml|html|htm|css|svg)$/i.test(entry.filename)) {
+        const source = await entry.getData(new TextWriter());
+        await writer.add(target, new TextReader(fixReferences(source, entry.filename, pathMap)));
+      } else {
+        const blob = await entry.getData(new BlobWriter());
+        await writer.add(target, new BlobReader(blob));
+      }
+    }
+
+    const idMap = new Map();
+    for (const item of book.items) {
+      if (item.element === navItem || item.element === ncxItem || item.mediaType === 'application/x-dtbncx+xml') continue;
+      const target = pathMap.get(item.archivePath);
+      if (!target) continue;
+      const newId = uniqueManifestId(baseManifest, `bf_book_${bookIndex + 1}_${item.id || 'item'}`);
+      idMap.set(item.id, newId);
+      const manifestItem = base.opfDoc.createElementNS(OPF_NS, 'item');
+      manifestItem.setAttribute('id', newId);
+      manifestItem.setAttribute('href', encodeHref(relativePath(base.opfDir, target)));
+      const convertedImage = imageTargets.get(item.archivePath)?.changed;
+      manifestItem.setAttribute('media-type', convertedImage ? 'image/jpeg' : item.mediaType);
+      const properties = item.element.getAttribute('properties');
+      if (properties && !properties.split(/\s+/).includes('nav')) manifestItem.setAttribute('properties', properties);
+      for (const attr of ['fallback', 'media-overlay']) {
+        const value = item.element.getAttribute(attr);
+        if (value) manifestItem.setAttribute(attr, idMap.get(value) || `bf_book_${bookIndex + 1}_${value}`);
+      }
+      baseManifest.appendChild(manifestItem);
+    }
+
+    for (const { ref, item } of book.spineItems) {
+      const newId = idMap.get(item.id);
+      if (!newId) continue;
+      const newRef = base.opfDoc.createElementNS(OPF_NS, 'itemref');
+      newRef.setAttribute('idref', newId);
+      for (const attr of ['linear', 'properties']) {
+        if (ref.hasAttribute(attr)) newRef.setAttribute(attr, ref.getAttribute(attr));
+      }
+      baseSpine.appendChild(newRef);
+    }
+
+    outputToc.push(...remapTOC(sourceToc.tree, pathMap));
+    completed += book.items.length;
+    reportProgress(4 + (completed / Math.max(totalResources, 1)) * 90);
+  }
+
+  // TOC targets are now output archive paths, so no source book can shadow another
+  // book's chapter even when both use filenames such as Text/chapter-1.xhtml.
+  const combinedPathMap = new Map(mergedResourcePaths.map((path) => [path, path]));
+
+  if (outputVersion === 3) {
+    const nav = base.opfDoc.createElementNS(OPF_NS, 'item');
+    nav.setAttribute('id', uniqueManifestId(baseManifest, 'bf_merged_nav'));
+    nav.setAttribute('href', encodeHref(relativePath(base.opfDir, baseNavPath)));
+    nav.setAttribute('media-type', 'application/xhtml+xml');
+    nav.setAttribute('properties', 'nav');
+    baseManifest.appendChild(nav);
+    await writer.add(baseNavPath, new TextReader(makeNavDocument(outputToc, combinedPathMap, baseNavPath)));
+  }
+
+  const ncx = base.opfDoc.createElementNS(OPF_NS, 'item');
+  const ncxId = uniqueManifestId(baseManifest, 'bf_merged_ncx');
+  ncx.setAttribute('id', ncxId);
+  ncx.setAttribute('href', encodeHref(relativePath(base.opfDir, baseNCXPath)));
+  ncx.setAttribute('media-type', 'application/x-dtbncx+xml');
+  baseManifest.appendChild(ncx);
+  baseSpine.setAttribute('toc', ncxId);
+  const metadata = direct(root, 'metadata');
+  const uniqueIdentifierId = root.getAttribute('unique-identifier');
+  const publicationIdentifier = metadata && elements(metadata, 'identifier')
+    .find((identifier) => identifier.getAttribute('id') === uniqueIdentifierId);
+  await writer.add(baseNCXPath, new TextReader(makeNCX(
+    outputToc, combinedPathMap, baseNCXPath, textOf(publicationIdentifier)
+  )));
+
+  root.setAttribute('version', outputVersion === 3 ? EPUB3 : '2.0');
+  if (outputVersion === 3) {
+    if (metadata && !elements(metadata, 'meta').some((meta) => meta.getAttribute('property') === 'dcterms:modified')) {
+      const modified = base.opfDoc.createElementNS(OPF_NS, 'meta');
+      modified.setAttribute('property', 'dcterms:modified');
+      modified.textContent = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+      metadata.appendChild(modified);
+    }
+  }
+
+  await writer.add(base.opfPath, new TextReader(new XMLSerializer().serializeToString(base.opfDoc)));
+  reportProgress(100);
+  return writer.close();
+}
+
+function uniqueManifestId(manifest, baseId) {
+  const used = new Set(itemList(manifest).map((item) => item.getAttribute('id')));
+  let candidate = baseId;
+  let suffix = 2;
+  while (used.has(candidate)) candidate = `${baseId}_${suffix++}`;
+  return candidate;
+}
+
+function uniqueArchivePath(preferredPath, occupiedPaths) {
+  const normalized = normalizePath(preferredPath);
+  if (!occupiedPaths.has(normalized)) return normalized;
+  const slashAt = normalized.lastIndexOf('/');
+  const directory = slashAt >= 0 ? normalized.slice(0, slashAt + 1) : '';
+  const filename = slashAt >= 0 ? normalized.slice(slashAt + 1) : normalized;
+  const dotAt = filename.lastIndexOf('.');
+  const stem = dotAt > 0 ? filename.slice(0, dotAt) : filename;
+  const extension = dotAt > 0 ? filename.slice(dotAt) : '';
+  let suffix = 2;
+  let candidate;
+  do {
+    candidate = `${directory}${stem}-${suffix++}${extension}`;
+  } while (occupiedPaths.has(candidate));
+  return candidate;
+}

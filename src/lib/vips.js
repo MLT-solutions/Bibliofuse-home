@@ -8,6 +8,36 @@
 // rather than aborting, so it degrades to single-threaded instead of failing outright.
 let vipsInstance = null;
 let vipsLoadingPromise = null;
+const VIPS_STARTUP_TIMEOUT_MS = 45_000;
+
+function withTimeout(promise, timeoutMs) {
+    let timeout;
+    const deadline = new Promise((_, reject) => {
+        timeout = setTimeout(() => reject(new Error('The image processor did not start within 45 seconds. Reload the tool page and try again.')), timeoutMs);
+    });
+    return Promise.race([promise, deadline]).finally(() => clearTimeout(timeout));
+}
+
+function loadVipsScript() {
+    return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        const timeout = setTimeout(() => {
+            script.remove();
+            reject(new Error('The image processor script could not be loaded. Check your connection and reload the tool page.'));
+        }, 20_000);
+        script.src = '/wasm/vips.js';
+        script.onload = () => {
+            clearTimeout(timeout);
+            resolve();
+        };
+        script.onerror = () => {
+            clearTimeout(timeout);
+            script.remove();
+            reject(new Error('The image processor script could not be loaded. Check your connection and reload the tool page.'));
+        };
+        document.body.appendChild(script);
+    });
+}
 
 export async function getVips() {
     if (vipsInstance) return vipsInstance;
@@ -19,24 +49,17 @@ export async function getVips() {
             }
 
             if (typeof window.Vips === 'undefined') {
-                await new Promise((resolve, reject) => {
-                    const script = document.createElement('script');
-                    script.src = '/wasm/vips.js';
-                    script.onload = resolve;
-                    script.onerror = () => reject(new Error('Failed to load vips.js'));
-                    document.body.appendChild(script);
-                    setTimeout(() => reject(new Error('Vips load timeout')), 20000);
-                });
+                await loadVipsScript();
             }
 
-            return window.Vips({
+            return withTimeout(window.Vips({
                 locateFile: (fileName) =>
                     fileName.endsWith('.wasm') || fileName.endsWith('.worker.js')
                         ? '/wasm/' + fileName
                         : fileName,
                 print: () => { },
                 printErr: (msg) => console.warn('[vips]', msg),
-            });
+            }), VIPS_STARTUP_TIMEOUT_MS);
         })();
     }
 

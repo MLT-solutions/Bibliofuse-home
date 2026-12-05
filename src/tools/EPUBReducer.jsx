@@ -7,6 +7,7 @@ import { downloadBlob } from "../lib/download";
 import { startToolJob } from "../lib/analytics";
 import ToolDisclaimer from "../components/ToolDisclaimer";
 import { getVips } from "../lib/vips";
+import { processMergeEPUB } from "../lib/epub-merge";
 import { BlobReader, BlobWriter, ZipReader, ZipWriter, TextReader, TextWriter } from "@zip.js/zip.js";
 const RESOLUTIONS = [
   { label: "800p", value: 800 },
@@ -37,12 +38,15 @@ function EPUBReducer() {
     outputFilename: "Output Filename",
     outputPlaceholder: "merged_book",
     resetFilename: "Reset to first filename",
+    initializing: "Starting image processor…",
+    mergeWarning: "The books were merged, but their images were kept unchanged because the image processor could not start.",
     processBtn: "Process & Download",
     error: "An error occurred while processing your EPUB.",
     disclaimer: "Images are re-encoded to shrink them, which is lossy — keep your original if you need it. Everything runs in this browser tab; no file is uploaded.",
   };
   const [files, setFiles] = useState([]);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [isInitializing, setIsInitializing] = useState(false);
   const [progress, setProgress] = useState(0);
   const [settings, setSettings] = useState({
     maxSize: 1080,
@@ -93,15 +97,26 @@ function EPUBReducer() {
     if (files.length === 0) return;
     const analyticsJob = startToolJob("epub-reducer", "process");
     setIsProcessing(true);
+    setIsInitializing(!settings.merge || files.length < 2);
     setProgress(0);
     try {
-      const vips = await getVips();
       let resultBlob;
       if (settings.merge && files.length > 1) {
-        resultBlob = await processMergeEPUB(files, settings, vips, setProgress);
+        let imagesNotOptimized = false;
+        resultBlob = await processMergeEPUB(files, settings, async () => {
+          setIsInitializing(true);
+          try {
+            return await getVips();
+          } finally {
+            setIsInitializing(false);
+          }
+        }, setProgress, () => { imagesNotOptimized = true; });
         const finalName = settings.outputFileName || "merged_compressed";
         downloadBlob(resultBlob, `${finalName}.epub`);
+        if (imagesNotOptimized) alert(t.mergeWarning);
       } else {
+        const vips = await getVips();
+        setIsInitializing(false);
         if (files.length === 1) {
           resultBlob = await processBatchEPUB(files[0], settings, vips, setProgress);
           downloadBlob(resultBlob, `compressed_${files[0].name}`);
@@ -116,8 +131,9 @@ function EPUBReducer() {
     } catch (error) {
       console.error("Error processing EPUB:", error);
       analyticsJob.error(error);
-      alert(t.error);
+      alert(error instanceof Error ? error.message : t.error);
     } finally {
+      setIsInitializing(false);
       setIsProcessing(false);
       setProgress(0);
     }
@@ -165,7 +181,7 @@ function EPUBReducer() {
       "w-full flex items-center justify-center px-8 py-4 rounded-3xl font-bold transition-all duration-300 shadow-xl shadow-primary/10 active:scale-[0.98]",
       isProcessing || files.length === 0 ? "bg-secondary text-muted-foreground cursor-not-allowed" : "bg-primary text-primary-foreground hover:bg-primary/90 hover:shadow-primary/20"
     )}
-  >{isProcessing ? <div className="flex flex-col items-center"><div className="flex items-center gap-2"><Loader2 className="w-5 h-5 animate-spin" /><span>{progress.toFixed(0)}%</span></div></div> : <><Sparkles className="w-5 h-5 mr-2" />{t.processBtn}</>}</button></div></div><ToolDisclaimer message={t.disclaimer} /></div>;
+  >{isProcessing ? <div className="flex flex-col items-center"><div className="flex items-center gap-2" aria-live="polite"><Loader2 className="w-5 h-5 animate-spin" /><span>{isInitializing ? t.initializing : `${progress.toFixed(0)}%`}</span></div></div> : <><Sparkles className="w-5 h-5 mr-2" />{t.processBtn}</>}</button></div></div><ToolDisclaimer message={t.disclaimer} /></div>;
 }
 async function processBatchEPUB(file, settings, vips, onProgress) {
   const v = vips;
@@ -217,141 +233,7 @@ async function processBatchEPUB(file, settings, vips, onProgress) {
   }
   return await writer.close();
 }
-async function processMergeEPUB(files, settings, vips, onProgress) {
-  const v = vips;
-  const writer = new ZipWriter(new BlobWriter("application/epub+zip"));
-  const parser = new DOMParser();
-  const serializer = new XMLSerializer();
-  const totalBooks = files.length;
-  await writer.add("mimetype", new TextReader("application/epub+zip"), { level: 0 });
-  const baseFile = files[0];
-  const baseReader = new ZipReader(new BlobReader(baseFile));
-  const baseEntries = await baseReader.getEntries();
-  let baseOpfPath = "", baseOpfEntry = null;
-  const containerEntry = baseEntries.find((e) => e.filename === "META-INF/container.xml");
-  if (containerEntry) {
-    const xml = await containerEntry.getData(new TextWriter());
-    const doc = parser.parseFromString(xml, "text/xml");
-    baseOpfPath = doc.getElementsByTagName("rootfile")[0].getAttribute("full-path") || "";
-    baseOpfEntry = baseEntries.find((e) => e.filename === baseOpfPath);
-  }
-  if (!baseOpfEntry) {
-    baseOpfEntry = baseEntries.find((e) => e.filename.endsWith(".opf"));
-    baseOpfPath = baseOpfEntry.filename;
-  }
-  const baseOpfXml = await baseOpfEntry.getData(new TextWriter());
-  const baseOpfDoc = parser.parseFromString(baseOpfXml, "text/xml");
-  const baseManifest = baseOpfDoc.getElementsByTagName("manifest")[0];
-  const baseSpine = baseOpfDoc.getElementsByTagName("spine")[0];
-  const baseOpfDir = baseOpfPath.split("/").slice(0, -1).join("/");
-  let baseNcxPath = null;
-  const spineTocId = baseSpine.getAttribute("toc");
-  if (spineTocId) {
-    const item = Array.from(baseManifest.children).find((el) => el.getAttribute("id") === spineTocId);
-    if (item) baseNcxPath = (baseOpfDir ? baseOpfDir + "/" : "") + item.getAttribute("href");
-  }
-  if (baseNcxPath) {
-    const ncxEntry = baseEntries.find((e) => e.filename === baseNcxPath);
-    if (ncxEntry) {
-      await ncxEntry.getData(new TextWriter());
-    }
-  }
-  let filesProcessed = 0;
-  for (const entry of baseEntries) {
-    if (entry.filename === "mimetype" || entry.filename === baseOpfPath || entry.filename === baseNcxPath || entry.filename.endsWith("/")) continue;
-    const blob = await entry.getData(new BlobWriter());
-    await writer.add(entry.filename, new BlobReader(blob));
-    filesProcessed++;
-    onProgress(filesProcessed / baseEntries.length * (100 / totalBooks));
-  }
-  for (let i = 1; i < totalBooks; i++) {
-    const nextFile = files[i];
-    const nextReader = new ZipReader(new BlobReader(nextFile));
-    const nextEntries = await nextReader.getEntries();
-    const prefix = `b${i + 1}_`;
-    let nextOpfPath = "";
-    const nextContainer = nextEntries.find((e) => e.filename === "META-INF/container.xml");
-    if (nextContainer) {
-      const xml = await nextContainer.getData(new TextWriter());
-      const doc = parser.parseFromString(xml, "text/xml");
-      nextOpfPath = doc.getElementsByTagName("rootfile")[0].getAttribute("full-path") || "";
-    } else {
-      nextOpfPath = nextEntries.find((e) => e.filename.endsWith(".opf"))?.filename || "";
-    }
-    const nextOpfEntry = nextEntries.find((e) => e.filename === nextOpfPath);
-    if (!nextOpfEntry) continue;
-    const nextOpfXml = await nextOpfEntry.getData(new TextWriter());
-    const nextOpfDoc = parser.parseFromString(nextOpfXml, "text/xml");
-    const nextManifest = nextOpfDoc.getElementsByTagName("manifest")[0];
-    const nextSpine = nextOpfDoc.getElementsByTagName("spine")[0];
-    const nextOpfDir = nextOpfPath.split("/").slice(0, -1).join("/");
-    const items = Array.from(nextManifest.getElementsByTagName("item"));
-    const idMap = {};
-    for (let j = 0; j < items.length; j++) {
-      const item = items[j];
-      const oldId = item.getAttribute("id");
-      const oldHref = item.getAttribute("href");
-      const mediaType = item.getAttribute("media-type");
-      if (mediaType === "application/x-dtbncx+xml") continue;
-      const newId = prefix + oldId;
-      idMap[oldId] = newId;
-      const srcPath = nextOpfDir ? `${nextOpfDir}/${oldHref}` : oldHref;
-      const filename = oldHref.split("/").pop();
-      const isImg = mediaType.startsWith("image/");
-      const folder = isImg ? "OEBPS/assets" : "OEBPS";
-      const destPath = `${folder}/${prefix}${filename}`;
-      const entry = nextEntries.find((e) => e.filename === srcPath);
-      if (entry) {
-        const blob = await entry.getData(new BlobWriter());
-        let finalBlob = blob;
-        let finalMediaType = mediaType;
-        let finalDestPath = destPath;
-        if (isImg && (settings.maxSize || settings.grayscale)) {
-          const buffer = await blob.arrayBuffer();
-          try {
-            let image = v.Image.newFromBuffer(buffer);
-            const shortest = Math.min(image.width, image.height);
-            if (shortest > settings.maxSize) {
-              const old = image;
-              image = image.resize(settings.maxSize / shortest, { kernel: v.Kernel.lanczos3 });
-              old.delete();
-            }
-            if (settings.grayscale) {
-              const old = image;
-              image = image.colourspace("b-w");
-              old.delete();
-            }
-            const outBuffer = image.writeToBuffer(".jpg", { Q: 80 });
-            image.delete();
-            finalBlob = new Blob([outBuffer]);
-            finalMediaType = "image/jpeg";
-            finalDestPath = destPath.replace(/\.[^.]+$/, ".jpg");
-          } catch {
-          }
-        }
-        await writer.add(finalDestPath, new BlobReader(finalBlob));
-        const newItem = baseOpfDoc.createElementNS("http://www.idpf.org/2007/opf", "item");
-        newItem.setAttribute("id", newId);
-        newItem.setAttribute("href", finalDestPath);
-        newItem.setAttribute("media-type", finalMediaType);
-        baseManifest.appendChild(newItem);
-      }
-      onProgress(i / totalBooks * 100 + (j + 1) / items.length * (100 / totalBooks));
-    }
-    const itemrefs = Array.from(nextSpine.getElementsByTagName("itemref"));
-    for (const ref of itemrefs) {
-      const oldId = ref.getAttribute("idref");
-      if (idMap[oldId]) {
-        const newRef = baseOpfDoc.createElementNS("http://www.idpf.org/2007/opf", "itemref");
-        newRef.setAttribute("idref", idMap[oldId]);
-        baseSpine.appendChild(newRef);
-      }
-    }
-  }
-  const finalOpf = serializer.serializeToString(baseOpfDoc);
-  await writer.add(baseOpfPath, new TextReader(finalOpf));
-  return await writer.close();
-}
+
 export {
   EPUBReducer as default
 };

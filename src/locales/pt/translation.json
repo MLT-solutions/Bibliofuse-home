@@ -1507,7 +1507,9 @@
           "resetFilename": "Redefinir para o primeiro nome de arquivo",
           "processBtn": "Processar e baixar",
           "error": "Ocorreu um erro ao processar seu EPUB.",
-          "disclaimer": "As imagens são recodificadas para reduzi-las, o que causa perda de qualidade — guarde o original se precisar dele. Tudo roda nesta aba do navegador; nenhum arquivo é enviado."
+          "disclaimer": "As imagens são recodificadas para reduzi-las, o que causa perda de qualidade — guarde o original se precisar dele. Tudo roda nesta aba do navegador; nenhum arquivo é enviado.",
+          "initializing": "Iniciando o processador de imagens…",
+          "mergeWarning": "Os livros foram unidos, mas as imagens permaneceram inalteradas porque não foi possível iniciar o processador de imagens."
         }
       },
       "pdf-to-cbz": {
