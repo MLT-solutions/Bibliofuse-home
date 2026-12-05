@@ -16,6 +16,7 @@ const RESOLUTIONS = [
   { label: "1440p", value: 1440 },
   { label: "1600p", value: 1600 }
 ];
+const EPUB_TOOL_VERSION = "2026.12.06";
 function EPUBReducer() {
   const { t: translate } = useTranslation();
   const t = translate('redesign.toolsPages.epub-reducer.tool', { returnObjects: true }) || {
@@ -138,7 +139,7 @@ function EPUBReducer() {
       setProgress(0);
     }
   };
-  return <div className="max-w-4xl mx-auto p-6 space-y-8"><div className="text-center space-y-2"><h1 className="text-3xl font-bold tracking-tight">{t.title}</h1><p className="text-muted-foreground">{t.description}</p></div><div className="grid grid-cols-1 md:grid-cols-3 gap-6"><div className="md:col-span-2 space-y-6"><div
+  return <div className="max-w-4xl mx-auto p-6 space-y-8"><div className="text-center space-y-2"><h1 className="text-3xl font-bold tracking-tight">{t.title}</h1><span className="inline-flex rounded-full border border-border px-2.5 py-0.5 text-xs text-muted-foreground" aria-label={`EPUB tool version ${EPUB_TOOL_VERSION}`}>Tool v{EPUB_TOOL_VERSION}</span><p className="text-muted-foreground">{t.description}</p></div><div className="grid grid-cols-1 md:grid-cols-3 gap-6"><div className="md:col-span-2 space-y-6"><div
     {...getRootProps()}
     className={clsx(
       "relative group cursor-pointer border-2 border-dashed rounded-3xl p-12 transition-all duration-300 ease-out",
