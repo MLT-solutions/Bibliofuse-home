@@ -43,7 +43,7 @@ try {
             (withImage ? '<item id="image" href="image.png" media-type="image/png"/>' : '') + '</manifest><spine' +
             (version === 2 ? ' toc="toc"' : '') + '><itemref idref="c"/></spine></package>',
           [folder + chapter]: withImage
-            ? chapterXML.replace('</body>', '<img src="../image.png" alt="Orange square"/></body>')
+            ? chapterXML.replace('</body>', '<p><img src="../image.png" alt="Orange square"/></p></body>')
             : chapterXML,
           [folder + nav]: version === 2
             ? '<ncx xmlns="' + ncxNS + '"><navMap><navPoint><navLabel><text>' + title +
