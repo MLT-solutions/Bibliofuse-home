@@ -45,7 +45,7 @@ The three build scripts still hold their own hardcoded route lists — see
 | `pdf-to-jpg` | pdf.js + jszip |
 | `qr-generator` | qrcode-generator |
 
-The EPUB Reducer shows its build marker (`Tool v2026.12.06.3`) below the title so users
+The EPUB Reducer shows its build marker (`Tool v2026.12.06.4`) below the title so users
 can distinguish the loaded tool revision when a cached page looks stale. Update
 `EPUB_TOOL_VERSION` in `src/tools/EPUBReducer.jsx` when the EPUB tool implementation
 changes. Merge reads EPUB 2 NCX and EPUB 3 navigation links relative to their own
@@ -88,8 +88,11 @@ Google Fonts and fetches from `raw.githubusercontent.com`.
 
 Verified: Inter and Sora still load correctly under `COEP: credentialless`.
 
-If isolation is ever lost, `vips.js`'s `__pthread_create_js` returns error code 6 rather
-than aborting, so the tools degrade to single-threaded instead of breaking.
+Tool routes opened through client-side navigation reload once to receive document-level
+COOP/COEP headers. The reload guard is scoped to the route and cleared after isolation is
+active, so an earlier WASM tool visit cannot block recovery for another tool.
+If isolation is unavailable, `vips.js`'s pthread creation returns error code 6 rather
+than aborting, so image work can fall back to single-threaded processing.
 
 Assets are vendored into `public/wasm/` (~14 MB) and `public/workers/`. **The pdf.js
 worker must match the installed `pdfjs-dist` version** — copy it from

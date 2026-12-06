@@ -16,7 +16,7 @@ const RESOLUTIONS = [
   { label: "1440p", value: 1440 },
   { label: "1600p", value: 1600 }
 ];
-const EPUB_TOOL_VERSION = "2026.12.06.3";
+const EPUB_TOOL_VERSION = "2026.12.06.4";
 function EPUBReducer() {
   const { t: translate } = useTranslation();
   const t = translate('redesign.toolsPages.epub-reducer.tool', { returnObjects: true }) || {

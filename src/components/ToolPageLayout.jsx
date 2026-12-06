@@ -47,12 +47,25 @@ export default function ToolPageLayout({ slug, children }) {
     // degrades to wasm-vips' documented single-threaded fallback instead of reload-looping.
     const needsIsolation = TOOLS.find((tool) => tool.slug === slug)?.wasm;
     useEffect(() => {
-        if (!needsIsolation || window.crossOriginIsolated) return;
-        const guardKey = 'bf-coi-reload-attempted';
-        if (sessionStorage.getItem(guardKey)) return;
-        sessionStorage.setItem(guardKey, '1');
-        window.location.reload();
-    }, [needsIsolation]);
+        if (!needsIsolation) return;
+        const guardKey = `bf-coi-reload-attempted:${window.location.pathname}`;
+        try {
+            if (window.crossOriginIsolated) {
+                sessionStorage.removeItem(guardKey);
+                // Clear the old shared guard so an earlier tool visit cannot suppress
+                // recovery when another WASM tool is opened through client-side routing.
+                sessionStorage.removeItem('bf-coi-reload-attempted');
+                return;
+            }
+            if (sessionStorage.getItem(guardKey)) return;
+            sessionStorage.setItem(guardKey, '1');
+            window.location.reload();
+        } catch (error) {
+            // Storage can be disabled in a privacy-restricted browser. Keep the tool
+            // usable through its single-threaded fallback rather than risking a reload loop.
+            console.warn('Could not persist the WASM isolation reload guard.', error);
+        }
+    }, [needsIsolation, slug]);
 
     return (
         <div className="min-h-screen bg-white text-slate-950">
