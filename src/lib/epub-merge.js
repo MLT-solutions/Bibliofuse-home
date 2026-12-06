@@ -32,6 +32,11 @@ function normalizePath(path) {
   return parts.join('/');
 }
 
+function archiveDir(path) {
+  const slash = path.lastIndexOf('/');
+  return slash < 0 ? '' : path.slice(0, slash);
+}
+
 function resolveArchivePath(baseDir, href) {
   const cleanHref = decodePath((href || '').split(/[?#]/, 1)[0]);
   return normalizePath(cleanHref.startsWith('/') ? cleanHref : `${baseDir ? `${baseDir}/` : ''}${cleanHref}`);
@@ -105,7 +110,7 @@ async function readPackage(file) {
   const opfDoc = parseXML(await byPath.get(opfPath).getData(new TextWriter()), `${file.name}'s OPF package document`);
   const { root, manifest, spine } = packageElements(opfDoc);
   const version = packageVersion(root);
-  const opfDir = opfPath.includes('/') ? opfPath.slice(0, opfPath.lastIndexOf('/')) : '';
+  const opfDir = archiveDir(opfPath);
   const items = itemList(manifest).map((item) => ({
     element: item,
     id: item.getAttribute('id') || '',
@@ -117,6 +122,9 @@ async function readPackage(file) {
   const spineItems = Array.from(spine.children || []).filter((item) => localName(item) === 'itemref')
     .map((ref) => ({ ref, item: itemById.get(ref.getAttribute('idref')) }))
     .filter((pair) => pair.item);
+  for (const { item } of spineItems) {
+    if (!byPath.has(item.archivePath)) throw new Error(`${file.name} is missing the chapter ${item.href}.`);
+  }
   if (!spineItems.length) throw new Error(`${file.name} has no readable chapters in its spine.`);
   return { file, reader, entries, byPath, opfDoc, opfPath, opfDir, root, manifest, spine, version, items, itemById, spineItems };
 }
@@ -143,6 +151,10 @@ async function extractTOC(book) {
     if (navMap) return { tree: readNCXList(navMap, ncxPath), ncxPath };
   }
 
+  return { tree: [], navPath: null, ncxPath: null };
+}
+
+async function tocFromSpine(book) {
   const tree = [];
   for (const { item } of book.spineItems) {
     const entry = book.byPath.get(item.archivePath);
@@ -156,7 +168,12 @@ async function extractTOC(book) {
     }
     tree.push({ label, target: item.archivePath, suffix: '', children: [] });
   }
-  return { tree, navPath: null, ncxPath: null };
+  return tree;
+}
+
+function tocTarget(documentPath, href) {
+  if (!href || !parseHref(href).path || isExternalHref(href)) return null;
+  return resolveArchivePath(archiveDir(documentPath), href);
 }
 
 function readNavList(list, sourceFilePath) {
@@ -166,7 +183,7 @@ function readNavList(list, sourceFilePath) {
     const nested = Array.from(li.children || []).find((child) => localName(child) === 'ol');
     return {
       label: textOf(link),
-      target: anchor ? resolveArchivePath(sourceFilePath.slice(0, sourceFilePath.lastIndexOf('/')), anchor) : null,
+      target: tocTarget(sourceFilePath, anchor),
       suffix: anchor ? parseHref(anchor).suffix : '',
       children: nested ? readNavList(nested, sourceFilePath) : [],
     };
@@ -183,7 +200,7 @@ function readNCXList(parent, sourceFilePath) {
     const children = childPoints.length ? readNCXList({ children: childPoints }, sourceFilePath) : [];
     return {
       label: textOf(text),
-      target: src ? resolveArchivePath(sourceFilePath.slice(0, sourceFilePath.lastIndexOf('/')), src) : null,
+      target: tocTarget(sourceFilePath, src),
       suffix: src ? parseHref(src).suffix : '',
       children,
     };
@@ -193,7 +210,7 @@ function readNCXList(parent, sourceFilePath) {
 function mappedTarget(node, pathMap, baseNCXPath) {
   const targetPath = node.target && pathMap.get(node.target);
   if (!targetPath) return null;
-  return encodeHref(relativePath(baseNCXPath.slice(0, baseNCXPath.lastIndexOf('/')), targetPath)) + node.suffix;
+  return encodeHref(relativePath(archiveDir(baseNCXPath), targetPath)) + node.suffix;
 }
 
 function remapTOC(nodes, pathMap) {
@@ -201,7 +218,14 @@ function remapTOC(nodes, pathMap) {
     ...node,
     target: node.target ? (pathMap.get(node.target) || null) : null,
     children: remapTOC(node.children || [], pathMap),
-  }));
+  })).filter((node) => node.target || node.children.length);
+}
+
+async function tocForOutput(book, sourceToc, pathMap) {
+  const readingPaths = new Set(book.spineItems.map(({ item }) => item.archivePath));
+  const chapterMap = new Map([...pathMap].filter(([path]) => readingPaths.has(path)));
+  const mapped = remapTOC(sourceToc.tree, chapterMap);
+  return mapped.length ? mapped : remapTOC(await tocFromSpine(book), chapterMap);
 }
 
 function firstTarget(node, pathMap, baseNCXPath) {
@@ -231,6 +255,8 @@ function appendNavNodes(list, nodes, pathMap, baseNCXPath, doc, ids) {
 
 function appendNCXNodes(navMap, nodes, pathMap, baseNCXPath, doc, counter) {
   for (const node of nodes) {
+    const href = firstTarget(node, pathMap, baseNCXPath);
+    if (!href) continue;
     const point = doc.createElementNS(NCX_NS, 'navPoint');
     point.setAttribute('id', `bf-navpoint-${counter.value}`);
     point.setAttribute('playOrder', String(counter.value++));
@@ -240,7 +266,6 @@ function appendNCXNodes(navMap, nodes, pathMap, baseNCXPath, doc, counter) {
     label.appendChild(text);
     point.appendChild(label);
     const content = doc.createElementNS(NCX_NS, 'content');
-    const href = firstTarget(node, pathMap, baseNCXPath);
     content.setAttribute('src', href);
     point.appendChild(content);
     navMap.appendChild(point);
@@ -295,8 +320,8 @@ function makeNCX(nodes, pathMap, ncxPath, publicationId) {
 
 function fixReferences(text, sourcePath, pathMap) {
   const sourceOutputPath = pathMap.get(sourcePath) || sourcePath;
-  const sourceDir = sourcePath.slice(0, sourcePath.lastIndexOf('/'));
-  const outputDir = sourceOutputPath.slice(0, sourceOutputPath.lastIndexOf('/'));
+  const sourceDir = archiveDir(sourcePath);
+  const outputDir = archiveDir(sourceOutputPath);
   const replaceHref = (href) => {
     if (isExternalHref(href)) return href;
     const { path, suffix } = parseHref(href);
@@ -399,7 +424,7 @@ export async function processMergeEPUB(files, settings, loadVips, onProgress, on
 
   const basePathMap = new Map(base.entries.filter((entry) => !entry.directory).map((entry) => [entry.filename, entry.filename]));
   const mergedResourcePaths = [...basePathMap.values()];
-  outputToc.push(...remapTOC(baseToc.tree, basePathMap));
+  outputToc.push(...await tocForOutput(base, baseToc, basePathMap));
 
   const totalResources = books.reduce((sum, book) => sum + book.items.length, 0);
   let completed = 0;
@@ -419,7 +444,9 @@ export async function processMergeEPUB(files, settings, loadVips, onProgress, on
     const navItem = findNavigationItem(book.manifest);
     const ncxItem = findNCXItem(book.manifest, book.spine);
     const excludedPaths = new Set([book.opfPath]);
-    if (navItem) excludedPaths.add(resolveArchivePath(book.opfDir, navItem.getAttribute('href')));
+    if (navItem && !book.spineItems.some(({ item }) => item.element === navItem)) {
+      excludedPaths.add(resolveArchivePath(book.opfDir, navItem.getAttribute('href')));
+    }
     if (ncxItem) excludedPaths.add(resolveArchivePath(book.opfDir, ncxItem.getAttribute('href')));
 
     // Keep the full source path under a per-book directory. This avoids filename
@@ -475,7 +502,7 @@ export async function processMergeEPUB(files, settings, loadVips, onProgress, on
 
     const idMap = new Map();
     for (const item of book.items) {
-      if (item.element === navItem || item.element === ncxItem || item.mediaType === 'application/x-dtbncx+xml') continue;
+      if (item.element === ncxItem || item.mediaType === 'application/x-dtbncx+xml') continue;
       const target = pathMap.get(item.archivePath);
       if (!target) continue;
       const newId = uniqueManifestId(baseManifest, `bf_book_${bookIndex + 1}_${item.id || 'item'}`);
@@ -486,7 +513,8 @@ export async function processMergeEPUB(files, settings, loadVips, onProgress, on
       const convertedImage = imageTargets.get(item.archivePath)?.changed;
       manifestItem.setAttribute('media-type', convertedImage ? 'image/jpeg' : item.mediaType);
       const properties = item.element.getAttribute('properties');
-      if (properties && !properties.split(/\s+/).includes('nav')) manifestItem.setAttribute('properties', properties);
+      const resourceProperties = properties?.split(/\s+/).filter((property) => property && property !== 'nav').join(' ');
+      if (resourceProperties) manifestItem.setAttribute('properties', resourceProperties);
       for (const attr of ['fallback', 'media-overlay']) {
         const value = item.element.getAttribute(attr);
         if (value) manifestItem.setAttribute(attr, idMap.get(value) || `bf_book_${bookIndex + 1}_${value}`);
@@ -505,7 +533,7 @@ export async function processMergeEPUB(files, settings, loadVips, onProgress, on
       baseSpine.appendChild(newRef);
     }
 
-    outputToc.push(...remapTOC(sourceToc.tree, pathMap));
+    outputToc.push(...await tocForOutput(book, sourceToc, pathMap));
     completed += book.items.length;
     reportProgress(4 + (completed / Math.max(totalResources, 1)) * 90);
   }
@@ -516,13 +544,15 @@ export async function processMergeEPUB(files, settings, loadVips, onProgress, on
 
   if (outputVersion === 3) {
     const nav = base.opfDoc.createElementNS(OPF_NS, 'item');
-    nav.setAttribute('id', uniqueManifestId(baseManifest, 'bf_merged_nav'));
+    nav.setAttribute('id', baseNavItem?.getAttribute('id') || uniqueManifestId(baseManifest, 'bf_merged_nav'));
     nav.setAttribute('href', encodeHref(relativePath(base.opfDir, baseNavPath)));
     nav.setAttribute('media-type', 'application/xhtml+xml');
     nav.setAttribute('properties', 'nav');
     baseManifest.appendChild(nav);
     await writer.add(baseNavPath, new TextReader(makeNavDocument(outputToc, combinedPathMap, baseNavPath)));
   }
+
+  if (!outputToc.length) throw new Error('No chapter targets could be included in the merged table of contents.');
 
   const ncx = base.opfDoc.createElementNS(OPF_NS, 'item');
   const ncxId = uniqueManifestId(baseManifest, 'bf_merged_ncx');
