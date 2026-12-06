@@ -411,7 +411,9 @@ export async function processMergeEPUB(files, settings, loadVips, onProgress, on
   if (baseNCXItem) baseManifest.removeChild(baseNCXItem);
 
   const writer = new ZipWriter(new BlobWriter('application/epub+zip'));
-  await writer.add('mimetype', new TextReader('application/epub+zip'), { level: 0 });
+  await writer.add('mimetype', new TextReader('application/epub+zip'), {
+    level: 0, extendedTimestamp: false, dataDescriptor: false,
+  });
 
   // Preserve the first book's archive layout and resources. Its package and TOC are
   // rewritten below; its chapter and resource paths remain stable.

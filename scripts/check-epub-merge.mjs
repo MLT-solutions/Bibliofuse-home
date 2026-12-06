@@ -54,6 +54,10 @@ try {
 
       async function merge(files) {
         const blob = await processMergeEPUB(files, {}, () => null, () => {});
+        const header = new DataView(await blob.slice(0, 30).arrayBuffer());
+        const validMimetypeHeader = header.getUint32(0, true) === 0x04034b50 &&
+          header.getUint16(8, true) === 0 && header.getUint16(26, true) === 8 &&
+          header.getUint16(28, true) === 0;
         const reader = new ZipReader(new BlobReader(blob));
         try {
           const entries = new Map((await reader.getEntries()).map((entry) => [entry.filename, entry]));
@@ -75,7 +79,7 @@ try {
             const navDoc = parseXML(await read(navPath));
             navPaths = [...navDoc.getElementsByTagNameNS(htmlNS, 'a')].map((a) => resolve(navPath, a.getAttribute('href')));
           }
-          return { spine, srcs, ncxPaths: srcs.map((src) => resolve(ncxPath, src)), navPaths,
+          return { validMimetypeHeader, spine, srcs, ncxPaths: srcs.map((src) => resolve(ncxPath, src)), navPaths,
             version: opf.documentElement.getAttribute('version'),
             chapterXMLPreserved: (await Promise.all(spine.map(read))).every((text) => text === chapterXML) };
         } finally {
@@ -92,6 +96,7 @@ try {
     });
     for (const [scenario, value] of Object.entries(result)) {
       assert.equal(value.version, scenario.startsWith('mixed') ? '3.0' : '2.0');
+      assert.ok(value.validMimetypeHeader, scenario);
       assert.equal(value.spine.length, 2);
       assert.equal(new Set(value.spine).size, 2);
       assert.ok(value.chapterXMLPreserved, scenario);
