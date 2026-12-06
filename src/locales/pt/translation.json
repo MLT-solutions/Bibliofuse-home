@@ -1509,7 +1509,7 @@
           "error": "Ocorreu um erro ao processar seu EPUB.",
           "disclaimer": "As imagens são recodificadas para reduzi-las, o que causa perda de qualidade — guarde o original se precisar dele. Tudo roda nesta aba do navegador; nenhum arquivo é enviado.",
           "initializing": "Iniciando o processador de imagens…",
-          "mergeWarning": "Os livros foram unidos, mas as imagens permaneceram inalteradas porque não foi possível iniciar o processador de imagens."
+          "mergeWarning": "Os livros foram unidos. Algumas imagens não puderam ser otimizadas e permaneceram inalteradas."
         }
       },
       "pdf-to-cbz": {

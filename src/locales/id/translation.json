@@ -1509,7 +1509,7 @@
           "error": "Terjadi kesalahan saat memproses EPUB Anda.",
           "disclaimer": "Gambar dikompres ulang untuk memperkecil ukurannya, yang bersifat lossy — simpan file asli Anda jika membutuhkannya. Semuanya berjalan di tab browser ini; tidak ada file yang diunggah.",
           "initializing": "Memulai pemroses gambar…",
-          "mergeWarning": "Buku berhasil digabungkan, tetapi gambar tetap tidak berubah karena pemroses gambar tidak dapat dimulai."
+          "mergeWarning": "Buku berhasil digabungkan. Beberapa gambar tidak dapat dioptimalkan dan dibiarkan tanpa perubahan."
         }
       },
       "pdf-to-cbz": {

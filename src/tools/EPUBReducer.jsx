@@ -16,7 +16,7 @@ const RESOLUTIONS = [
   { label: "1440p", value: 1440 },
   { label: "1600p", value: 1600 }
 ];
-const EPUB_TOOL_VERSION = "2026.12.06.2";
+const EPUB_TOOL_VERSION = "2026.12.06.3";
 function EPUBReducer() {
   const { t: translate } = useTranslation();
   const t = translate('redesign.toolsPages.epub-reducer.tool', { returnObjects: true }) || {
@@ -40,7 +40,7 @@ function EPUBReducer() {
     outputPlaceholder: "merged_book",
     resetFilename: "Reset to first filename",
     initializing: "Starting image processor…",
-    mergeWarning: "The books were merged, but their images were kept unchanged because the image processor could not start.",
+    mergeWarning: "The books were merged. Some images could not be optimized and were kept unchanged.",
     processBtn: "Process & Download",
     error: "An error occurred while processing your EPUB.",
     disclaimer: "Images are re-encoded to shrink them, which is lossy — keep your original if you need it. Everything runs in this browser tab; no file is uploaded.",
@@ -105,13 +105,17 @@ function EPUBReducer() {
       if (settings.merge && files.length > 1) {
         let imagesNotOptimized = false;
         resultBlob = await processMergeEPUB(files, settings, async () => {
+          if (!window.crossOriginIsolated) return null;
           setIsInitializing(true);
           try {
             return await getVips();
           } finally {
             setIsInitializing(false);
           }
-        }, setProgress, () => { imagesNotOptimized = true; });
+        }, setProgress, (error) => {
+          imagesNotOptimized = true;
+          console.warn('An EPUB image could not be optimized.', error);
+        });
         const finalName = settings.outputFileName || "merged_compressed";
         downloadBlob(resultBlob, `${finalName}.epub`);
         if (imagesNotOptimized) alert(t.mergeWarning);

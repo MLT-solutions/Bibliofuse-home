@@ -26,7 +26,7 @@ try {
       const resolve = (from, to) => decodeURIComponent(new URL(to, 'https://epub.test/' + from).pathname.slice(1));
       const parseXML = (text) => new DOMParser().parseFromString(text, 'application/xml');
 
-      async function fixture(version, folder, title, broken = false) {
+      async function fixture(version, folder, title, broken = false, withImage = false) {
         const opfPath = folder + 'content.opf';
         const nav = version === 2 ? 'toc.ncx' : 'nav.xhtml';
         const navHref = broken ? '' : href + '#start';
@@ -39,9 +39,12 @@ try {
             '<dc:identifier xmlns:dc="http://purl.org/dc/elements/1.1/" id="pub">urn:fixture</dc:identifier></metadata><manifest>' +
             '<item id="toc" href="' + nav + '"' + (version === 2 ? ' media-type="application/x-dtbncx+xml"' :
               ' media-type="application/xhtml+xml" properties="nav"') + '/>' +
-            '<item id="c" href="' + href + '" media-type="application/xhtml+xml"/></manifest><spine' +
+            '<item id="c" href="' + href + '" media-type="application/xhtml+xml"/>' +
+            (withImage ? '<item id="image" href="image.png" media-type="image/png"/>' : '') + '</manifest><spine' +
             (version === 2 ? ' toc="toc"' : '') + '><itemref idref="c"/></spine></package>',
-          [folder + chapter]: chapterXML,
+          [folder + chapter]: withImage
+            ? chapterXML.replace('</body>', '<img src="../image.png" alt="Orange square"/></body>')
+            : chapterXML,
           [folder + nav]: version === 2
             ? '<ncx xmlns="' + ncxNS + '"><navMap><navPoint><navLabel><text>' + title +
               '</text></navLabel><content src="' + navHref + '"/></navPoint></navMap></ncx>'
@@ -49,11 +52,24 @@ try {
               '<a href="' + navHref + '">' + title + '</a></li></ol></nav></body></html>',
         };
         for (const [path, value] of Object.entries(entries)) await writer.add(path, new TextReader(value));
+        if (withImage) {
+          const canvas = document.createElement('canvas');
+          canvas.width = canvas.height = 160;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = 'orange';
+          ctx.fillRect(0, 0, 160, 160);
+          const png = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+          await writer.add(folder + 'image.png', new BlobReader(png));
+        }
         return new File([await writer.close()], title + '.epub');
       }
 
-      async function merge(files) {
-        const blob = await processMergeEPUB(files, {}, () => null, () => {});
+      async function merge(files, resize = false) {
+        let vipsAttempts = 0;
+        let skippedImages = 0;
+        const blob = await processMergeEPUB(files, resize ? { maxSize: 80, grayscale: true } : {},
+          () => { vipsAttempts++; throw new Error('Simulated Vips startup failure'); },
+          () => {}, () => { skippedImages++; });
         const header = new DataView(await blob.slice(0, 30).arrayBuffer());
         const validMimetypeHeader = header.getUint32(0, true) === 0x04034b50 &&
           header.getUint16(8, true) === 0 && header.getUint16(26, true) === 8 &&
@@ -79,7 +95,25 @@ try {
             const navDoc = parseXML(await read(navPath));
             navPaths = [...navDoc.getElementsByTagNameNS(htmlNS, 'a')].map((a) => resolve(navPath, a.getAttribute('href')));
           }
-          return { validMimetypeHeader, spine, srcs, ncxPaths: srcs.map((src) => resolve(ncxPath, src)), navPaths,
+          const dimensions = [];
+          const declaredImages = [];
+          const linkedImages = [];
+          if (resize) {
+            for (const item of manifest.values()) {
+              if (item.getAttribute('media-type') === 'image/jpeg') {
+                const path = resolve(opfPath, item.getAttribute('href'));
+                declaredImages.push(path);
+                const bitmap = await createImageBitmap(await entries.get(path).getData(new BlobWriter('image/jpeg')));
+                dimensions.push([bitmap.width, bitmap.height]);
+                bitmap.close();
+              }
+            }
+            for (const path of spine) {
+              const img = parseXML(await read(path)).getElementsByTagNameNS(htmlNS, 'img')[0];
+              linkedImages.push(resolve(path, img.getAttribute('src')));
+            }
+          }
+          return { dimensions, declaredImages, linkedImages, vipsAttempts, skippedImages, validMimetypeHeader, spine, srcs, ncxPaths: srcs.map((src) => resolve(ncxPath, src)), navPaths,
             version: opf.documentElement.getAttribute('version'),
             chapterXMLPreserved: (await Promise.all(spine.map(read))).every((text) => text === chapterXML) };
         } finally {
@@ -92,6 +126,7 @@ try {
         mixed: await merge([await fixture(3, '', 'First'), await fixture(2, 'OEBPS/', 'Second')]),
         mixedReverse: await merge([await fixture(2, '', 'First'), await fixture(3, '', 'Second')]),
         broken: await merge([await fixture(2, 'OEBPS/', 'First', true), await fixture(2, '', 'Second')]),
+        resized: await merge([await fixture(2, '', 'First', false, true), await fixture(2, '', 'Second', false, true)], true),
       };
     });
     for (const [scenario, value] of Object.entries(result)) {
@@ -99,14 +134,21 @@ try {
       assert.ok(value.validMimetypeHeader, scenario);
       assert.equal(value.spine.length, 2);
       assert.equal(new Set(value.spine).size, 2);
-      assert.ok(value.chapterXMLPreserved, scenario);
+      if (scenario === 'resized') {
+        assert.deepEqual(value.dimensions, [[80, 80], [80, 80]]);
+        assert.deepEqual(value.linkedImages, value.declaredImages);
+        assert.equal(value.vipsAttempts, 1);
+        assert.equal(value.skippedImages, 0);
+      } else {
+        assert.ok(value.chapterXMLPreserved, scenario);
+      }
       assert.deepEqual(value.ncxPaths, value.spine, scenario);
       if (scenario.startsWith('mixed')) assert.deepEqual(value.navPaths, value.spine, scenario);
       assert.ok(value.srcs.every((src) => src && !src.startsWith('../')), scenario);
       assert.ok(value.srcs[1].endsWith('#start'), scenario);
       assert.equal(value.srcs[0].endsWith('#start'), scenario !== 'broken');
     }
-    console.log('EPUB merge passed for root-level EPUB 2, mixed inputs in both orders, and broken TOC recovery.');
+    console.log('EPUB merge passed for root-level EPUB 2, mixed inputs in both orders, broken TOC recovery, and Canvas resizing of both books.');
   } finally {
     await browser.close();
   }

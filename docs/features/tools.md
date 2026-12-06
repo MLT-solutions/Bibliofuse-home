@@ -45,13 +45,15 @@ The three build scripts still hold their own hardcoded route lists — see
 | `pdf-to-jpg` | pdf.js + jszip |
 | `qr-generator` | qrcode-generator |
 
-The EPUB Reducer shows its build marker (`Tool v2026.12.06.2`) below the title so users
+The EPUB Reducer shows its build marker (`Tool v2026.12.06.3`) below the title so users
 can distinguish the loaded tool revision when a cached page looks stale. Update
 `EPUB_TOOL_VERSION` in `src/tools/EPUBReducer.jsx` when the EPUB tool implementation
 changes. Merge reads EPUB 2 NCX and EPUB 3 navigation links relative to their own
 archive directories, including navigation files at the ZIP root. It checks targets
 against the reading order and builds navigation from the spine if a book has no
-usable TOC links.
+usable TOC links. Merge applies the image settings to every input. If the browser
+cannot start wasm-vips, it uses Canvas to resize and encode JPEG, PNG, and WebP
+inputs and keeps any image that it cannot process.
 
 The QR generator supports Kavita, Komga, and Calibre Content Server. The localized
 page lists all three and explains that a generated code may contain server

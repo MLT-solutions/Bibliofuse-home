@@ -1509,7 +1509,7 @@
           "error": "Ralat berlaku semasa memproses EPUB anda.",
           "disclaimer": "Imej dikod semula untuk mengecilkannya, yang bersifat lossy — simpan fail asal anda jika diperlukan. Semuanya berjalan dalam tab pelayar ini; tiada fail dimuat naik.",
           "initializing": "Memulakan pemproses imej…",
-          "mergeWarning": "Buku berjaya digabungkan, tetapi imej dikekalkan tanpa perubahan kerana pemproses imej tidak dapat dimulakan."
+          "mergeWarning": "Buku telah digabungkan. Sesetengah imej tidak dapat dioptimumkan dan dikekalkan tanpa perubahan."
         }
       },
       "pdf-to-cbz": {

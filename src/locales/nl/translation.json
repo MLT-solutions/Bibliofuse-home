@@ -1509,7 +1509,7 @@
           "error": "Er is een fout opgetreden bij het verwerken van je EPUB.",
           "disclaimer": "Afbeeldingen worden opnieuw gecodeerd om ze te verkleinen, wat kwaliteitsverlies met zich meebrengt — bewaar je origineel als je dat nodig hebt. Alles draait in dit browsertabblad; er wordt geen bestand geüpload.",
           "initializing": "Afbeeldingsprocessor starten…",
-          "mergeWarning": "De boeken zijn samengevoegd, maar de afbeeldingen zijn ongewijzigd gebleven omdat de afbeeldingsprocessor niet kon starten."
+          "mergeWarning": "De boeken zijn samengevoegd. Sommige afbeeldingen konden niet worden geoptimaliseerd en zijn ongewijzigd gebleven."
         }
       },
       "pdf-to-cbz": {

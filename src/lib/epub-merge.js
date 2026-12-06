@@ -336,41 +336,111 @@ function fixReferences(text, sourcePath, pathMap) {
   return output;
 }
 
-async function compressImage(entry, vips, settings) {
-  const blob = await entry.getData(new BlobWriter());
-  const ext = entry.filename.split('.').pop().toLowerCase();
-  if (!vips || !['jpg', 'jpeg', 'png', 'webp'].includes(ext)) return { blob, ext, changed: false };
-  const buffer = await blob.arrayBuffer();
+async function compressWithCanvas(blob, ext, settings) {
+  const bitmap = await createImageBitmap(blob);
+  try {
+    const shortest = Math.min(bitmap.width, bitmap.height);
+    const scale = Math.min(1, Number(settings.maxSize) / shortest);
+    if (scale === 1 && !settings.grayscale && ext !== 'png') return null;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    const context = canvas.getContext('2d');
+    if (!context) throw new Error('Canvas image processing is unavailable.');
+    context.fillStyle = 'white';
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    if (settings.grayscale) {
+      const pixels = context.getImageData(0, 0, canvas.width, canvas.height);
+      for (let offset = 0; offset < pixels.data.length; offset += 4) {
+        const gray = 0.2126 * pixels.data[offset] + 0.7152 * pixels.data[offset + 1] + 0.0722 * pixels.data[offset + 2];
+        pixels.data.fill(gray, offset, offset + 3);
+      }
+      context.putImageData(pixels, 0, 0);
+    }
+    const jpeg = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.8));
+    if (jpeg?.type !== 'image/jpeg') throw new Error('Canvas could not encode a JPEG.');
+    return jpeg;
+  } finally {
+    bitmap.close();
+  }
+}
+
+async function compressWithVips(blob, ext, vips, settings) {
   let image;
   try {
-    image = vips.Image.newFromBuffer(buffer);
+    image = vips.Image.newFromBuffer(await blob.arrayBuffer());
     const shortest = Math.min(image.width, image.height);
-    const needsResize = shortest > Number(settings.maxSize || 0);
-    const needsGray = Boolean(settings.grayscale);
-    if (!needsResize && !needsGray && ext !== 'png') {
-      image.delete();
-      return { blob, ext, changed: false };
-    }
+    const needsResize = shortest > Number(settings.maxSize);
+    if (!needsResize && !settings.grayscale && ext !== 'png') return null;
     if (needsResize) {
       const previous = image;
       image = image.resize(Number(settings.maxSize) / shortest, { kernel: vips.Kernel.lanczos3 });
       previous.delete();
     }
-    if (needsGray) {
+    if (settings.grayscale) {
       const previous = image;
       image = image.colourspace('b-w');
       previous.delete();
     }
-    const out = image.writeToBuffer('.jpg', { Q: 80 });
-    image.delete();
-    return { blob: new Blob([out]), ext: 'jpg', changed: true };
-  } catch {
-    image?.delete?.();
-    return { blob, ext, changed: false };
+    return new Blob([image.writeToBuffer('.jpg', { Q: 80 })], { type: 'image/jpeg' });
+  } finally {
+    image?.delete();
   }
 }
 
-export async function processMergeEPUB(files, settings, loadVips, onProgress, onVipsUnavailable = () => {}) {
+const rasterTypes = {
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  png: 'image/png',
+  webp: 'image/webp',
+};
+
+async function optimizeBookImages(book, pathMap, settings, getVips, onImageSkipped) {
+  const optimized = new Map();
+  if (!(Number(settings.maxSize) > 0)) return optimized;
+  const occupied = new Set(pathMap.values());
+  for (const item of book.items) {
+    const ext = item.archivePath.split('.').pop().toLowerCase();
+    const type = rasterTypes[ext];
+    const destination = pathMap.get(item.archivePath);
+    if (!type || !item.mediaType.startsWith('image/') || !destination || optimized.has(item.archivePath)) continue;
+
+    const jpegPath = /\.jpe?g$/i.test(destination) ? destination : destination.replace(/\.[^/.]+$/, '.jpg');
+    if (jpegPath !== destination && occupied.has(jpegPath)) continue;
+    const source = await book.byPath.get(item.archivePath).getData(new BlobWriter());
+    const vips = await getVips();
+    let jpeg;
+    try {
+      jpeg = vips ? await compressWithVips(source, ext, vips, settings)
+        : await compressWithCanvas(source.slice(0, source.size, type), ext, settings);
+    } catch (error) {
+      onImageSkipped(error);
+    }
+    if (!jpeg) continue;
+    occupied.delete(destination);
+    occupied.add(jpegPath);
+    pathMap.set(item.archivePath, jpegPath);
+    optimized.set(item.archivePath, jpeg);
+  }
+  return optimized;
+}
+
+async function copyBookEntry(entry, writer, pathMap, images, rewriteLinks) {
+  const destination = pathMap.get(entry.filename);
+  const image = images.get(entry.filename);
+  if (image) {
+    await writer.add(destination, new BlobReader(image));
+  } else if (rewriteLinks && /\.(?:xhtml|html|htm|css|svg)$/i.test(entry.filename)) {
+    const source = await entry.getData(new TextWriter());
+    await writer.add(destination, new TextReader(fixReferences(source, entry.filename, pathMap)));
+  } else {
+    await writer.add(destination, new BlobReader(await entry.getData(new BlobWriter())));
+  }
+}
+
+export async function processMergeEPUB(files, settings, loadVips, onProgress, onImageSkipped = () => {}) {
   if (files.length < 2) throw new Error('Choose at least two EPUB files to merge.');
   const books = [];
   let lastProgress = 0;
@@ -415,23 +485,47 @@ export async function processMergeEPUB(files, settings, loadVips, onProgress, on
     level: 0, extendedTimestamp: false, dataDescriptor: false,
   });
 
-  // Preserve the first book's archive layout and resources. Its package and TOC are
-  // rewritten below; its chapter and resource paths remain stable.
-  const firstTocPaths = new Set([sourceBaseNavPath, sourceBaseNCXPath].filter(Boolean));
-  for (const entry of base.entries) {
-    if (entry.directory || entry.filename === 'mimetype' || entry.filename === base.opfPath || firstTocPaths.has(entry.filename)) continue;
-    const blob = await entry.getData(new BlobWriter());
-    await writer.add(entry.filename, new BlobReader(blob));
-  }
-
-  const basePathMap = new Map(base.entries.filter((entry) => !entry.directory).map((entry) => [entry.filename, entry.filename]));
-  const mergedResourcePaths = [...basePathMap.values()];
-  outputToc.push(...await tocForOutput(base, baseToc, basePathMap));
-
   const totalResources = books.reduce((sum, book) => sum + book.items.length, 0);
   let completed = 0;
-  let vips = null;
-  let vipsAttempted = false;
+  let vipsStartup;
+  const getVips = () => {
+    vipsStartup ??= Promise.resolve().then(loadVips).catch((error) => {
+      console.warn('EPUB merge will use Canvas for image processing.', error);
+      return null;
+    });
+    return vipsStartup;
+  };
+
+  // Keep the first book's archive layout while applying the same image settings to every input.
+  const firstTocPaths = new Set([sourceBaseNavPath, sourceBaseNCXPath].filter(Boolean));
+  const basePathMap = new Map(base.entries.filter((entry) => !entry.directory)
+    .map((entry) => [entry.filename, entry.filename]));
+  const baseImages = await optimizeBookImages(base, basePathMap, settings, getVips, onImageSkipped);
+  for (const item of base.items) {
+    if (!baseImages.has(item.archivePath)) continue;
+    item.element.setAttribute('media-type', 'image/jpeg');
+    if (basePathMap.get(item.archivePath) !== item.archivePath) {
+      item.element.setAttribute('href', encodeHref(relativePath(base.opfDir, basePathMap.get(item.archivePath))));
+    }
+  }
+  for (const reference of elements(direct(root, 'guide'), 'reference')) {
+    const href = reference.getAttribute('href');
+    if (!href || isExternalHref(href)) continue;
+    const source = resolveArchivePath(base.opfDir, href);
+    const target = basePathMap.get(source);
+    if (target && target !== source) {
+      reference.setAttribute('href', encodeHref(relativePath(base.opfDir, target)) + parseHref(href).suffix);
+    }
+  }
+  for (const entry of base.entries) {
+    if (entry.directory || entry.filename === 'mimetype' || entry.filename === base.opfPath || firstTocPaths.has(entry.filename)) continue;
+    await copyBookEntry(entry, writer, basePathMap, baseImages, baseImages.size > 0);
+  }
+
+  const mergedResourcePaths = [...basePathMap.values()];
+  outputToc.push(...await tocForOutput(base, baseToc, basePathMap));
+  completed += base.items.length;
+  reportProgress(4 + completed / Math.max(totalResources, 1) * 90);
 
   for (let bookIndex = 1; bookIndex < books.length; bookIndex++) {
     const book = books[bookIndex];
@@ -460,46 +554,12 @@ export async function processMergeEPUB(files, settings, loadVips, onProgress, on
       pathMap.set(entry.filename, `${folder}/${entry.filename}`);
     }
 
-    const imageTargets = new Map();
-    let processedImages = 0;
-    for (const item of book.items) {
-      if (!item.archivePath || !item.mediaType.startsWith('image/')) continue;
-      const sourceEntry = book.byPath.get(item.archivePath);
-      if (!sourceEntry) continue;
-      if (!vipsAttempted) {
-        vipsAttempted = true;
-        try {
-          vips = await loadVips();
-        } catch (error) {
-          onVipsUnavailable(error);
-        }
-      }
-      const result = await compressImage(sourceEntry, vips, settings);
-      const oldTarget = pathMap.get(item.archivePath);
-      if (!oldTarget) continue;
-      const newTarget = result.changed ? oldTarget.replace(/\.[^/.]+$/, `.${result.ext}`) : oldTarget;
-      pathMap.set(item.archivePath, newTarget);
-      imageTargets.set(item.archivePath, { ...result, newTarget });
-      processedImages++;
-      reportProgress(4 + ((completed + processedImages) / Math.max(totalResources, 1)) * 90);
-    }
+    const imageTargets = await optimizeBookImages(book, pathMap, settings, getVips, onImageSkipped);
     mergedResourcePaths.push(...pathMap.values());
 
     for (const entry of book.entries) {
-      if (entry.directory || entry.filename === 'mimetype' || entry.filename === 'META-INF/container.xml' || excludedPaths.has(entry.filename)) continue;
-      if (entry.filename.toLowerCase().endsWith('.opf')) continue;
-      const target = pathMap.get(entry.filename);
-      if (!target) continue;
-      const image = imageTargets.get(entry.filename);
-      if (image) {
-        await writer.add(target, new BlobReader(image.blob));
-      } else if (/\.(?:xhtml|html|htm|css|svg)$/i.test(entry.filename)) {
-        const source = await entry.getData(new TextWriter());
-        await writer.add(target, new TextReader(fixReferences(source, entry.filename, pathMap)));
-      } else {
-        const blob = await entry.getData(new BlobWriter());
-        await writer.add(target, new BlobReader(blob));
-      }
+      if (!pathMap.has(entry.filename)) continue;
+      await copyBookEntry(entry, writer, pathMap, imageTargets, true);
     }
 
     const idMap = new Map();
@@ -512,7 +572,7 @@ export async function processMergeEPUB(files, settings, loadVips, onProgress, on
       const manifestItem = base.opfDoc.createElementNS(OPF_NS, 'item');
       manifestItem.setAttribute('id', newId);
       manifestItem.setAttribute('href', encodeHref(relativePath(base.opfDir, target)));
-      const convertedImage = imageTargets.get(item.archivePath)?.changed;
+      const convertedImage = imageTargets.has(item.archivePath);
       manifestItem.setAttribute('media-type', convertedImage ? 'image/jpeg' : item.mediaType);
       const properties = item.element.getAttribute('properties');
       const resourceProperties = properties?.split(/\s+/).filter((property) => property && property !== 'nav').join(' ');
