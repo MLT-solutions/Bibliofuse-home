@@ -45,13 +45,13 @@ The three build scripts still hold their own hardcoded route lists — see
 | `pdf-to-jpg` | pdf.js + jszip |
 | `qr-generator` | qrcode-generator |
 
-The EPUB Reducer shows its build marker (`Tool v2026.12.06.4`) below the title so users
+The EPUB Reducer shows its build marker (`Tool v2026.12.08.1`) below the title so users
 can distinguish the loaded tool revision when a cached page looks stale. Update
 `EPUB_TOOL_VERSION` in `src/tools/EPUBReducer.jsx` when the EPUB tool implementation
 changes. Merge reads EPUB 2 NCX and EPUB 3 navigation links relative to their own
 archive directories, including navigation files at the ZIP root. It checks targets
 against the reading order and builds navigation from the spine if a book has no
-usable TOC links. Merge applies the image settings to every input. If the browser
+usable TOC links. The merged package takes the first book's fixed or reflowable layout; in EPUB 3 output, chapters of a book with the other layout carry it as a spine override (`rendition:layout-…`), and a chapter that already overrides its layout keeps that. Orientation and spread settings are not carried over. Merge applies the image settings to every input. If the browser
 cannot start wasm-vips, it uses Canvas to resize and encode JPEG, PNG, and WebP
 inputs and keeps any image that it cannot process.
 

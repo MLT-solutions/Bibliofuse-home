@@ -12,6 +12,21 @@ const elements = (node, name) => Array.from(node?.getElementsByTagName('*') || [
 const direct = (node, name) => Array.from(node?.children || []).find((item) => localName(item) === name) || null;
 const textOf = (node) => (node?.textContent || '').replace(/\s+/g, ' ').trim();
 
+// A merged package takes the first book's layout, so a chapter of a book with another layout
+// carries its own as a spine override (EPUB 3.3). A chapter that already overrides keeps that.
+export function packageLayout(root) {
+  const meta = elements(direct(root, 'metadata'), 'meta').find((node) => node.getAttribute('property') === 'rendition:layout');
+  return textOf(meta) === 'pre-paginated' ? 'pre-paginated' : 'reflowable';
+}
+
+export function spineProperties(properties, bookLayout, outputLayout) {
+  const values = (properties || '').split(/\s+/).filter(Boolean);
+  if (bookLayout !== outputLayout && !values.some((value) => value.startsWith('rendition:layout-'))) {
+    values.push(`rendition:layout-${bookLayout}`);
+  }
+  return values.length ? values.join(' ') : null;
+}
+
 function parseXML(text, label) {
   const doc = new DOMParser().parseFromString(text, 'application/xml');
   if (elements(doc, 'parsererror').length) throw new Error(`Could not read ${label}.`);
@@ -457,6 +472,7 @@ export async function processMergeEPUB(files, settings, loadVips, onProgress, on
   const outputVersion = books.some((book) => book.version === 3) ? 3 : 2;
   const base = books[0];
   const { root, manifest: baseManifest, spine: baseSpine } = packageElements(base.opfDoc);
+  const outputLayout = packageLayout(root);
   const baseToc = await extractTOC(base);
   const baseNavItem = findNavigationItem(baseManifest);
   const baseNCXItem = findNCXItem(baseManifest, baseSpine);
@@ -584,14 +600,17 @@ export async function processMergeEPUB(files, settings, loadVips, onProgress, on
       baseManifest.appendChild(manifestItem);
     }
 
+    const bookLayout = packageLayout(book.root);
     for (const { ref, item } of book.spineItems) {
       const newId = idMap.get(item.id);
       if (!newId) continue;
       const newRef = base.opfDoc.createElementNS(OPF_NS, 'itemref');
       newRef.setAttribute('idref', newId);
-      for (const attr of ['linear', 'properties']) {
-        if (ref.hasAttribute(attr)) newRef.setAttribute(attr, ref.getAttribute(attr));
-      }
+      if (ref.hasAttribute('linear')) newRef.setAttribute('linear', ref.getAttribute('linear'));
+      const properties = outputVersion === 3
+        ? spineProperties(ref.getAttribute('properties'), bookLayout, outputLayout)
+        : ref.getAttribute('properties');
+      if (properties) newRef.setAttribute('properties', properties);
       baseSpine.appendChild(newRef);
     }
 

@@ -26,7 +26,7 @@ try {
       const resolve = (from, to) => decodeURIComponent(new URL(to, 'https://epub.test/' + from).pathname.slice(1));
       const parseXML = (text) => new DOMParser().parseFromString(text, 'application/xml');
 
-      async function fixture(version, folder, title, broken = false, withImage = false) {
+      async function fixture(version, folder, title, broken = false, withImage = false, layout = null) {
         const opfPath = folder + 'content.opf';
         const nav = version === 2 ? 'toc.ncx' : 'nav.xhtml';
         const navHref = broken ? '' : href + '#start';
@@ -36,7 +36,8 @@ try {
           'META-INF/container.xml': '<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles>' +
             '<rootfile full-path="' + opfPath + '" media-type="application/oebps-package+xml"/></rootfiles></container>',
           [opfPath]: '<package xmlns="' + opfNS + '" version="' + version + '.0" unique-identifier="pub"><metadata>' +
-            '<dc:identifier xmlns:dc="http://purl.org/dc/elements/1.1/" id="pub">urn:fixture</dc:identifier></metadata><manifest>' +
+            '<dc:identifier xmlns:dc="http://purl.org/dc/elements/1.1/" id="pub">urn:fixture</dc:identifier>' +
+            (layout ? '<meta property="rendition:layout">' + layout + '</meta>' : '') + '</metadata><manifest>' +
             '<item id="toc" href="' + nav + '"' + (version === 2 ? ' media-type="application/x-dtbncx+xml"' :
               ' media-type="application/xhtml+xml" properties="nav"') + '/>' +
             '<item id="c" href="' + href + '" media-type="application/xhtml+xml"/>' +
@@ -82,6 +83,7 @@ try {
           const opfPath = container.getElementsByTagNameNS('*', 'rootfile')[0].getAttribute('full-path');
           const opf = parseXML(await read(opfPath));
           const manifest = new Map([...opf.getElementsByTagNameNS(opfNS, 'item')].map((item) => [item.id, item]));
+          const spineProperties = [...opf.getElementsByTagNameNS(opfNS, 'itemref')].map((ref) => ref.getAttribute('properties'));
           const spine = [...opf.getElementsByTagNameNS(opfNS, 'itemref')].map((ref) =>
             resolve(opfPath, manifest.get(ref.getAttribute('idref')).getAttribute('href')));
           const tocID = opf.getElementsByTagNameNS(opfNS, 'spine')[0].getAttribute('toc');
@@ -113,7 +115,7 @@ try {
               linkedImages.push(resolve(path, img.getAttribute('src')));
             }
           }
-          return { dimensions, declaredImages, linkedImages, vipsAttempts, skippedImages, validMimetypeHeader, spine, srcs, ncxPaths: srcs.map((src) => resolve(ncxPath, src)), navPaths,
+          return { spineProperties, dimensions, declaredImages, linkedImages, vipsAttempts, skippedImages, validMimetypeHeader, spine, srcs, ncxPaths: srcs.map((src) => resolve(ncxPath, src)), navPaths,
             version: opf.documentElement.getAttribute('version'),
             chapterXMLPreserved: (await Promise.all(spine.map(read))).every((text) => text === chapterXML) };
         } finally {
@@ -127,10 +129,18 @@ try {
         mixedReverse: await merge([await fixture(2, '', 'First'), await fixture(3, '', 'Second')]),
         broken: await merge([await fixture(2, 'OEBPS/', 'First', true), await fixture(2, '', 'Second')]),
         resized: await merge([await fixture(2, '', 'First', false, true), await fixture(2, '', 'Second', false, true)], true),
+        layoutFixedFirst: await merge([await fixture(3, '', 'First', false, false, 'pre-paginated'), await fixture(3, '', 'Second')]),
+        layoutReflowableFirst: await merge([await fixture(3, '', 'First'), await fixture(3, '', 'Second', false, false, 'pre-paginated')]),
+        layoutSame: await merge([await fixture(3, '', 'First', false, false, 'pre-paginated'), await fixture(3, '', 'Second', false, false, 'pre-paginated')]),
       };
     });
+    // The package takes the first book's layout; the other book's chapters override it.
+    assert.deepEqual(result.layoutFixedFirst.spineProperties, [null, 'rendition:layout-reflowable']);
+    assert.deepEqual(result.layoutReflowableFirst.spineProperties, [null, 'rendition:layout-pre-paginated']);
+    assert.deepEqual(result.layoutSame.spineProperties, [null, null]);
     for (const [scenario, value] of Object.entries(result)) {
-      assert.equal(value.version, scenario.startsWith('mixed') ? '3.0' : '2.0');
+      const epub3 = scenario.startsWith('mixed') || scenario.startsWith('layout');
+      assert.equal(value.version, epub3 ? '3.0' : '2.0');
       assert.ok(value.validMimetypeHeader, scenario);
       assert.equal(value.spine.length, 2);
       assert.equal(new Set(value.spine).size, 2);
@@ -143,12 +153,12 @@ try {
         assert.ok(value.chapterXMLPreserved, scenario);
       }
       assert.deepEqual(value.ncxPaths, value.spine, scenario);
-      if (scenario.startsWith('mixed')) assert.deepEqual(value.navPaths, value.spine, scenario);
+      if (epub3) assert.deepEqual(value.navPaths, value.spine, scenario);
       assert.ok(value.srcs.every((src) => src && !src.startsWith('../')), scenario);
       assert.ok(value.srcs[1].endsWith('#start'), scenario);
       assert.equal(value.srcs[0].endsWith('#start'), scenario !== 'broken');
     }
-    console.log('EPUB merge passed for root-level EPUB 2, mixed inputs in both orders, broken TOC recovery, and Canvas resizing of both books.');
+    console.log('EPUB merge passed for root-level EPUB 2, mixed inputs in both orders, broken TOC recovery, per-book layout overrides, and Canvas resizing of both books.');
   } finally {
     await browser.close();
   }
