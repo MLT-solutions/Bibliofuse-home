@@ -1233,6 +1233,38 @@
           "api": "직접 API",
           "apiDetail": "지원되는 독서 데이터가 서버를 통해 동기화됩니다."
         }
+      },
+      "manage": {
+        "eyebrow": "간편한 라이브러리 관리",
+        "title": "책을 길게 눌러 바로 정리하세요.",
+        "desc": "책장을 벗어나지 않고 이름 변경, 태그, 다운로드, 압축, 삭제를 할 수 있습니다. 책 메뉴에는 저장 위치와 기기에서 가능한 작업이 표시됩니다.",
+        "bullets": [
+          {
+            "title": "이름 변경",
+            "body": "iPhone과 iPad에서 기기, iCloud, SMB, OneDrive의 책에 알아보기 쉬운 이름을 붙이세요."
+          },
+          {
+            "title": "태그와 평점",
+            "body": "같은 메뉴에서 편집합니다. BiblioFuse 호스트의 책도 됩니다."
+          },
+          {
+            "title": "관리되는 오프라인 다운로드",
+            "body": "이동 중을 위해 사본을 저장하세요. 다시 온라인이 되면 읽기 진행률과 메타데이터가 동기화됩니다."
+          },
+          {
+            "title": "분석 후 압축",
+            "body": "먼저 예상 절약 용량을 확인한 뒤 CBZ, ZIP, EPUB을 압축해 원본을 바로 교체합니다. 진행률, 책갈피, 메모, 태그, 평점은 그대로 남습니다."
+          },
+          {
+            "title": "삭제",
+            "body": "한 번 확인하면 실제 파일을 삭제합니다. 설정에서 “삭제 옵션 숨기기”를 끄기 전에는 표시되지 않습니다."
+          }
+        ],
+        "sourcesTitle": "책이 있는 곳에서 바로 작동",
+        "local": "이 기기",
+        "host": "BiblioFuse 호스트",
+        "footnote": "압축과 삭제에는 앱 2.1.23 이상(Android 2.0.21)과 표시된 버전의 호스트가 필요합니다. OneDrive, CBR, RAR 책은 원본을 교체하지 않고 더 작은 사본으로 저장합니다. 호스트의 책은 앱에서 이름을 바꿀 수 없습니다. iCloud, SMB, OneDrive, 호스트 라이브러리는 Pro가 필요하며 iCloud는 Apple 기기에서만 지원합니다.",
+        "imageAlt": "iPhone용 BiblioFuse 책 메뉴: 오프라인용으로 다운로드, 라이브러리에 저장, 태그 및 평점 편집, 파일 크기 분석, 삭제"
       }
     },
     "androidInterest": {
@@ -2324,7 +2356,8 @@
       "nasArchivesOnly": "CBZ/ZIP만",
       "nasNoPdf": "No PDF yet",
       "tvosPartialLocale": "UI 일부만 번역됨",
-      "comicFitOnly": "콘텐츠에 맞춤과 여백 자르기는 만화 아카이브에서만 지원하며 PDF 스캔 정리는 지원하지 않습니다"
+      "comicFitOnly": "콘텐츠에 맞춤과 여백 자르기는 만화 아카이브에서만 지원하며 PDF 스캔 정리는 지원하지 않습니다",
+      "renameTitleOnly": "라이브러리에 표시되는 제목만 바뀌며 파일 이름은 그대로입니다"
     },
     "features": {
       "panel-navigation": {
@@ -2525,6 +2558,34 @@
       "watch-reading-controls": {
         "label": "Apple Watch에서 iPhone 소리 내어 읽기와 열린 만화 제어",
         "note": "음성 재생과 만화 페이지 표시는 iPhone에서 처리"
+      },
+      "compress-single-book": {
+        "label": "책 한 권 분석 및 압축",
+        "note": "절약량을 예측한 뒤 CBZ, ZIP, EPUB을 교체하거나 더 작은 사본을 저장합니다. OneDrive 책은 사본으로 저장됩니다."
+      },
+      "delete-books": {
+        "label": "라이브러리에서 책 파일 삭제",
+        "note": "한 번 확인하면 실제 파일이 삭제됩니다. “삭제 옵션 숨기기”를 끄면 표시됩니다."
+      },
+      "rename-books": {
+        "label": "책 이름 변경",
+        "note": "책 메뉴에서 기기, iCloud, SMB, OneDrive의 책 이름을 변경합니다."
+      },
+      "host-file-actions": {
+        "label": "호스트의 책 압축 및 삭제",
+        "note": "페어링한 앱이 요청하면 책이 있는 Mac, PC, NAS가 작업을 처리합니다."
+      },
+      "catalog-search": {
+        "label": "서버 카탈로그 전체 검색",
+        "note": "폴더 안에서도 Calibre나 다른 OPDS 라이브러리 전체를 검색합니다."
+      },
+      "animated-pages": {
+        "label": "움직이는 만화 페이지",
+        "note": "CBZ, CBR, 만화 EPUB의 GIF, APNG, WebP 페이지가 재생됩니다."
+      },
+      "tts-skip-rules": {
+        "label": "소리 내어 읽기 건너뛰기 규칙",
+        "note": "링크, 페이지 번호, 각주처럼 음성이 건너뛸 항목을 선택합니다."
       }
     },
     "specs": {
@@ -2548,11 +2609,11 @@
       "library-sources": {
         "label": "라이브러리 소스",
         "values": {
-          "ios": "로컬 · iCloud · BiblioFuse 호스트",
+          "ios": "로컬 · iCloud · SMB · OneDrive · BiblioFuse 호스트",
           "macos": "로컬 · iCloud · SMB / NAS",
-          "visionos": "로컬 · iCloud · BiblioFuse 호스트",
+          "visionos": "로컬 · iCloud · SMB · OneDrive · BiblioFuse 호스트",
           "tvos": "BiblioFuse 호스트만",
-          "android": "로컬 · 외부 폴더 · BiblioFuse 호스트",
+          "android": "로컬 · 외부 폴더 · SMB · OneDrive · BiblioFuse 호스트",
           "androidtv": "BiblioFuse 호스트만",
           "windows": "로컬 · iCloud · SMB / NAS",
           "nas": "자체 연결 저장소 또는 네트워크 저장소"

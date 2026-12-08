@@ -1233,6 +1233,38 @@
           "api": "直接 API 同步",
           "apiDetail": "通过服务器同步受支持的阅读数据。"
         }
+      },
+      "manage": {
+        "eyebrow": "轻松管理书库",
+        "title": "长按书籍，当场整理。",
+        "desc": "无需离开书架即可重命名、打标签、下载、压缩或删除。书籍菜单会按来源和设备显示可用操作。",
+        "bullets": [
+          {
+            "title": "重命名",
+            "body": "在 iPhone 和 iPad 上为本地、iCloud、SMB 和 OneDrive 书籍改个清楚的名字。"
+          },
+          {
+            "title": "标签与评分",
+            "body": "在同一菜单中编辑，BiblioFuse 主机上的书籍也可以。"
+          },
+          {
+            "title": "受管理的离线下载",
+            "body": "出门前存一份副本。重新联网后，阅读进度和元数据会同步回去。"
+          },
+          {
+            "title": "先分析，再压缩",
+            "body": "先查看预计可节省的空间，再压缩 CBZ、ZIP 或 EPUB 并直接替换原文件。进度、书签、笔记、标签和评分都会保留。"
+          },
+          {
+            "title": "删除",
+            "body": "确认一次即删除实际文件。需先在设置中关闭“隐藏删除选项”才会显示。"
+          }
+        ],
+        "sourcesTitle": "书在哪里，就在哪里管理",
+        "local": "本机",
+        "host": "BiblioFuse 主机",
+        "footnote": "压缩和删除需要应用 2.1.23 或更高版本（Android 2.0.21），主机需为所示版本。OneDrive、CBR 和 RAR 书籍会另存为较小的副本，而不是替换原文件。主机上的书籍无法在应用中重命名。iCloud、SMB、OneDrive 和主机书库需要 Pro；iCloud 仅限 Apple 设备。",
+        "imageAlt": "iPhone 上 BiblioFuse 的书籍菜单：下载以供离线使用、存入书库、编辑标签与评分、分析文件大小和删除"
       }
     },
     "androidInterest": {
@@ -2324,7 +2356,8 @@
       "nasArchivesOnly": "仅 CBZ/ZIP",
       "nasNoPdf": "No PDF yet",
       "tvosPartialLocale": "界面部分翻译",
-      "comicFitOnly": "适应内容与裁切边距仅适用于漫画压缩包；不含 PDF 扫描清理"
+      "comicFitOnly": "适应内容与裁切边距仅适用于漫画压缩包；不含 PDF 扫描清理",
+      "renameTitleOnly": "仅更改书库中显示的标题，文件名保持不变"
     },
     "features": {
       "panel-navigation": {
@@ -2525,6 +2558,34 @@
       "watch-reading-controls": {
         "label": "在 Apple Watch 上控制 iPhone 朗读和已打开的漫画",
         "note": "语音播放和漫画页面仍由 iPhone 处理"
+      },
+      "compress-single-book": {
+        "label": "分析并压缩单本书",
+        "note": "先估算节省空间，再替换 CBZ、ZIP 或 EPUB，或另存较小的副本。OneDrive 书籍以副本保存。"
+      },
+      "delete-books": {
+        "label": "从书库删除书籍文件",
+        "note": "确认一次后删除实际文件。关闭“隐藏删除选项”后才会显示。"
+      },
+      "rename-books": {
+        "label": "重命名书籍",
+        "note": "通过书籍菜单重命名本地、iCloud、SMB 和 OneDrive 书籍。"
+      },
+      "host-file-actions": {
+        "label": "在主机上压缩和删除书籍",
+        "note": "配对的应用发出请求后，由存放书籍的 Mac、PC 或 NAS 完成操作。"
+      },
+      "catalog-search": {
+        "label": "搜索整个服务器目录",
+        "note": "即使身处某个文件夹，也能搜索整个 Calibre 或其他 OPDS 书库。"
+      },
+      "animated-pages": {
+        "label": "动画漫画页面",
+        "note": "CBZ、CBR 和漫画 EPUB 中的 GIF、APNG 和 WebP 页面可以播放。"
+      },
+      "tts-skip-rules": {
+        "label": "朗读跳过规则",
+        "note": "选择朗读时跳过的内容，例如链接、页码和脚注。"
       }
     },
     "specs": {
@@ -2548,11 +2609,11 @@
       "library-sources": {
         "label": "图书馆来源",
         "values": {
-          "ios": "本地 · iCloud · BiblioFuse 主机",
+          "ios": "本地 · iCloud · SMB · OneDrive · BiblioFuse 主机",
           "macos": "本地 · iCloud · SMB / NAS",
-          "visionos": "本地 · iCloud · BiblioFuse 主机",
+          "visionos": "本地 · iCloud · SMB · OneDrive · BiblioFuse 主机",
           "tvos": "仅 BiblioFuse 主机",
-          "android": "本机 · 外部文件夹 · BiblioFuse 主机",
+          "android": "本机 · 外部文件夹 · SMB · OneDrive · BiblioFuse 主机",
           "androidtv": "仅 BiblioFuse 主机",
           "windows": "本地 · iCloud · SMB / NAS",
           "nas": "其自身的挂载或网络存储"

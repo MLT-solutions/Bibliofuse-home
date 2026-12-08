@@ -326,7 +326,7 @@ function FeatureVideo({ alt, sources = NAVIGATION_DEMO_SOURCES, poster = `${feat
   );
 }
 
-function ReaderFeatureRow({ eyebrow, title, desc, bullets, image, alt, reverse, kind = 'portrait', accent = 'blue', footnote, badge, action }) {
+function ReaderFeatureRow({ eyebrow, title, desc, bullets, image, alt, reverse, kind = 'portrait', accent = 'blue', footnote, badge, action, extra }) {
   const accentClasses = {
     blue: 'bg-blue-50 text-blue-600',
     teal: 'bg-teal-50 text-teal-600',
@@ -363,6 +363,7 @@ function ReaderFeatureRow({ eyebrow, title, desc, bullets, image, alt, reverse, 
             </li>
           ))}
         </ul>
+        {extra}
         {footnote && <p className="mt-5 max-w-md border-l-2 border-slate-200 pl-3 text-xs leading-relaxed text-slate-500">{footnote}</p>}
         {action && (
           <Link
@@ -397,6 +398,32 @@ function ReaderFeatureRow({ eyebrow, title, desc, bullets, image, alt, reverse, 
             </div>
           </div>
         )}
+      </div>
+    </div>
+  );
+}
+
+// Where the book-menu file actions work, added 2026-12-08. The host versions are the
+// first releases that accept compress and delete requests from a paired app. Re-check
+// bibliofuse_iosv2 docs/features/export-tools.md ("Single-book Analyze and Replace") and
+// docs/delete-books-cross-platform-spec.md before editing these or the section copy.
+const MANAGE_HOSTS = ['Mac 2.1.23+', 'PC 1.0.21+', 'NAS 0.1.18+'];
+
+function ManageSources({ copy }) {
+  const chip = 'rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-bold text-slate-700';
+  return (
+    <div className="mt-6">
+      <div className="text-xs font-bold uppercase tracking-[0.18em] text-slate-400">{copy.sourcesTitle}</div>
+      <ul className="mt-2.5 flex flex-wrap gap-2">
+        {[copy.local, 'iCloud', 'SMB', 'OneDrive'].map((source) => (
+          <li key={source} className={chip}>{source}</li>
+        ))}
+      </ul>
+      <div className="mt-2.5 flex flex-wrap items-center gap-2">
+        <span className="text-xs font-bold text-slate-900">{copy.host}</span>
+        {MANAGE_HOSTS.map((host) => (
+          <span key={host} className="rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-xs font-bold tabular-nums text-violet-700">{host}</span>
+        ))}
       </div>
     </div>
   );
@@ -777,6 +804,7 @@ function UsageGuide() {
 const ComicReader = () => {
   const { t } = useTranslation();
   const { lang = 'en' } = useParams();
+  const manage = t('redesign.comicReaderPage.manage', { returnObjects: true });
   // The FAQPage graph is built from the "Five ways to read" answers (UsageGuide)
   // — they are the only Q&A left on this page. The deeper setup FAQs moved to
   // /guide/ and the purchase question to the homepage FAQ on 2026-09-10, so
@@ -936,6 +964,19 @@ const ComicReader = () => {
             image={`/image/comicreader/sync/resume-sync-${SYNC_IMAGE_LANGS.includes(lang) ? lang : 'en'}.jpg`}
             alt={t('redesign.readerSection.features.streaming.imageAlt')}
             footnote={t('redesign.readerSection.features.streaming.footnote')}
+          />
+
+          <ReaderFeatureRow
+            reverse
+            eyebrow={manage.eyebrow}
+            title={manage.title}
+            desc={manage.desc}
+            bullets={Array.isArray(manage.bullets) ? manage.bullets : []}
+            image="/image/comicreader/manage/book-menu.jpg"
+            alt={manage.imageAlt}
+            accent="violet"
+            extra={<ManageSources copy={manage} />}
+            footnote={manage.footnote}
           />
 
           <WatchCompanion />

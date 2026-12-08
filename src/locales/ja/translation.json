@@ -1233,6 +1233,38 @@
           "api": "API による直接同期",
           "apiDetail": "対応する読書データをサーバー経由で同期します。"
         }
+      },
+      "manage": {
+        "eyebrow": "かんたんライブラリ管理",
+        "title": "本を長押しして、その場で整理。",
+        "desc": "本棚を離れずに、名前変更、タグ付け、ダウンロード、圧縮、削除ができます。本のメニューには、保存先と端末で使える操作が表示されます。",
+        "bullets": [
+          {
+            "title": "名前変更",
+            "body": "iPhoneとiPadで、端末内・iCloud・SMB・OneDriveの本をわかりやすい名前に。"
+          },
+          {
+            "title": "タグと評価",
+            "body": "同じメニューから編集。BiblioFuseホスト上の本にも対応します。"
+          },
+          {
+            "title": "管理されたオフラインダウンロード",
+            "body": "移動中に備えてコピーを保存。オンラインに戻ると読書位置とメタデータが同期されます。"
+          },
+          {
+            "title": "分析してから圧縮",
+            "body": "まず節約できる容量の目安を確認し、CBZ・ZIP・EPUBを圧縮して元のファイルを置き換えます。進捗、しおり、メモ、タグ、評価はそのままです。"
+          },
+          {
+            "title": "削除",
+            "body": "一度の確認で実際のファイルを削除。設定の「削除の項目を隠す」をオフにするまで表示されません。"
+          }
+        ],
+        "sourcesTitle": "本がある場所で使えます",
+        "local": "この端末",
+        "host": "BiblioFuseホスト",
+        "footnote": "圧縮と削除には、アプリ2.1.23以降（Androidは2.0.21）と表示されたバージョンのホストが必要です。OneDrive、CBR、RARの本は置き換えず、小さいコピーとして保存します。ホスト上の本はアプリから名前を変更できません。iCloud・SMB・OneDrive・ホストのライブラリはProが必要です。iCloudはApple端末のみです。",
+        "imageAlt": "iPhone版BiblioFuseの本のメニュー：オフライン用にダウンロード、ライブラリに保存、タグと評価を編集、ファイルサイズを分析、削除"
       }
     },
     "androidInterest": {
@@ -2324,7 +2356,8 @@
       "nasArchivesOnly": "CBZ/ZIPのみ",
       "nasNoPdf": "No PDF yet",
       "tvosPartialLocale": "UIは一部のみ翻訳",
-      "comicFitOnly": "コンテンツに合わせる・余白のトリミングはコミックアーカイブのみ。PDFのスキャン補正は非対応"
+      "comicFitOnly": "コンテンツに合わせる・余白のトリミングはコミックアーカイブのみ。PDFのスキャン補正は非対応",
+      "renameTitleOnly": "ライブラリの表示タイトルのみ変更し、ファイル名はそのままです"
     },
     "features": {
       "panel-navigation": {
@@ -2525,6 +2558,34 @@
       "watch-reading-controls": {
         "label": "Apple Watch から iPhone の読み上げと開いているコミックを操作",
         "note": "音声再生とコミックページの表示は iPhone が担当"
+      },
+      "compress-single-book": {
+        "label": "1冊を分析して圧縮",
+        "note": "節約量を見積もってから、CBZ・ZIP・EPUBを置き換えるか、小さいコピーを保存。OneDriveの本はコピーとして保存します。"
+      },
+      "delete-books": {
+        "label": "ライブラリから本のファイルを削除",
+        "note": "一度の確認で実際のファイルを削除。「削除の項目を隠す」をオフにすると表示されます。"
+      },
+      "rename-books": {
+        "label": "本の名前変更",
+        "note": "本のメニューから、端末内・iCloud・SMB・OneDriveの本の名前を変更。"
+      },
+      "host-file-actions": {
+        "label": "ホスト上の本を圧縮・削除",
+        "note": "ペアリングしたアプリの指示で、本があるMac・PC・NASが処理します。"
+      },
+      "catalog-search": {
+        "label": "サーバーのカタログ全体を検索",
+        "note": "フォルダ内からでも、CalibreなどのOPDSライブラリ全体を検索。"
+      },
+      "animated-pages": {
+        "label": "アニメーションするコミックページ",
+        "note": "CBZ・CBR・コミックEPUB内のGIF、APNG、WebPページを再生。"
+      },
+      "tts-skip-rules": {
+        "label": "読み上げのスキップルール",
+        "note": "リンク、ページ番号、脚注など、読み上げない内容を選べます。"
       }
     },
     "specs": {
@@ -2548,11 +2609,11 @@
       "library-sources": {
         "label": "ライブラリのソース",
         "values": {
-          "ios": "ローカル · iCloud · BiblioFuse ホスト",
+          "ios": "ローカル · iCloud · SMB · OneDrive · BiblioFuse ホスト",
           "macos": "ローカル · iCloud · SMB / NAS",
-          "visionos": "ローカル · iCloud · BiblioFuse ホスト",
+          "visionos": "ローカル · iCloud · SMB · OneDrive · BiblioFuse ホスト",
           "tvos": "BiblioFuse ホストのみ",
-          "android": "端末内 · 外部フォルダ · BiblioFuseホスト",
+          "android": "端末内 · 外部フォルダ · SMB · OneDrive · BiblioFuseホスト",
           "androidtv": "BiblioFuse ホストのみ",
           "windows": "ローカル · iCloud · SMB / NAS",
           "nas": "自身の接続ストレージまたはネットワークストレージ"

@@ -85,15 +85,15 @@
 // English (OPDS, RTL, tategaki, CBZ) whatever language the UI is in.
 
 export const PLATFORMS = [
-  { id: 'ios', label: 'iOS / iPadOS', version: '2.1.21', family: 'apple' },
+  { id: 'ios', label: 'iOS / iPadOS', version: '2.1.23', family: 'apple' },
   { id: 'watchos', label: 'Apple Watch', version: '2.1.16', family: 'apple' },
-  { id: 'macos', label: 'macOS', version: '2.1.17', family: 'apple' },
-  { id: 'visionos', label: 'visionOS', version: '2.1.20', family: 'apple' },
+  { id: 'macos', label: 'macOS', version: '2.1.23', family: 'apple' },
+  { id: 'visionos', label: 'visionOS', version: '2.1.23', family: 'apple' },
   { id: 'tvos', label: 'tvOS', version: '2.1.17', family: 'apple' },
-  { id: 'android', label: 'Android', version: '2.0.18', family: 'android' },
-  { id: 'androidtv', label: 'Android TV', version: '2.0.18', family: 'android' },
-  { id: 'windows', label: 'Windows', version: '1.0.17.0', family: 'desktop' },
-  { id: 'nas', label: 'NAS', version: '0.1.12', family: 'server', sublabel: 'Docker / Synology' },
+  { id: 'android', label: 'Android', version: '2.0.21', family: 'android' },
+  { id: 'androidtv', label: 'Android TV', version: '2.0.21', family: 'android' },
+  { id: 'windows', label: 'Windows', version: '1.0.21.0', family: 'desktop' },
+  { id: 'nas', label: 'NAS', version: '0.1.18', family: 'server', sublabel: 'Docker / Synology' },
 ];
 
 export const GROUPS = [
@@ -108,7 +108,8 @@ export const GROUPS = [
 // Release ladders: [version, date it became available]. Ascending by date.
 // Only releases that exist on that platform's store record or release commits.
 //
-// Keep submissions separate from publicly available releases.
+// Product decision 2026-12-08: builds submitted for store review are listed in RELEASES
+// and shown as available (green), not as a separate review state. Leave this empty.
 export const SUBMITTED_RELEASES = {};
 
 export const RELEASES = {
@@ -120,6 +121,7 @@ export const RELEASES = {
     ['2.1.15', '2026-10-12'], ['2.1.16', '2026-10-28'],
     ['2.1.17', '2026-11-01'], ['2.1.18', '2026-11-02'],
     ['2.1.19', '2026-11-07'], ['2.1.20', '2026-11-12'], ['2.1.21', '2026-11-13'],
+    ['2.1.22', '2026-12-01'], ['2.1.23', '2026-12-08'],
   ],
   watchos: [['2.1.16', '2026-10-28']],
   macos: [
@@ -128,11 +130,13 @@ export const RELEASES = {
     ['2.1.2', '2026-07-02'], ['2.1.3', '2026-07-08'], ['2.1.4', '2026-07-16'],
     ['2.1.7', '2026-07-27'], ['2.1.8', '2026-08-09'], ['2.1.9', '2026-08-18'],
     ['2.1.15', '2026-10-12'], ['2.1.16', '2026-10-28'], ['2.1.17', '2026-11-01'],
+    ['2.1.21', '2026-11-14'], ['2.1.23', '2026-12-08'],
   ],
   visionos: [
     ['2.1.4', '2026-07-11'], ['2.1.5', '2026-07-17'], ['2.1.6', '2026-07-23'],
     ['2.1.7', '2026-07-27'], ['2.1.8', '2026-08-09'], ['2.1.9', '2026-08-18'],
     ['2.1.12', '2026-08-24'], ['2.1.15', '2026-10-13'], ['2.1.20', '2026-11-12'],
+    ['2.1.22', '2026-12-01'], ['2.1.23', '2026-12-08'],
   ],
   tvos: [
     ['2.1.5', '2026-07-15'], ['2.1.7', '2026-07-27'], ['2.1.15', '2026-10-12'], ['2.1.17', '2026-11-02'],
@@ -142,22 +146,27 @@ export const RELEASES = {
     ['2.0.7', '2026-08-12'], ['2.0.9', '2026-08-13'], ['2.0.11', '2026-08-17'],
     ['2.0.13', '2026-09-03'], ['2.0.15', '2026-09-08'], ['2.0.16', '2026-10-09'],
     ['2.0.17', '2026-11-11'], ['2.0.18', '2026-11-13'],
+    ['2.0.19', '2026-11-20'], ['2.0.20', '2026-12-08'], ['2.0.21', '2026-12-08'],
   ],
   androidtv: [
     ['2.0.0', '2026-07-22'], ['2.0.3', '2026-07-23'], ['2.0.6', '2026-07-26'],
     ['2.0.7', '2026-08-12'], ['2.0.9', '2026-08-13'], ['2.0.11', '2026-08-17'],
     ['2.0.13', '2026-09-03'], ['2.0.15', '2026-09-08'], ['2.0.16', '2026-10-09'],
     ['2.0.17', '2026-11-11'], ['2.0.18', '2026-11-13'],
+    ['2.0.19', '2026-11-20'], ['2.0.20', '2026-12-08'], ['2.0.21', '2026-12-08'],
   ],
   windows: [
     ['1.0.5.0', '2026-07-01'], ['1.0.6.0', '2026-07-02'], ['1.0.8.0', '2026-07-18'],
     ['1.0.10.0', '2026-08-10'], ['1.0.15.0', '2026-08-19'], ['1.0.16.0', '2026-09-04'],
     ['1.0.17.0', '2026-09-07'], ['1.0.18.0', '2026-10-14'],
+    ['1.0.19.0', '2026-11-14'], ['1.0.21.0', '2026-12-08'],
   ],
   nas: [
     ['0.1.2', '2026-07-19'], ['0.1.5', '2026-07-22'], ['0.1.6', '2026-07-26'],
     ['0.1.7', '2026-07-27'], ['0.1.9', '2026-08-07'], ['0.1.10', '2026-08-10'],
     ['0.1.11', '2026-08-18'], ['0.1.12', '2026-09-02'], ['0.1.13', '2026-10-10'],
+    ['0.1.14', '2026-10-11'], ['0.1.15', '2026-11-01'], ['0.1.16', '2026-12-06'],
+    ['0.1.17', '2026-12-08'], ['0.1.18', '2026-12-08'],
   ],
 };
 
@@ -223,11 +232,11 @@ export const SPECS = [
     pro: false,
     aliases: ['source', 'local', 'iCloud', 'SMB', 'network', 'folder', 'storage', 'where'],
     values: {
-      ios: 'Local · iCloud · a BiblioFuse host',
+      ios: 'Local · iCloud · SMB · OneDrive · a BiblioFuse host',
       macos: 'Local · iCloud · SMB / NAS',
-      visionos: 'Local · iCloud · a BiblioFuse host',
+      visionos: 'Local · iCloud · SMB · OneDrive · a BiblioFuse host',
       tvos: 'A BiblioFuse host only',
-      android: 'Local · external folders · a BiblioFuse host',
+      android: 'Local · external folders · SMB · OneDrive · a BiblioFuse host',
       androidtv: 'A BiblioFuse host only',
       windows: 'Local · iCloud · SMB / NAS',
       nas: 'Its own attached or network storage',
@@ -422,7 +431,10 @@ export const FEATURES = [
     note: 'Recognize headings in more languages and customize chapter labels and detection per book.',
     pro: false,
     aliases: ['plain text', 'contents', 'chapter detection'],
-    platforms: { ios: s('2026-10-24'), android: s('2026-10-24') },
+    platforms: {
+      ios: s('2026-10-24'), macos: s('2026-11-14'), visionos: s('2026-11-12'),
+      android: s('2026-10-24'), windows: s('2026-11-14'),
+    },
   },
   {
     id: 'live-translation',
@@ -1024,8 +1036,8 @@ export const FEATURES = [
     aliases: ['export', 'batch', 'merge', 'combine', 'convert', 'CBZ', 'EPUB', 'tools', 'queue', 'bulk'],
     platforms: {
       ios: s('2026-05-10'),
-      macos: na,
-      visionos: na,
+      macos: s('2026-05-11'),
+      visionos: s('2026-07-11'),
       tvos: na,
       android: s('2026-07-21'),
       androidtv: na,
@@ -1042,12 +1054,12 @@ export const FEATURES = [
     aliases: ['bulk', 'multi-select', 'batch edit', 'tags', 'rating', 'stars', 'metadata', 'select all'],
     platforms: {
       ios: s('2026-06-30'),
-      macos: na,
-      visionos: na,
+      macos: s('2026-06-30'),
+      visionos: s('2026-07-11'),
       tvos: na,
       android: s('2026-07-15'),
       androidtv: na,
-      windows: na,
+      windows: s('2026-06-30'),
       nas: na,
     },
   },
@@ -1121,6 +1133,89 @@ export const FEATURES = [
       androidtv: na,
       windows: na,
       nas: na,
+    },
+  },
+  // ── Added 2026-12-08: book-menu file actions and other work since mid-November ──
+  // Sources: bibliofuse_iosv2 docs/features/export-tools.md ("Single-book Analyze and
+  // Replace") and docs/delete-books-cross-platform-spec.md, plus each repo's release notes.
+  {
+    id: 'compress-single-book',
+    group: 'libraries',
+    label: 'Analyze & compress one book',
+    note: 'Estimate the saving, then replace a CBZ, ZIP or EPUB or save a smaller copy. OneDrive books are saved as a copy.',
+    pro: false,
+    aliases: ['compress', 'compression', 'shrink', 'storage', 'file size', 'save space', 'optimize', 'WebP', 'replace original'],
+    platforms: {
+      ios: s('2026-12-08'), macos: s('2026-12-08'), visionos: s('2026-12-08'),
+      android: s('2026-12-08'), windows: s('2026-12-08'),
+    },
+  },
+  {
+    id: 'delete-books',
+    group: 'libraries',
+    label: 'Delete book files from the library',
+    note: 'One confirmation, then the real file is removed. Hidden until you turn off “Hide delete options”.',
+    pro: false,
+    aliases: ['delete', 'remove', 'trash', 'recycle bin', 'free space', 'long press', 'context menu'],
+    platforms: {
+      ios: s('2026-12-08'), macos: s('2026-12-08'), visionos: s('2026-12-08'),
+      android: s('2026-12-08'), windows: s('2026-12-08'), nas: s('2026-12-08'),
+    },
+  },
+  {
+    id: 'rename-books',
+    group: 'libraries',
+    label: 'Rename books',
+    note: 'Rename local, iCloud, SMB and OneDrive books from the book menu.',
+    pro: false,
+    aliases: ['rename', 'title', 'file name', 'long press', 'context menu'],
+    platforms: {
+      ios: s('2026-05-10'), android: p('2026-10-05', 'renameTitleOnly'),
+    },
+  },
+  {
+    id: 'host-file-actions',
+    group: 'streaming',
+    label: 'Compress & delete books on your host',
+    note: 'The Mac, PC or NAS that holds the book does the work when a paired app asks.',
+    pro: true,
+    aliases: ['host', 'server', 'NAS', 'Mac', 'PC', 'compress on host', 'delete on host', 'remote'],
+    platforms: {
+      macos: s('2026-12-08'), windows: s('2026-12-08'), nas: s('2026-12-08'),
+    },
+  },
+  {
+    id: 'catalog-search',
+    group: 'libraries',
+    label: 'Whole-catalog server search',
+    note: 'Search an entire Calibre or other OPDS library, even from inside a folder.',
+    pro: true,
+    aliases: ['search', 'Calibre', 'OPDS', 'catalog', 'server search'],
+    platforms: {
+      ios: s('2026-11-23'), visionos: s('2026-12-01'), android: s('2026-11-23'),
+    },
+  },
+  {
+    id: 'animated-pages',
+    group: 'reading',
+    label: 'Animated comic pages',
+    note: 'GIF, APNG and WebP pages play in CBZ, CBR and comic EPUB.',
+    pro: false,
+    aliases: ['GIF', 'APNG', 'WebP', 'animation', 'animated'],
+    platforms: {
+      ios: s('2026-11-12'), macos: s('2026-11-12'), visionos: s('2026-11-12'),
+      android: s('2026-11-13'), windows: s('2026-11-12'),
+    },
+  },
+  {
+    id: 'tts-skip-rules',
+    group: 'reading',
+    label: 'Read Aloud skip rules',
+    note: 'Choose what the voice skips, such as links, page numbers and footnotes.',
+    pro: false,
+    aliases: ['TTS', 'text to speech', 'skip', 'footnotes', 'furigana', 'read aloud'],
+    platforms: {
+      ios: s('2026-10-27'), visionos: s('2026-11-12'), android: s('2026-11-02'), windows: s('2026-11-12'),
     },
   },
 ];

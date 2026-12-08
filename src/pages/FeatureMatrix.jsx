@@ -642,10 +642,12 @@ export default function FeatureMatrix() {
             <span className="text-base leading-none text-amber-500">◐</span>
             {tr('legendPartial')}
           </span>
-          <span className="flex items-center gap-1.5">
-            <span className="text-base leading-none text-blue-600" aria-hidden="true">◷</span>
-            {tr('legendReview')}
-          </span>
+          {Object.keys(SUBMITTED_RELEASES).length > 0 && (
+            <span className="flex items-center gap-1.5">
+              <span className="text-base leading-none text-blue-600" aria-hidden="true">◷</span>
+              {tr('legendReview')}
+            </span>
+          )}
           <span className="flex items-center gap-1.5">
             <span className="text-[10px] font-medium uppercase tracking-wide text-slate-400">
               {tr('notYet')}

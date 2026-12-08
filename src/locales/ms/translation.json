@@ -1233,6 +1233,38 @@
           "api": "API langsung",
           "apiDetail": "Data bacaan yang disokong disegerakkan melalui pelayan."
         }
+      },
+      "manage": {
+        "eyebrow": "Urus pustaka dengan mudah",
+        "title": "Tekan lama buku, uruskan di situ juga.",
+        "desc": "Namakan semula, tag, muat turun, kecilkan atau padam tanpa meninggalkan rak. Menu buku memaparkan apa yang disokong oleh setiap sumber dan peranti.",
+        "bullets": [
+          {
+            "title": "Namakan semula",
+            "body": "beri nama yang lebih jelas pada buku tempatan, iCloud, SMB dan OneDrive pada iPhone dan iPad."
+          },
+          {
+            "title": "Tag & penilaian",
+            "body": "ubah daripada menu yang sama, termasuk buku pada hos BiblioFuse anda."
+          },
+          {
+            "title": "Muat turun luar talian terurus",
+            "body": "simpan salinan untuk dalam kereta api atau kapal terbang. Kemajuan bacaan dan metadata disegerakkan apabila anda kembali dalam talian."
+          },
+          {
+            "title": "Analisis, kemudian mampatkan",
+            "body": "lihat dahulu anggaran ruang yang dijimatkan, kemudian mampatkan CBZ, ZIP atau EPUB dan ganti fail asal. Kemajuan, penanda buku, nota, tag dan penilaian dikekalkan."
+          },
+          {
+            "title": "Padam",
+            "body": "buang fail sebenar selepas satu pengesahan. Ia tersembunyi sehingga anda mematikan “Sembunyikan pilihan padam” dalam Tetapan."
+          }
+        ],
+        "sourcesTitle": "Berfungsi di mana buku anda berada",
+        "local": "Pada peranti ini",
+        "host": "Hos BiblioFuse",
+        "footnote": "Pemampatan dan pemadaman memerlukan aplikasi 2.1.23 atau lebih baharu (Android 2.0.21) serta versi hos yang ditunjukkan. Buku OneDrive, CBR dan RAR disimpan sebagai salinan lebih kecil dan bukan diganti. Buku pada hos tidak boleh dinamakan semula daripada aplikasi. Pustaka iCloud, SMB, OneDrive dan hos memerlukan Pro; iCloud pada peranti Apple sahaja.",
+        "imageAlt": "Menu buku BiblioFuse pada iPhone: muat turun untuk luar talian, simpan ke pustaka, edit tag dan penilaian, analisis saiz fail dan padam"
       }
     },
     "androidInterest": {
@@ -2324,7 +2356,8 @@
       "nasArchivesOnly": "CBZ/ZIP sahaja",
       "nasNoPdf": "No PDF yet",
       "tvosPartialLocale": "Antara muka diterjemah sebahagian",
-      "comicFitOnly": "Muat Kandungan dan pemangkasan margin hanya untuk arkib komik; tiada pembersihan imbasan PDF"
+      "comicFitOnly": "Muat Kandungan dan pemangkasan margin hanya untuk arkib komik; tiada pembersihan imbasan PDF",
+      "renameTitleOnly": "Menukar tajuk yang dipaparkan dalam pustaka; nama fail kekal"
     },
     "features": {
       "panel-navigation": {
@@ -2525,6 +2558,34 @@
       "watch-reading-controls": {
         "label": "Kawalan Apple Watch untuk Baca Lantang pada iPhone dan komik terbuka",
         "note": "Audio pertuturan dan halaman komik kekal pada iPhone"
+      },
+      "compress-single-book": {
+        "label": "Analisis & mampatkan satu buku",
+        "note": "Anggarkan penjimatan, kemudian ganti CBZ, ZIP atau EPUB atau simpan salinan lebih kecil. Buku OneDrive disimpan sebagai salinan."
+      },
+      "delete-books": {
+        "label": "Padam fail buku daripada pustaka",
+        "note": "Satu pengesahan, kemudian fail sebenar dibuang. Tersembunyi sehingga anda mematikan “Sembunyikan pilihan padam”."
+      },
+      "rename-books": {
+        "label": "Namakan semula buku",
+        "note": "Namakan semula buku tempatan, iCloud, SMB dan OneDrive daripada menu buku."
+      },
+      "host-file-actions": {
+        "label": "Mampatkan & padam buku pada hos anda",
+        "note": "Mac, PC atau NAS yang menyimpan buku melakukan kerja apabila aplikasi yang dipasangkan memintanya."
+      },
+      "catalog-search": {
+        "label": "Carian seluruh katalog pelayan",
+        "note": "Cari di seluruh pustaka Calibre atau OPDS lain, walaupun dari dalam folder."
+      },
+      "animated-pages": {
+        "label": "Halaman komik beranimasi",
+        "note": "Halaman GIF, APNG dan WebP dimainkan dalam CBZ, CBR dan EPUB komik."
+      },
+      "tts-skip-rules": {
+        "label": "Peraturan langkau untuk baca kuat",
+        "note": "Pilih apa yang dilangkau suara, seperti pautan, nombor halaman dan nota kaki."
       }
     },
     "specs": {
@@ -2548,11 +2609,11 @@
       "library-sources": {
         "label": "Sumber perpustakaan",
         "values": {
-          "ios": "Setempat · iCloud · hos BiblioFuse",
+          "ios": "Setempat · iCloud · SMB · OneDrive · hos BiblioFuse",
           "macos": "Setempat · iCloud · SMB / NAS",
-          "visionos": "Setempat · iCloud · hos BiblioFuse",
+          "visionos": "Setempat · iCloud · SMB · OneDrive · hos BiblioFuse",
           "tvos": "Hanya hos BiblioFuse",
-          "android": "Tempatan · folder luaran · hos BiblioFuse",
+          "android": "Tempatan · folder luaran · SMB · OneDrive · hos BiblioFuse",
           "androidtv": "Hanya hos BiblioFuse",
           "windows": "Setempat · iCloud · SMB / NAS",
           "nas": "Storan terpasang atau rangkaiannya sendiri"

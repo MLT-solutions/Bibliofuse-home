@@ -1233,6 +1233,38 @@
           "api": "API langsung",
           "apiDetail": "Data bacaan yang didukung disinkronkan melalui server."
         }
+      },
+      "manage": {
+        "eyebrow": "Kelola pustaka dengan mudah",
+        "title": "Tekan lama buku, bereskan di tempat.",
+        "desc": "Ganti nama, beri tag, unduh, kecilkan, atau hapus tanpa meninggalkan rak. Menu buku menampilkan apa yang didukung tiap sumber dan perangkat.",
+        "bullets": [
+          {
+            "title": "Ganti nama",
+            "body": "beri nama yang lebih jelas pada buku lokal, iCloud, SMB, dan OneDrive di iPhone dan iPad."
+          },
+          {
+            "title": "Tag & rating",
+            "body": "ubah dari menu yang sama, termasuk buku di host BiblioFuse Anda."
+          },
+          {
+            "title": "Unduhan offline terkelola",
+            "body": "simpan salinan untuk di kereta atau pesawat. Progres baca dan metadata disinkronkan saat Anda online lagi."
+          },
+          {
+            "title": "Analisis, lalu kompres",
+            "body": "lihat dulu perkiraan ruang yang dihemat, lalu kompres CBZ, ZIP, atau EPUB dan ganti file aslinya. Progres, markah, catatan, tag, dan rating tetap ada."
+          },
+          {
+            "title": "Hapus",
+            "body": "hapus file aslinya setelah satu konfirmasi. Tersembunyi sampai Anda mematikan “Sembunyikan opsi hapus” di Pengaturan."
+          }
+        ],
+        "sourcesTitle": "Bekerja di tempat buku Anda berada",
+        "local": "Di perangkat ini",
+        "host": "Host BiblioFuse",
+        "footnote": "Kompresi dan penghapusan memerlukan aplikasi 2.1.23 atau lebih baru (Android 2.0.21) serta versi host yang tertera. Buku OneDrive, CBR, dan RAR disimpan sebagai salinan lebih kecil, bukan diganti. Buku di host tidak bisa diganti namanya dari aplikasi. Pustaka iCloud, SMB, OneDrive, dan host memerlukan Pro; iCloud hanya di perangkat Apple.",
+        "imageAlt": "Menu buku BiblioFuse di iPhone: unduh untuk offline, simpan ke pustaka, edit tag dan rating, analisis ukuran file, dan hapus"
       }
     },
     "androidInterest": {
@@ -2324,7 +2356,8 @@
       "nasArchivesOnly": "Hanya CBZ/ZIP",
       "nasNoPdf": "No PDF yet",
       "tvosPartialLocale": "Antarmuka diterjemahkan sebagian",
-      "comicFitOnly": "Sesuaikan Konten dan pemangkasan margin hanya untuk arsip komik; tanpa pembersihan pindaian PDF"
+      "comicFitOnly": "Sesuaikan Konten dan pemangkasan margin hanya untuk arsip komik; tanpa pembersihan pindaian PDF",
+      "renameTitleOnly": "Mengubah judul yang tampil di pustaka; nama file tetap"
     },
     "features": {
       "panel-navigation": {
@@ -2525,6 +2558,34 @@
       "watch-reading-controls": {
         "label": "Kontrol Apple Watch untuk Bacakan di iPhone dan komik yang terbuka",
         "note": "Pemutaran ucapan dan halaman komik tetap di iPhone"
+      },
+      "compress-single-book": {
+        "label": "Analisis & kompres satu buku",
+        "note": "Perkirakan penghematan, lalu ganti CBZ, ZIP, atau EPUB atau simpan salinan lebih kecil. Buku OneDrive disimpan sebagai salinan."
+      },
+      "delete-books": {
+        "label": "Hapus file buku dari pustaka",
+        "note": "Satu konfirmasi, lalu file asli dihapus. Tersembunyi sampai Anda mematikan “Sembunyikan opsi hapus”."
+      },
+      "rename-books": {
+        "label": "Ganti nama buku",
+        "note": "Ganti nama buku lokal, iCloud, SMB, dan OneDrive dari menu buku."
+      },
+      "host-file-actions": {
+        "label": "Kompres & hapus buku di host Anda",
+        "note": "Mac, PC, atau NAS yang menyimpan buku mengerjakannya saat aplikasi yang dipasangkan memintanya."
+      },
+      "catalog-search": {
+        "label": "Pencarian seluruh katalog server",
+        "note": "Cari di seluruh pustaka Calibre atau OPDS lain, bahkan dari dalam folder."
+      },
+      "animated-pages": {
+        "label": "Halaman komik beranimasi",
+        "note": "Halaman GIF, APNG, dan WebP diputar di CBZ, CBR, dan EPUB komik."
+      },
+      "tts-skip-rules": {
+        "label": "Aturan lewati untuk baca nyaring",
+        "note": "Pilih yang dilewati suara, seperti tautan, nomor halaman, dan catatan kaki."
       }
     },
     "specs": {
@@ -2548,11 +2609,11 @@
       "library-sources": {
         "label": "Sumber perpustakaan",
         "values": {
-          "ios": "Lokal · iCloud · host BiblioFuse",
+          "ios": "Lokal · iCloud · SMB · OneDrive · host BiblioFuse",
           "macos": "Lokal · iCloud · SMB / NAS",
-          "visionos": "Lokal · iCloud · host BiblioFuse",
+          "visionos": "Lokal · iCloud · SMB · OneDrive · host BiblioFuse",
           "tvos": "Hanya host BiblioFuse",
-          "android": "Lokal · folder eksternal · host BiblioFuse",
+          "android": "Lokal · folder eksternal · SMB · OneDrive · host BiblioFuse",
           "androidtv": "Hanya host BiblioFuse",
           "windows": "Lokal · iCloud · SMB / NAS",
           "nas": "Penyimpanan terpasang atau jaringannya sendiri"

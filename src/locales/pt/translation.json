@@ -1233,6 +1233,38 @@
           "api": "API direta",
           "apiDetail": "Os dados de leitura compatíveis são sincronizados pelo servidor."
         }
+      },
+      "manage": {
+        "eyebrow": "Gestão fácil da biblioteca",
+        "title": "Toque longo num livro e resolva tudo ali.",
+        "desc": "Renomeie, etiquete, descarregue, reduza ou elimine sem sair da estante. O menu do livro mostra o que cada origem e dispositivo suporta.",
+        "bullets": [
+          {
+            "title": "Renomear",
+            "body": "dê um nome mais claro a livros locais, do iCloud, SMB e OneDrive no iPhone e iPad."
+          },
+          {
+            "title": "Etiquetas e classificação",
+            "body": "edite-as no mesmo menu, incluindo nos livros do seu anfitrião BiblioFuse."
+          },
+          {
+            "title": "Descargas offline geridas",
+            "body": "guarde uma cópia para o comboio ou o avião. O progresso e os metadados sincronizam quando voltar a estar online."
+          },
+          {
+            "title": "Analisar e comprimir",
+            "body": "veja primeiro a poupança estimada e depois comprima um CBZ, ZIP ou EPUB, substituindo o ficheiro. Progresso, marcadores, notas, etiquetas e classificações mantêm-se."
+          },
+          {
+            "title": "Eliminar",
+            "body": "apague o ficheiro real após uma confirmação. Fica oculto até desativar “Ocultar opções de eliminação” nas Definições."
+          }
+        ],
+        "sourcesTitle": "Funciona onde estão os seus livros",
+        "local": "Neste dispositivo",
+        "host": "Anfitrião BiblioFuse",
+        "footnote": "Comprimir e eliminar requerem a app 2.1.23 ou posterior (Android 2.0.21) e as versões de anfitrião indicadas. Os livros do OneDrive, CBR e RAR são guardados como cópia mais pequena em vez de substituídos. Os livros de um anfitrião não podem ser renomeados na app. As bibliotecas iCloud, SMB, OneDrive e de anfitrião requerem Pro; o iCloud é apenas para dispositivos Apple.",
+        "imageAlt": "Menu de um livro no BiblioFuse para iPhone com descarregar para offline, guardar na biblioteca, editar etiquetas e classificação, analisar tamanho e eliminar"
       }
     },
     "androidInterest": {
@@ -2324,7 +2356,8 @@
       "nasArchivesOnly": "Apenas CBZ/ZIP",
       "nasNoPdf": "No PDF yet",
       "tvosPartialLocale": "Interface parcialmente traduzida",
-      "comicFitOnly": "Ajustar ao conteúdo e corte de margens apenas em arquivos de quadrinhos; sem limpeza de digitalização em PDF"
+      "comicFitOnly": "Ajustar ao conteúdo e corte de margens apenas em arquivos de quadrinhos; sem limpeza de digitalização em PDF",
+      "renameTitleOnly": "Altera o título mostrado na biblioteca; o ficheiro mantém o nome"
     },
     "features": {
       "panel-navigation": {
@@ -2525,6 +2558,34 @@
       "watch-reading-controls": {
         "label": "Controles do Apple Watch para Leitura em Voz Alta e um quadrinho aberto no iPhone",
         "note": "O áudio falado e as páginas dos quadrinhos continuam no iPhone"
+      },
+      "compress-single-book": {
+        "label": "Analisar e comprimir um livro",
+        "note": "Estime a poupança e depois substitua um CBZ, ZIP ou EPUB ou guarde uma cópia mais pequena. Os livros do OneDrive são guardados como cópia."
+      },
+      "delete-books": {
+        "label": "Eliminar ficheiros a partir da biblioteca",
+        "note": "Uma confirmação e o ficheiro real é removido. Oculto até desativar “Ocultar opções de eliminação”."
+      },
+      "rename-books": {
+        "label": "Renomear livros",
+        "note": "Renomeie livros locais, do iCloud, SMB e OneDrive no menu do livro."
+      },
+      "host-file-actions": {
+        "label": "Comprimir e eliminar livros no anfitrião",
+        "note": "O Mac, PC ou NAS que guarda o livro faz o trabalho a pedido de uma app emparelhada."
+      },
+      "catalog-search": {
+        "label": "Pesquisa em todo o catálogo do servidor",
+        "note": "Pesquise numa biblioteca Calibre ou OPDS inteira, mesmo dentro de uma pasta."
+      },
+      "animated-pages": {
+        "label": "Páginas de BD animadas",
+        "note": "Páginas GIF, APNG e WebP são animadas em CBZ, CBR e EPUB de BD."
+      },
+      "tts-skip-rules": {
+        "label": "Regras para saltar na leitura em voz alta",
+        "note": "Escolha o que a voz salta, como ligações, números de página e notas de rodapé."
       }
     },
     "specs": {
@@ -2548,11 +2609,11 @@
       "library-sources": {
         "label": "Fontes da biblioteca",
         "values": {
-          "ios": "Local · iCloud · um host BiblioFuse",
+          "ios": "Local · iCloud · SMB · OneDrive · um anfitrião BiblioFuse",
           "macos": "Local · iCloud · SMB / NAS",
-          "visionos": "Local · iCloud · um host BiblioFuse",
+          "visionos": "Local · iCloud · SMB · OneDrive · um anfitrião BiblioFuse",
           "tvos": "Somente um host BiblioFuse",
-          "android": "Local · pastas externas · um anfitrião BiblioFuse",
+          "android": "Local · pastas externas · SMB · OneDrive · um anfitrião BiblioFuse",
           "androidtv": "Somente um host BiblioFuse",
           "windows": "Local · iCloud · SMB / NAS",
           "nas": "Seu próprio armazenamento conectado ou de rede"

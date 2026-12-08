@@ -1233,6 +1233,38 @@
           "api": "Directe API",
           "apiDetail": "Ondersteunde leesgegevens synchroniseren via de server."
         }
+      },
+      "manage": {
+        "eyebrow": "Eenvoudig bibliotheekbeheer",
+        "title": "Houd een boek ingedrukt en regel het daar.",
+        "desc": "Hernoem, tag, download, verklein of verwijder zonder de boekenplank te verlaten. Het boekmenu toont wat elke bron en elk apparaat ondersteunt.",
+        "bullets": [
+          {
+            "title": "Hernoemen",
+            "body": "geef lokale, iCloud-, SMB- en OneDrive-boeken een duidelijkere naam op iPhone en iPad."
+          },
+          {
+            "title": "Tags en waardering",
+            "body": "pas ze aan in hetzelfde menu, ook voor boeken op je BiblioFuse-host."
+          },
+          {
+            "title": "Beheerde offline downloads",
+            "body": "bewaar een kopie voor in de trein of het vliegtuig. Leesvoortgang en metadata synchroniseren zodra je weer online bent."
+          },
+          {
+            "title": "Analyseren en comprimeren",
+            "body": "bekijk eerst de geschatte ruimtewinst, comprimeer dan een CBZ, ZIP of EPUB en vervang het bestand direct. Voortgang, bladwijzers, notities, tags en waarderingen blijven behouden."
+          },
+          {
+            "title": "Verwijderen",
+            "body": "verwijder het echte bestand na één bevestiging. De optie blijft verborgen tot je “Verwijderopties verbergen” uitzet in Instellingen."
+          }
+        ],
+        "sourcesTitle": "Werkt waar je boeken staan",
+        "local": "Op dit apparaat",
+        "host": "BiblioFuse-host",
+        "footnote": "Comprimeren en verwijderen vereisen app 2.1.23 of nieuwer (Android 2.0.21) en de getoonde hostversies. OneDrive-, CBR- en RAR-boeken worden als kleinere kopie bewaard in plaats van vervangen. Boeken op een host kunnen niet vanuit de app worden hernoemd. iCloud-, SMB-, OneDrive- en hostbibliotheken vereisen Pro; iCloud is alleen voor Apple-apparaten.",
+        "imageAlt": "Boekmenu van BiblioFuse op iPhone met offline downloaden, bewaren in bibliotheek, tags en waardering bewerken, bestandsgrootte analyseren en verwijderen"
       }
     },
     "androidInterest": {
@@ -2324,7 +2356,8 @@
       "nasArchivesOnly": "Alleen CBZ/ZIP",
       "nasNoPdf": "No PDF yet",
       "tvosPartialLocale": "Interface gedeeltelijk vertaald",
-      "comicFitOnly": "Inhoud aanpassen en marges bijsnijden alleen bij stripbestanden; geen scanopschoning voor pdf"
+      "comicFitOnly": "Inhoud aanpassen en marges bijsnijden alleen bij stripbestanden; geen scanopschoning voor pdf",
+      "renameTitleOnly": "Wijzigt de titel in de bibliotheek; het bestand behoudt zijn naam"
     },
     "features": {
       "panel-navigation": {
@@ -2525,6 +2558,34 @@
       "watch-reading-controls": {
         "label": "Apple Watch-bediening voor Voorlezen en een geopende strip op iPhone",
         "note": "Gesproken audio en strippagina’s blijven op iPhone"
+      },
+      "compress-single-book": {
+        "label": "Eén boek analyseren en comprimeren",
+        "note": "Schat de winst en vervang daarna een CBZ, ZIP of EPUB of bewaar een kleinere kopie. OneDrive-boeken worden als kopie bewaard."
+      },
+      "delete-books": {
+        "label": "Boekbestanden verwijderen vanuit de bibliotheek",
+        "note": "Eén bevestiging en het echte bestand is weg. Verborgen tot je “Verwijderopties verbergen” uitzet."
+      },
+      "rename-books": {
+        "label": "Boeken hernoemen",
+        "note": "Hernoem lokale, iCloud-, SMB- en OneDrive-boeken via het boekmenu."
+      },
+      "host-file-actions": {
+        "label": "Boeken op je host comprimeren en verwijderen",
+        "note": "De Mac, pc of NAS met het boek doet het werk wanneer een gekoppelde app erom vraagt."
+      },
+      "catalog-search": {
+        "label": "Zoeken in de hele servercatalogus",
+        "note": "Doorzoek een hele Calibre- of andere OPDS-bibliotheek, ook vanuit een map."
+      },
+      "animated-pages": {
+        "label": "Geanimeerde strippagina’s",
+        "note": "GIF-, APNG- en WebP-pagina’s spelen af in CBZ, CBR en strip-EPUB."
+      },
+      "tts-skip-rules": {
+        "label": "Overslaregels voor voorlezen",
+        "note": "Kies wat de stem overslaat, zoals links, paginanummers en voetnoten."
       }
     },
     "specs": {
@@ -2548,11 +2609,11 @@
       "library-sources": {
         "label": "Bibliotheekbronnen",
         "values": {
-          "ios": "Lokaal · iCloud · een BiblioFuse-host",
+          "ios": "Lokaal · iCloud · SMB · OneDrive · een BiblioFuse-host",
           "macos": "Lokaal · iCloud · SMB / NAS",
-          "visionos": "Lokaal · iCloud · een BiblioFuse-host",
+          "visionos": "Lokaal · iCloud · SMB · OneDrive · een BiblioFuse-host",
           "tvos": "Alleen een BiblioFuse-host",
-          "android": "Lokaal · externe mappen · een BiblioFuse-host",
+          "android": "Lokaal · externe mappen · SMB · OneDrive · een BiblioFuse-host",
           "androidtv": "Alleen een BiblioFuse-host",
           "windows": "Lokaal · iCloud · SMB / NAS",
           "nas": "Eigen aangesloten of netwerkopslag"

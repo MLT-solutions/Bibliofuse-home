@@ -1290,6 +1290,38 @@
             "a": "The PDF column is blank because Calibre Content Server does not have a built-in PDF reader in this comparison. The other Calibre checks are limited to formats and locations BiblioFuse can map."
           }
         ]
+      },
+      "manage": {
+        "eyebrow": "Easy library management",
+        "title": "Long-press a book. Sort it out right there.",
+        "desc": "Rename, tag, download, shrink or delete without leaving the shelf. The book menu shows what each source and device supports.",
+        "bullets": [
+          {
+            "title": "Rename",
+            "body": "give local, iCloud, SMB and OneDrive books a clearer name on iPhone and iPad."
+          },
+          {
+            "title": "Tags & rating",
+            "body": "edit them from the same menu, including books on your BiblioFuse host."
+          },
+          {
+            "title": "Managed offline downloads",
+            "body": "keep a copy for the train or the plane. Reading progress and metadata sync back when you're online again."
+          },
+          {
+            "title": "Analyze, then compress",
+            "body": "see the estimated storage saving first, then compress a CBZ, ZIP or EPUB and replace the file directly. Progress, bookmarks, notes, tags and ratings stay with it."
+          },
+          {
+            "title": "Delete",
+            "body": "remove the real file after one confirmation. It stays hidden until you turn off “Hide delete options” in Settings."
+          }
+        ],
+        "sourcesTitle": "Works where your books live",
+        "local": "On this device",
+        "host": "BiblioFuse host",
+        "footnote": "Compressing and deleting need app 2.1.23 or later (Android 2.0.21) and the host versions shown. OneDrive, CBR and RAR books are saved as a smaller copy instead of replaced. Host books cannot be renamed from the app. iCloud, SMB, OneDrive and host libraries require Pro; iCloud is on Apple devices only.",
+        "imageAlt": "BiblioFuse book menu on iPhone with Download for Offline, Save to Library, Edit Tags & Rating, Analyze file size and Delete"
       }
     },
     "androidInterest": {
@@ -2315,7 +2347,8 @@
       "nasArchivesOnly": "CBZ/ZIP only",
       "nasNoPdf": "No PDF yet",
       "tvosPartialLocale": "Partial UI translation",
-      "comicFitOnly": "Fit Content and margin crop on comic archives only; no PDF scan clean-up"
+      "comicFitOnly": "Fit Content and margin crop on comic archives only; no PDF scan clean-up",
+      "renameTitleOnly": "Changes the title shown in the library; the file keeps its name"
     },
     "features": {
       "panel-navigation": {
@@ -2516,6 +2549,34 @@
       "watch-reading-controls": {
         "label": "Apple Watch controls for iPhone Read Aloud and an open comic",
         "note": "Speech playback and comic pages stay on iPhone"
+      },
+      "compress-single-book": {
+        "label": "Analyze & compress one book",
+        "note": "Estimate the saving, then replace a CBZ, ZIP or EPUB or save a smaller copy. OneDrive books are saved as a copy."
+      },
+      "delete-books": {
+        "label": "Delete book files from the library",
+        "note": "One confirmation, then the real file is removed. Hidden until you turn off “Hide delete options”."
+      },
+      "rename-books": {
+        "label": "Rename books",
+        "note": "Rename local, iCloud, SMB and OneDrive books from the book menu."
+      },
+      "host-file-actions": {
+        "label": "Compress & delete books on your host",
+        "note": "The Mac, PC or NAS that holds the book does the work when a paired app asks."
+      },
+      "catalog-search": {
+        "label": "Whole-catalog server search",
+        "note": "Search an entire Calibre or other OPDS library, even from inside a folder."
+      },
+      "animated-pages": {
+        "label": "Animated comic pages",
+        "note": "GIF, APNG and WebP pages play in CBZ, CBR and comic EPUB."
+      },
+      "tts-skip-rules": {
+        "label": "Read Aloud skip rules",
+        "note": "Choose what the voice skips, such as links, page numbers and footnotes."
       }
     },
     "specs": {
@@ -2539,11 +2600,11 @@
       "library-sources": {
         "label": "Library sources",
         "values": {
-          "ios": "Local · iCloud · a BiblioFuse host",
+          "ios": "Local · iCloud · SMB · OneDrive · a BiblioFuse host",
           "macos": "Local · iCloud · SMB / NAS",
-          "visionos": "Local · iCloud · a BiblioFuse host",
+          "visionos": "Local · iCloud · SMB · OneDrive · a BiblioFuse host",
           "tvos": "A BiblioFuse host only",
-          "android": "Local · external folders · a BiblioFuse host",
+          "android": "Local · external folders · SMB · OneDrive · a BiblioFuse host",
           "androidtv": "A BiblioFuse host only",
           "windows": "Local · iCloud · SMB / NAS",
           "nas": "Its own attached or network storage"
