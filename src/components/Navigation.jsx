@@ -31,7 +31,7 @@ const LANGUAGES = [
     { code: 'ms', label: 'Bahasa Melayu' },
 ];
 
-const APP_STORE_URL = 'https://apps.apple.com/kw/app/bibliofuse-reader-compress/id6758330093';
+const APP_STORE_URL = 'https://apps.apple.com/app/bibliofuse-reader-compress/id6758330093';
 
 const Navigation = () => {
     const { t, i18n } = useTranslation();

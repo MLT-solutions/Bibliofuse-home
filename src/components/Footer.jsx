@@ -24,7 +24,7 @@ const Footer = () => {
                             {t('redesign.footer.desc')}
                         </p>
                         <div className="mt-5 flex flex-wrap gap-2">
-                            <a href="https://apps.apple.com/kw/app/bibliofuse-reader-compress/id6758330093" target="_blank" rel="noopener noreferrer" className="inline-flex">
+                            <a href="https://apps.apple.com/app/bibliofuse-reader-compress/id6758330093" target="_blank" rel="noopener noreferrer" className="inline-flex">
                                 <img src="/image/Download_on_the_App_Store_Badge.svg.png" alt={t('redesign.altTexts.appStore')} className="h-10 w-auto object-contain" />
                             </a>
                             <a href="https://play.google.com/store/apps/details?id=com.MLOGICTECH.bibliofusereader" target="_blank" rel="noopener noreferrer" className="inline-flex">

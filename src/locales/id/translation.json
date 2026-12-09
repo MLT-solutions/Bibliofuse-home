@@ -437,7 +437,7 @@
           "bullet4Title": "PIN opsional",
           "bullet4Body": "kunci akses streaming di jaringan bersama.",
           "imageAlt": "BiblioFuse di iPad dan iPhone terbuka pada bagian yang sama — sinkronisasi progres, bookmark, dan anotasi di BiblioFuse Host, Kavita, dan Komga",
-          "footnote": "Akses jarak jauh memerlukan host dan perangkat iOS masuk ke iCloud dan terhubung melalui Tailscale. Untuk pengaturan rumah dan jarak jauh yang paling konsisten, biarkan Tailscale aktif di kedua perangkat.",
+          "footnote": "Akses jarak jauh memerlukan Tailscale di host dan di perangkat Anda. iPhone, iPad, dan Vision Pro dapat menemukan Mac atau PC secara otomatis lewat iCloud. Untuk NAS, atau di Android, masukkan alamat Tailscale host sekali saja selagi Anda masih di rumah.",
           "bullet5Title": "Progres, bookmark & anotasi tersinkron",
           "bullet5Body": "posisi baca, bookmark, sorotan, dan catatan mengikuti Anda antarperangkat untuk CBZ, CBR, PDF, EPUB, dan TXT."
         }
@@ -2274,7 +2274,7 @@
         },
         "manual-ts": {
           "label": "Tailscale manual",
-          "detail": "Untuk perangkat tanpa iCloud. Masukkan alamat Tailscale host sekali saja di Pengaturan."
+          "detail": "Untuk NAS atau perangkat tanpa iCloud. Masukkan alamat Tailscale host sekali saja di Pengaturan, saat di rumah."
         },
         "local-wifi": {
           "label": "Wi-Fi lokal",

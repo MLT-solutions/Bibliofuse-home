@@ -437,7 +437,7 @@
           "bullet4Title": "オプション PIN",
           "bullet4Body": "共有ネットワークでのストリーミングアクセスをロック。",
           "imageAlt": "同じ箇所を開いたiPadとiPhoneのBiblioFuse — BiblioFuse Host、Kavita、Komga間での進捗・ブックマーク・注釈の同期",
-          "footnote": "リモートアクセスには、ホストとiOSデバイスがiCloudにサインインし、Tailscaleに接続されている必要があります。自宅でも外出先でも安定させるには、両方のデバイスでTailscaleをオンにしておくのがおすすめです。",
+          "footnote": "リモートアクセスには、ホストとお使いのデバイスの両方でTailscaleが必要です。iPhone、iPad、Vision ProはiCloud経由でMacやPCを自動的に見つけられます。NASの場合やAndroidでは、自宅にいるうちにホストのTailscaleアドレスを一度入力してください。",
           "bullet5Title": "進捗・ブックマーク・注釈を同期",
           "bullet5Body": "読書位置、ブックマーク、ハイライト、メモが、CBZ、CBR、PDF、EPUB、TXTでデバイス間に引き継がれます。"
         }
@@ -2274,7 +2274,7 @@
         },
         "manual-ts": {
           "label": "手動Tailscale",
-          "detail": "iCloudを利用できないデバイス向けです。設定画面でホストのTailscaleアドレスを一度だけ入力します。"
+          "detail": "NASやiCloudを利用できないデバイス向けです。自宅にいるうちに、設定画面でホストのTailscaleアドレスを一度だけ入力します。"
         },
         "local-wifi": {
           "label": "ローカルWi-Fi",

@@ -38,7 +38,7 @@ and troubleshooting FAQ belong on `/comicreader/`, not the homepage.
 
 | Store | URL |
 |-------|-----|
-| Apple App Store (iOS/iPadOS/macOS) | https://apps.apple.com/kw/app/bibliofuse-reader-compress/id6758330093 |
+| Apple App Store (iOS/iPadOS/macOS) | https://apps.apple.com/app/bibliofuse-reader-compress/id6758330093 |
 | Google Play (Android) | https://play.google.com/store/apps/details?id=com.MLOGICTECH.bibliofusereader |
 | Microsoft Store (Windows) | https://apps.microsoft.com/store/detail/9N77MZ509ML2 |
 

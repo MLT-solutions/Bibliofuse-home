@@ -16,7 +16,7 @@ const TOOL_ACCENTS = {
 };
 import { articles } from '../data/articles';
 
-const appStoreUrl = 'https://apps.apple.com/kw/app/bibliofuse-reader-compress/id6758330093';
+const appStoreUrl = 'https://apps.apple.com/app/bibliofuse-reader-compress/id6758330093';
 const playStoreUrl = 'https://play.google.com/store/apps/details?id=com.MLOGICTECH.bibliofusereader&hl=en-US&ah=423jBOeRoug68zOF2xwCeFuKVQQ';
 const bibliofusePcUrl = 'https://apps.microsoft.com/store/detail/9N77MZ509ML2';
 const smartDecryptMsUrl = 'https://apps.microsoft.com/detail/9p9bfkr5zdz8';

@@ -573,7 +573,7 @@
           "bullet4Title": "Optional PIN",
           "bullet4Body": "lock streaming access on shared networks.",
           "imageAlt": "BiblioFuse on iPad and iPhone open at the same passage — progress, bookmark and annotation sync across BiblioFuse Host, Kavita and Komga",
-          "footnote": "Remote access requires the host and iOS device to be signed into iCloud and connected through Tailscale. For the most consistent home and remote setup, keep Tailscale on both devices.",
+          "footnote": "Remote access needs Tailscale on both the host and your device. iPhone, iPad and Vision Pro can find a Mac or PC automatically through iCloud. For a NAS, or on Android, enter the host's Tailscale address once while you are still at home.",
           "bullet5Title": "Progress, bookmarks & annotations in sync",
           "bullet5Body": "reading position, bookmarks, highlights and notes follow you between devices for CBZ, CBR, PDF, EPUB and TXT."
         }
@@ -1681,6 +1681,128 @@
         ]
       }
     },
+    "synologyPage": {
+      "seoTitle": "Synology comic and ebook server: setup guide",
+      "seoDesc": "Install the free BiblioFuse NAS package on a Synology NAS (DSM 7, Intel or AMD) and read your CBZ, CBR and EPUB books in a browser or the BiblioFuse app.",
+      "breadcrumb": "Synology setup",
+      "h1": "Read your comics and ebooks from your Synology NAS",
+      "intro": "BiblioFuse NAS is a free package that turns a shared folder of books into a library you can read in any web browser. Your books stay where they are.",
+      "pills": [
+        "Server and browser reader: free",
+        "Reading in the BiblioFuse app: Pro",
+        "DSM 7, Intel or AMD models"
+      ],
+      "before": {
+        "title": "Before you start",
+        "items": [
+          "A Synology NAS running DSM 7 with an Intel or AMD processor. The package does not run on ARM models; use <a href=\"https://github.com/MLT-solutions/bibliofuse-nas-distribution/blob/main/docs/synology-container-manager.md\">Container Manager</a> instead.",
+          "A shared folder that already holds your books (CBZ, CBR, ZIP, RAR, EPUB or TXT).",
+          "Use the package or the Docker version, not both on the same NAS."
+        ]
+      },
+      "stepsTitle": "Set it up",
+      "copy": "Copy",
+      "copied": "Copied",
+      "steps": [
+        {
+          "title": "Add BiblioFuse as a package source",
+          "list": [
+            "In DSM, open <strong>Package Center → Settings → Package Sources → Add</strong>.",
+            "Name: <strong>BiblioFuse NAS</strong>.",
+            "Location: paste the address below, then save."
+          ],
+          "code": "https://mlt-solutions.github.io/bibliofuse-nas-distribution/synology-repo.json",
+          "after": "Reopen Package Center and install <strong>BiblioFuse NAS</strong> from <strong>Community</strong>. Updates will appear there too."
+        },
+        {
+          "title": "Create your administrator account",
+          "list": [
+            "Open BiblioFuse NAS from the DSM main menu.",
+            "Choose a password of at least 12 characters and keep it safe. There is no email reset."
+          ]
+        },
+        {
+          "title": "Let BiblioFuse read your book folder",
+          "intro": "Access is not automatic. DSM only lets you grant it.",
+          "list": [
+            "Open <strong>Control Panel → Shared Folder</strong>.",
+            "Select the folder with your books and click <strong>Edit</strong>.",
+            "Open <strong>Permissions</strong>.",
+            "Change the dropdown from <strong>Local users</strong> to <strong>System internal user</strong>.",
+            "Find <strong>BiblioFuseNAS</strong>, tick <strong>Read only</strong> and save."
+          ],
+          "after": "<strong>Read only</strong> is enough to browse, read and sync your progress. Choose <strong>Read/Write</strong> only if you want to delete books, or compress and replace them.",
+          "warning": "The package does not set a PIN for app connections. With Read/Write, any device on your network that can reach the NAS can permanently delete books."
+        },
+        {
+          "title": "Add your library",
+          "list": [
+            "Back in BiblioFuse NAS, open <strong>Settings</strong> and choose <strong>Attach library</strong>.",
+            "Click <strong>Refresh access</strong>, then pick the shared folder or a folder inside it.",
+            "Click <strong>Refresh books</strong>."
+          ],
+          "after": "You don't need to type a path or restart anything. A large library can take a while the first time."
+        },
+        {
+          "title": "Start reading",
+          "list": [
+            "<strong>Any browser:</strong> go to <code>http://your-nas-address:7343</code> and sign in.",
+            "<strong>iPhone, iPad, Vision Pro:</strong> on the same Wi-Fi, open BiblioFuse and choose your NAS under <strong>BiblioFuse Host</strong> in the Library. Allow local network access if asked.",
+            "<strong>Android:</strong> on the same Wi-Fi, open BiblioFuse and choose your NAS under <strong>Computer Streaming</strong> in the Library."
+          ],
+          "after": "Reading position, bookmarks and highlights sync between the browser and the app."
+        },
+        {
+          "title": "Read away from home (optional)",
+          "intro": "Do this while you are still at home. The app picks up your NAS's security certificate over your home Wi-Fi.",
+          "list": [
+            "Install <strong>Tailscale</strong>, a private VPN, on the NAS (from Package Center) and on your device. Sign in to the same account and keep it on.",
+            "Find the NAS's Tailscale address in the Tailscale app. It starts with <code>100.</code>",
+            "<strong>iPhone, iPad, Vision Pro:</strong> in BiblioFuse <strong>Settings</strong>, set <strong>BiblioFuse Host</strong> to <strong>Manual Tailscale</strong>, enter the address and tap <strong>Save &amp; Test</strong>.",
+            "<strong>Android:</strong> in BiblioFuse <strong>Settings</strong>, under <strong>Remote Library</strong>, choose <strong>Tailscale</strong>, enter the address and tap <strong>Save &amp; Test</strong>."
+          ],
+          "after": "The other connection options don't reach a Synology away from home, and the app saves one remote address at a time. If a Mac or PC is also sharing a BiblioFuse library on your Wi-Fi, turn its streaming off during setup. In a browser, go to <code>http://your-tailscale-address:7343</code>. Never forward port 7343 on your router."
+        }
+      ],
+      "screens": {
+        "title": "What you get",
+        "libraryAlt": "BiblioFuse NAS web library showing a series description, tags and three sample comic covers",
+        "libraryCaption": "Browse series, covers and tags in the browser",
+        "readerAlt": "BiblioFuse NAS browser reader showing a sample comic page with rating and tag controls",
+        "readerCaption": "Read, rate and tag without installing anything"
+      },
+      "faqTitle": "Common questions",
+      "faq": [
+        {
+          "q": "Is BiblioFuse NAS free?",
+          "a": "Yes. The NAS package and the browser reader are free. Streaming your NAS books into the BiblioFuse app needs BiblioFuse Pro."
+        },
+        {
+          "q": "Does it move or change my books?",
+          "a": "No. Your books stay in their shared folder. With Read only access nothing can change them."
+        },
+        {
+          "q": "Why can't I see my shared folder?",
+          "a": "BiblioFuse NAS has no access to it yet. Repeat step 3, check that you chose System internal user, then click Refresh access."
+        },
+        {
+          "q": "Can I read away from home?",
+          "a": "Yes, with Tailscale switched on at both the NAS and your device. Follow step 6 while you are still at home. The browser reader works over Tailscale too."
+        },
+        {
+          "q": "What happens if I uninstall it?",
+          "a": "BiblioFuse's own data is removed, including your account, reading progress and settings. Your books are not touched."
+        },
+        {
+          "q": "Why is the first page of a book slow?",
+          "a": "A NAS prepares pages more slowly than a Mac or PC, especially from hard drives. Pages you have already opened load faster."
+        }
+      ],
+      "getApp": "Get the BiblioFuse app",
+      "getAppNote": "The app is free to download. Streaming from your NAS needs BiblioFuse Pro.",
+      "advanced": "Full technical guide on GitHub",
+      "disclaimer": "BiblioFuse is not affiliated with or endorsed by Synology Inc. Synology and DSM are trademarks of Synology Inc."
+    },
     "guidePage": {
       "seoTitle": "BiblioFuse Guide - Setup, Streaming, Libraries & Troubleshooting",
       "seoDesc": "How to set up BiblioFuse: adding books, connecting Kavita, Komga, Calibre and OPDS libraries, streaming from your own Mac or PC, reading options, and fixing common problems.",
@@ -2265,7 +2387,7 @@
         },
         "manual-ts": {
           "label": "Manual Tailscale",
-          "detail": "For devices without iCloud. Enter the host's Tailscale address once in Settings."
+          "detail": "For a NAS, or devices without iCloud. Enter the host's Tailscale address once in Settings, while at home."
         },
         "local-wifi": {
           "label": "Local Wi-Fi",

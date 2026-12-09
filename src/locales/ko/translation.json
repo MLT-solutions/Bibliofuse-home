@@ -437,7 +437,7 @@
           "bullet4Title": "옵션 PIN",
           "bullet4Body": "공유 네트워크에서 스트리밍 접근 잠금.",
           "imageAlt": "같은 구절을 연 iPad와 iPhone의 BiblioFuse — BiblioFuse Host, Kavita, Komga 간 진행 상황·북마크·주석 동기화",
-          "footnote": "원격 접근에는 호스트와 iOS 기기가 iCloud에 로그인되어 있고 Tailscale로 연결되어 있어야 합니다. 집과 외부 모두에서 가장 안정적으로 쓰려면 두 기기에서 Tailscale을 켜 두세요.",
+          "footnote": "원격 접근에는 호스트와 사용하는 기기 모두에 Tailscale이 필요합니다. iPhone, iPad, Vision Pro는 iCloud를 통해 Mac이나 PC를 자동으로 찾을 수 있습니다. NAS이거나 Android를 사용한다면 집에 있을 때 호스트의 Tailscale 주소를 한 번 입력하세요.",
           "bullet5Title": "진행 상황·북마크·주석 동기화",
           "bullet5Body": "읽기 위치, 북마크, 하이라이트, 메모가 CBZ, CBR, PDF, EPUB, TXT에서 기기 간에 이어집니다."
         }
@@ -2274,7 +2274,7 @@
         },
         "manual-ts": {
           "label": "수동 Tailscale",
-          "detail": "iCloud를 사용할 수 없는 기기용입니다. 설정에서 호스트의 Tailscale 주소를 한 번만 입력하면 됩니다."
+          "detail": "NAS 또는 iCloud를 사용할 수 없는 기기용입니다. 집에 있을 때 설정에서 호스트의 Tailscale 주소를 한 번만 입력하세요."
         },
         "local-wifi": {
           "label": "로컬 Wi-Fi",

@@ -437,7 +437,7 @@
           "bullet4Title": "Optionele pincode",
           "bullet4Body": "vergrendel streamingtoegang op gedeelde netwerken.",
           "imageAlt": "BiblioFuse op iPad en iPhone geopend op dezelfde passage — synchronisatie van voortgang, bladwijzers en annotaties tussen BiblioFuse Host, Kavita en Komga",
-          "footnote": "Voor externe toegang moeten host en iOS-apparaat zijn aangemeld bij iCloud en verbonden zijn via Tailscale. Houd Tailscale op beide apparaten aan voor de meest consistente thuis- en externe setup.",
+          "footnote": "Voor externe toegang is Tailscale nodig op zowel de host als je apparaat. iPhone, iPad en Vision Pro kunnen een Mac of pc automatisch vinden via iCloud. Voor een NAS, of op Android, voer je eenmalig het Tailscale-adres van de host in terwijl je nog thuis bent.",
           "bullet5Title": "Voortgang, bladwijzers en annotaties gesynchroniseerd",
           "bullet5Body": "leespositie, bladwijzers, markeringen en notities gaan met je mee tussen apparaten voor CBZ, CBR, PDF, EPUB en TXT."
         }
@@ -2274,7 +2274,7 @@
         },
         "manual-ts": {
           "label": "Handmatige Tailscale",
-          "detail": "Voor apparaten zonder iCloud. Voer eenmalig het Tailscale-adres van de host in bij Instellingen."
+          "detail": "Voor een NAS of apparaten zonder iCloud. Voer thuis eenmalig het Tailscale-adres van de host in bij Instellingen."
         },
         "local-wifi": {
           "label": "Lokale wifi",

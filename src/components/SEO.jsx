@@ -20,7 +20,7 @@ const ORGANIZATION = {
     },
     "sameAs": [
         "https://apps.apple.com/app/bibliofuse-reader-compress/id6758330093",
-        "https://play.google.com/store/apps/details?id=com.modernlogic.bibliofuse",
+        "https://play.google.com/store/apps/details?id=com.MLOGICTECH.bibliofusereader",
         "https://apps.microsoft.com/store/detail/9N77MZ509ML2"
     ]
 };

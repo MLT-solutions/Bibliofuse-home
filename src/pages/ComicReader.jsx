@@ -6,7 +6,7 @@ import StickyDownloadBar from '../components/StickyDownloadBar';
 import DevicePills from '../components/DevicePills';
 import ReaderFamilyGuide from '../components/ReaderFamilyGuide';
 
-const appStoreUrl = 'https://apps.apple.com/kw/app/bibliofuse-reader-compress/id6758330093';
+const appStoreUrl = 'https://apps.apple.com/app/bibliofuse-reader-compress/id6758330093';
 const playStoreUrl = 'https://play.google.com/store/apps/details?id=com.MLOGICTECH.bibliofusereader&hl=en-US&ah=423jBOeRoug68zOF2xwCeFuKVQQ';
 const bibliofusePcUrl = 'https://apps.microsoft.com/store/detail/9N77MZ509ML2';
 const nasRepoUrl = 'https://github.com/MLT-solutions/bibliofuse-nas-distribution';
@@ -82,7 +82,7 @@ function HostBadge({ type, href }) {
   return (
     <a
       href={href}
-      target="_blank"
+      target={href.startsWith('/') ? undefined : '_blank'}
       rel="noopener noreferrer"
       className="inline-flex h-12 items-center gap-2.5 rounded-xl border border-slate-300 bg-white px-4 text-left transition hover:-translate-y-0.5 hover:border-slate-400"
     >
@@ -872,7 +872,7 @@ const ComicReader = () => {
               <div className="mb-2 text-xs font-semibold text-slate-500">{t('redesign.comicReaderPage.ui.selfHost')}</div>
               <div className="flex flex-wrap items-center gap-3">
                 <HostBadge type="docker" href={nasDocUrl('docker-install', lang)} />
-                <HostBadge type="synology" href={nasDocUrl('synology-package', lang)} />
+                <HostBadge type="synology" href={lang === 'en' ? '/en/nas/synology/' : nasDocUrl('synology-package', lang)} />
                 <HostBadge type="github" href={nasRepoUrl} />
               </div>
             </div>

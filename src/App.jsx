@@ -22,6 +22,7 @@ import ReaderSyncCompatibility from './pages/ReaderSyncCompatibility';
 import SmartDecrypt from './pages/SmartDecrypt';
 import ContentCue from './pages/ContentCue';
 import AndroidRequest from './pages/AndroidRequest';
+import SynologySetup from './pages/SynologySetup';
 import Footer from './components/Footer';
 
 // Language redirect component - detects and redirects to proper language
@@ -136,6 +137,7 @@ function AppLayout() {
           <Route path="/comicreader" element={<ComicReader />} />
           <Route path="/comicreader/sync" element={<ReaderSyncCompatibility />} />
           <Route path="/guide" element={<Guide />} />
+          <Route path="/nas/synology" element={<SynologySetup />} />
           <Route path="/tools" element={<ToolsHub />} />
           {TOOL_SLUGS.map((slug) => (
             <Route key={slug} path={`/tools/${slug}`} element={<ToolRoutePage slug={slug} />} />

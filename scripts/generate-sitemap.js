@@ -22,6 +22,7 @@ const ROUTES = [
     { path: '/about/', priority: '0.6', changefreq: 'monthly' },
     { path: '/privacy/', priority: '0.4', changefreq: 'yearly' },
     { path: '/guide/', priority: '0.8', changefreq: 'monthly' },
+    { path: '/nas/synology/', priority: '0.7', changefreq: 'monthly' },
     { path: '/tools/', priority: '0.8', changefreq: 'monthly' },
     { path: '/tools/cbz-reducer/', priority: '0.8', changefreq: 'monthly' },
     { path: '/tools/epub-reducer/', priority: '0.8', changefreq: 'monthly' },
@@ -41,6 +42,7 @@ const ROUTES = [
 // (see docs/gsc-cloudflare-findings.md) — keep them out of the sitemap. English stays indexed.
 const NOINDEX_NON_EN_ROUTES = new Set([
     '/guide/',
+    '/nas/synology/',
     '/tools/',
     '/tools/cbz-reducer/',
     '/tools/epub-reducer/',

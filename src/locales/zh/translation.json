@@ -437,7 +437,7 @@
           "bullet4Title": "可选 PIN",
           "bullet4Body": "在共享网络上锁定串流访问。",
           "imageAlt": "iPad 和 iPhone 上的 BiblioFuse 打开在同一段落——在 BiblioFuse Host、Kavita 和 Komga 之间同步进度、书签和批注",
-          "footnote": "远程访问需要主机和 iOS 设备登录 iCloud 并连接 Tailscale。为了在家和外出时都稳定使用，请在两台设备上都保持 Tailscale 开启。",
+          "footnote": "远程访问需要主机和您的设备都开启 Tailscale。iPhone、iPad 和 Vision Pro 可通过 iCloud 自动找到 Mac 或 PC。对于 NAS，或在 Android 上，请在离家前输入一次主机的 Tailscale 地址。",
           "bullet5Title": "进度、书签与批注同步",
           "bullet5Body": "阅读位置、书签、高亮和笔记会在设备之间跟随你，支持 CBZ、CBR、PDF、EPUB 和 TXT。"
         }
@@ -2274,7 +2274,7 @@
         },
         "manual-ts": {
           "label": "手动 Tailscale",
-          "detail": "适用于没有 iCloud 的设备。只需在设置中输入一次主机的 Tailscale 地址。"
+          "detail": "适用于 NAS 或没有 iCloud 的设备。在家时在设置中输入一次主机的 Tailscale 地址。"
         },
         "local-wifi": {
           "label": "本地 Wi-Fi",

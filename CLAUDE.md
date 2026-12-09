@@ -64,7 +64,7 @@ Because GitHub Pages can't do server-side routing, and this is a client-rendered
 
 When adding a new page route, update `ROUTES` in **both** `generate-sitemap.js` and `generate-static-routes.js`. If it's a low-search-value utility page (changelog/privacy/legal), consider adding it to `NOINDEX_NON_EN_ROUTES` for non-English locales rather than translating it — see the "New page/route rollout rules" below.
 
-After any route/content change, run `npm run build` and check the prerender step's summary line (`✅ Prerendered N/N pages`). For the current route set this must finish as `✅ Prerendered 75/75 pages` (only the indexed locales are prerendered; the rest are noindexed static fallbacks); any miss should fail the build and must be fixed or rerun before deploy. If prerendering flakes, re-check `scripts/prerender.js`'s concurrency/timeout settings before deploying.
+After any route/content change, run `npm run build` and check the prerender step's summary line (`✅ Prerendered N/N pages`). For the current route set this must finish as `✅ Prerendered 80/80 pages` (only the indexed locales are prerendered; the rest are noindexed static fallbacks); any miss should fail the build and must be fixed or rerun before deploy. If prerendering flakes, re-check `scripts/prerender.js`'s concurrency/timeout settings before deploying.
 
 ### Blog section
 
@@ -120,7 +120,7 @@ When adding a new article:
 ### Social — Buffer
 
 **GraphQL endpoint:** `https://api.buffer.com/graphql`
-**Token:** `8a6z1GSOD1HoKAN-xaXWZkkNvDehz7KkKaYh_RkIAm9`
+**Token:** read `BUFFER_TOKEN` from the environment. Never write it into this repo (it is public).
 **Organization ID:** `67c54e0f0f5e2f782e5d2e17`
 
 Do NOT use `https://api.bufferapp.com` (old REST v1) or `https://publish.buffer.com` — they reject this token.

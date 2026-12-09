@@ -99,6 +99,18 @@ In every locale, the reading controls row introduces
 Panel Navigation for iPhone and iPad, including compatible streamed PDFs, and Page
 Tone and Image Cleanup for iPhone, iPad, and Vision Pro.
 
+## Synology setup page
+`/:lang/nas/synology/` (`src/pages/SynologySetup.jsx`, copy under `redesign.synologyPage`)
+is the short consumer guide for the BiblioFuse NAS Synology package; the GitHub guide stays
+the technical reference. Menu paths, button names and the Read only / Read/Write wording
+must match the NAS web UI (`bibliofuse-nas` `internal/webui`). The package sets no PIN for
+app connections, which is why the page warns about Read/Write.
+
+English only: other locales are noindexed, left out of the sitemap, and keep the Synology
+badge on `/comicreader/` pointing at the translated GitHub guide. When translating, update
+that badge, `hreflangLocales`/`noindex` in the page, and the `NOINDEX_NON_EN_ROUTES` sets.
+Screenshots in `public/image/nas/` are the NAS distribution repo's sample-library shots.
+
 ## Android request page
 The homepage Android demand CTA routes to `/:lang/androidrequest/` instead of opening
 `mailto:`. `src/pages/AndroidRequest.jsx` renders a localized noindex form that posts
@@ -470,6 +482,8 @@ icons, `github` and `discord` filled brand marks.
   has no suffix). All 22 combinations were verified 200 on 2026-09-10. If a locale is
   dropped upstream this 404s silently, so re-check the repo's `docs/` listing before
   adding a locale.
+- The exception is Synology in English: it links the on-site `/en/nas/synology/` page (see
+  "Synology setup page") in the same tab. `HostBadge` opens a new tab only for external URLs.
 - `HOSTS.docker/synology.appLink` in `ReaderFamilyGuide.jsx` point at the repo root and
   the releases list instead. Those are **deliberately different targets** — the old
   "keep in sync" comment was removed.

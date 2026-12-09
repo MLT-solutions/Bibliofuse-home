@@ -187,11 +187,11 @@ export function releaseFor(platformId, since) {
 // badge does not exist (the NAS links). URLs mirror the ones ComicReader.jsx uses —
 // keep them in step.
 export const STORES = {
-  ios: { kind: 'apple', url: 'https://apps.apple.com/kw/app/bibliofuse-reader-compress/id6758330093' },
-  watchos: { kind: 'apple', url: 'https://apps.apple.com/kw/app/bibliofuse-reader-compress/id6758330093' },
-  macos: { kind: 'apple', url: 'https://apps.apple.com/kw/app/bibliofuse-reader-compress/id6758330093' },
-  visionos: { kind: 'apple', url: 'https://apps.apple.com/kw/app/bibliofuse-reader-compress/id6758330093' },
-  tvos: { kind: 'apple', url: 'https://apps.apple.com/kw/app/bibliofuse-reader-compress/id6758330093' },
+  ios: { kind: 'apple', url: 'https://apps.apple.com/app/bibliofuse-reader-compress/id6758330093' },
+  watchos: { kind: 'apple', url: 'https://apps.apple.com/app/bibliofuse-reader-compress/id6758330093' },
+  macos: { kind: 'apple', url: 'https://apps.apple.com/app/bibliofuse-reader-compress/id6758330093' },
+  visionos: { kind: 'apple', url: 'https://apps.apple.com/app/bibliofuse-reader-compress/id6758330093' },
+  tvos: { kind: 'apple', url: 'https://apps.apple.com/app/bibliofuse-reader-compress/id6758330093' },
   android: { kind: 'play', url: 'https://play.google.com/store/apps/details?id=com.MLOGICTECH.bibliofusereader&hl=en-US&ah=423jBOeRoug68zOF2xwCeFuKVQQ' },
   androidtv: { kind: 'play', url: 'https://play.google.com/store/apps/details?id=com.MLOGICTECH.bibliofusereader&hl=en-US&ah=423jBOeRoug68zOF2xwCeFuKVQQ' },
   windows: { kind: 'microsoft', url: 'https://apps.microsoft.com/store/detail/9N77MZ509ML2' },

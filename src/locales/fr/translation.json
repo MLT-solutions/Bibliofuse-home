@@ -437,7 +437,7 @@
           "bullet4Title": "PIN optionnel",
           "bullet4Body": "verrouillez l'accès en streaming sur les réseaux partagés.",
           "imageAlt": "BiblioFuse sur iPad et iPhone ouverts au même passage — synchronisation de la progression, des signets et des annotations entre BiblioFuse Host, Kavita et Komga",
-          "footnote": "L’accès distant nécessite que l’hôte et l’appareil iOS soient connectés à iCloud et à Tailscale. Pour la configuration la plus stable à la maison comme dehors, gardez Tailscale activé sur les deux appareils.",
+          "footnote": "L’accès distant nécessite Tailscale sur l’hôte et sur votre appareil. L’iPhone, l’iPad et le Vision Pro peuvent trouver un Mac ou un PC automatiquement via iCloud. Pour un NAS, ou sur Android, saisissez une fois l’adresse Tailscale de l’hôte pendant que vous êtes encore chez vous.",
           "bullet5Title": "Progression, signets et annotations synchronisés",
           "bullet5Body": "la position de lecture, les signets, les surlignages et les notes vous suivent d’un appareil à l’autre pour les CBZ, CBR, PDF, EPUB et TXT."
         }
@@ -2274,7 +2274,7 @@
         },
         "manual-ts": {
           "label": "Tailscale manuel",
-          "detail": "Pour les appareils sans iCloud. Saisissez une fois l'adresse Tailscale du host dans les Réglages."
+          "detail": "Pour un NAS ou les appareils sans iCloud. Saisissez une fois l'adresse Tailscale du host dans les Réglages, depuis chez vous."
         },
         "local-wifi": {
           "label": "Wi-Fi local",
