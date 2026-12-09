@@ -23,6 +23,7 @@ const ROUTES = [
     { path: '/privacy/', priority: '0.4', changefreq: 'yearly' },
     { path: '/guide/', priority: '0.8', changefreq: 'monthly' },
     { path: '/nas/synology/', priority: '0.7', changefreq: 'monthly' },
+    { path: '/komga-reader/', priority: '0.7', changefreq: 'monthly' },
     { path: '/tools/', priority: '0.8', changefreq: 'monthly' },
     { path: '/tools/cbz-reducer/', priority: '0.8', changefreq: 'monthly' },
     { path: '/tools/epub-reducer/', priority: '0.8', changefreq: 'monthly' },
@@ -43,6 +44,7 @@ const ROUTES = [
 const NOINDEX_NON_EN_ROUTES = new Set([
     '/guide/',
     '/nas/synology/',
+    '/komga-reader/',
     '/tools/',
     '/tools/cbz-reducer/',
     '/tools/epub-reducer/',

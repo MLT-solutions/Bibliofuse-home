@@ -111,6 +111,16 @@ badge on `/comicreader/` pointing at the translated GitHub guide. When translati
 that badge, `hreflangLocales`/`noindex` in the page, and the `NOINDEX_NON_EN_ROUTES` sets.
 Screenshots in `public/image/nas/` are the NAS distribution repo's sample-library shots.
 
+## Server reader pages
+`src/pages/ServerReaderPage.jsx` is the landing page for people searching for a reader for
+their server; `/:lang/komga-reader/` is the first (copy under `redesign.komgaPage`). Another
+server needs a strings block, a screenshot, a route and the three script route lists. Menu
+paths, field names and sync claims must match the iOS and Android apps. Pricing wording:
+lifetime Pro exists on Apple devices only.
+
+English only, like the Synology page. `/guide/` links to both. `public/image/komga/` holds an
+iPhone Simulator shot of the empty Add Server form (no real server details) and the social card.
+
 ## Android request page
 The homepage Android demand CTA routes to `/:lang/androidrequest/` instead of opening
 `mailto:`. `src/pages/AndroidRequest.jsx` renders a localized noindex form that posts

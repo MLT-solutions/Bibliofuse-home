@@ -1803,6 +1803,117 @@
       "advanced": "Full technical guide on GitHub",
       "disclaimer": "BiblioFuse is not affiliated with or endorsed by Synology Inc. Synology and DSM are trademarks of Synology Inc."
     },
+    "komgaPage": {
+      "seoTitle": "Komga reader for iPhone, iPad, Android and Vision Pro",
+      "seoDesc": "Read your Komga library on iPhone, iPad, Android and Apple Vision Pro with BiblioFuse: stream comics, download series for offline reading and sync your progress. Needs BiblioFuse Pro.",
+      "breadcrumb": "Komga reader",
+      "h1": "A Komga reader for iPhone, iPad, Android and Vision Pro",
+      "intro": "BiblioFuse connects straight to your Komga server, so you can browse your library, read comics and ebooks, and carry on where you left off in Komga's web reader.",
+      "pills": [
+        "Free to download",
+        "Komga connection needs BiblioFuse Pro",
+        "No OPDS setup needed"
+      ],
+      "setupTitle": "Add your Komga server",
+      "setup": [
+        {
+          "title": "iPhone and iPad",
+          "list": [
+            "Open <strong>Settings → Remote Library → OPDS Servers → Add Server</strong>.",
+            "Set <strong>Connection Type</strong> to <strong>Komga API</strong>.",
+            "Enter your server address, for example <code>http://192.168.1.10:25600</code>. Use the server address, not the OPDS link, and leave off <code>/api</code>.",
+            "Paste an API key from Komga (<strong>Account Settings → API Keys</strong>), or use your username and password.",
+            "Tap <strong>Test Connection</strong>, then <strong>Save</strong>."
+          ]
+        },
+        {
+          "title": "Apple Vision Pro",
+          "list": [
+            "Open <strong>Settings → Remote Library → OPDS Servers → Add Server</strong>, then fill in the same details."
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "Open <strong>Settings → Remote Library → Remote Servers → Add Server</strong>.",
+            "Set <strong>Connection Type</strong> to <strong>Komga</strong>, enter the address and your API key or sign-in, then save."
+          ]
+        }
+      ],
+      "qrBefore": "Prefer not to type? ",
+      "qrLink": "Make a QR code for your server",
+      "qrAfter": " and scan it from the Add Server screen.",
+      "shotAlt": "BiblioFuse Add Server screen on iPhone with Komga API selected and fields for the server address and API key",
+      "shotCaption": "Adding a Komga server on iPhone",
+      "featuresTitle": "What you can do",
+      "features": [
+        {
+          "title": "Browse and find",
+          "items": [
+            "Libraries, series, collections and read lists",
+            "Series pages with summary, writer, artist and tags",
+            "Search and sort your whole library on the server",
+            "See what you're reading across servers in Recent (iPhone, iPad, Android)"
+          ]
+        },
+        {
+          "title": "Read",
+          "items": [
+            "CBZ and CBR comics stream a page at a time, with no download first",
+            "EPUB and PDF books too"
+          ]
+        },
+        {
+          "title": "Read offline",
+          "items": [
+            "Download books to read without a connection",
+            "Download and sync a whole series, so new books arrive on their own (iPhone, iPad, Android)",
+            "Progress made offline is sent to Komga when you reconnect (iPhone, iPad, Android)"
+          ]
+        },
+        {
+          "title": "Sync",
+          "items": [
+            "Reading progress syncs with Komga for CBZ, CBR, EPUB and PDF",
+            "An EPUB resumes at the passage you stopped at, not only the chapter"
+          ]
+        }
+      ],
+      "limitsTitle": "What it doesn't do",
+      "limits": [
+        "Bookmarks, highlights and notes stay on your device. They don't sync to Komga.",
+        "Tags and ratings don't sync to Komga.",
+        "BiblioFuse for Mac, Apple TV and Windows can't connect to Komga."
+      ],
+      "faqTitle": "Common questions",
+      "faq": [
+        {
+          "q": "Is BiblioFuse free to use with Komga?",
+          "a": "The app is free to download. Connecting to Komga needs BiblioFuse Pro, sold monthly or yearly, with a one-time lifetime option on Apple devices. Books you have already downloaded stay readable."
+        },
+        {
+          "q": "Do I need to turn on OPDS in Komga?",
+          "a": "No. BiblioFuse uses Komga's own API."
+        },
+        {
+          "q": "Can I read away from home?",
+          "a": "Yes, if your device can reach the server. With Tailscale or another VPN, enter the server's VPN address when you add it and keep the VPN on. Over the public internet, use an HTTPS address."
+        },
+        {
+          "q": "Will my progress show in Komga?",
+          "a": "Yes. Your reading position is sent to the server, so Komga's web reader and your other apps can pick it up."
+        },
+        {
+          "q": "Should I use an API key or my password?",
+          "a": "Either works. An API key is safer because you can revoke it on its own."
+        }
+      ],
+      "getApp": "Get BiblioFuse",
+      "getAppNote": "Free to download. Komga connection needs BiblioFuse Pro.",
+      "syncLink": "What syncs with each kind of server",
+      "featuresLink": "All BiblioFuse features",
+      "disclaimer": "BiblioFuse is an independent app, not affiliated with or endorsed by the Komga project."
+    },
     "guidePage": {
       "seoTitle": "BiblioFuse Guide - Setup, Streaming, Libraries & Troubleshooting",
       "seoDesc": "How to set up BiblioFuse: adding books, connecting Kavita, Komga, Calibre and OPDS libraries, streaming from your own Mac or PC, reading options, and fixing common problems.",
@@ -1916,6 +2027,12 @@
         },
         {
           "id": "streaming",
+          "links": [
+            {
+              "to": "/nas/synology/",
+              "label": "Set up BiblioFuse NAS on a Synology"
+            }
+          ],
           "title": "Streaming from your BiblioFuse Mac, PC or NAS app",
           "desc": "Your own machine or NAS hosts the library; the reading device connects to it.",
           "items": [
@@ -2031,6 +2148,10 @@
             }
           ],
           "links": [
+            {
+              "to": "/komga-reader/",
+              "label": "Komga reader for iPhone, iPad, Android and Vision Pro"
+            },
             {
               "to": "/tools/qr-generator/",
               "label": "Make a QR code for your Kavita, Komga or Calibre server"
