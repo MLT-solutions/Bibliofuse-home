@@ -37,7 +37,7 @@ RAR was popular in file-sharing communities during the era when most comic scann
 
 **The practical difference is licensing, not compression.** RAR is proprietary: both creating and extracting it depend on code that has to be licensed, whereas ZIP is an open format anything can implement freely. That is why a CBR opens fine in a desktop or mobile app but almost never in a browser-based tool — and why most new comic releases use CBZ, leaving CBR as the legacy format. Native apps like [BiblioFuse](/en/comicreader/) read both; the [browser tools on this site](/en/tools/) are CBZ and ZIP only, for exactly that reason.
 
-**Should you convert?** If you have a large CBR collection and want to future-proof it, converting to CBZ is reasonable — though the images inside are identical. The conversion is lossless since it's just re-archiving the same files. BiblioFuse's Tools tab can handle this on-device without a computer.
+**Should you convert?** If you have a large CBR collection and want to future-proof it, converting to CBZ is reasonable — though the images inside are identical. Re-archiving the same files on a computer is lossless. BiblioFuse's Tools tab can also make the CBZ on your phone, but it resizes and re-encodes the pages as it does, which usually makes the file smaller rather than identical.
 
 **A note on RAR5:** Some very old CBR files use the newer RAR5 compression standard, which older software can't open. If a CBR file fails to open, this is often why. Re-packaging as CBZ always solves it.
 
@@ -93,7 +93,7 @@ For technical manuals, reference books, and scanned documents, PDF is often the 
 - **PDF** — PDF rendering with zoom and page turn
 - **TXT** — plain text with reader controls
 
-The Tools tab in BiblioFuse handles format conversion on-device: compress a CBZ's images to WebP to shrink the file size, or convert a folder of images into a CBZ.
+The Tools tab in BiblioFuse handles format conversion on-device: compress a CBZ's images to WebP to shrink the file size, or turn a CBR, RAR, ZIP, or PDF into a CBZ.
 
 ## A Note on File Size
 
@@ -123,7 +123,7 @@ Yes, if the app supports EPUB natively. BiblioFuse handles DRM-free EPUB files a
 CBZ is almost always the better choice for manga. Manga pages are full-page images, and CBZ is purpose-built for that. EPUB manga exists but adds HTML wrapper overhead without benefit. Download CBZ (or CBR) whenever it's available for comics and manga.
 
 **How do I convert CBR to CBZ?**
-CBR and CBZ contain identical image files — the only difference is the archive container. You can re-archive them: extract the CBR, select all images, zip them, and rename the file from .zip to .cbz. BiblioFuse's Tools tab can also handle CBR-to-CBZ conversion directly on iPhone.
+CBR and CBZ contain identical image files — the only difference is the archive container. You can re-archive them: extract the CBR, select all images, zip them, and rename the file from .zip to .cbz. BiblioFuse's Tools tab can also make a CBZ from a CBR directly on iPhone, resizing and re-encoding the pages.
 
 **Why is my CBZ file so large?**
 Large CBZ files usually contain high-resolution PNG images, which are lossless and storage-heavy. Converting to WebP at 80% quality typically reduces file size by 75–88% with no visible change on a phone or tablet screen. BiblioFuse's built-in compression tool handles this on-device.

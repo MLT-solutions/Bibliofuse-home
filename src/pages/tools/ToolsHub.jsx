@@ -6,6 +6,7 @@ import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import SEO from '../../components/SEO';
 import MicrosoftStoreBadge from '../../components/MicrosoftStoreBadge';
+import StoreBadges from '../../components/StoreBadges';
 import { TOOLS } from '../../data/tools';
 
 const ACCENTS = {
@@ -55,6 +56,7 @@ export default function ToolsHub() {
                         </li>
                     ))}
                 </ul>
+                <StoreBadges className="mt-4" />
             </section>
 
             <section className="mx-auto max-w-5xl px-4 pb-16 sm:px-6 lg:px-8">

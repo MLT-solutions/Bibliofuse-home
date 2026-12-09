@@ -81,7 +81,7 @@ Jika kamu mempunyai PDF komik dan ingin menukarnya ke CBZ, [alat web BiblioFuse]
 
 Semua pemprosesan berlaku pada peranti. Tiada fail dimuat naik ke pelayan. Untuk perpustakaan pelbagai format yang besar, BiblioFuse mengatur fail mengikut siri dan menjejaki kemajuan membaca setiap buku menggunakan penyegerakan iCloud — tanpa mengira sama ada format asasnya CBZ atau CBR.
 
-Tab Alat dalam BiblioFuse membolehkan kamu menukar antara format terus pada iPhone. Pilih arkib CBR, ketuk Tukar, pilih CBZ — aplikasi akan mengemas semula arkib tanpa meninggalkan aplikasi.
+Tab Alat dalam BiblioFuse boleh menukar CBR kepada CBZ terus pada iPhone: tambah fail dan jalankan mod kelompok. Semasa menghasilkan CBZ, halaman diubah saiz dan dikod semula sebagai WebP atau JPEG, jadi hasilnya ialah salinan yang ditukar, bukan pembungkusan semula tanpa perubahan.
 
 ## Cadangan Praktikal
 

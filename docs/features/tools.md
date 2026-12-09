@@ -22,10 +22,12 @@ So the tools moved here (2026-09-09) and the page order was inverted.
 page, because the ordering is the point:
 
 1. **H1 — the job**, e.g. "Reduce CBZ file size"
-2. **The working tool**, above the fold, nothing between it and the H1
-3. Three trust lines — runs on your device · no upload · no account
+2. **The working tool**, above the fold, with only the intro, trust lines and badge row above it
+3. Three trust lines — runs on your device · no upload · no account, then one small row of
+   App Store and Google Play badges (`src/components/StoreBadges.jsx`, also on the hub)
 4. Explanation and FAQ (the FAQ feeds `FAQPage` JSON-LD)
-5. **The app pitch, last**, aimed at someone who already got what they came for
+5. **The app pitch, last**, with the badges repeated, aimed at someone who already got what
+   they came for
 
 Do not add a working tool to the homepage. It would compete with these pages for the same
 queries and pull ~13 MB of WASM into every branded visit. A cards-only strip is fine.

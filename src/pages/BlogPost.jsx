@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import SEO from '../components/SEO';
+import StoreBadges from '../components/StoreBadges';
 import { articles } from '../data/articles';
 
 const TAG_COLORS = {
@@ -184,6 +185,7 @@ const BlogPost = () => {
               {title}
             </h1>
             <p className="mt-3 text-sm text-slate-400">{dateStr}</p>
+            <StoreBadges className="mt-5" />
           </div>
 
           {loading ? (
@@ -207,6 +209,8 @@ const BlogPost = () => {
               <ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown>
             </div>
           )}
+
+          {!loading && <StoreBadges className="mt-8 justify-center text-center" />}
         </div>
       </div>
     </>

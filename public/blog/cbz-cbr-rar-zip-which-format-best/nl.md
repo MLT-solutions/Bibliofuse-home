@@ -81,7 +81,7 @@ Als je strip-PDF's hebt en ze naar CBZ wilt converteren, werkt de [BiblioFuse we
 
 Alle verwerking vindt plaats op het apparaat zelf. Er worden geen bestanden naar een server geüpload. Voor grote bibliotheken met meerdere formaten organiseert BiblioFuse bestanden per reeks en houdt het leesvoortgang per boek bij via iCloud-synchronisatie — ongeacht of het onderliggende formaat CBZ of CBR is.
 
-Met het tabblad Tools in BiblioFuse kun je rechtstreeks op de iPhone tussen formaten converteren. Selecteer een CBR-archief, tik op Converteren, kies CBZ — de app pakt het archief opnieuw in zonder de app te verlaten.
+Met het tabblad Tools van BiblioFuse maak je rechtstreeks op de iPhone een CBZ van een CBR: voeg het bestand toe en start de batchverwerking. Daarbij worden de pagina's verkleind en opnieuw gecodeerd als WebP of JPEG, dus het resultaat is een geconverteerde kopie en geen ongewijzigde herverpakking.
 
 ## Praktische aanbevelingen
 

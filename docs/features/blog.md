@@ -89,6 +89,9 @@ registry, then fetches `blog/<slug>/<lang>.md` at runtime (`fetch`, not a build-
 import). If that 404s, it falls back to `blog/<slug>/en.md`. Rendered via
 `react-markdown` + `remark-gfm`.
 
+Every post shows App Store and Google Play badges (`src/components/StoreBadges.jsx`) under
+the date and again after the body.
+
 ## Adding a new post
 1. Add an entry to `src/data/articles.js` (slug, date, tags, coverImage).
 2. Create `public/blog/<slug>/en.md` at minimum; other language files can be added

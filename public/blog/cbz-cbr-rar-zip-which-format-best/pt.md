@@ -81,7 +81,7 @@ O [BiblioFuse para iPhone e iPad](https://bibliofuse.com/pt/) lê CBZ, CBR, ZIP,
 
 Todo o processamento acontece no dispositivo. Nenhum arquivo é enviado para um servidor. Para grandes bibliotecas com múltiplos formatos, o BiblioFuse organiza os arquivos por série e registra o progresso de leitura por livro usando sincronização com iCloud, independentemente de o formato subjacente ser CBZ ou CBR.
 
-A aba Ferramentas do BiblioFuse permite converter entre formatos diretamente no iPhone. Selecione um arquivo CBR, toque em Converter, escolha CBZ — o aplicativo remonta o arquivo sem sair do app.
+A aba Ferramentas do BiblioFuse pode transformar um CBR em CBZ diretamente no iPhone: adicione o arquivo e execute o modo em lote. Ao gravar o CBZ, ela redimensiona e recodifica as páginas em WebP ou JPEG, então o resultado é uma cópia convertida, não um reempacotamento sem alterações.
 
 ## Recomendações práticas
 

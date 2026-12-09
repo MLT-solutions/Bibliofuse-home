@@ -81,7 +81,7 @@ Si tienes cómics en PDF y quieres convertirlos a CBZ, la [herramienta web de Bi
 
 Todo el procesamiento ocurre en el dispositivo. Ningún archivo se sube a un servidor. Para bibliotecas grandes con múltiples formatos, BiblioFuse organiza los archivos por serie y registra el progreso de lectura por libro mediante sincronización con iCloud, independientemente de si el formato subyacente es CBZ o CBR.
 
-La pestaña Herramientas de BiblioFuse te permite convertir entre formatos directamente en el iPhone. Selecciona un archivo CBR, toca Convertir, elige CBZ, y la aplicación reempaqueta el archivo sin salir de la app.
+La pestaña Herramientas de BiblioFuse puede convertir un CBR en CBZ directamente en el iPhone: añade el archivo y ejecuta el modo por lotes. Al crear el CBZ redimensiona y recodifica las páginas en WebP o JPEG, así que el resultado es una copia convertida, no un reempaquetado sin cambios.
 
 ## Recomendaciones prácticas
 

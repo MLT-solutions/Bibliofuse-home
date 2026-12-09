@@ -2,13 +2,16 @@
 //
 // The ordering is the entire point of this section, so it is enforced here rather than
 // left to each page: the working tool sits above the fold, the explanation comes after
-// it, and the app pitch is last. The pages this replaces did the opposite — an essay,
+// it, and the app pitch is last. The one app element above the tool is a single small
+// row of store badges, so it does not push the tool down.
+// The pages this replaces did the opposite — an essay,
 // then a landing page, then a button to a different domain — which is why they ran at
 // 0.25–0.7% CTR from positions 8–10 (see docs/gsc-cloudflare-findings.md).
 import React, { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import SEO from './SEO';
+import StoreBadges from './StoreBadges';
 import { TOOLS } from '../data/tools';
 
 function CheckIcon() {
@@ -88,7 +91,7 @@ export default function ToolPageLayout({ slug, children }) {
                 ]}
             />
 
-            {/* 1 — the job, then the tool. Nothing between them. */}
+            {/* 1 — the job, then the tool. Only the trust lines and badges between them. */}
             <section className="mx-auto max-w-4xl px-4 pb-4 pt-28 sm:px-6 lg:px-8">
                 <nav className="mb-4 text-xs text-slate-500">
                     <Link to={`/${lang}/tools/`} className="hover:text-slate-800">
@@ -111,6 +114,7 @@ export default function ToolPageLayout({ slug, children }) {
                         </li>
                     ))}
                 </ul>
+                <StoreBadges className="mt-4" />
             </section>
 
             <section className="mx-auto max-w-4xl px-4 pb-12 sm:px-6 lg:px-8">
@@ -157,6 +161,7 @@ export default function ToolPageLayout({ slug, children }) {
             <section className="border-t border-slate-100 bg-white py-12">
                 <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
                     <p className="text-sm text-slate-600">{t('redesign.toolsPages.appPitch')}</p>
+                    <StoreBadges className="mt-4 justify-center" />
                     <Link
                         to={`/${lang}/comicreader/`}
                         className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#0b1220] px-5 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#152033]"

@@ -81,7 +81,7 @@ Jika kamu punya PDF komik dan ingin mengonversinya ke CBZ, [alat web BiblioFuse]
 
 Semua pemrosesan terjadi di perangkat. Tidak ada file yang diunggah ke server. Untuk perpustakaan multi-format yang besar, BiblioFuse mengorganisasi file berdasarkan seri dan melacak kemajuan membaca per buku menggunakan sinkronisasi iCloud — terlepas dari apakah format dasarnya CBZ atau CBR.
 
-Tab Alat di BiblioFuse memungkinkan kamu mengonversi format langsung di iPhone. Pilih arsip CBR, ketuk Konversi, pilih CBZ — aplikasi akan mengemas ulang arsip tanpa keluar dari aplikasi.
+Tab Alat di BiblioFuse bisa mengubah CBR menjadi CBZ langsung di iPhone: tambahkan file lalu jalankan mode batch. Saat membuat CBZ, halaman diubah ukurannya dan dikodekan ulang sebagai WebP atau JPEG, jadi hasilnya adalah salinan yang dikonversi, bukan kemasan ulang tanpa perubahan.
 
 ## Rekomendasi Praktis
 
