@@ -116,6 +116,9 @@ Both pages are translated in all 11 locales and follow the normal indexing rule 
 translation come from the NAS web UI's `i18n.js` and DSM's own language (English DSM terms
 for `id`/`ms`, which DSM does not offer).
 Screenshots in `public/image/nas/` are the NAS distribution repo's sample-library shots.
+Social cards are `public/image/nas/og-<id>[.<lang>].jpg` (1200×630, one per page and language). SEO titles
+stay ≤ 47 columns and descriptions ≤ 155 (CJK counts double) so Google shows them whole; the
+` | BiblioFuse` suffix is added by `SEO.jsx`.
 
 ## Server reader pages
 `src/pages/ServerReaderPage.jsx` renders `/:lang/{komga,kavita,calibre,opds}-reader/` from

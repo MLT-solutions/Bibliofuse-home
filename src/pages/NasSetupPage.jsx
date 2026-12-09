@@ -81,9 +81,9 @@ export default function NasSetupPage({ id }) {
                 description={p.seoDesc}
                 canonical={path}
                 schemaType="website"
-                image="/image/nas/synology-web-library.jpg"
-                imageWidth={1190}
-                imageHeight={575}
+                image={`/image/nas/og-${id}${lang === 'en' ? '' : `.${lang}`}.jpg`}
+                imageWidth={1200}
+                imageHeight={630}
                 faqItems={p.faq.map(({ q, a }) => ({ q, a: stripTags(a) }))}
                 breadcrumbs={[
                     { name: 'BiblioFuse', url: `https://bibliofuse.com/${lang}/` },
