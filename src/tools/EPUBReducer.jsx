@@ -16,7 +16,7 @@ const RESOLUTIONS = [
   { label: "1440p", value: 1440 },
   { label: "1600p", value: 1600 }
 ];
-const EPUB_TOOL_VERSION = "2026.12.08.1";
+const EPUB_TOOL_VERSION = "2026.12.09.1";
 function EPUBReducer() {
   const { t: translate } = useTranslation();
   const t = translate('redesign.toolsPages.epub-reducer.tool', { returnObjects: true }) || {
@@ -200,6 +200,7 @@ async function processBatchEPUB(file, settings, vips, onProgress) {
       let text = await entry.getData(new TextWriter());
       text = text.replace(/\.png(["');])/gi, ".jpg$1");
       text = text.replace(/media-type=["']image\/png["']/gi, 'media-type="image/jpeg"');
+      text = text.replace(/media-type=["']image\/jpg["']/gi, 'media-type="image/jpeg"');
       await writer.add(entry.filename, new TextReader(text));
     } else if (entry.filename.match(/\.(jpg|jpeg|png)$/i)) {
       const blob = await entry.getData(new BlobWriter());

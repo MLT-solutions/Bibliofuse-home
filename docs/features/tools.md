@@ -47,15 +47,26 @@ The three build scripts still hold their own hardcoded route lists — see
 | `pdf-to-jpg` | pdf.js + jszip |
 | `qr-generator` | qrcode-generator |
 
-The EPUB Reducer shows its build marker (`Tool v2026.12.08.1`) below the title so users
+The EPUB Reducer shows its build marker (`Tool v2026.12.09.1`) below the title so users
 can distinguish the loaded tool revision when a cached page looks stale. Update
 `EPUB_TOOL_VERSION` in `src/tools/EPUBReducer.jsx` when the EPUB tool implementation
 changes. Merge reads EPUB 2 NCX and EPUB 3 navigation links relative to their own
 archive directories, including navigation files at the ZIP root. It checks targets
 against the reading order and builds navigation from the spine if a book has no
-usable TOC links. The merged package takes the first book's fixed or reflowable layout; in EPUB 3 output, chapters of a book with the other layout carry it as a spine override (`rendition:layout-…`), and a chapter that already overrides its layout keeps that. Orientation and spread settings are not carried over. Merge applies the image settings to every input. If the browser
-cannot start wasm-vips, it uses Canvas to resize and encode JPEG, PNG, and WebP
-inputs and keeps any image that it cannot process.
+usable TOC links. The merged NCX and EPUB 3 navigation document are always written
+beside the package document as `toc.ncx` / `nav.xhtml`, replace each source book's own
+copy, and never contain `../` links. The NCX carries `dtb:depth`, `dtb:totalPageNumber`
+and `dtb:maxPageNumber` metadata, and play order runs on across the merged book.
+`image/jpg` is normalized to `image/jpeg`, and a `<guide>` entry that points at a
+picture rather than an XHTML document is dropped. FB2-style chapters whose body is
+wrapped in one wide `<span>` of blocks are rewritten to a `<div>`. The merged package
+takes the first book's fixed or reflowable layout; in EPUB 3 output, chapters of a book
+with the other layout carry it as a spine override (`rendition:layout-…`), and a chapter
+that already overrides its layout keeps that. EPUB 3 output keeps a single `cover-image`
+(the first book's) and fills an empty `<title/>` from the chapter's contents entry.
+Orientation and spread settings are not carried over. Merge applies the image settings
+to every input. If the browser cannot start wasm-vips, it uses Canvas to resize and
+encode JPEG, PNG, and WebP inputs and keeps any image that it cannot process.
 
 The QR generator supports Kavita, Komga, and Calibre Content Server. The localized
 page lists all three and explains that a generated code may contain server

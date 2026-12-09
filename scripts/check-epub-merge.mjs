@@ -26,10 +26,26 @@ try {
       const resolve = (from, to) => decodeURIComponent(new URL(to, 'https://epub.test/' + from).pathname.slice(1));
       const parseXML = (text) => new DOMParser().parseFromString(text, 'application/xml');
 
-      async function fixture(version, folder, title, broken = false, withImage = false, layout = null) {
+      async function fixture(version, folder, title, broken = false, withImage = false, layout = null, options = {}) {
         const opfPath = folder + 'content.opf';
-        const nav = version === 2 ? 'toc.ncx' : 'nav.xhtml';
-        const navHref = broken ? '' : href + '#start';
+        const nav = version === 2 ? (options.ncxHref || 'toc.ncx') : 'nav.xhtml';
+        const chapterPath = folder + chapter;
+        const navDir = (folder + nav).slice(0, (folder + nav).lastIndexOf('/') + 1);
+        const from = navDir.split('/').filter(Boolean);
+        const to = chapterPath.split('/').filter(Boolean);
+        let common = 0;
+        while (common < from.length && common < to.length && from[common] === to[common]) common++;
+        const chapterFromNav = [...Array(from.length - common).fill('..'), ...to.slice(common)].join('/');
+        const navHref = broken ? '' : chapterFromNav + '#start';
+        const cover = options.cover === true;
+        const bodySpan = options.bodySpan === true;
+        const html = bodySpan
+          ? '<html xmlns="' + htmlNS + '" dir="rtl"><head><title/></head>' +
+            '<body class="z">\n<span id="c1"><div class="title1"><p>Chapter</p></div><p>Text</p></span>\n</body></html>'
+          : chapterXML;
+        const chapterBody = html === chapterXML && withImage
+          ? html.replace('</body>', '<p><img src="../image.png" alt="Orange square"/></p></body>')
+          : html;
         const writer = new ZipWriter(new BlobWriter('application/epub+zip'));
         const entries = {
           mimetype: 'application/epub+zip',
@@ -37,15 +53,18 @@ try {
             '<rootfile full-path="' + opfPath + '" media-type="application/oebps-package+xml"/></rootfiles></container>',
           [opfPath]: '<package xmlns="' + opfNS + '" version="' + version + '.0" unique-identifier="pub"><metadata>' +
             '<dc:identifier xmlns:dc="http://purl.org/dc/elements/1.1/" id="pub">urn:fixture</dc:identifier>' +
-            (layout ? '<meta property="rendition:layout">' + layout + '</meta>' : '') + '</metadata><manifest>' +
+            (layout ? '<meta property="rendition:layout">' + layout + '</meta>' : '') +
+            (cover && version === 2 ? '<meta name="cover" content="cover-img"/>' : '') + '</metadata><manifest>' +
             '<item id="toc" href="' + nav + '"' + (version === 2 ? ' media-type="application/x-dtbncx+xml"' :
               ' media-type="application/xhtml+xml" properties="nav"') + '/>' +
             '<item id="c" href="' + href + '" media-type="application/xhtml+xml"/>' +
-            (withImage ? '<item id="image" href="image.png" media-type="image/png"/>' : '') + '</manifest><spine' +
-            (version === 2 ? ' toc="toc"' : '') + '><itemref idref="c"/></spine></package>',
-          [folder + chapter]: withImage
-            ? chapterXML.replace('</body>', '<p><img src="../image.png" alt="Orange square"/></p></body>')
-            : chapterXML,
+            (withImage ? '<item id="image" href="image.png" media-type="image/png"/>' : '') +
+            (cover ? '<item id="cover-img" href="images/cover.jpg" media-type="image/jpg"' +
+              (version === 3 ? ' properties="cover-image"' : '') + '/>' : '') +
+            '</manifest><spine' + (version === 2 ? ' toc="toc"' : '') + '><itemref idref="c"/></spine>' +
+            (cover && version === 2 ? '<guide><reference href="images/cover.jpg" title="cover" type="cover"/></guide>' : '') +
+            '</package>',
+          [chapterPath]: chapterBody,
           [folder + nav]: version === 2
             ? '<ncx xmlns="' + ncxNS + '"><navMap><navPoint><navLabel><text>' + title +
               '</text></navLabel><content src="' + navHref + '"/></navPoint></navMap></ncx>'
@@ -61,6 +80,15 @@ try {
           ctx.fillRect(0, 0, 160, 160);
           const png = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
           await writer.add(folder + 'image.png', new BlobReader(png));
+        }
+        if (cover) {
+          const canvas = document.createElement('canvas');
+          canvas.width = canvas.height = 16;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = 'purple';
+          ctx.fillRect(0, 0, 16, 16);
+          const jpeg = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.8));
+          await writer.add(folder + 'images/cover.jpg', new BlobReader(jpeg));
         }
         return new File([await writer.close()], title + '.epub');
       }
@@ -81,7 +109,9 @@ try {
           const read = (path) => entries.get(path).getData(new TextWriter());
           const container = parseXML(await read('META-INF/container.xml'));
           const opfPath = container.getElementsByTagNameNS('*', 'rootfile')[0].getAttribute('full-path');
-          const opf = parseXML(await read(opfPath));
+          const opfText = await read(opfPath);
+          const opf = parseXML(opfText);
+          const opfDir = opfPath.includes('/') ? opfPath.slice(0, opfPath.lastIndexOf('/') + 1) : '';
           const manifest = new Map([...opf.getElementsByTagNameNS(opfNS, 'item')].map((item) => [item.id, item]));
           const spineProperties = [...opf.getElementsByTagNameNS(opfNS, 'itemref')].map((ref) => ref.getAttribute('properties'));
           const spine = [...opf.getElementsByTagNameNS(opfNS, 'itemref')].map((ref) =>
@@ -90,10 +120,14 @@ try {
           const ncxPath = resolve(opfPath, manifest.get(tocID).getAttribute('href'));
           const ncx = parseXML(await read(ncxPath));
           const srcs = [...ncx.getElementsByTagNameNS(ncxNS, 'content')].map((node) => node.getAttribute('src'));
+          const ncxMeta = Object.fromEntries([...ncx.getElementsByTagNameNS(ncxNS, 'meta')]
+            .map((meta) => [meta.getAttribute('name'), meta.getAttribute('content')]));
+          const playOrders = [...ncx.getElementsByTagNameNS(ncxNS, 'navPoint')].map((node) => Number(node.getAttribute('playOrder')));
           const nav = [...manifest.values()].find((item) => item.getAttribute('properties') === 'nav');
           let navPaths;
+          let navPath = null;
           if (nav) {
-            const navPath = resolve(opfPath, nav.getAttribute('href'));
+            navPath = resolve(opfPath, nav.getAttribute('href'));
             const navDoc = parseXML(await read(navPath));
             navPaths = [...navDoc.getElementsByTagNameNS(htmlNS, 'a')].map((a) => resolve(navPath, a.getAttribute('href')));
           }
@@ -115,9 +149,17 @@ try {
               linkedImages.push(resolve(path, img.getAttribute('src')));
             }
           }
-          return { spineProperties, dimensions, declaredImages, linkedImages, vipsAttempts, skippedImages, validMimetypeHeader, spine, srcs, ncxPaths: srcs.map((src) => resolve(ncxPath, src)), navPaths,
+          const chapterTexts = await Promise.all(spine.map(read));
+          const coverImages = [...manifest.values()]
+            .filter((item) => (item.getAttribute('properties') || '').split(/\s+/).includes('cover-image'))
+            .map((item) => item.getAttribute('id'));
+          return { spineProperties, dimensions, declaredImages, linkedImages, vipsAttempts, skippedImages, validMimetypeHeader, spine, srcs,
+            ncxPaths: srcs.map((src) => resolve(ncxPath, src)), navPaths, navPath, ncxPath, ncxText: await read(ncxPath), ncxMeta, playOrders, opfText, opfDir,
+            expectedNcxPath: opfDir + 'toc.ncx', expectedNavPath: opfDir + 'nav.xhtml',
+            guideCount: opf.getElementsByTagNameNS(opfNS, 'guide').length,
+            files: [...entries.keys()], coverImages, chapterTexts,
             version: opf.documentElement.getAttribute('version'),
-            chapterXMLPreserved: (await Promise.all(spine.map(read))).every((text) => text === chapterXML) };
+            chapterXMLPreserved: chapterTexts.every((text) => text === chapterXML) };
         } finally {
           await reader.close();
         }
@@ -132,6 +174,14 @@ try {
         layoutFixedFirst: await merge([await fixture(3, '', 'First', false, false, 'pre-paginated'), await fixture(3, '', 'Second')]),
         layoutReflowableFirst: await merge([await fixture(3, '', 'First'), await fixture(3, '', 'Second', false, false, 'pre-paginated')]),
         layoutSame: await merge([await fixture(3, '', 'First', false, false, 'pre-paginated'), await fixture(3, '', 'Second', false, false, 'pre-paginated')]),
+        strict: await merge([
+          await fixture(2, 'OPS/', 'One', false, false, null, { ncxHref: 'nav/toc.ncx', cover: true, bodySpan: true }),
+          await fixture(2, 'OPS/', 'Two', false, false, null, { ncxHref: 'nav/toc.ncx', cover: true, bodySpan: true }),
+        ]),
+        mixedCover: await merge([
+          await fixture(2, 'OPS/', 'One', false, false, null, { ncxHref: 'nav/toc.ncx', cover: true, bodySpan: true }),
+          await fixture(3, 'OPS/', 'Two', false, false, null, { cover: true }),
+        ]),
       };
     });
     // The package takes the first book's layout; the other book's chapters override it.
@@ -149,16 +199,41 @@ try {
         assert.deepEqual(value.linkedImages, value.declaredImages);
         assert.equal(value.vipsAttempts, 1);
         assert.equal(value.skippedImages, 0);
-      } else {
+      } else if (scenario !== 'strict' && scenario !== 'mixedCover') {
         assert.ok(value.chapterXMLPreserved, scenario);
       }
       assert.deepEqual(value.ncxPaths, value.spine, scenario);
-      if (epub3) assert.deepEqual(value.navPaths, value.spine, scenario);
+      assert.equal(value.ncxPath, value.expectedNcxPath, scenario);
+      if (epub3) {
+        assert.deepEqual(value.navPaths, value.spine, scenario);
+        assert.equal(value.navPath, value.expectedNavPath, scenario);
+      }
       assert.ok(value.srcs.every((src) => src && !src.startsWith('../')), scenario);
       assert.ok(value.srcs[1].endsWith('#start'), scenario);
       assert.equal(value.srcs[0].endsWith('#start'), scenario !== 'broken');
+      if (scenario === 'strict' || scenario === 'mixedCover') {
+        assert.equal(value.guideCount, 0, scenario);
+        assert.ok(!value.opfText.includes('image/jpg'), scenario);
+        assert.ok(!value.opfText.includes('../'), scenario);
+        assert.equal(value.ncxMeta['dtb:totalPageNumber'], '0', scenario);
+        assert.equal(value.ncxMeta['dtb:maxPageNumber'], '0', scenario);
+      }
+      if (scenario === 'strict') {
+        assert.equal(value.ncxMeta['dtb:depth'], '1', scenario);
+        assert.deepEqual(value.playOrders, [1, 2], 'playOrder runs on across both books');
+        assert.ok(!value.files.includes('OPS/nav/toc.ncx'), 'the source NCX beside no chapter is not left behind');
+        for (const chapter of value.chapterTexts) {
+          assert.ok(chapter.includes('<div id="c1">'), scenario);
+          assert.ok(!chapter.includes('<span id="c1"'), 'the FB2 body wrapper becomes a div');
+        }
+      }
+      if (scenario === 'mixedCover') {
+        assert.deepEqual(value.coverImages, ['cover-img'], 'only the first book keeps cover-image');
+        assert.ok(value.chapterTexts[0].includes('<title>One</title>'), 'the empty EPUB 3 title is filled from the TOC');
+        assert.ok(!value.chapterTexts[0].includes('<title/>'));
+      }
     }
-    console.log('EPUB merge passed for root-level EPUB 2, mixed inputs in both orders, broken TOC recovery, per-book layout overrides, and Canvas resizing of both books.');
+    console.log('EPUB merge passed for root-level EPUB 2, mixed inputs in both orders, broken TOC recovery, per-book layout overrides, Canvas resizing of both books, NCX-beside-OPF strictness, guide pruning, media-type normalization, FB2 body spans, single cover-image, and EPUB 3 title filling.');
   } finally {
     await browser.close();
   }
