@@ -65,14 +65,12 @@ const Navigation = () => {
         { id: 'blog', label: t('nav.blog'), path: '/blog/' },
         { id: 'about', label: t('nav.about'), path: '/about/' },
     ];
-    // Extra groups under Others. English only, like the pages themselves.
-    const otherGroups = lang === 'en'
-        ? [['servers', SERVER_PAGES], ['hosts', NAS_PAGES]].map(([key, pages]) => ({
-            key,
-            title: t(`redesign.serverNav.${key}`),
-            links: pages.map((page) => ({ ...page, label: t(`redesign.serverNav.${page.id}`) })),
-        }))
-        : [];
+    // Extra groups under Others.
+    const otherGroups = [['servers', SERVER_PAGES], ['hosts', NAS_PAGES]].map(([key, pages]) => ({
+        key,
+        title: t(`redesign.serverNav.${key}`),
+        links: pages.map((page) => ({ ...page, label: t(`redesign.serverNav.${page.id}`) })),
+    }));
     // Built from src/data/tools.js so the menu can never drift from the actual routes.
     // Until 2026-09-10 this menu was labelled "Tools" but listed BiblioFuse Reader, one
     // generic "BiblioFuse Tools" link, and two sister apps that live on mlogictech.com —

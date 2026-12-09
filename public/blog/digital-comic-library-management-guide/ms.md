@@ -78,6 +78,8 @@ Ya. BiblioFuse menggunakan iCloud untuk menyegerakkan secara automatik halaman t
 **Format apa yang boleh diurus BiblioFuse di iPhone?**
 BiblioFuse mengurus fail CBZ, CBR, EPUB, PDF, ZIP, RAR, dan TXT di iPhone. Anda boleh membuka, membaca, menandakan, menilai, dan mengorganisir semua format ini dalam satu perpustakaan.
 
+Menjalankan pelayan sendiri? Lihat langkah tetapan dan apa yang disegerakkan untuk [Komga](https://bibliofuse.com/ms/komga-reader/), [Kavita](https://bibliofuse.com/ms/kavita-reader/), [Calibre](https://bibliofuse.com/ms/calibre-reader/) dan [mana-mana pelayan OPDS 1.x](https://bibliofuse.com/ms/opds-reader/). Sambungan ini termasuk dalam BiblioFuse Pro.
+
 Menggunakan pelayan Kavita? Lihat [Aplikasi Pembaca Kavita untuk iPhone, iPad dan Android: Penyelarasan Kemajuan, Penanda Buku dan Anotasi](https://bibliofuse.com/ms/blog/kavita-reader-app-progress-bookmark-annotation-sync/).
 
 ## Bina Perpustakaan Komik Sempurna Anda Hari Ini

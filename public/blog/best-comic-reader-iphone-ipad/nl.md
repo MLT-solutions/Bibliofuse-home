@@ -64,6 +64,8 @@ OCR laat je tekst selecteren en kopiëren van gescande pagina's — handig om wo
 
 Als je hoofdcollectie op een Mac staat, activeer Mac Home Library en benader alles vanuit je telefoon op dezelfde dag zonder één bestand te kopiëren.
 
+Draai je een eigen server? Bekijk de instelstappen en wat er synchroniseert voor [Komga](https://bibliofuse.com/nl/komga-reader/), [Kavita](https://bibliofuse.com/nl/kavita-reader/), [Calibre](https://bibliofuse.com/nl/calibre-reader/) en [elke OPDS 1.x-server](https://bibliofuse.com/nl/opds-reader/). Deze verbindingen horen bij BiblioFuse Pro.
+
 ## Veelgestelde vragen
 
 **Wat is de beste comic reader-app voor iPhone in 2026?**

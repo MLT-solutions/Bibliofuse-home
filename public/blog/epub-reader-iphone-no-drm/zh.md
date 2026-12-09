@@ -23,6 +23,8 @@ BiblioFuse 是 iPhone 和 iPad（iOS 17 或更高版本）上的免费无 DRM EP
 [BiblioFuse 已在 App Store 上架](/zh/)，支持 iPhone 和 iPad。
 
 
+自己架设服务器？查看以下连接的设置步骤和同步内容：[Komga](https://bibliofuse.com/zh/komga-reader/)、[Kavita](https://bibliofuse.com/zh/kavita-reader/)、[Calibre](https://bibliofuse.com/zh/calibre-reader/)以及[任意 OPDS 1.x 服务器](https://bibliofuse.com/zh/opds-reader/)。
+
 ## 常见问题
 
 **BiblioFuse 可以在 iPhone 上阅读无 DRM 的 EPUB 文件吗？**

@@ -64,6 +64,8 @@ OCR membolehkan anda memilih dan menyalin teks daripada halaman yang diimbas —
 
 Jika koleksi utama anda berada di Mac, aktifkan Mac Home Library dan akses semua daripada telefon anda pada hari yang sama tanpa menyalin satu pun fail.
 
+Menjalankan pelayan sendiri? Lihat langkah tetapan dan apa yang disegerakkan untuk [Komga](https://bibliofuse.com/ms/komga-reader/), [Kavita](https://bibliofuse.com/ms/kavita-reader/), [Calibre](https://bibliofuse.com/ms/calibre-reader/) dan [mana-mana pelayan OPDS 1.x](https://bibliofuse.com/ms/opds-reader/). Sambungan ini termasuk dalam BiblioFuse Pro.
+
 ## Soalan Lazim
 
 **Apakah aplikasi pembaca komik terbaik untuk iPhone pada 2026?**

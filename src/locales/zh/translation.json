@@ -1867,6 +1867,16 @@
               "q": "Android 能从 Mac 或 PC 主机读取内容吗?",
               "a": "可以。Android 应用会在本地网络中查找主机,配对之后也可以通过手动输入地址来连接。它可以把书籍从主机复制到自己的资料库中,阅读位置、评分和标签也会回传给主机。Android 无法访问 iCloud,因此外出时阅读需要通过 Tailscale 手动输入主机地址,而不是自动发现。"
             }
+          ],
+          "links": [
+            {
+              "to": "/nas/synology/",
+              "label": "Synology 漫画和电子书服务器：安装指南"
+            },
+            {
+              "to": "/nas/docker/",
+              "label": "用 Docker 自建漫画和电子书服务器：安装指南"
+            }
           ]
         },
         {
@@ -1918,6 +1928,22 @@
             }
           ],
           "links": [
+            {
+              "to": "/komga-reader/",
+              "label": "适用于 iPhone、iPad、Android 和 Vision Pro 的 Komga 阅读器"
+            },
+            {
+              "to": "/kavita-reader/",
+              "label": "适用于 iPhone、iPad、Android 和 Vision Pro 的 Kavita 阅读器"
+            },
+            {
+              "to": "/calibre-reader/",
+              "label": "适用于 iPhone、iPad、Android 和 Vision Pro 的 Calibre 阅读器"
+            },
+            {
+              "to": "/opds-reader/",
+              "label": "适用于 iPhone、iPad、Android 和 Vision Pro 的 OPDS 阅读器"
+            },
             {
               "to": "/tools/qr-generator/",
               "label": "为你的 Kavita、Komga 或 Calibre 服务器生成二维码"
@@ -2300,6 +2326,702 @@
         "cappedByHost": "注意：{{hostLabel}} 目前还不支持外出流式传输，因此即使你选择了「在家和外出时」，这一组合目前也仅支持本地 Wi-Fi。",
         "cappedByClient": "注意：{{clientLabel}} 在设计上仅支持本地 Wi-Fi——该设备不支持 iCloud 或 Tailscale——因此即使你选择了「在家和外出时」，这一组合也仅能在家中使用。"
       }
+    },
+    "komgaPage": {
+      "seoTitle": "适用于 iPhone、iPad、Android 和 Vision Pro 的 Komga 阅读器",
+      "seoDesc": "用 BiblioFuse 在 iPhone、iPad、Android 和 Apple Vision Pro 上阅读你的 Komga 书库：漫画在线串流、整套下载离线阅读、阅读进度同步。需要 BiblioFuse Pro。",
+      "breadcrumb": "Komga 阅读器",
+      "h1": "适用于 iPhone、iPad、Android 和 Vision Pro 的 Komga 阅读器",
+      "intro": "BiblioFuse 直接连接你的 Komga 服务器，让你浏览书库、阅读漫画和电子书，并接着 Komga 网页阅读器上次的位置继续读。",
+      "pills": [
+        "免费下载",
+        "连接 Komga 需要 BiblioFuse Pro",
+        "无需设置 OPDS"
+      ],
+      "setupTitle": "添加你的 Komga 服务器",
+      "setup": [
+        {
+          "title": "iPhone 和 iPad",
+          "list": [
+            "打开<strong>设置 → 远程图书馆 → OPDS 服务器 → 添加服务器</strong>。",
+            "将<strong>连接类型</strong>设为 <strong>Komga API</strong>。",
+            "输入服务器地址，例如 <code>http://192.168.1.10:25600</code>。请填服务器地址，不要填 OPDS 链接，也不要加 <code>/api</code>。",
+            "粘贴 Komga 的 API 密钥（<strong>Account Settings → API Keys</strong>），或使用用户名和密码。",
+            "点按<strong>测试连接</strong>，然后点<strong>保存</strong>。"
+          ]
+        },
+        {
+          "title": "Apple Vision Pro",
+          "list": [
+            "打开<strong>设置 → 远程图书馆 → OPDS 服务器 → 添加服务器</strong>，填写相同的信息。"
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "打开<strong>设置 → 远程图书馆 → OPDS 服务器 → 添加 OPDS 服务器</strong>。",
+            "将<strong>连接类型</strong>设为 <strong>Komga</strong>，输入地址和 API 密钥或登录信息，然后保存。"
+          ]
+        }
+      ],
+      "qrBefore": "不想打字？",
+      "qrLink": "为你的服务器生成二维码",
+      "qrAfter": "，再在添加服务器页面扫描即可。",
+      "shotAlt": "iPhone 上 BiblioFuse 的添加服务器页面，已选择 Komga API，含服务器地址和 API 密钥输入框",
+      "shotCaption": "在 iPhone 上添加 Komga 服务器",
+      "featuresTitle": "你可以做什么",
+      "features": [
+        {
+          "title": "浏览与查找",
+          "items": [
+            "书库、系列、合集和阅读清单",
+            "系列页面显示简介、作者、画师和标签",
+            "在服务器上搜索和排序整个书库",
+            "在“最近”中查看所有服务器上正在读的书（iPhone、iPad、Android）"
+          ]
+        },
+        {
+          "title": "阅读",
+          "items": [
+            "CBZ 和 CBR 漫画逐页串流，无需先下载",
+            "也支持 EPUB 和 PDF 图书"
+          ]
+        },
+        {
+          "title": "离线阅读",
+          "items": [
+            "下载图书，没有网络也能读",
+            "下载并同步整个系列，新书会自动到达（iPhone、iPad、Android）",
+            "离线时的阅读进度会在重新连接后发送到 Komga（iPhone、iPad、Android）"
+          ]
+        },
+        {
+          "title": "同步",
+          "items": [
+            "CBZ、CBR、EPUB 和 PDF 的阅读进度与 Komga 同步",
+            "EPUB 会从你停下的段落继续，而不只是回到章节开头"
+          ]
+        }
+      ],
+      "limitsTitle": "不支持的功能",
+      "limits": [
+        "书签、划线和笔记保留在你的设备上，不会同步到 Komga。",
+        "标签和评分不会同步到 Komga。",
+        "Mac、Apple TV 和 Windows 版 BiblioFuse 无法连接 Komga。"
+      ],
+      "faqTitle": "常见问题",
+      "faq": [
+        {
+          "q": "BiblioFuse 配合 Komga 使用是免费的吗？",
+          "a": "应用可免费下载。连接 Komga 需要 BiblioFuse Pro，按月或按年订阅，Apple 设备还可一次性买断。已下载的图书仍可继续阅读。"
+        },
+        {
+          "q": "需要在 Komga 里开启 OPDS 吗？",
+          "a": "不需要。BiblioFuse 使用 Komga 自己的 API。"
+        },
+        {
+          "q": "出门在外能读吗？",
+          "a": "可以，只要设备能访问到服务器。使用 Tailscale 或其他 VPN 时，添加服务器时填它的 VPN 地址并保持 VPN 开启。经公网访问请使用 HTTPS 地址。"
+        },
+        {
+          "q": "我的进度会显示在 Komga 里吗？",
+          "a": "会。阅读位置会发送到服务器，Komga 网页阅读器和你的其他应用都能接着读。"
+        },
+        {
+          "q": "用 API 密钥还是密码？",
+          "a": "两者都可以。API 密钥更安全，因为可以单独撤销。"
+        }
+      ],
+      "getApp": "获取 BiblioFuse",
+      "getAppNote": "免费下载。连接 Komga 需要 BiblioFuse Pro。",
+      "syncLink": "各类服务器能同步哪些内容",
+      "featuresLink": "BiblioFuse 全部功能",
+      "disclaimer": "BiblioFuse 是独立应用，与 Komga 项目没有关联，也未获其认可。"
+    },
+    "kavitaPage": {
+      "qrBefore": "不想打字？",
+      "qrLink": "为你的服务器生成二维码",
+      "qrAfter": "，再在添加服务器页面扫描即可。",
+      "featuresTitle": "你可以做什么",
+      "limitsTitle": "不支持的功能",
+      "faqTitle": "常见问题",
+      "getApp": "获取 BiblioFuse",
+      "getAppNote": "免费下载。连接 Kavita 需要 BiblioFuse Pro。",
+      "syncLink": "各类服务器能同步哪些内容",
+      "featuresLink": "BiblioFuse 全部功能",
+      "shotCaption": "在 iPhone 上添加 Kavita 服务器",
+      "seoTitle": "适用于 iPhone、iPad、Android 和 Vision Pro 的 Kavita 阅读器",
+      "seoDesc": "用 BiblioFuse 在 iPhone、iPad、Android 和 Apple Vision Pro 上阅读你的 Kavita 书库：漫画串流、离线阅读，同步进度、书签和 EPUB 划线。需要 BiblioFuse Pro。",
+      "breadcrumb": "Kavita 阅读器",
+      "h1": "适用于 iPhone、iPad、Android 和 Vision Pro 的 Kavita 阅读器",
+      "intro": "BiblioFuse 直接连接你的 Kavita 服务器，让阅读进度、书签和 EPUB 划线与 Kavita 网页阅读器保持一致。",
+      "pills": [
+        "免费下载",
+        "连接 Kavita 需要 BiblioFuse Pro",
+        "无需设置 OPDS"
+      ],
+      "setupTitle": "添加你的 Kavita 服务器",
+      "setup": [
+        {
+          "title": "iPhone 和 iPad",
+          "list": [
+            "打开<strong>设置 → 远程图书馆 → OPDS 服务器 → 添加服务器</strong>。",
+            "将<strong>连接类型</strong>设为 <strong>Kavita API</strong>。",
+            "输入服务器地址，例如 <code>http://192.168.1.10:5000</code>。请填服务器地址，不要填 OPDS 链接，也不要加 <code>/api</code>。",
+            "粘贴 Kavita 的 API 密钥（<strong>Account → Auth Key/OPDS</strong>）。",
+            "点按<strong>测试连接</strong>，然后点<strong>保存</strong>。"
+          ]
+        },
+        {
+          "title": "Apple Vision Pro",
+          "list": [
+            "打开<strong>设置 → 远程图书馆 → OPDS 服务器 → 添加服务器</strong>，填写相同的信息。"
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "打开<strong>设置 → 远程图书馆 → OPDS 服务器 → 添加 OPDS 服务器</strong>。",
+            "将<strong>连接类型</strong>设为 <strong>Kavita</strong>，输入地址和 API 密钥，然后保存。"
+          ]
+        }
+      ],
+      "shotAlt": "iPhone 上 BiblioFuse 的添加服务器页面，已选择 Kavita API，含服务器地址和 API 密钥输入框",
+      "features": [
+        {
+          "title": "浏览与查找",
+          "items": [
+            "书库、系列、合集和阅读清单",
+            "系列页面按卷、话和特别篇分组",
+            "简介、作者、画师、类型和标签",
+            "在服务器上搜索和排序系列",
+            "在“最近”中查看所有服务器上正在读的书（iPhone、iPad、Android）"
+          ]
+        },
+        {
+          "title": "阅读",
+          "items": [
+            "CBZ 和 CBR 漫画逐页串流，无需先下载",
+            "也支持 EPUB 和 PDF 图书"
+          ]
+        },
+        {
+          "title": "离线阅读",
+          "items": [
+            "下载图书，没有网络也能读",
+            "下载并同步整个系列，新书会自动到达（iPhone、iPad、Android）",
+            "离线时的更改会在重新连接后发送到 Kavita（iPhone、iPad、Android）"
+          ]
+        },
+        {
+          "title": "同步",
+          "items": [
+            "CBZ、CBR、EPUB 和 PDF 的阅读进度与书签",
+            "EPUB 划线和笔记双向同步，沿用服务器的划线颜色"
+          ]
+        }
+      ],
+      "limits": [
+        "漫画和 PDF 上的划线与笔记保留在设备上。Kavita 只为 EPUB 保存它们。",
+        "标签和评分不会同步到 Kavita。",
+        "Mac、Apple TV 和 Windows 版 BiblioFuse 无法连接 Kavita。"
+      ],
+      "faq": [
+        {
+          "q": "BiblioFuse 配合 Kavita 使用是免费的吗？",
+          "a": "应用可免费下载。连接 Kavita 需要 BiblioFuse Pro，按月或按年订阅，Apple 设备还可一次性买断。已下载的图书仍可继续阅读。"
+        },
+        {
+          "q": "需要在 Kavita 里开启 OPDS 吗？",
+          "a": "不需要。BiblioFuse 使用 Kavita 自己的 API。"
+        },
+        {
+          "q": "我的划线会显示在 Kavita 里吗？",
+          "a": "EPUB 图书会。你在 BiblioFuse 中添加、修改或删除的划线和笔记会保存到 Kavita，网页上做的也会出现在 BiblioFuse 中。"
+        },
+        {
+          "q": "Kavita 的 API 密钥在哪里？",
+          "a": "在 Kavita 中打开账户设置，查看 Auth Key / OPDS。请像对待密码一样保管密钥。"
+        },
+        {
+          "q": "出门在外能读吗？",
+          "a": "可以，只要设备能访问到服务器。使用 Tailscale 或其他 VPN 时，添加服务器时填它的 VPN 地址并保持 VPN 开启。经公网访问请使用 HTTPS 地址。"
+        }
+      ],
+      "article": {
+        "to": "/blog/kavita-reader-app-progress-bookmark-annotation-sync/",
+        "label": "Kavita 同步详细说明"
+      },
+      "disclaimer": "BiblioFuse 是独立应用，与 Kavita 项目没有关联，也未获其认可。"
+    },
+    "calibrePage": {
+      "qrBefore": "不想打字？",
+      "qrLink": "为你的服务器生成二维码",
+      "qrAfter": "，再在添加服务器页面扫描即可。",
+      "featuresTitle": "你可以做什么",
+      "limitsTitle": "不支持的功能",
+      "faqTitle": "常见问题",
+      "getApp": "获取 BiblioFuse",
+      "getAppNote": "免费下载。连接 Calibre 需要 BiblioFuse Pro。",
+      "syncLink": "各类服务器能同步哪些内容",
+      "featuresLink": "BiblioFuse 全部功能",
+      "shotCaption": "在 iPhone 上添加 Calibre 服务器",
+      "seoTitle": "适用于 iPhone、iPad、Android 和 Vision Pro 的 Calibre 阅读器",
+      "seoDesc": "在 iPhone、iPad、Android 和 Apple Vision Pro 上阅读你的 Calibre 书库。BiblioFuse 连接 Calibre 内容服务器，同步阅读进度、书签和划线。需要 BiblioFuse Pro。",
+      "breadcrumb": "Calibre 阅读器",
+      "h1": "适用于 iPhone、iPad、Android 和 Vision Pro 的 Calibre 阅读器",
+      "intro": "BiblioFuse 连接 Calibre 内置的内容服务器，只要设备访问得到，就能随处浏览书库，阅读位置也不会丢。",
+      "pills": [
+        "免费下载",
+        "连接 Calibre 需要 BiblioFuse Pro",
+        "支持 Calibre Content Server"
+      ],
+      "setupTitle": "连接你的 Calibre 书库",
+      "setup": [
+        {
+          "title": "先在电脑上的 Calibre 中操作",
+          "list": [
+            "打开<strong>首选项 → 通过网络共享</strong>。",
+            "勾选<strong>要求使用用户名和密码来访问内容服务器</strong>，然后在<strong>用户账号</strong>标签页添加账号。没有账号也能阅读，但不会同步任何内容。",
+            "点击<strong>启动服务器</strong>。端口默认是 <code>8080</code>。"
+          ]
+        },
+        {
+          "title": "iPhone 和 iPad",
+          "list": [
+            "打开<strong>设置 → 远程图书馆 → OPDS 服务器 → 添加服务器</strong>。",
+            "将<strong>连接类型</strong>设为 <strong>Calibre Content Server</strong>。",
+            "输入服务器地址，例如 <code>http://192.168.1.10:8080</code>。",
+            "输入你在 Calibre 中创建的用户名和密码。",
+            "点按<strong>测试连接</strong>，然后点<strong>保存</strong>。"
+          ]
+        },
+        {
+          "title": "Apple Vision Pro",
+          "list": [
+            "打开<strong>设置 → 远程图书馆 → OPDS 服务器 → 添加服务器</strong>，填写相同的信息。"
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "打开<strong>设置 → 远程图书馆 → OPDS 服务器 → 添加 OPDS 服务器</strong>。",
+            "将<strong>连接类型</strong>设为 <strong>Calibre Content Server</strong>，输入地址、用户名和密码，然后保存。"
+          ]
+        }
+      ],
+      "shotAlt": "iPhone 上 BiblioFuse 的添加服务器页面，已选择 Calibre Content Server，含地址、用户名和密码输入框",
+      "features": [
+        {
+          "title": "浏览与查找",
+          "items": [
+            "带封面显示 Calibre 目录，按 Calibre 发布的分组浏览",
+            "在服务器上搜索整个书库"
+          ]
+        },
+        {
+          "title": "阅读",
+          "items": [
+            "支持 EPUB、PDF、CBZ、CBR 和 TXT 图书"
+          ]
+        },
+        {
+          "title": "离线阅读",
+          "items": [
+            "下载图书，没有网络也能读",
+            "下载并同步目录中的整个文件夹（iPhone、iPad、Android）",
+            "离线时的更改会在重新连接后发送到 Calibre（iPhone、iPad、Android）"
+          ]
+        },
+        {
+          "title": "同步",
+          "items": [
+            "TXT、EPUB、CBZ 和 CBR 的阅读进度与书签",
+            "TXT 和 EPUB 的划线与笔记"
+          ]
+        }
+      ],
+      "limits": [
+        "PDF 阅读位置不会与 Calibre 同步。",
+        "标签和评分不会同步到 Calibre。",
+        "将书签和划线保存到服务器需要 Calibre 9.12 或更高版本。",
+        "Mac、Apple TV 和 Windows 版 BiblioFuse 无法连接 Calibre。"
+      ],
+      "faq": [
+        {
+          "q": "BiblioFuse 配合 Calibre 使用是免费的吗？",
+          "a": "应用可免费下载。连接 Calibre 需要 BiblioFuse Pro，按月或按年订阅，Apple 设备还可一次性买断。已下载的图书仍可继续阅读。"
+        },
+        {
+          "q": "支持 Calibre-Web 吗？",
+          "a": "Calibre-Web 是另一个服务器。请把它作为标准 OPDS 服务器添加，地址后加 /opds。可以浏览和阅读，但进度不会同步。"
+        },
+        {
+          "q": "为什么进度不同步？",
+          "a": "Calibre 只为已登录的用户保存阅读位置。请在 Calibre 中开启用户名和密码要求，再在 BiblioFuse 中填入该账号。"
+        },
+        {
+          "q": "更改没有出现在 Calibre 网页阅读器里，为什么？",
+          "a": "网页阅读器保留着旧副本。请点它的 Sync 按钮，然后重新载入图书。"
+        },
+        {
+          "q": "出门在外能读吗？",
+          "a": "可以，只要设备能访问到服务器。使用 Tailscale 或其他 VPN 时，添加服务器时填它的 VPN 地址并保持 VPN 开启。经公网访问请使用 HTTPS 地址。"
+        }
+      ],
+      "disclaimer": "BiblioFuse 是独立应用，与 Calibre 项目没有关联，也未获其认可。"
+    },
+    "opdsPage": {
+      "qrBefore": "",
+      "qrLink": "",
+      "qrAfter": "",
+      "featuresTitle": "你可以做什么",
+      "limitsTitle": "不支持的功能",
+      "faqTitle": "常见问题",
+      "getApp": "获取 BiblioFuse",
+      "getAppNote": "免费下载。OPDS 连接需要 BiblioFuse Pro。",
+      "syncLink": "各类服务器能同步哪些内容",
+      "featuresLink": "BiblioFuse 全部功能",
+      "shotCaption": "在 iPhone 上添加 OPDS 服务器",
+      "seoTitle": "适用于 iPhone、iPad、Android 和 Vision Pro 的 OPDS 阅读器",
+      "seoDesc": "BiblioFuse 是适用于 iPhone、iPad、Android 和 Apple Vision Pro 的 OPDS 阅读器。可浏览 Calibre-Web、COPS、Ubooquity 等 OPDS 1.x 目录，串流漫画并下载离线阅读。需要 BiblioFuse Pro。",
+      "breadcrumb": "OPDS 阅读器",
+      "h1": "适用于 iPhone、iPad、Android 和 Vision Pro 的 OPDS 阅读器",
+      "intro": "OPDS 是许多图书和漫画服务器支持的目录格式。把目录地址填入 BiblioFuse，无需把整个书库复制到设备就能浏览。",
+      "pills": [
+        "免费下载",
+        "OPDS 连接需要 BiblioFuse Pro",
+        "OPDS 1.x 目录"
+      ],
+      "setupTitle": "添加你的 OPDS 目录",
+      "setup": [
+        {
+          "title": "iPhone 和 iPad",
+          "list": [
+            "打开<strong>设置 → 远程图书馆 → OPDS 服务器 → 添加服务器</strong>。",
+            "将<strong>连接类型</strong>设为 <strong>OPDS（标准）</strong>。",
+            "输入目录地址，通常以 <code>/opds</code> 结尾。",
+            "输入用户名和密码；公开目录可留空。",
+            "点按<strong>测试连接</strong>，然后点<strong>保存</strong>。"
+          ]
+        },
+        {
+          "title": "Apple Vision Pro",
+          "list": [
+            "打开<strong>设置 → 远程图书馆 → OPDS 服务器 → 添加服务器</strong>，填写相同的信息。"
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "打开<strong>设置 → 远程图书馆 → OPDS 服务器 → 添加 OPDS 服务器</strong>。",
+            "将<strong>连接类型</strong>设为 <strong>OPDS</strong>，输入目录地址和登录信息，然后保存。"
+          ]
+        }
+      ],
+      "shotAlt": "iPhone 上 BiblioFuse 的添加服务器页面，已选择标准 OPDS，含地址、用户名和密码输入框",
+      "features": [
+        {
+          "title": "兼容",
+          "items": [
+            "Calibre-Web、COPS、Ubooquity 及其他 OPDS 1.x 服务器",
+            "Komga、Kavita 和 Calibre Content Server 有专用连接类型，并支持进度同步"
+          ]
+        },
+        {
+          "title": "浏览与查找",
+          "items": [
+            "带封面显示目录自身的文件夹和书架",
+            "如目录提供搜索，即可使用其搜索功能"
+          ]
+        },
+        {
+          "title": "阅读",
+          "items": [
+            "在支持 OPDS 页面串流（OPDS-PSE）的服务器上，漫画逐页串流",
+            "其他图书在打开时下载"
+          ]
+        },
+        {
+          "title": "离线阅读",
+          "items": [
+            "下载图书，没有网络也能读",
+            "下载并同步整个目录文件夹（iPhone、iPad、Android）"
+          ]
+        }
+      ],
+      "limits": [
+        "阅读进度、书签和笔记不会回传到标准 OPDS 服务器。OPDS 没有通用的实现方式。",
+        "不支持 OPDS 2.0 目录。",
+        "Mac、Apple TV 和 Windows 版 BiblioFuse 无法连接 OPDS 目录。"
+      ],
+      "faq": [
+        {
+          "q": "BiblioFuse 配合 OPDS 使用是免费的吗？",
+          "a": "应用可免费下载。连接 OPDS 目录需要 BiblioFuse Pro，按月或按年订阅，Apple 设备还可一次性买断。已下载的图书仍可继续阅读。"
+        },
+        {
+          "q": "什么是 OPDS？",
+          "a": "图书服务器发布目录的一种标准方式，让阅读应用可以浏览、搜索和获取图书。"
+        },
+        {
+          "q": "通过 OPDS 能同步阅读进度吗？",
+          "a": "不能。阅读位置保存在设备上。若要与服务器同步，且你运行的是 Komga、Kavita 或 Calibre，请使用对应的连接类型。"
+        },
+        {
+          "q": "为什么无法把 Calibre Content Server 作为 OPDS 添加？",
+          "a": "Calibre 默认采用不同的登录方式。请改选 Calibre Content Server 作为连接类型。"
+        },
+        {
+          "q": "出门在外能读吗？",
+          "a": "可以，只要设备能访问到服务器。使用 Tailscale 或其他 VPN 时，添加服务器时填它的 VPN 地址并保持 VPN 开启。经公网访问请使用 HTTPS 地址。"
+        }
+      ],
+      "disclaimer": "BiblioFuse 是独立应用，与本页提及的服务器没有关联，也未获其认可。"
+    },
+    "dockerPage": {
+      "seoTitle": "用 Docker 自建漫画和电子书服务器：安装指南",
+      "seoDesc": "用 Docker Compose 在 Intel、AMD 或 ARM64 上运行免费的 BiblioFuse NAS 服务器，在浏览器或 BiblioFuse 应用中阅读 CBZ、CBR 和 EPUB 图书。",
+      "breadcrumb": "Docker 安装",
+      "h1": "从自己的 Docker 服务器阅读漫画和电子书",
+      "intro": "BiblioFuse NAS 是一个免费容器，能把装书的文件夹变成任何浏览器都能阅读的书库。图书以只读方式挂载，原地不动。",
+      "pills": [
+        "服务器和网页阅读器：免费",
+        "在 BiblioFuse 应用中阅读：Pro",
+        "Intel、AMD 和 ARM64",
+        "公开测试版"
+      ],
+      "before": {
+        "title": "开始之前",
+        "items": [
+          "一台装有 Docker Compose 的 Linux 服务器或 NAS。Mac 或 Windows 电脑请改用该电脑版的 BiblioFuse 应用。",
+          "一个已经放有图书的文件夹（CBZ、CBR、ZIP、RAR、EPUB 或 TXT）。",
+          "Intel 或 AMD 处理器的 Synology 用 <a href=\"/zh/nas/synology/\">Synology 套件</a>更简单。不要在同一台 NAS 上同时运行两者。"
+        ]
+      },
+      "stepsTitle": "安装步骤",
+      "copy": "复制",
+      "copied": "已复制",
+      "steps": [
+        {
+          "title": "创建文件夹",
+          "list": [
+            "一个放 BiblioFuse 设置，一个放缓存，并记下图书所在位置。"
+          ],
+          "code": "sudo mkdir -p /srv/bibliofuse/config /srv/bibliofuse/cache\nsudo chown -R \"$(id -u):$(id -g)\" /srv/bibliofuse\ncd /srv/bibliofuse"
+        },
+        {
+          "title": "保存 compose.yaml",
+          "list": [
+            "在该文件夹中新建 <code>compose.yaml</code> 文件并粘贴以下内容，无需修改。"
+          ],
+          "file": "compose"
+        },
+        {
+          "title": "填入你的路径",
+          "list": [
+            "在旁边新建 <code>.env</code> 文件并粘贴以下内容。",
+            "把 <code>LIBRARY_PATH</code> 改成你的图书文件夹。",
+            "运行 <code>id</code>，把你的数字填入 <code>PUID</code> 和 <code>PGID</code>。",
+            "在 <code>BF_SERVER_PIN</code> 设置一个 PIN，只有知道它的设备才能在应用中串流。"
+          ],
+          "file": "env",
+          "after": "使用 <code>latest</code> 镜像标签才能收到更新。"
+        },
+        {
+          "title": "启动",
+          "list": [
+            "运行下面的命令（如 Docker 要求，在前面加 <code>sudo</code>），然后打开 <code>http://your-server-address:7343</code>。",
+            "创建管理员账户。密码至少 12 个字符；无法通过邮件重置。",
+            "在<strong>设置</strong>中选择<strong>附加图书馆</strong>，选中 <strong>Library</strong> 并刷新。"
+          ],
+          "code": "docker compose up -d"
+        },
+        {
+          "title": "开始阅读",
+          "list": [
+            "<strong>任意浏览器：</strong>访问 <code>http://your-server-address:7343</code> 并登录。",
+            "<strong>iPhone、iPad、Vision Pro：</strong>连接同一 Wi-Fi，打开 BiblioFuse，在图书馆的 <strong>BiblioFuse 主机</strong>下选择你的服务器。如有提示，请允许访问本地网络。",
+            "<strong>Android：</strong>连接同一 Wi-Fi，打开 BiblioFuse，在图书馆的<strong>电脑串流</strong>下选择你的服务器。"
+          ]
+        },
+        {
+          "title": "更新",
+          "list": [
+            "手动更新时，在同一文件夹中运行："
+          ],
+          "code": "docker compose pull && docker compose up -d",
+          "after": "如需每周日凌晨 4 点自动更新，运行 <code>crontab -e</code>（使用有权运行 Docker 的用户）并添加：<code>0 4 * * 0 cd /srv/bibliofuse && docker compose pull && docker compose up -d</code>"
+        }
+      ],
+      "screens": {
+        "title": "界面预览",
+        "libraryAlt": "浏览器中的 BiblioFuse NAS 书库，显示示例图书封面",
+        "libraryCaption": "浏览器中的书库（示例图书）",
+        "readerAlt": "BiblioFuse NAS 网页阅读器显示示例漫画页",
+        "readerCaption": "网页阅读器（示例漫画）"
+      },
+      "faqTitle": "常见问题",
+      "faq": [
+        {
+          "q": "是免费的吗？",
+          "a": "服务器和网页阅读器免费。在 BiblioFuse 应用中读取它需要 BiblioFuse Pro。"
+        },
+        {
+          "q": "它会修改或删除我的图书吗？",
+          "a": "不会。Docker 安装以只读方式挂载图书文件夹。"
+        },
+        {
+          "q": "出门在外能读吗？",
+          "a": "用浏览器可以：使用 Tailscale 或其他 VPN，打开服务器 VPN 地址的 7343 端口。应用只能在家中 Wi-Fi 内连接 Docker 服务器。不要在路由器上转发该端口。"
+        },
+        {
+          "q": "浏览器支持哪些格式？",
+          "a": "CBZ、ZIP、CBR、RAR、EPUB、TXT 和 Markdown。网页阅读器暂不支持 PDF。"
+        },
+        {
+          "q": "文件夹选择器是空的，怎么回事？",
+          "a": "请确认 LIBRARY_PATH 指向真实的图书文件夹，且 PUID 和 PGID 有读取权限，然后重新运行 docker compose up -d。"
+        }
+      ],
+      "getApp": "获取 BiblioFuse 应用",
+      "getAppNote": "免费下载。从你的服务器串流需要 BiblioFuse Pro。",
+      "advanced": "完整技术指南（备份、额外文件夹、故障排除）",
+      "disclaimer": "BiblioFuse 是独立应用。Docker 是 Docker, Inc. 的商标。"
+    },
+    "synologyPage": {
+      "seoTitle": "Synology 漫画和电子书服务器：安装指南",
+      "seoDesc": "在 Synology NAS（DSM 7，Intel 或 AMD）上安装免费的 BiblioFuse NAS 套件，在浏览器或 BiblioFuse 应用中阅读 CBZ、CBR 和 EPUB 图书。",
+      "breadcrumb": "Synology 安装",
+      "h1": "从 Synology NAS 阅读漫画和电子书",
+      "intro": "BiblioFuse NAS 是一个免费套件，能把装书的共享文件夹变成任何浏览器都能阅读的书库。图书原地不动。",
+      "pills": [
+        "服务器和网页阅读器：免费",
+        "在 BiblioFuse 应用中阅读：Pro",
+        "DSM 7，Intel 或 AMD 机型"
+      ],
+      "before": {
+        "title": "开始之前",
+        "items": [
+          "运行 DSM 7、采用 Intel 或 AMD 处理器的 Synology NAS。套件不支持 ARM 机型，请改用 <a href=\"https://github.com/MLT-solutions/bibliofuse-nas-distribution/blob/main/docs/synology-container-manager.zh-CN.md\">Container Manager</a>。",
+          "一个已经放有图书的共享文件夹（CBZ、CBR、ZIP、RAR、EPUB 或 TXT）。",
+          "套件版和 Docker 版二选一，不要在同一台 NAS 上同时使用。"
+        ]
+      },
+      "stepsTitle": "安装步骤",
+      "copy": "复制",
+      "copied": "已复制",
+      "steps": [
+        {
+          "title": "将 BiblioFuse 添加为套件来源",
+          "list": [
+            "在 DSM 中打开<strong>套件中心 → 设置 → 套件来源 → 新增</strong>。",
+            "名称：<strong>BiblioFuse NAS</strong>。",
+            "位置：粘贴下面的地址并保存。"
+          ],
+          "code": "https://mlt-solutions.github.io/bibliofuse-nas-distribution/synology-repo.json",
+          "after": "重新打开套件中心，从<strong>社群</strong>安装 <strong>BiblioFuse NAS</strong>。更新也会显示在那里。"
+        },
+        {
+          "title": "创建管理员账户",
+          "list": [
+            "从 DSM 主菜单打开 BiblioFuse NAS。",
+            "设置至少 12 个字符的密码并妥善保存。无法通过邮件重置。"
+          ]
+        },
+        {
+          "title": "允许 BiblioFuse 读取图书文件夹",
+          "intro": "访问权限不会自动获得，只能在 DSM 中授予。",
+          "list": [
+            "打开<strong>控制面板 → 共享文件夹</strong>。",
+            "选择放图书的文件夹，点击<strong>编辑</strong>。",
+            "打开<strong>权限</strong>。",
+            "把下拉菜单从<strong>本地用户</strong>改为<strong>系统内部用户</strong>。",
+            "找到 <strong>BiblioFuseNAS</strong>，勾选<strong>只读</strong>并保存。"
+          ],
+          "after": "浏览、阅读和同步进度只需<strong>只读</strong>。只有需要删除图书，或压缩并替换图书时，才选<strong>可读写</strong>。",
+          "warning": "套件不会为应用连接设置 PIN。若为可读写，网络内任何能访问 NAS 的设备都可以永久删除图书。"
+        },
+        {
+          "title": "添加你的书库",
+          "list": [
+            "回到 BiblioFuse NAS，打开<strong>设置</strong>，选择<strong>附加图书馆</strong>。",
+            "点击<strong>刷新访问</strong>，然后选择共享文件夹或其中的子文件夹。",
+            "点击<strong>刷新书籍</strong>。"
+          ],
+          "after": "无需输入路径，也无需重启。大型书库首次处理可能需要一些时间。"
+        },
+        {
+          "title": "开始阅读",
+          "list": [
+            "<strong>任意浏览器：</strong>访问 <code>http://your-nas-address:7343</code> 并登录。",
+            "<strong>iPhone、iPad、Vision Pro：</strong>连接同一 Wi-Fi，打开 BiblioFuse，在图书馆的 <strong>BiblioFuse 主机</strong>下选择你的 NAS。如有提示，请允许访问本地网络。",
+            "<strong>Android：</strong>连接同一 Wi-Fi，打开 BiblioFuse，在图书馆的<strong>电脑串流</strong>下选择你的 NAS。"
+          ],
+          "after": "阅读位置、书签和划线在浏览器与应用之间同步。"
+        },
+        {
+          "title": "出门在外阅读（可选）",
+          "intro": "请趁还在家时完成。应用需要通过家中 Wi-Fi 获取 NAS 的安全证书。",
+          "list": [
+            "在 NAS（从套件中心）和你的设备上安装私有 VPN <strong>Tailscale</strong>。登录同一账户并保持开启。",
+            "在 Tailscale 应用中查看 NAS 的 Tailscale 地址，以 <code>100.</code> 开头。",
+            "<strong>iPhone、iPad、Vision Pro：</strong>在 BiblioFuse 的<strong>设置</strong>中，将 <strong>BiblioFuse 主机</strong>设为<strong>手动 Tailscale</strong>，输入地址并点按<strong>保存并测试</strong>。",
+            "<strong>Android：</strong>在 BiblioFuse 的<strong>设置</strong>里，于<strong>远程图书馆</strong>下选择 <strong>Tailscale</strong>，输入地址并点按<strong>保存并测试</strong>。"
+          ],
+          "after": "其他连接方式在外网无法访问 Synology，应用一次只保存一个远程地址。如果同一 Wi-Fi 下还有 Mac 或 PC 在共享 BiblioFuse 书库，设置期间请关闭它的串流。浏览器请访问 <code>http://your-tailscale-address:7343</code>。切勿在路由器上转发 7343 端口。"
+        }
+      ],
+      "screens": {
+        "title": "你将获得",
+        "libraryAlt": "BiblioFuse NAS 网页书库，显示系列简介、标签和三个示例漫画封面",
+        "libraryCaption": "在浏览器中浏览系列、封面和标签",
+        "readerAlt": "BiblioFuse NAS 网页阅读器，显示示例漫画页以及评分和标签控件",
+        "readerCaption": "无需安装任何东西即可阅读、评分和加标签"
+      },
+      "faqTitle": "常见问题",
+      "faq": [
+        {
+          "q": "BiblioFuse NAS 免费吗？",
+          "a": "是的。NAS 套件和网页阅读器免费。把 NAS 上的图书串流到 BiblioFuse 应用需要 BiblioFuse Pro。"
+        },
+        {
+          "q": "它会移动或修改我的图书吗？",
+          "a": "不会。图书留在共享文件夹中。只读权限下任何东西都无法改动它们。"
+        },
+        {
+          "q": "为什么看不到我的共享文件夹？",
+          "a": "BiblioFuse NAS 还没有访问权限。请重做第 3 步，确认选了“系统内部用户”，然后点击“刷新访问”。"
+        },
+        {
+          "q": "出门在外能读吗？",
+          "a": "可以，前提是 NAS 和设备都开启了 Tailscale。请趁在家时完成第 6 步。网页阅读器也能通过 Tailscale 使用。"
+        },
+        {
+          "q": "卸载会发生什么？",
+          "a": "BiblioFuse 自身的数据会被删除，包括账户、阅读进度和设置。图书不受影响。"
+        },
+        {
+          "q": "为什么书的第一页加载慢？",
+          "a": "NAS 处理页面比 Mac 或 PC 慢，尤其是机械硬盘。打开过的页面会加载得更快。"
+        }
+      ],
+      "getApp": "获取 BiblioFuse 应用",
+      "getAppNote": "应用可免费下载。从 NAS 串流需要 BiblioFuse Pro。",
+      "advanced": "GitHub 上的完整技术指南",
+      "disclaimer": "BiblioFuse 与 Synology Inc. 没有关联，也未获其认可。Synology 和 DSM 是 Synology Inc. 的商标。"
+    },
+    "serverNav": {
+      "servers": "连接你的服务器",
+      "hosts": "托管你的书库",
+      "otherServers": "用的是其他服务器？",
+      "komga": "Komga 阅读器",
+      "kavita": "Kavita 阅读器",
+      "calibre": "Calibre 阅读器",
+      "opds": "OPDS 阅读器",
+      "synology": "Synology 安装",
+      "docker": "Docker 安装",
+      "setupAndFeatures": "设置与功能"
     }
   },
   "featureMatrix": {

@@ -78,6 +78,8 @@ Macのフォルダ構造を整理し、統一したファイル命名を使い�
 **BiblioFuseはiPhoneでどのフォーマットを管理できますか？**
 BiblioFuseはiPhoneでCBZ、CBR、EPUB、PDF、ZIP、RAR、TXTファイルを管理できます。これらのフォーマットをすべて1つのライブラリで開き、読み、タグ付け、評価、整理することができます。
 
+自分のサーバーをお使いですか？設定手順と同期内容はこちら：[Komga](https://bibliofuse.com/ja/komga-reader/)、[Kavita](https://bibliofuse.com/ja/kavita-reader/)、[Calibre](https://bibliofuse.com/ja/calibre-reader/)、[各種OPDS 1.xサーバー](https://bibliofuse.com/ja/opds-reader/)。これらの接続はBiblioFuse Proの機能です。
+
 Kavitaサーバーをお使いですか？こちらをご覧ください： [iPhone・iPad・Android向けKavitaリーダーアプリ：進捗、ブックマーク、注釈を同期](https://bibliofuse.com/ja/blog/kavita-reader-app-progress-bookmark-annotation-sync/).
 
 ## 今日から完璧なコミックライブラリを作ろう

@@ -4,9 +4,6 @@
 // The GitHub guides stay the technical reference; these are the short version. Menu paths,
 // button names and file contents must match the NAS web UI (bibliofuse-nas internal/webui)
 // and bibliofuse-nas-distribution — re-check them when either changes.
-//
-// English only for now: other locales are noindexed and left out of the sitemap until the
-// copy is translated (see CLAUDE.md "New page/route rollout rules").
 import React, { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -18,8 +15,8 @@ const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.MLOGIC
 const GITHUB_DOCS = 'https://github.com/MLT-solutions/bibliofuse-nas-distribution/blob/main/docs/';
 
 const PAGES = {
-    synology: { path: '/nas/synology/', guide: 'synology-package.md' },
-    docker: { path: '/nas/docker/', guide: 'docker-install.md' },
+    synology: { path: '/nas/synology/', guide: 'synology-package' },
+    docker: { path: '/nas/docker/', guide: 'docker-install' },
 };
 
 const FILES = { compose: COMPOSE_YAML, env: ENV_FILE };
@@ -87,8 +84,6 @@ export default function NasSetupPage({ id }) {
                 image="/image/nas/synology-web-library.jpg"
                 imageWidth={1190}
                 imageHeight={575}
-                noindex={lang !== 'en'}
-                hreflangLocales={['en']}
                 faqItems={p.faq.map(({ q, a }) => ({ q, a: stripTags(a) }))}
                 breadcrumbs={[
                     { name: 'BiblioFuse', url: `https://bibliofuse.com/${lang}/` },
@@ -186,7 +181,7 @@ export default function NasSetupPage({ id }) {
                         </a>
                     </div>
                     <p className="mt-6">
-                        <a href={GITHUB_DOCS + guide} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-blue-700 underline">
+                        <a href={`${GITHUB_DOCS}${guide}${lang === 'en' ? '' : `.${lang === 'zh' ? 'zh-CN' : lang}`}.md`} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-blue-700 underline">
                             {p.advanced}
                         </a>
                     </p>

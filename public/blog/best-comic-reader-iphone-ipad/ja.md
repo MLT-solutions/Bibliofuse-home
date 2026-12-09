@@ -30,6 +30,8 @@ CBZ、CBR、ZIP、RAR、EPUB、PDFに対応していないリーダーは、読�
 
 [BiblioFuse](/ja/)はApp Storeで無料配布（iPhone・iPad対応）。サブスクリプション不要で読書が楽しめる。Wi-Fi転送でコレクションを読み込んで、すぐに読み始めよう。Macにメインコレクションがある場合は、Macホームライブラリを有効にするだけで当日からアクセスできる。
 
+自分のサーバーをお使いですか？設定手順と同期内容はこちら：[Komga](https://bibliofuse.com/ja/komga-reader/)、[Kavita](https://bibliofuse.com/ja/kavita-reader/)、[Calibre](https://bibliofuse.com/ja/calibre-reader/)、[各種OPDS 1.xサーバー](https://bibliofuse.com/ja/opds-reader/)。これらの接続はBiblioFuse Proの機能です。
+
 ## よくある質問
 
 **2026年のiPhoneにおける最良のコミックリーダーアプリは？**

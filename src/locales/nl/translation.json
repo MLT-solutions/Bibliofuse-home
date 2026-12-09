@@ -1867,6 +1867,16 @@
               "q": "Kan Android van een Mac- of pc-host lezen?",
               "a": "Ja. De Android-app vindt hosts op je lokale netwerk, en zodra een host daar is gekoppeld, kan hij ook worden bereikt door zijn adres handmatig in te voeren. Hij kan een boek van de host naar zijn eigen bibliotheek kopiëren, en leespositie, beoordelingen en tags worden teruggestuurd naar de host. Android heeft geen iCloud-toegang, dus buitenshuis lezen betekent het adres van de host handmatig invoeren via Tailscale in plaats van dat het voor je wordt ontdekt."
             }
+          ],
+          "links": [
+            {
+              "to": "/nas/synology/",
+              "label": "Strip- en e-bookserver op Synology: installatiegids"
+            },
+            {
+              "to": "/nas/docker/",
+              "label": "Eigen strip- en e-bookserver met Docker: installatiegids"
+            }
           ]
         },
         {
@@ -1918,6 +1928,22 @@
             }
           ],
           "links": [
+            {
+              "to": "/komga-reader/",
+              "label": "Komga-reader voor iPhone, iPad, Android en Vision Pro"
+            },
+            {
+              "to": "/kavita-reader/",
+              "label": "Kavita-reader voor iPhone, iPad, Android en Vision Pro"
+            },
+            {
+              "to": "/calibre-reader/",
+              "label": "Calibre-reader voor iPhone, iPad, Android en Vision Pro"
+            },
+            {
+              "to": "/opds-reader/",
+              "label": "OPDS-reader voor iPhone, iPad, Android en Vision Pro"
+            },
             {
               "to": "/tools/qr-generator/",
               "label": "Maak een QR-code voor je Kavita-, Komga- of Calibre-server"
@@ -2300,6 +2326,702 @@
         "cappedByHost": "Let op: {{hostLabel}} ondersteunt nog geen streaming van buitenshuis, dus deze combinatie is voorlopig alleen lokale wifi, ook al vroeg je om beide.",
         "cappedByClient": "Let op: {{clientLabel}} is met opzet alleen lokale wifi — geen ondersteuning voor iCloud of Tailscale op dit apparaat — dus deze combinatie werkt alleen thuis, ook al vroeg je om beide."
       }
+    },
+    "komgaPage": {
+      "seoTitle": "Komga-reader voor iPhone, iPad, Android en Vision Pro",
+      "seoDesc": "Lees je Komga-bibliotheek op iPhone, iPad, Android en Apple Vision Pro met BiblioFuse: strips streamen, series downloaden om offline te lezen en je voortgang synchroniseren. Vereist BiblioFuse Pro.",
+      "breadcrumb": "Komga-reader",
+      "h1": "Een Komga-reader voor iPhone, iPad, Android en Vision Pro",
+      "intro": "BiblioFuse maakt rechtstreeks verbinding met je Komga-server, zodat je door je bibliotheek bladert, strips en e-books leest en verdergaat waar je in de webreader van Komga was gebleven.",
+      "pills": [
+        "Gratis te downloaden",
+        "Verbinden met Komga vereist BiblioFuse Pro",
+        "Geen OPDS-instelling nodig"
+      ],
+      "setupTitle": "Voeg je Komga-server toe",
+      "setup": [
+        {
+          "title": "iPhone en iPad",
+          "list": [
+            "Open <strong>Instellingen → Bibliotheek op afstand → OPDS-servers → Server toevoegen</strong>.",
+            "Zet <strong>Verbindingstype</strong> op <strong>Komga API</strong>.",
+            "Vul je serveradres in, bijvoorbeeld <code>http://192.168.1.10:25600</code>. Gebruik het serveradres, niet de OPDS-link, en laat <code>/api</code> weg.",
+            "Plak een API-sleutel uit Komga (<strong>Account Settings → API Keys</strong>) of gebruik je gebruikersnaam en wachtwoord.",
+            "Tik op <strong>Test verbinding</strong> en dan op <strong>Opslaan</strong>."
+          ]
+        },
+        {
+          "title": "Apple Vision Pro",
+          "list": [
+            "Open <strong>Instellingen → Bibliotheek op afstand → OPDS-servers → Server toevoegen</strong> en vul dezelfde gegevens in."
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "Open <strong>Instellingen → Bibliotheek op afstand → OPDS-servers → OPDS-server toevoegen</strong>.",
+            "Zet <strong>Verbindingstype</strong> op <strong>Komga</strong>, vul het adres en je API-sleutel of inloggegevens in en sla op."
+          ]
+        }
+      ],
+      "qrBefore": "Liever niet typen? ",
+      "qrLink": "Maak een QR-code voor je server",
+      "qrAfter": " en scan die vanuit het scherm om een server toe te voegen.",
+      "shotAlt": "BiblioFuse-scherm om een server toe te voegen op iPhone, met Komga API gekozen en velden voor serveradres en API-sleutel",
+      "shotCaption": "Een Komga-server toevoegen op iPhone",
+      "featuresTitle": "Wat je kunt doen",
+      "features": [
+        {
+          "title": "Bladeren en zoeken",
+          "items": [
+            "Bibliotheken, series, collecties en leeslijsten",
+            "Seriepagina's met samenvatting, schrijver, tekenaar en tags",
+            "Zoek en sorteer je hele bibliotheek op de server",
+            "Zie onder Recent wat je op al je servers leest (iPhone, iPad, Android)"
+          ]
+        },
+        {
+          "title": "Lezen",
+          "items": [
+            "CBZ- en CBR-strips worden pagina voor pagina gestreamd, zonder eerst te downloaden",
+            "Ook EPUB- en PDF-boeken"
+          ]
+        },
+        {
+          "title": "Offline lezen",
+          "items": [
+            "Download boeken om zonder verbinding te lezen",
+            "Download en synchroniseer een hele serie, zodat nieuwe boeken vanzelf binnenkomen (iPhone, iPad, Android)",
+            "Offline voortgang wordt naar Komga gestuurd zodra je weer verbonden bent (iPhone, iPad, Android)"
+          ]
+        },
+        {
+          "title": "Synchronisatie",
+          "items": [
+            "Leesvoortgang synchroniseert met Komga voor CBZ, CBR, EPUB en PDF",
+            "Een EPUB gaat verder bij de passage waar je stopte, niet alleen bij het hoofdstuk"
+          ]
+        }
+      ],
+      "limitsTitle": "Wat niet kan",
+      "limits": [
+        "Bladwijzers, markeringen en notities blijven op je apparaat. Ze synchroniseren niet met Komga.",
+        "Tags en beoordelingen synchroniseren niet met Komga.",
+        "BiblioFuse voor Mac, Apple TV en Windows kan geen verbinding maken met Komga."
+      ],
+      "faqTitle": "Veelgestelde vragen",
+      "faq": [
+        {
+          "q": "Is BiblioFuse gratis te gebruiken met Komga?",
+          "a": "De app is gratis te downloaden. Verbinden met Komga vereist BiblioFuse Pro, per maand of per jaar, met op Apple-apparaten ook een eenmalige levenslange aankoop. Boeken die je al hebt gedownload blijven leesbaar."
+        },
+        {
+          "q": "Moet ik OPDS aanzetten in Komga?",
+          "a": "Nee. BiblioFuse gebruikt de eigen API van Komga."
+        },
+        {
+          "q": "Kan ik buitenshuis lezen?",
+          "a": "Ja, als je apparaat de server kan bereiken. Vul bij Tailscale of een andere VPN het VPN-adres van de server in en houd de VPN aan. Gebruik via het openbare internet een HTTPS-adres."
+        },
+        {
+          "q": "Verschijnt mijn voortgang in Komga?",
+          "a": "Ja. Je leespositie wordt naar de server gestuurd, zodat de webreader van Komga en je andere apps daar verder kunnen."
+        },
+        {
+          "q": "Gebruik ik een API-sleutel of mijn wachtwoord?",
+          "a": "Beide werken. Een API-sleutel is veiliger, omdat je die apart kunt intrekken."
+        }
+      ],
+      "getApp": "Download BiblioFuse",
+      "getAppNote": "Gratis te downloaden. Verbinden met Komga vereist BiblioFuse Pro.",
+      "syncLink": "Wat er per type server synchroniseert",
+      "featuresLink": "Alle functies van BiblioFuse",
+      "disclaimer": "BiblioFuse is een onafhankelijke app, niet verbonden aan of goedgekeurd door het Komga-project."
+    },
+    "kavitaPage": {
+      "qrBefore": "Liever niet typen? ",
+      "qrLink": "Maak een QR-code voor je server",
+      "qrAfter": " en scan die vanuit het scherm om een server toe te voegen.",
+      "featuresTitle": "Wat je kunt doen",
+      "limitsTitle": "Wat niet kan",
+      "faqTitle": "Veelgestelde vragen",
+      "getApp": "Download BiblioFuse",
+      "getAppNote": "Gratis te downloaden. Verbinden met Kavita vereist BiblioFuse Pro.",
+      "syncLink": "Wat er per type server synchroniseert",
+      "featuresLink": "Alle functies van BiblioFuse",
+      "shotCaption": "Een Kavita-server toevoegen op iPhone",
+      "seoTitle": "Kavita-reader voor iPhone, iPad, Android en Vision Pro",
+      "seoDesc": "Lees je Kavita-bibliotheek op iPhone, iPad, Android en Apple Vision Pro met BiblioFuse: strips streamen, offline lezen en voortgang, bladwijzers en EPUB-markeringen synchroniseren. Vereist BiblioFuse Pro.",
+      "breadcrumb": "Kavita-reader",
+      "h1": "Een Kavita-reader voor iPhone, iPad, Android en Vision Pro",
+      "intro": "BiblioFuse maakt rechtstreeks verbinding met je Kavita-server, zodat voortgang, bladwijzers en EPUB-markeringen gelijk blijven met de webreader van Kavita.",
+      "pills": [
+        "Gratis te downloaden",
+        "Verbinden met Kavita vereist BiblioFuse Pro",
+        "Geen OPDS-instelling nodig"
+      ],
+      "setupTitle": "Voeg je Kavita-server toe",
+      "setup": [
+        {
+          "title": "iPhone en iPad",
+          "list": [
+            "Open <strong>Instellingen → Bibliotheek op afstand → OPDS-servers → Server toevoegen</strong>.",
+            "Zet <strong>Verbindingstype</strong> op <strong>Kavita API</strong>.",
+            "Vul je serveradres in, bijvoorbeeld <code>http://192.168.1.10:5000</code>. Gebruik het serveradres, niet de OPDS-link, en laat <code>/api</code> weg.",
+            "Plak je API-sleutel uit Kavita (<strong>Account → Auth Key/OPDS</strong>).",
+            "Tik op <strong>Test verbinding</strong> en dan op <strong>Opslaan</strong>."
+          ]
+        },
+        {
+          "title": "Apple Vision Pro",
+          "list": [
+            "Open <strong>Instellingen → Bibliotheek op afstand → OPDS-servers → Server toevoegen</strong> en vul dezelfde gegevens in."
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "Open <strong>Instellingen → Bibliotheek op afstand → OPDS-servers → OPDS-server toevoegen</strong>.",
+            "Zet <strong>Verbindingstype</strong> op <strong>Kavita</strong>, vul het adres en je API-sleutel in en sla op."
+          ]
+        }
+      ],
+      "shotAlt": "BiblioFuse-scherm om een server toe te voegen op iPhone, met Kavita API gekozen en velden voor serveradres en API-sleutel",
+      "features": [
+        {
+          "title": "Bladeren en zoeken",
+          "items": [
+            "Bibliotheken, series, collecties en leeslijsten",
+            "Seriepagina's verdeeld in volumes, hoofdstukken en specials",
+            "Samenvatting, schrijver, tekenaar, genres en tags",
+            "Zoek en sorteer series op de server",
+            "Zie onder Recent wat je op al je servers leest (iPhone, iPad, Android)"
+          ]
+        },
+        {
+          "title": "Lezen",
+          "items": [
+            "CBZ- en CBR-strips worden pagina voor pagina gestreamd, zonder eerst te downloaden",
+            "Ook EPUB- en PDF-boeken"
+          ]
+        },
+        {
+          "title": "Offline lezen",
+          "items": [
+            "Download boeken om zonder verbinding te lezen",
+            "Download en synchroniseer een hele serie, zodat nieuwe boeken vanzelf binnenkomen (iPhone, iPad, Android)",
+            "Offline wijzigingen worden naar Kavita gestuurd zodra je weer verbonden bent (iPhone, iPad, Android)"
+          ]
+        },
+        {
+          "title": "Synchronisatie",
+          "items": [
+            "Leesvoortgang en bladwijzers voor CBZ, CBR, EPUB en PDF",
+            "EPUB-markeringen en notities, in beide richtingen, in de markeerkleuren van je server"
+          ]
+        }
+      ],
+      "limits": [
+        "Markeringen en notities bij strips en PDF blijven op je apparaat. Kavita bewaart ze alleen voor EPUB.",
+        "Tags en beoordelingen synchroniseren niet met Kavita.",
+        "BiblioFuse voor Mac, Apple TV en Windows kan geen verbinding maken met Kavita."
+      ],
+      "faq": [
+        {
+          "q": "Is BiblioFuse gratis te gebruiken met Kavita?",
+          "a": "De app is gratis te downloaden. Verbinden met Kavita vereist BiblioFuse Pro, per maand of per jaar, met op Apple-apparaten ook een eenmalige levenslange aankoop. Boeken die je al hebt gedownload blijven leesbaar."
+        },
+        {
+          "q": "Moet ik OPDS aanzetten in Kavita?",
+          "a": "Nee. BiblioFuse gebruikt de eigen API van Kavita."
+        },
+        {
+          "q": "Verschijnen mijn markeringen in Kavita?",
+          "a": "Ja, bij EPUB-boeken. Markeringen en notities die je in BiblioFuse toevoegt, wijzigt of verwijdert worden in Kavita opgeslagen, en die van het web verschijnen in BiblioFuse."
+        },
+        {
+          "q": "Waar vind ik mijn Kavita API-sleutel?",
+          "a": "Open in Kavita je accountinstellingen en kijk onder Auth Key / OPDS. Behandel de sleutel als een wachtwoord."
+        },
+        {
+          "q": "Kan ik buitenshuis lezen?",
+          "a": "Ja, als je apparaat de server kan bereiken. Vul bij Tailscale of een andere VPN het VPN-adres van de server in en houd de VPN aan. Gebruik via het openbare internet een HTTPS-adres."
+        }
+      ],
+      "article": {
+        "to": "/blog/kavita-reader-app-progress-bookmark-annotation-sync/",
+        "label": "Synchronisatie met Kavita uitgebreid uitgelegd"
+      },
+      "disclaimer": "BiblioFuse is een onafhankelijke app, niet verbonden aan of goedgekeurd door het Kavita-project."
+    },
+    "calibrePage": {
+      "qrBefore": "Liever niet typen? ",
+      "qrLink": "Maak een QR-code voor je server",
+      "qrAfter": " en scan die vanuit het scherm om een server toe te voegen.",
+      "featuresTitle": "Wat je kunt doen",
+      "limitsTitle": "Wat niet kan",
+      "faqTitle": "Veelgestelde vragen",
+      "getApp": "Download BiblioFuse",
+      "getAppNote": "Gratis te downloaden. Verbinden met Calibre vereist BiblioFuse Pro.",
+      "syncLink": "Wat er per type server synchroniseert",
+      "featuresLink": "Alle functies van BiblioFuse",
+      "shotCaption": "Een Calibre-server toevoegen op iPhone",
+      "seoTitle": "Calibre-reader voor iPhone, iPad, Android en Vision Pro",
+      "seoDesc": "Lees je Calibre-bibliotheek op iPhone, iPad, Android en Apple Vision Pro. BiblioFuse verbindt met de contentserver van Calibre en synchroniseert voortgang, bladwijzers en markeringen. Vereist BiblioFuse Pro.",
+      "breadcrumb": "Calibre-reader",
+      "h1": "Een Calibre-reader voor iPhone, iPad, Android en Vision Pro",
+      "intro": "BiblioFuse verbindt met de ingebouwde contentserver van Calibre, zodat je door je bibliotheek bladert overal waar je apparaat erbij kan en je je plek niet kwijtraakt.",
+      "pills": [
+        "Gratis te downloaden",
+        "Verbinden met Calibre vereist BiblioFuse Pro",
+        "Werkt met Calibre Content Server"
+      ],
+      "setupTitle": "Verbind je Calibre-bibliotheek",
+      "setup": [
+        {
+          "title": "Eerst in Calibre op je computer",
+          "list": [
+            "Open <strong>Voorkeuren → Delen via (Inter)net</strong>.",
+            "Vink <strong>Gebruikersnaam en wachtwoord vereisen voor toegang tot de content server</strong> aan en voeg een account toe op het tabblad <strong>Gebruikersaccounts</strong>. Zonder account kun je lezen, maar synchroniseert er niets.",
+            "Klik op <strong>Starten Server</strong>. Die gebruikt poort <code>8080</code>, tenzij je die wijzigt."
+          ]
+        },
+        {
+          "title": "iPhone en iPad",
+          "list": [
+            "Open <strong>Instellingen → Bibliotheek op afstand → OPDS-servers → Server toevoegen</strong>.",
+            "Zet <strong>Verbindingstype</strong> op <strong>Calibre Content Server</strong>.",
+            "Vul je serveradres in, bijvoorbeeld <code>http://192.168.1.10:8080</code>.",
+            "Vul de gebruikersnaam en het wachtwoord in die je in Calibre hebt gemaakt.",
+            "Tik op <strong>Test verbinding</strong> en dan op <strong>Opslaan</strong>."
+          ]
+        },
+        {
+          "title": "Apple Vision Pro",
+          "list": [
+            "Open <strong>Instellingen → Bibliotheek op afstand → OPDS-servers → Server toevoegen</strong> en vul dezelfde gegevens in."
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "Open <strong>Instellingen → Bibliotheek op afstand → OPDS-servers → OPDS-server toevoegen</strong>.",
+            "Zet <strong>Verbindingstype</strong> op <strong>Calibre Content Server</strong>, vul adres, gebruikersnaam en wachtwoord in en sla op."
+          ]
+        }
+      ],
+      "shotAlt": "BiblioFuse-scherm om een server toe te voegen op iPhone, met Calibre Content Server gekozen en velden voor adres, gebruikersnaam en wachtwoord",
+      "features": [
+        {
+          "title": "Bladeren en zoeken",
+          "items": [
+            "Je Calibre-catalogus met omslagen, in de indelingen die Calibre publiceert",
+            "Doorzoek de hele bibliotheek op de server"
+          ]
+        },
+        {
+          "title": "Lezen",
+          "items": [
+            "EPUB-, PDF-, CBZ-, CBR- en TXT-boeken"
+          ]
+        },
+        {
+          "title": "Offline lezen",
+          "items": [
+            "Download boeken om zonder verbinding te lezen",
+            "Download en synchroniseer een hele map van de catalogus (iPhone, iPad, Android)",
+            "Offline wijzigingen worden naar Calibre gestuurd zodra je weer verbonden bent (iPhone, iPad, Android)"
+          ]
+        },
+        {
+          "title": "Synchronisatie",
+          "items": [
+            "Leesvoortgang en bladwijzers voor TXT, EPUB, CBZ en CBR",
+            "Markeringen en notities voor TXT en EPUB"
+          ]
+        }
+      ],
+      "limits": [
+        "De leespositie van PDF's synchroniseert niet met Calibre.",
+        "Tags en beoordelingen synchroniseren niet met Calibre.",
+        "Bladwijzers en markeringen op de server opslaan vereist Calibre 9.12 of nieuwer.",
+        "BiblioFuse voor Mac, Apple TV en Windows kan geen verbinding maken met Calibre."
+      ],
+      "faq": [
+        {
+          "q": "Is BiblioFuse gratis te gebruiken met Calibre?",
+          "a": "De app is gratis te downloaden. Verbinden met Calibre vereist BiblioFuse Pro, per maand of per jaar, met op Apple-apparaten ook een eenmalige levenslange aankoop. Boeken die je al hebt gedownload blijven leesbaar."
+        },
+        {
+          "q": "Werkt dit met Calibre-Web?",
+          "a": "Calibre-Web is een aparte server. Voeg die toe als standaard OPDS-server, met het adres gevolgd door /opds. Bladeren en lezen kan, maar de voortgang synchroniseert niet."
+        },
+        {
+          "q": "Waarom synchroniseert mijn voortgang niet?",
+          "a": "Calibre bewaart alleen een leespositie voor een ingelogde gebruiker. Stel in Calibre een verplichte gebruikersnaam en wachtwoord in en vul dat account in BiblioFuse in."
+        },
+        {
+          "q": "Een wijziging verschijnt niet in de webviewer van Calibre. Waarom?",
+          "a": "De webviewer bewaart een oudere kopie. Gebruik de Sync-knop en laad het boek opnieuw."
+        },
+        {
+          "q": "Kan ik buitenshuis lezen?",
+          "a": "Ja, als je apparaat de server kan bereiken. Vul bij Tailscale of een andere VPN het VPN-adres van de server in en houd de VPN aan. Gebruik via het openbare internet een HTTPS-adres."
+        }
+      ],
+      "disclaimer": "BiblioFuse is een onafhankelijke app, niet verbonden aan of goedgekeurd door het Calibre-project."
+    },
+    "opdsPage": {
+      "qrBefore": "",
+      "qrLink": "",
+      "qrAfter": "",
+      "featuresTitle": "Wat je kunt doen",
+      "limitsTitle": "Wat niet kan",
+      "faqTitle": "Veelgestelde vragen",
+      "getApp": "Download BiblioFuse",
+      "getAppNote": "Gratis te downloaden. Een OPDS-verbinding vereist BiblioFuse Pro.",
+      "syncLink": "Wat er per type server synchroniseert",
+      "featuresLink": "Alle functies van BiblioFuse",
+      "shotCaption": "Een OPDS-server toevoegen op iPhone",
+      "seoTitle": "OPDS-reader voor iPhone, iPad, Android en Vision Pro",
+      "seoDesc": "BiblioFuse is een OPDS-reader voor iPhone, iPad, Android en Apple Vision Pro. Blader door Calibre-Web, COPS, Ubooquity en andere OPDS 1.x-catalogi, stream strips en download om offline te lezen. Vereist BiblioFuse Pro.",
+      "breadcrumb": "OPDS-reader",
+      "h1": "Een OPDS-reader voor iPhone, iPad, Android en Vision Pro",
+      "intro": "OPDS is een catalogusformaat dat veel boek- en stripservers ondersteunen. Wijs BiblioFuse naar het catalogusadres en blader door je bibliotheek zonder alles naar je apparaat te kopiëren.",
+      "pills": [
+        "Gratis te downloaden",
+        "Een OPDS-verbinding vereist BiblioFuse Pro",
+        "OPDS 1.x-catalogi"
+      ],
+      "setupTitle": "Voeg je OPDS-catalogus toe",
+      "setup": [
+        {
+          "title": "iPhone en iPad",
+          "list": [
+            "Open <strong>Instellingen → Bibliotheek op afstand → OPDS-servers → Server toevoegen</strong>.",
+            "Zet <strong>Verbindingstype</strong> op <strong>OPDS (standaard)</strong>.",
+            "Vul het catalogusadres in. Het eindigt vaak op <code>/opds</code>.",
+            "Vul je gebruikersnaam en wachtwoord in, of laat ze leeg bij een openbare catalogus.",
+            "Tik op <strong>Test verbinding</strong> en dan op <strong>Opslaan</strong>."
+          ]
+        },
+        {
+          "title": "Apple Vision Pro",
+          "list": [
+            "Open <strong>Instellingen → Bibliotheek op afstand → OPDS-servers → Server toevoegen</strong> en vul dezelfde gegevens in."
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "Open <strong>Instellingen → Bibliotheek op afstand → OPDS-servers → OPDS-server toevoegen</strong>.",
+            "Zet <strong>Verbindingstype</strong> op <strong>OPDS</strong>, vul het catalogusadres en je inloggegevens in en sla op."
+          ]
+        }
+      ],
+      "shotAlt": "BiblioFuse-scherm om een server toe te voegen op iPhone, met standaard OPDS gekozen en velden voor adres, gebruikersnaam en wachtwoord",
+      "features": [
+        {
+          "title": "Werkt met",
+          "items": [
+            "Calibre-Web, COPS, Ubooquity en andere OPDS 1.x-servers",
+            "Komga, Kavita en Calibre Content Server hebben eigen verbindingstypes, die ook je voortgang synchroniseren"
+          ]
+        },
+        {
+          "title": "Bladeren en zoeken",
+          "items": [
+            "De eigen mappen en planken van de catalogus, met omslagen",
+            "Zoeken met de zoekfunctie van de catalogus, als die er is"
+          ]
+        },
+        {
+          "title": "Lezen",
+          "items": [
+            "Strips worden pagina voor pagina gestreamd op servers met OPDS-paginastreaming (OPDS-PSE)",
+            "Andere boeken worden gedownload wanneer je ze opent"
+          ]
+        },
+        {
+          "title": "Offline lezen",
+          "items": [
+            "Download boeken om zonder verbinding te lezen",
+            "Download en synchroniseer een hele catalogusmap (iPhone, iPad, Android)"
+          ]
+        }
+      ],
+      "limits": [
+        "Leesvoortgang, bladwijzers en notities synchroniseren niet terug naar een standaard OPDS-server. OPDS heeft daar geen gemeenschappelijke methode voor.",
+        "OPDS 2.0-catalogi worden niet ondersteund.",
+        "BiblioFuse voor Mac, Apple TV en Windows kan geen verbinding maken met OPDS-catalogi."
+      ],
+      "faq": [
+        {
+          "q": "Is BiblioFuse gratis te gebruiken met OPDS?",
+          "a": "De app is gratis te downloaden. Verbinden met een OPDS-catalogus vereist BiblioFuse Pro, per maand of per jaar, met op Apple-apparaten ook een eenmalige levenslange aankoop. Boeken die je al hebt gedownload blijven leesbaar."
+        },
+        {
+          "q": "Wat is OPDS?",
+          "a": "Een standaardmanier waarop een boekenserver zijn catalogus publiceert, zodat een leesapp erin kan bladeren, zoeken en boeken ophalen."
+        },
+        {
+          "q": "Synchroniseert mijn leesvoortgang via OPDS?",
+          "a": "Nee. Je plek wordt op je apparaat bewaard. Wil je synchroniseren met je server, gebruik dan de Komga-, Kavita- of Calibre-verbinding als je een van die draait."
+        },
+        {
+          "q": "Waarom kan ik mijn Calibre Content Server niet als OPDS toevoegen?",
+          "a": "Calibre meldt standaard op een andere manier aan. Kies Calibre Content Server als verbindingstype."
+        },
+        {
+          "q": "Kan ik buitenshuis lezen?",
+          "a": "Ja, als je apparaat de server kan bereiken. Vul bij Tailscale of een andere VPN het VPN-adres van de server in en houd de VPN aan. Gebruik via het openbare internet een HTTPS-adres."
+        }
+      ],
+      "disclaimer": "BiblioFuse is een onafhankelijke app, niet verbonden aan of goedgekeurd door de servers die op deze pagina worden genoemd."
+    },
+    "dockerPage": {
+      "seoTitle": "Eigen strip- en e-bookserver met Docker: installatiegids",
+      "seoDesc": "Draai de gratis BiblioFuse NAS-server met Docker Compose op Intel, AMD of ARM64 en lees je CBZ-, CBR- en EPUB-boeken in de browser of de BiblioFuse-app.",
+      "breadcrumb": "Docker-installatie",
+      "h1": "Lees je strips en e-books vanaf je eigen Docker-server",
+      "intro": "BiblioFuse NAS is een gratis container die van een map met boeken een bibliotheek maakt die je in elke webbrowser kunt lezen. Je boeken worden alleen-lezen gekoppeld en blijven waar ze zijn.",
+      "pills": [
+        "Server en webreader: gratis",
+        "Lezen in de BiblioFuse-app: Pro",
+        "Intel, AMD en ARM64",
+        "Openbare bèta"
+      ],
+      "before": {
+        "title": "Voordat je begint",
+        "items": [
+          "Een Linux-server of NAS met Docker Compose. Gebruik op een Mac of Windows-pc de BiblioFuse-app voor die computer.",
+          "Een map waarin je boeken al staan (CBZ, CBR, ZIP, RAR, EPUB of TXT).",
+          "Op een Synology met Intel- of AMD-processor is het <a href=\"/nl/nas/synology/\">Synology-pakket</a> eenvoudiger. Draai niet allebei op één NAS."
+        ]
+      },
+      "stepsTitle": "Installeren",
+      "copy": "Kopiëren",
+      "copied": "Gekopieerd",
+      "steps": [
+        {
+          "title": "Maak de mappen",
+          "list": [
+            "Een map voor de instellingen van BiblioFuse, een voor de cache, en noteer waar je boeken staan."
+          ],
+          "code": "sudo mkdir -p /srv/bibliofuse/config /srv/bibliofuse/cache\nsudo chown -R \"$(id -u):$(id -g)\" /srv/bibliofuse\ncd /srv/bibliofuse"
+        },
+        {
+          "title": "Bewaar compose.yaml",
+          "list": [
+            "Maak in die map een bestand <code>compose.yaml</code> en plak dit erin. Je hoeft niets aan te passen."
+          ],
+          "file": "compose"
+        },
+        {
+          "title": "Vul je eigen paden in",
+          "list": [
+            "Maak ernaast een bestand <code>.env</code> en plak dit erin.",
+            "Verander <code>LIBRARY_PATH</code> in je boekenmap.",
+            "Voer <code>id</code> uit en zet jouw nummers bij <code>PUID</code> en <code>PGID</code>.",
+            "Stel bij <code>BF_SERVER_PIN</code> een pincode in, zodat alleen apparaten die hem kennen naar de app kunnen streamen."
+          ],
+          "file": "env",
+          "after": "Dankzij de image-tag <code>latest</code> ontvang je updates."
+        },
+        {
+          "title": "Start de server",
+          "list": [
+            "Voer de opdracht hieronder uit (zet er <code>sudo</code> voor als Docker daarom vraagt) en open <code>http://your-server-address:7343</code>.",
+            "Maak je beheerdersaccount. Gebruik minstens 12 tekens; er is geen herstel via e-mail.",
+            "Kies onder <strong>Instellingen</strong> voor <strong>Bibliotheek koppelen</strong>, selecteer <strong>Library</strong> en vernieuw."
+          ],
+          "code": "docker compose up -d"
+        },
+        {
+          "title": "Begin met lezen",
+          "list": [
+            "<strong>Elke browser:</strong> ga naar <code>http://your-server-address:7343</code> en log in.",
+            "<strong>iPhone, iPad, Vision Pro:</strong> open op hetzelfde wifinetwerk BiblioFuse en kies je server onder <strong>BiblioFuse-host</strong> in de Bibliotheek. Sta lokale netwerktoegang toe als daarom wordt gevraagd.",
+            "<strong>Android:</strong> open op hetzelfde wifinetwerk BiblioFuse en kies je server onder <strong>Computer streamen</strong> in de Bibliotheek."
+          ]
+        },
+        {
+          "title": "Bijwerken",
+          "list": [
+            "Wil je handmatig bijwerken, voer dit dan uit in dezelfde map."
+          ],
+          "code": "docker compose pull && docker compose up -d",
+          "after": "Automatisch bijwerken, elke zondag om 4 uur: voer <code>crontab -e</code> uit (als een gebruiker die Docker mag draaien) en voeg toe: <code>0 4 * * 0 cd /srv/bibliofuse && docker compose pull && docker compose up -d</code>"
+        }
+      ],
+      "screens": {
+        "title": "Zo ziet het eruit",
+        "libraryAlt": "BiblioFuse NAS-bibliotheek in een webbrowser met voorbeeldomslagen",
+        "libraryCaption": "Je bibliotheek in de browser (voorbeeldboeken)",
+        "readerAlt": "BiblioFuse NAS-webreader met een voorbeeldpagina uit een strip",
+        "readerCaption": "De webreader (voorbeeldstrip)"
+      },
+      "faqTitle": "Veelgestelde vragen",
+      "faq": [
+        {
+          "q": "Is het gratis?",
+          "a": "De server en de webreader zijn gratis. Ervan lezen in de BiblioFuse-app vereist BiblioFuse Pro."
+        },
+        {
+          "q": "Kan het mijn boeken wijzigen of verwijderen?",
+          "a": "Nee. De Docker-opzet koppelt je boekenmap alleen-lezen."
+        },
+        {
+          "q": "Kan ik buitenshuis lezen?",
+          "a": "In een browser wel: gebruik Tailscale of een andere VPN en open het VPN-adres van de server op poort 7343. De apps verbinden alleen op je thuiswifi met een Docker-server. Zet de poort niet open op je router."
+        },
+        {
+          "q": "Welke formaten werken in de browser?",
+          "a": "CBZ, ZIP, CBR, RAR, EPUB, TXT en Markdown. PDF zit nog niet in de webreader."
+        },
+        {
+          "q": "De mappenkiezer is leeg. Wat is er mis?",
+          "a": "Controleer of LIBRARY_PATH naar je echte boekenmap wijst en of PUID en PGID die mogen lezen, en voer daarna docker compose up -d opnieuw uit."
+        }
+      ],
+      "getApp": "Download de BiblioFuse-app",
+      "getAppNote": "Gratis te downloaden. Streamen vanaf je server vereist BiblioFuse Pro.",
+      "advanced": "Volledige technische gids (back-ups, extra mappen, problemen oplossen)",
+      "disclaimer": "BiblioFuse is een onafhankelijke app. Docker is een handelsmerk van Docker, Inc."
+    },
+    "synologyPage": {
+      "seoTitle": "Strip- en e-bookserver op Synology: installatiegids",
+      "seoDesc": "Installeer het gratis BiblioFuse NAS-pakket op een Synology NAS (DSM 7, Intel of AMD) en lees je CBZ-, CBR- en EPUB-boeken in de browser of de BiblioFuse-app.",
+      "breadcrumb": "Synology-installatie",
+      "h1": "Lees je strips en e-books vanaf je Synology NAS",
+      "intro": "BiblioFuse NAS is een gratis pakket dat van een gedeelde map met boeken een bibliotheek maakt die je in elke webbrowser kunt lezen. Je boeken blijven waar ze zijn.",
+      "pills": [
+        "Server en webreader: gratis",
+        "Lezen in de BiblioFuse-app: Pro",
+        "DSM 7, Intel- of AMD-modellen"
+      ],
+      "before": {
+        "title": "Voordat je begint",
+        "items": [
+          "Een Synology NAS met DSM 7 en een Intel- of AMD-processor. Het pakket werkt niet op ARM-modellen; gebruik daar <a href=\"https://github.com/MLT-solutions/bibliofuse-nas-distribution/blob/main/docs/synology-container-manager.nl.md\">Container Manager</a>.",
+          "Een gedeelde map waarin je boeken al staan (CBZ, CBR, ZIP, RAR, EPUB of TXT).",
+          "Gebruik het pakket of de Docker-versie, niet beide op dezelfde NAS."
+        ]
+      },
+      "stepsTitle": "Installeren",
+      "copy": "Kopiëren",
+      "copied": "Gekopieerd",
+      "steps": [
+        {
+          "title": "Voeg BiblioFuse toe als pakketbron",
+          "list": [
+            "Open in DSM <strong>Pakketcentrum → Instellingen → Pakketbronnen → Toevoegen</strong>.",
+            "Naam: <strong>BiblioFuse NAS</strong>.",
+            "Locatie: plak het adres hieronder en sla op."
+          ],
+          "code": "https://mlt-solutions.github.io/bibliofuse-nas-distribution/synology-repo.json",
+          "after": "Open Pakketcentrum opnieuw en installeer <strong>BiblioFuse NAS</strong> vanuit <strong>Community</strong>. Updates verschijnen daar ook."
+        },
+        {
+          "title": "Maak je beheerdersaccount",
+          "list": [
+            "Open BiblioFuse NAS vanuit het hoofdmenu van DSM.",
+            "Kies een wachtwoord van minstens 12 tekens en bewaar het goed. Er is geen herstel via e-mail."
+          ]
+        },
+        {
+          "title": "Laat BiblioFuse je boekenmap lezen",
+          "intro": "Toegang gaat niet vanzelf. Alleen via DSM kun je die geven.",
+          "list": [
+            "Open <strong>Configuratiescherm → Gedeelde map</strong>.",
+            "Selecteer de map met je boeken en klik op <strong>Bewerken</strong>.",
+            "Open <strong>Machtigingen</strong>.",
+            "Zet de keuzelijst van <strong>Lokale gebruikers</strong> op <strong>Interne systeemgebruiker</strong>.",
+            "Zoek <strong>BiblioFuseNAS</strong>, vink <strong>Alleen-lezen</strong> aan en sla op."
+          ],
+          "after": "<strong>Alleen-lezen</strong> is genoeg om te bladeren, te lezen en je voortgang te synchroniseren. Kies <strong>Lezen/Schrijven</strong> alleen als je boeken wilt verwijderen, of comprimeren en vervangen.",
+          "warning": "Het pakket stelt geen pincode in voor verbindingen vanuit de app. Met Lezen/Schrijven kan elk apparaat in je netwerk dat de NAS bereikt boeken definitief verwijderen."
+        },
+        {
+          "title": "Voeg je bibliotheek toe",
+          "list": [
+            "Open terug in BiblioFuse NAS <strong>Instellingen</strong> en kies <strong>Bibliotheek koppelen</strong>.",
+            "Klik op <strong>Toegang vernieuwen</strong> en kies de gedeelde map of een map daarin.",
+            "Klik op <strong>Boeken vernieuwen</strong>."
+          ],
+          "after": "Je hoeft geen pad te typen en niets te herstarten. Een grote bibliotheek kan de eerste keer even duren."
+        },
+        {
+          "title": "Begin met lezen",
+          "list": [
+            "<strong>Elke browser:</strong> ga naar <code>http://your-nas-address:7343</code> en log in.",
+            "<strong>iPhone, iPad, Vision Pro:</strong> open op hetzelfde wifinetwerk BiblioFuse en kies je NAS onder <strong>BiblioFuse-host</strong> in de Bibliotheek. Sta lokale netwerktoegang toe als daarom wordt gevraagd.",
+            "<strong>Android:</strong> open op hetzelfde wifinetwerk BiblioFuse en kies je NAS onder <strong>Computer streamen</strong> in de Bibliotheek."
+          ],
+          "after": "Leespositie, bladwijzers en markeringen synchroniseren tussen de browser en de app."
+        },
+        {
+          "title": "Buitenshuis lezen (optioneel)",
+          "intro": "Doe dit terwijl je nog thuis bent. De app haalt het beveiligingscertificaat van je NAS op via je thuiswifi.",
+          "list": [
+            "Installeer <strong>Tailscale</strong>, een privé-VPN, op de NAS (via Pakketcentrum) en op je apparaat. Log in met hetzelfde account en laat het aan.",
+            "Zoek het Tailscale-adres van de NAS in de Tailscale-app. Het begint met <code>100.</code>",
+            "<strong>iPhone, iPad, Vision Pro:</strong> zet in de <strong>Instellingen</strong> van BiblioFuse <strong>BiblioFuse-host</strong> op <strong>Handmatige Tailscale</strong>, vul het adres in en tik op <strong>Opslaan en testen</strong>.",
+            "<strong>Android:</strong> kies in de <strong>Instellingen</strong> van BiblioFuse onder <strong>Bibliotheek op afstand</strong> voor <strong>Tailscale</strong>, vul het adres in en tik op <strong>Opslaan en testen</strong>."
+          ],
+          "after": "De andere verbindingsopties bereiken een Synology niet van buitenaf, en de app bewaart één extern adres tegelijk. Deelt ook een Mac of pc een BiblioFuse-bibliotheek op je wifi, zet het streamen daar dan uit tijdens het instellen. Ga in een browser naar <code>http://your-tailscale-address:7343</code>. Zet poort 7343 nooit open op je router."
+        }
+      ],
+      "screens": {
+        "title": "Wat je krijgt",
+        "libraryAlt": "BiblioFuse NAS-webbibliotheek met een seriebeschrijving, tags en drie voorbeeldomslagen van strips",
+        "libraryCaption": "Blader door series, omslagen en tags in de browser",
+        "readerAlt": "BiblioFuse NAS-webreader met een voorbeeldpagina en knoppen voor beoordeling en tags",
+        "readerCaption": "Lezen, beoordelen en taggen zonder iets te installeren"
+      },
+      "faqTitle": "Veelgestelde vragen",
+      "faq": [
+        {
+          "q": "Is BiblioFuse NAS gratis?",
+          "a": "Ja. Het NAS-pakket en de webreader zijn gratis. Je NAS-boeken naar de BiblioFuse-app streamen vereist BiblioFuse Pro."
+        },
+        {
+          "q": "Verplaatst of wijzigt het mijn boeken?",
+          "a": "Nee. Je boeken blijven in hun gedeelde map. Met alleen-lezen toegang kan niets ze veranderen."
+        },
+        {
+          "q": "Waarom zie ik mijn gedeelde map niet?",
+          "a": "BiblioFuse NAS heeft er nog geen toegang toe. Herhaal stap 3, controleer dat je Interne systeemgebruiker koos en klik op Toegang vernieuwen."
+        },
+        {
+          "q": "Kan ik buitenshuis lezen?",
+          "a": "Ja, met Tailscale aan op zowel de NAS als je apparaat. Volg stap 6 terwijl je nog thuis bent. De webreader werkt ook via Tailscale."
+        },
+        {
+          "q": "Wat gebeurt er als ik het verwijder?",
+          "a": "De eigen gegevens van BiblioFuse worden verwijderd, waaronder je account, leesvoortgang en instellingen. Je boeken blijven onaangeroerd."
+        },
+        {
+          "q": "Waarom is de eerste pagina van een boek traag?",
+          "a": "Een NAS bereidt pagina's trager voor dan een Mac of pc, vooral vanaf harde schijven. Pagina's die je al hebt geopend laden sneller."
+        }
+      ],
+      "getApp": "Download de BiblioFuse-app",
+      "getAppNote": "De app is gratis te downloaden. Streamen vanaf je NAS vereist BiblioFuse Pro.",
+      "advanced": "Volledige technische gids op GitHub",
+      "disclaimer": "BiblioFuse is niet verbonden aan of goedgekeurd door Synology Inc. Synology en DSM zijn handelsmerken van Synology Inc."
+    },
+    "serverNav": {
+      "servers": "Verbind je server",
+      "hosts": "Host je bibliotheek",
+      "otherServers": "Gebruik je een andere server?",
+      "komga": "Komga-reader",
+      "kavita": "Kavita-reader",
+      "calibre": "Calibre-reader",
+      "opds": "OPDS-reader",
+      "synology": "Synology-installatie",
+      "docker": "Docker-installatie",
+      "setupAndFeatures": "installatie en functies"
     }
   },
   "featureMatrix": {

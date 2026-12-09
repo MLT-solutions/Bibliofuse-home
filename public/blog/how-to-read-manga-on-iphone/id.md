@@ -132,6 +132,8 @@ Sekarang pengaturan membaca sudah dikonfigurasi, [BiblioFuse](/id/) memiliki beb
 Pengaturan yang tepat membuat perbedaan antara pembaca yang melawanmu dan pembaca yang menyatu dalam pengalaman membaca. Manga dibaca dari kanan ke kiri, dengan spread dalam mode lanskap dan webtoon dalam gulir vertikal, bekerja persis seperti seharusnya.
 
 
+Menjalankan server sendiri? Lihat langkah pengaturan dan apa yang tersinkron untuk [Komga](https://bibliofuse.com/id/komga-reader/), [Kavita](https://bibliofuse.com/id/kavita-reader/), [Calibre](https://bibliofuse.com/id/calibre-reader/), dan [server OPDS 1.x apa pun](https://bibliofuse.com/id/opds-reader/). Koneksi ini bagian dari BiblioFuse Pro.
+
 ## Pertanyaan yang Sering Diajukan
 
 **Apa aplikasi pembaca manga terbaik untuk iPhone?**

@@ -1867,6 +1867,16 @@
               "q": "Android peut-il lire depuis un hôte Mac ou PC ?",
               "a": "Oui. L'app Android trouve les hôtes sur votre réseau local, et une fois qu'un hôte y a été associé, il peut aussi être atteint en saisissant son adresse à la main. Elle peut copier un livre de l'hôte vers sa propre bibliothèque, et la position de lecture, les notes et les tags sont renvoyés à l'hôte. Android n'a pas d'accès iCloud, donc lire loin de chez vous signifie saisir manuellement l'adresse de l'hôte via Tailscale plutôt que de la voir découverte automatiquement."
             }
+          ],
+          "links": [
+            {
+              "to": "/nas/synology/",
+              "label": "Serveur de BD et de livres sur Synology : guide d’installation"
+            },
+            {
+              "to": "/nas/docker/",
+              "label": "Serveur de BD et de livres auto-hébergé avec Docker : guide d’installation"
+            }
           ]
         },
         {
@@ -1918,6 +1928,22 @@
             }
           ],
           "links": [
+            {
+              "to": "/komga-reader/",
+              "label": "Lecteur Komga pour iPhone, iPad, Android et Vision Pro"
+            },
+            {
+              "to": "/kavita-reader/",
+              "label": "Lecteur Kavita pour iPhone, iPad, Android et Vision Pro"
+            },
+            {
+              "to": "/calibre-reader/",
+              "label": "Lecteur Calibre pour iPhone, iPad, Android et Vision Pro"
+            },
+            {
+              "to": "/opds-reader/",
+              "label": "Lecteur OPDS pour iPhone, iPad, Android et Vision Pro"
+            },
             {
               "to": "/tools/qr-generator/",
               "label": "Créer un code QR pour votre serveur Kavita, Komga ou Calibre"
@@ -2300,6 +2326,702 @@
         "cappedByHost": "Remarque : {{hostLabel}} ne prend pas encore en charge le streaming hors domicile, donc pour l'instant cette association est en Wi-Fi local uniquement, même si vous avez demandé les deux.",
         "cappedByClient": "Remarque : {{clientLabel}} est conçu pour fonctionner uniquement en Wi-Fi local — sans prise en charge d'iCloud ni de Tailscale sur cet appareil — donc cette association ne fonctionne qu'à la maison, même si vous avez demandé les deux."
       }
+    },
+    "komgaPage": {
+      "seoTitle": "Lecteur Komga pour iPhone, iPad, Android et Vision Pro",
+      "seoDesc": "Lisez votre bibliothèque Komga sur iPhone, iPad, Android et Apple Vision Pro avec BiblioFuse : BD en streaming, téléchargement de séries pour le hors ligne et synchronisation de la progression. Nécessite BiblioFuse Pro.",
+      "breadcrumb": "Lecteur Komga",
+      "h1": "Un lecteur Komga pour iPhone, iPad, Android et Vision Pro",
+      "intro": "BiblioFuse se connecte directement à votre serveur Komga : parcourez votre bibliothèque, lisez BD et livres numériques, et reprenez là où vous en étiez dans le lecteur web de Komga.",
+      "pills": [
+        "Téléchargement gratuit",
+        "La connexion à Komga nécessite BiblioFuse Pro",
+        "Aucune configuration OPDS"
+      ],
+      "setupTitle": "Ajoutez votre serveur Komga",
+      "setup": [
+        {
+          "title": "iPhone et iPad",
+          "list": [
+            "Ouvrez <strong>Réglages → Bibliothèque distante → Serveurs OPDS → Ajouter un serveur</strong>.",
+            "Réglez <strong>Type de connexion</strong> sur <strong>API Komga</strong>.",
+            "Saisissez l’adresse du serveur, par exemple <code>http://192.168.1.10:25600</code>. Utilisez l’adresse du serveur, pas le lien OPDS, et sans <code>/api</code>.",
+            "Collez une clé API de Komga (<strong>Account Settings → API Keys</strong>) ou utilisez votre identifiant et votre mot de passe.",
+            "Touchez <strong>Tester la connexion</strong>, puis <strong>Enregistrer</strong>."
+          ]
+        },
+        {
+          "title": "Apple Vision Pro",
+          "list": [
+            "Ouvrez <strong>Réglages → Bibliothèque distante → Serveurs OPDS → Ajouter un serveur</strong>, puis saisissez les mêmes informations."
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "Ouvrez <strong>Réglages → Bibliothèque distante → Serveurs OPDS → Ajouter un serveur OPDS</strong>.",
+            "Réglez <strong>Type de connexion</strong> sur <strong>Komga</strong>, saisissez l’adresse et votre clé API ou vos identifiants, puis enregistrez."
+          ]
+        }
+      ],
+      "qrBefore": "Pas envie de taper ? ",
+      "qrLink": "Créez un QR code pour votre serveur",
+      "qrAfter": " et scannez-le depuis l’écran d’ajout de serveur.",
+      "shotAlt": "Écran d’ajout de serveur de BiblioFuse sur iPhone avec l’API Komga sélectionnée et les champs d’adresse et de clé API",
+      "shotCaption": "Ajout d’un serveur Komga sur iPhone",
+      "featuresTitle": "Ce que vous pouvez faire",
+      "features": [
+        {
+          "title": "Parcourir et trouver",
+          "items": [
+            "Bibliothèques, séries, collections et listes de lecture",
+            "Pages de série avec résumé, scénariste, dessinateur et étiquettes",
+            "Recherchez et triez toute votre bibliothèque sur le serveur",
+            "Retrouvez dans Récent vos lectures en cours sur tous vos serveurs (iPhone, iPad, Android)"
+          ]
+        },
+        {
+          "title": "Lire",
+          "items": [
+            "Les BD CBZ et CBR se lisent page par page, sans téléchargement préalable",
+            "Les livres EPUB et PDF aussi"
+          ]
+        },
+        {
+          "title": "Lire hors ligne",
+          "items": [
+            "Téléchargez des livres pour les lire sans connexion",
+            "Téléchargez et synchronisez une série entière : les nouveaux livres arrivent tout seuls (iPhone, iPad, Android)",
+            "La progression faite hors ligne est envoyée à Komga à la reconnexion (iPhone, iPad, Android)"
+          ]
+        },
+        {
+          "title": "Synchronisation",
+          "items": [
+            "La progression de lecture se synchronise avec Komga pour CBZ, CBR, EPUB et PDF",
+            "Un EPUB reprend au passage où vous vous êtes arrêté, pas seulement au chapitre"
+          ]
+        }
+      ],
+      "limitsTitle": "Ce qu’il ne fait pas",
+      "limits": [
+        "Signets, surlignages et notes restent sur votre appareil. Ils ne se synchronisent pas avec Komga.",
+        "Les étiquettes et les notes en étoiles ne se synchronisent pas avec Komga.",
+        "BiblioFuse pour Mac, Apple TV et Windows ne peut pas se connecter à Komga."
+      ],
+      "faqTitle": "Questions fréquentes",
+      "faq": [
+        {
+          "q": "BiblioFuse est-il gratuit avec Komga ?",
+          "a": "L’application est gratuite à télécharger. La connexion à Komga nécessite BiblioFuse Pro, au mois ou à l’année, avec une option d’achat à vie sur les appareils Apple. Les livres déjà téléchargés restent lisibles."
+        },
+        {
+          "q": "Faut-il activer OPDS dans Komga ?",
+          "a": "Non. BiblioFuse utilise l’API de Komga."
+        },
+        {
+          "q": "Puis-je lire hors de chez moi ?",
+          "a": "Oui, si votre appareil peut joindre le serveur. Avec Tailscale ou un autre VPN, saisissez l’adresse VPN du serveur lors de l’ajout et laissez le VPN activé. Via internet, utilisez une adresse HTTPS."
+        },
+        {
+          "q": "Ma progression apparaîtra-t-elle dans Komga ?",
+          "a": "Oui. Votre position de lecture est envoyée au serveur : le lecteur web de Komga et vos autres applications peuvent la reprendre."
+        },
+        {
+          "q": "Clé API ou mot de passe ?",
+          "a": "Les deux fonctionnent. Une clé API est plus sûre, car vous pouvez la révoquer séparément."
+        }
+      ],
+      "getApp": "Obtenir BiblioFuse",
+      "getAppNote": "Téléchargement gratuit. La connexion à Komga nécessite BiblioFuse Pro.",
+      "syncLink": "Ce qui se synchronise avec chaque type de serveur",
+      "featuresLink": "Toutes les fonctions de BiblioFuse",
+      "disclaimer": "BiblioFuse est une application indépendante, sans affiliation ni approbation du projet Komga."
+    },
+    "kavitaPage": {
+      "qrBefore": "Pas envie de taper ? ",
+      "qrLink": "Créez un QR code pour votre serveur",
+      "qrAfter": " et scannez-le depuis l’écran d’ajout de serveur.",
+      "featuresTitle": "Ce que vous pouvez faire",
+      "limitsTitle": "Ce qu’il ne fait pas",
+      "faqTitle": "Questions fréquentes",
+      "getApp": "Obtenir BiblioFuse",
+      "getAppNote": "Téléchargement gratuit. La connexion à Kavita nécessite BiblioFuse Pro.",
+      "syncLink": "Ce qui se synchronise avec chaque type de serveur",
+      "featuresLink": "Toutes les fonctions de BiblioFuse",
+      "shotCaption": "Ajout d’un serveur Kavita sur iPhone",
+      "seoTitle": "Lecteur Kavita pour iPhone, iPad, Android et Vision Pro",
+      "seoDesc": "Lisez votre bibliothèque Kavita sur iPhone, iPad, Android et Apple Vision Pro avec BiblioFuse : BD en streaming, hors ligne, et synchronisation de la progression, des signets et des surlignages EPUB. Nécessite BiblioFuse Pro.",
+      "breadcrumb": "Lecteur Kavita",
+      "h1": "Un lecteur Kavita pour iPhone, iPad, Android et Vision Pro",
+      "intro": "BiblioFuse se connecte directement à votre serveur Kavita : progression, signets et surlignages EPUB restent alignés avec le lecteur web de Kavita.",
+      "pills": [
+        "Téléchargement gratuit",
+        "La connexion à Kavita nécessite BiblioFuse Pro",
+        "Aucune configuration OPDS"
+      ],
+      "setupTitle": "Ajoutez votre serveur Kavita",
+      "setup": [
+        {
+          "title": "iPhone et iPad",
+          "list": [
+            "Ouvrez <strong>Réglages → Bibliothèque distante → Serveurs OPDS → Ajouter un serveur</strong>.",
+            "Réglez <strong>Type de connexion</strong> sur <strong>API Kavita</strong>.",
+            "Saisissez l’adresse du serveur, par exemple <code>http://192.168.1.10:5000</code>. Utilisez l’adresse du serveur, pas le lien OPDS, et sans <code>/api</code>.",
+            "Collez votre clé API de Kavita (<strong>Account → Auth Key/OPDS</strong>).",
+            "Touchez <strong>Tester la connexion</strong>, puis <strong>Enregistrer</strong>."
+          ]
+        },
+        {
+          "title": "Apple Vision Pro",
+          "list": [
+            "Ouvrez <strong>Réglages → Bibliothèque distante → Serveurs OPDS → Ajouter un serveur</strong>, puis saisissez les mêmes informations."
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "Ouvrez <strong>Réglages → Bibliothèque distante → Serveurs OPDS → Ajouter un serveur OPDS</strong>.",
+            "Réglez <strong>Type de connexion</strong> sur <strong>Kavita</strong>, saisissez l’adresse et votre clé API, puis enregistrez."
+          ]
+        }
+      ],
+      "shotAlt": "Écran d’ajout de serveur de BiblioFuse sur iPhone avec l’API Kavita sélectionnée et les champs d’adresse et de clé API",
+      "features": [
+        {
+          "title": "Parcourir et trouver",
+          "items": [
+            "Bibliothèques, séries, collections et listes de lecture",
+            "Pages de série réparties en volumes, chapitres et hors-séries",
+            "Résumé, scénariste, dessinateur, genres et étiquettes",
+            "Recherchez et triez les séries sur le serveur",
+            "Retrouvez dans Récent vos lectures en cours sur tous vos serveurs (iPhone, iPad, Android)"
+          ]
+        },
+        {
+          "title": "Lire",
+          "items": [
+            "Les BD CBZ et CBR se lisent page par page, sans téléchargement préalable",
+            "Les livres EPUB et PDF aussi"
+          ]
+        },
+        {
+          "title": "Lire hors ligne",
+          "items": [
+            "Téléchargez des livres pour les lire sans connexion",
+            "Téléchargez et synchronisez une série entière : les nouveaux livres arrivent tout seuls (iPhone, iPad, Android)",
+            "Les modifications faites hors ligne sont envoyées à Kavita à la reconnexion (iPhone, iPad, Android)"
+          ]
+        },
+        {
+          "title": "Synchronisation",
+          "items": [
+            "Progression de lecture et signets pour CBZ, CBR, EPUB et PDF",
+            "Surlignages et notes EPUB, dans les deux sens, avec les couleurs de votre serveur"
+          ]
+        }
+      ],
+      "limits": [
+        "Les surlignages et notes sur les BD et les PDF restent sur votre appareil. Kavita ne les stocke que pour l’EPUB.",
+        "Les étiquettes et les notes en étoiles ne se synchronisent pas avec Kavita.",
+        "BiblioFuse pour Mac, Apple TV et Windows ne peut pas se connecter à Kavita."
+      ],
+      "faq": [
+        {
+          "q": "BiblioFuse est-il gratuit avec Kavita ?",
+          "a": "L’application est gratuite à télécharger. La connexion à Kavita nécessite BiblioFuse Pro, au mois ou à l’année, avec une option d’achat à vie sur les appareils Apple. Les livres déjà téléchargés restent lisibles."
+        },
+        {
+          "q": "Faut-il activer OPDS dans Kavita ?",
+          "a": "Non. BiblioFuse utilise l’API de Kavita."
+        },
+        {
+          "q": "Mes surlignages apparaîtront-ils dans Kavita ?",
+          "a": "Oui, pour les livres EPUB. Les surlignages et notes ajoutés, modifiés ou supprimés dans BiblioFuse sont enregistrés dans Kavita, et ceux faits sur le web apparaissent dans BiblioFuse."
+        },
+        {
+          "q": "Où trouver ma clé API Kavita ?",
+          "a": "Dans Kavita, ouvrez les réglages de votre compte et cherchez Auth Key / OPDS. Traitez cette clé comme un mot de passe."
+        },
+        {
+          "q": "Puis-je lire hors de chez moi ?",
+          "a": "Oui, si votre appareil peut joindre le serveur. Avec Tailscale ou un autre VPN, saisissez l’adresse VPN du serveur lors de l’ajout et laissez le VPN activé. Via internet, utilisez une adresse HTTPS."
+        }
+      ],
+      "article": {
+        "to": "/blog/kavita-reader-app-progress-bookmark-annotation-sync/",
+        "label": "La synchronisation avec Kavita en détail"
+      },
+      "disclaimer": "BiblioFuse est une application indépendante, sans affiliation ni approbation du projet Kavita."
+    },
+    "calibrePage": {
+      "qrBefore": "Pas envie de taper ? ",
+      "qrLink": "Créez un QR code pour votre serveur",
+      "qrAfter": " et scannez-le depuis l’écran d’ajout de serveur.",
+      "featuresTitle": "Ce que vous pouvez faire",
+      "limitsTitle": "Ce qu’il ne fait pas",
+      "faqTitle": "Questions fréquentes",
+      "getApp": "Obtenir BiblioFuse",
+      "getAppNote": "Téléchargement gratuit. La connexion à Calibre nécessite BiblioFuse Pro.",
+      "syncLink": "Ce qui se synchronise avec chaque type de serveur",
+      "featuresLink": "Toutes les fonctions de BiblioFuse",
+      "shotCaption": "Ajout d’un serveur Calibre sur iPhone",
+      "seoTitle": "Lecteur Calibre pour iPhone, iPad, Android et Vision Pro",
+      "seoDesc": "Lisez votre bibliothèque Calibre sur iPhone, iPad, Android et Apple Vision Pro. BiblioFuse se connecte au serveur de contenu de Calibre et synchronise progression, signets et surlignages. Nécessite BiblioFuse Pro.",
+      "breadcrumb": "Lecteur Calibre",
+      "h1": "Un lecteur Calibre pour iPhone, iPad, Android et Vision Pro",
+      "intro": "BiblioFuse se connecte au serveur de contenu intégré à Calibre : parcourez votre bibliothèque partout où votre appareil peut la joindre, sans perdre votre place.",
+      "pills": [
+        "Téléchargement gratuit",
+        "La connexion à Calibre nécessite BiblioFuse Pro",
+        "Compatible avec Calibre Content Server"
+      ],
+      "setupTitle": "Connectez votre bibliothèque Calibre",
+      "setup": [
+        {
+          "title": "D’abord, dans Calibre sur votre ordinateur",
+          "list": [
+            "Ouvrez <strong>Préférences → Partager sur le net</strong>.",
+            "Cochez <strong>Exiger un nom d'utilisateur et un mot de passe pour accéder au Serveur de contenu</strong>, puis ajoutez un compte dans l’onglet <strong>Comptes utilisateur</strong>. Sans compte, vous pouvez lire, mais rien ne se synchronise.",
+            "Cliquez sur <strong>Démarrer le serveur</strong>. Il utilise le port <code>8080</code> sauf si vous le changez."
+          ]
+        },
+        {
+          "title": "iPhone et iPad",
+          "list": [
+            "Ouvrez <strong>Réglages → Bibliothèque distante → Serveurs OPDS → Ajouter un serveur</strong>.",
+            "Réglez <strong>Type de connexion</strong> sur <strong>Calibre Content Server</strong>.",
+            "Saisissez l’adresse du serveur, par exemple <code>http://192.168.1.10:8080</code>.",
+            "Saisissez l’identifiant et le mot de passe créés dans Calibre.",
+            "Touchez <strong>Tester la connexion</strong>, puis <strong>Enregistrer</strong>."
+          ]
+        },
+        {
+          "title": "Apple Vision Pro",
+          "list": [
+            "Ouvrez <strong>Réglages → Bibliothèque distante → Serveurs OPDS → Ajouter un serveur</strong>, puis saisissez les mêmes informations."
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "Ouvrez <strong>Réglages → Bibliothèque distante → Serveurs OPDS → Ajouter un serveur OPDS</strong>.",
+            "Réglez <strong>Type de connexion</strong> sur <strong>Calibre Content Server</strong>, saisissez l’adresse, l’identifiant et le mot de passe, puis enregistrez."
+          ]
+        }
+      ],
+      "shotAlt": "Écran d’ajout de serveur de BiblioFuse sur iPhone avec Calibre Content Server sélectionné et les champs adresse, identifiant et mot de passe",
+      "features": [
+        {
+          "title": "Parcourir et trouver",
+          "items": [
+            "Votre catalogue Calibre avec couvertures, selon les regroupements publiés par Calibre",
+            "Recherchez dans toute la bibliothèque sur le serveur"
+          ]
+        },
+        {
+          "title": "Lire",
+          "items": [
+            "Livres EPUB, PDF, CBZ, CBR et TXT"
+          ]
+        },
+        {
+          "title": "Lire hors ligne",
+          "items": [
+            "Téléchargez des livres pour les lire sans connexion",
+            "Téléchargez et synchronisez un dossier entier du catalogue (iPhone, iPad, Android)",
+            "Les modifications faites hors ligne sont envoyées à Calibre à la reconnexion (iPhone, iPad, Android)"
+          ]
+        },
+        {
+          "title": "Synchronisation",
+          "items": [
+            "Progression de lecture et signets pour TXT, EPUB, CBZ et CBR",
+            "Surlignages et notes pour TXT et EPUB"
+          ]
+        }
+      ],
+      "limits": [
+        "La position de lecture des PDF ne se synchronise pas avec Calibre.",
+        "Les étiquettes et les notes en étoiles ne se synchronisent pas avec Calibre.",
+        "L’enregistrement des signets et surlignages sur le serveur nécessite Calibre 9.12 ou plus récent.",
+        "BiblioFuse pour Mac, Apple TV et Windows ne peut pas se connecter à Calibre."
+      ],
+      "faq": [
+        {
+          "q": "BiblioFuse est-il gratuit avec Calibre ?",
+          "a": "L’application est gratuite à télécharger. La connexion à Calibre nécessite BiblioFuse Pro, au mois ou à l’année, avec une option d’achat à vie sur les appareils Apple. Les livres déjà téléchargés restent lisibles."
+        },
+        {
+          "q": "Est-ce que cela fonctionne avec Calibre-Web ?",
+          "a": "Calibre-Web est un serveur distinct. Ajoutez-le comme serveur OPDS standard, avec son adresse suivie de /opds. Vous pourrez parcourir et lire, mais la progression ne se synchronise pas."
+        },
+        {
+          "q": "Pourquoi ma progression ne se synchronise-t-elle pas ?",
+          "a": "Calibre n’enregistre une position de lecture que pour un utilisateur connecté. Exigez un identifiant et un mot de passe dans Calibre, puis saisissez ce compte dans BiblioFuse."
+        },
+        {
+          "q": "Une modification n’apparaît pas dans la visionneuse web de Calibre. Pourquoi ?",
+          "a": "La visionneuse web garde une copie plus ancienne. Utilisez son bouton Sync, puis rechargez le livre."
+        },
+        {
+          "q": "Puis-je lire hors de chez moi ?",
+          "a": "Oui, si votre appareil peut joindre le serveur. Avec Tailscale ou un autre VPN, saisissez l’adresse VPN du serveur lors de l’ajout et laissez le VPN activé. Via internet, utilisez une adresse HTTPS."
+        }
+      ],
+      "disclaimer": "BiblioFuse est une application indépendante, sans affiliation ni approbation du projet Calibre."
+    },
+    "opdsPage": {
+      "qrBefore": "",
+      "qrLink": "",
+      "qrAfter": "",
+      "featuresTitle": "Ce que vous pouvez faire",
+      "limitsTitle": "Ce qu’il ne fait pas",
+      "faqTitle": "Questions fréquentes",
+      "getApp": "Obtenir BiblioFuse",
+      "getAppNote": "Téléchargement gratuit. La connexion OPDS nécessite BiblioFuse Pro.",
+      "syncLink": "Ce qui se synchronise avec chaque type de serveur",
+      "featuresLink": "Toutes les fonctions de BiblioFuse",
+      "shotCaption": "Ajout d’un serveur OPDS sur iPhone",
+      "seoTitle": "Lecteur OPDS pour iPhone, iPad, Android et Vision Pro",
+      "seoDesc": "BiblioFuse est un lecteur OPDS pour iPhone, iPad, Android et Apple Vision Pro. Parcourez Calibre-Web, COPS, Ubooquity et d’autres catalogues OPDS 1.x, lisez des BD en streaming et téléchargez pour le hors ligne. Nécessite BiblioFuse Pro.",
+      "breadcrumb": "Lecteur OPDS",
+      "h1": "Un lecteur OPDS pour iPhone, iPad, Android et Vision Pro",
+      "intro": "OPDS est un format de catalogue pris en charge par de nombreux serveurs de livres et de BD. Indiquez l’adresse du catalogue à BiblioFuse et parcourez votre bibliothèque sans tout copier sur l’appareil.",
+      "pills": [
+        "Téléchargement gratuit",
+        "La connexion OPDS nécessite BiblioFuse Pro",
+        "Catalogues OPDS 1.x"
+      ],
+      "setupTitle": "Ajoutez votre catalogue OPDS",
+      "setup": [
+        {
+          "title": "iPhone et iPad",
+          "list": [
+            "Ouvrez <strong>Réglages → Bibliothèque distante → Serveurs OPDS → Ajouter un serveur</strong>.",
+            "Réglez <strong>Type de connexion</strong> sur <strong>OPDS (standard)</strong>.",
+            "Saisissez l’adresse du catalogue. Elle se termine souvent par <code>/opds</code>.",
+            "Saisissez votre identifiant et votre mot de passe, ou laissez-les vides pour un catalogue public.",
+            "Touchez <strong>Tester la connexion</strong>, puis <strong>Enregistrer</strong>."
+          ]
+        },
+        {
+          "title": "Apple Vision Pro",
+          "list": [
+            "Ouvrez <strong>Réglages → Bibliothèque distante → Serveurs OPDS → Ajouter un serveur</strong>, puis saisissez les mêmes informations."
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "Ouvrez <strong>Réglages → Bibliothèque distante → Serveurs OPDS → Ajouter un serveur OPDS</strong>.",
+            "Réglez <strong>Type de connexion</strong> sur <strong>OPDS</strong>, saisissez l’adresse du catalogue et vos identifiants, puis enregistrez."
+          ]
+        }
+      ],
+      "shotAlt": "Écran d’ajout de serveur de BiblioFuse sur iPhone avec OPDS standard sélectionné et les champs adresse, identifiant et mot de passe",
+      "features": [
+        {
+          "title": "Compatible avec",
+          "items": [
+            "Calibre-Web, COPS, Ubooquity et d’autres serveurs OPDS 1.x",
+            "Komga, Kavita et Calibre Content Server ont leurs propres types de connexion, qui ajoutent la synchronisation de la progression"
+          ]
+        },
+        {
+          "title": "Parcourir et trouver",
+          "items": [
+            "Les dossiers et étagères du catalogue, avec couvertures",
+            "Recherche avec le moteur du catalogue, s’il en propose un"
+          ]
+        },
+        {
+          "title": "Lire",
+          "items": [
+            "Les BD se lisent page par page sur les serveurs compatibles avec le streaming de pages OPDS (OPDS-PSE)",
+            "Les autres livres se téléchargent à l’ouverture"
+          ]
+        },
+        {
+          "title": "Lire hors ligne",
+          "items": [
+            "Téléchargez des livres pour les lire sans connexion",
+            "Téléchargez et synchronisez un dossier entier du catalogue (iPhone, iPad, Android)"
+          ]
+        }
+      ],
+      "limits": [
+        "La progression, les signets et les notes ne remontent pas vers un serveur OPDS standard. OPDS n’a pas de méthode commune pour cela.",
+        "Les catalogues OPDS 2.0 ne sont pas pris en charge.",
+        "BiblioFuse pour Mac, Apple TV et Windows ne peut pas se connecter aux catalogues OPDS."
+      ],
+      "faq": [
+        {
+          "q": "BiblioFuse est-il gratuit avec OPDS ?",
+          "a": "L’application est gratuite à télécharger. La connexion à un catalogue OPDS nécessite BiblioFuse Pro, au mois ou à l’année, avec une option d’achat à vie sur les appareils Apple. Les livres déjà téléchargés restent lisibles."
+        },
+        {
+          "q": "Qu’est-ce qu’OPDS ?",
+          "a": "Une façon standard pour un serveur de livres de publier son catalogue, afin qu’une application de lecture puisse le parcourir, y chercher et récupérer des livres."
+        },
+        {
+          "q": "Ma progression se synchronise-t-elle via OPDS ?",
+          "a": "Non. Votre position est conservée sur votre appareil. Pour synchroniser avec le serveur, utilisez la connexion Komga, Kavita ou Calibre si vous en avez un."
+        },
+        {
+          "q": "Pourquoi ne puis-je pas ajouter mon Calibre Content Server en OPDS ?",
+          "a": "Calibre utilise par défaut une autre méthode de connexion. Choisissez plutôt Calibre Content Server comme type de connexion."
+        },
+        {
+          "q": "Puis-je lire hors de chez moi ?",
+          "a": "Oui, si votre appareil peut joindre le serveur. Avec Tailscale ou un autre VPN, saisissez l’adresse VPN du serveur lors de l’ajout et laissez le VPN activé. Via internet, utilisez une adresse HTTPS."
+        }
+      ],
+      "disclaimer": "BiblioFuse est une application indépendante, sans affiliation ni approbation des serveurs cités sur cette page."
+    },
+    "dockerPage": {
+      "seoTitle": "Serveur de BD et de livres auto-hébergé avec Docker : guide d’installation",
+      "seoDesc": "Lancez le serveur gratuit BiblioFuse NAS avec Docker Compose sur Intel, AMD ou ARM64 et lisez vos livres CBZ, CBR et EPUB dans un navigateur ou l’application BiblioFuse.",
+      "breadcrumb": "Installation Docker",
+      "h1": "Lisez vos BD et livres depuis votre propre serveur Docker",
+      "intro": "BiblioFuse NAS est un conteneur gratuit qui transforme un dossier de livres en bibliothèque lisible dans n’importe quel navigateur. Vos livres sont montés en lecture seule et restent à leur place.",
+      "pills": [
+        "Serveur et lecteur web : gratuits",
+        "Lecture dans l’application BiblioFuse : Pro",
+        "Intel, AMD et ARM64",
+        "Bêta publique"
+      ],
+      "before": {
+        "title": "Avant de commencer",
+        "items": [
+          "Un serveur Linux ou un NAS avec Docker Compose. Sur un Mac ou un PC Windows, utilisez plutôt l’application BiblioFuse de cet ordinateur.",
+          "Un dossier contenant déjà vos livres (CBZ, CBR, ZIP, RAR, EPUB ou TXT).",
+          "Sur un Synology à processeur Intel ou AMD, le <a href=\"/fr/nas/synology/\">paquet Synology</a> est plus simple. N’exécutez pas les deux sur le même NAS."
+        ]
+      },
+      "stepsTitle": "Installation",
+      "copy": "Copier",
+      "copied": "Copié",
+      "steps": [
+        {
+          "title": "Créez les dossiers",
+          "list": [
+            "Un dossier pour les réglages de BiblioFuse, un pour son cache, et notez où se trouvent vos livres."
+          ],
+          "code": "sudo mkdir -p /srv/bibliofuse/config /srv/bibliofuse/cache\nsudo chown -R \"$(id -u):$(id -g)\" /srv/bibliofuse\ncd /srv/bibliofuse"
+        },
+        {
+          "title": "Enregistrez compose.yaml",
+          "list": [
+            "Créez dans ce dossier un fichier nommé <code>compose.yaml</code> et collez-y ceci. Rien à modifier."
+          ],
+          "file": "compose"
+        },
+        {
+          "title": "Indiquez vos chemins",
+          "list": [
+            "Créez à côté un fichier nommé <code>.env</code> et collez-y ceci.",
+            "Remplacez <code>LIBRARY_PATH</code> par votre dossier de livres.",
+            "Exécutez <code>id</code> et reportez vos numéros dans <code>PUID</code> et <code>PGID</code>.",
+            "Définissez un code PIN dans <code>BF_SERVER_PIN</code> pour que seuls les appareils qui le connaissent puissent lire depuis l’application."
+          ],
+          "file": "env",
+          "after": "L’étiquette d’image <code>latest</code> vous permet de recevoir les mises à jour."
+        },
+        {
+          "title": "Démarrez",
+          "list": [
+            "Exécutez la commande ci-dessous (ajoutez <code>sudo</code> si Docker le demande), puis ouvrez <code>http://your-server-address:7343</code>.",
+            "Créez votre compte administrateur. Au moins 12 caractères ; il n’y a pas de réinitialisation par e-mail.",
+            "Dans <strong>Paramètres</strong>, choisissez <strong>Attacher une bibliothèque</strong>, sélectionnez <strong>Library</strong> et actualisez."
+          ],
+          "code": "docker compose up -d"
+        },
+        {
+          "title": "Commencez à lire",
+          "list": [
+            "<strong>N’importe quel navigateur :</strong> allez sur <code>http://your-server-address:7343</code> et connectez-vous.",
+            "<strong>iPhone, iPad, Vision Pro :</strong> sur le même Wi-Fi, ouvrez BiblioFuse et choisissez votre serveur sous <strong>Hôte BiblioFuse</strong> dans la Bibliothèque. Autorisez l’accès au réseau local si on vous le demande.",
+            "<strong>Android :</strong> sur le même Wi-Fi, ouvrez BiblioFuse et choisissez votre serveur sous <strong>Streaming depuis l'ordinateur</strong> dans la Bibliothèque."
+          ]
+        },
+        {
+          "title": "Mise à jour",
+          "list": [
+            "Pour mettre à jour à la main, exécutez ceci dans le même dossier."
+          ],
+          "code": "docker compose pull && docker compose up -d",
+          "after": "Pour une mise à jour automatique chaque dimanche à 4 h, exécutez <code>crontab -e</code> (avec un utilisateur autorisé à lancer Docker) et ajoutez : <code>0 4 * * 0 cd /srv/bibliofuse && docker compose pull && docker compose up -d</code>"
+        }
+      ],
+      "screens": {
+        "title": "À quoi ça ressemble",
+        "libraryAlt": "Bibliothèque BiblioFuse NAS dans un navigateur avec des couvertures d’exemple",
+        "libraryCaption": "Votre bibliothèque dans le navigateur (livres d’exemple)",
+        "readerAlt": "Lecteur web BiblioFuse NAS affichant une page de BD d’exemple",
+        "readerCaption": "Le lecteur web (BD d’exemple)"
+      },
+      "faqTitle": "Questions fréquentes",
+      "faq": [
+        {
+          "q": "Est-ce gratuit ?",
+          "a": "Le serveur et le lecteur web sont gratuits. La lecture dans l’application BiblioFuse nécessite BiblioFuse Pro."
+        },
+        {
+          "q": "Peut-il modifier ou supprimer mes livres ?",
+          "a": "Non. L’installation Docker monte votre dossier de livres en lecture seule."
+        },
+        {
+          "q": "Puis-je lire hors de chez moi ?",
+          "a": "Dans un navigateur, oui : utilisez Tailscale ou un autre VPN et ouvrez l’adresse VPN du serveur sur le port 7343. Les applications ne se connectent à un serveur Docker que sur votre Wi-Fi domestique. N’ouvrez pas le port sur votre routeur."
+        },
+        {
+          "q": "Quels formats fonctionnent dans le navigateur ?",
+          "a": "CBZ, ZIP, CBR, RAR, EPUB, TXT et Markdown. Le lecteur web n’ouvre pas encore les PDF."
+        },
+        {
+          "q": "Le sélecteur de dossiers est vide. Que faire ?",
+          "a": "Vérifiez que LIBRARY_PATH pointe vers votre vrai dossier de livres et que PUID et PGID peuvent le lire, puis relancez docker compose up -d."
+        }
+      ],
+      "getApp": "Obtenir l’application BiblioFuse",
+      "getAppNote": "Téléchargement gratuit. La lecture depuis votre serveur nécessite BiblioFuse Pro.",
+      "advanced": "Guide technique complet (sauvegardes, dossiers supplémentaires, dépannage)",
+      "disclaimer": "BiblioFuse est une application indépendante. Docker est une marque de Docker, Inc."
+    },
+    "synologyPage": {
+      "seoTitle": "Serveur de BD et de livres sur Synology : guide d’installation",
+      "seoDesc": "Installez le paquet gratuit BiblioFuse NAS sur un NAS Synology (DSM 7, Intel ou AMD) et lisez vos livres CBZ, CBR et EPUB dans un navigateur ou l’application BiblioFuse.",
+      "breadcrumb": "Installation Synology",
+      "h1": "Lisez vos BD et livres depuis votre NAS Synology",
+      "intro": "BiblioFuse NAS est un paquet gratuit qui transforme un dossier partagé de livres en bibliothèque lisible dans n’importe quel navigateur. Vos livres restent à leur place.",
+      "pills": [
+        "Serveur et lecteur web : gratuits",
+        "Lecture dans l’application BiblioFuse : Pro",
+        "DSM 7, modèles Intel ou AMD"
+      ],
+      "before": {
+        "title": "Avant de commencer",
+        "items": [
+          "Un NAS Synology sous DSM 7 à processeur Intel ou AMD. Le paquet ne fonctionne pas sur les modèles ARM ; utilisez <a href=\"https://github.com/MLT-solutions/bibliofuse-nas-distribution/blob/main/docs/synology-container-manager.fr.md\">Container Manager</a>.",
+          "Un dossier partagé contenant déjà vos livres (CBZ, CBR, ZIP, RAR, EPUB ou TXT).",
+          "Utilisez le paquet ou la version Docker, pas les deux sur le même NAS."
+        ]
+      },
+      "stepsTitle": "Installation",
+      "copy": "Copier",
+      "copied": "Copié",
+      "steps": [
+        {
+          "title": "Ajoutez BiblioFuse comme source de paquets",
+          "list": [
+            "Dans DSM, ouvrez <strong>Centre de paquets → Paramètres → Sources de paquets → Ajouter</strong>.",
+            "Nom : <strong>BiblioFuse NAS</strong>.",
+            "Emplacement : collez l’adresse ci-dessous, puis enregistrez."
+          ],
+          "code": "https://mlt-solutions.github.io/bibliofuse-nas-distribution/synology-repo.json",
+          "after": "Rouvrez le Centre de paquets et installez <strong>BiblioFuse NAS</strong> depuis <strong>Communauté</strong>. Les mises à jour y apparaîtront aussi."
+        },
+        {
+          "title": "Créez votre compte administrateur",
+          "list": [
+            "Ouvrez BiblioFuse NAS depuis le menu principal de DSM.",
+            "Choisissez un mot de passe d’au moins 12 caractères et conservez-le. Il n’y a pas de réinitialisation par e-mail."
+          ]
+        },
+        {
+          "title": "Autorisez BiblioFuse à lire votre dossier de livres",
+          "intro": "L’accès n’est pas automatique. Seul DSM permet de l’accorder.",
+          "list": [
+            "Ouvrez <strong>Panneau de configuration → Dossier partagé</strong>.",
+            "Sélectionnez le dossier contenant vos livres et cliquez sur <strong>Modifier</strong>.",
+            "Ouvrez <strong>Permissions</strong>.",
+            "Dans la liste déroulante, passez de <strong>Utilisateurs locaux</strong> à <strong>Utilisateur interne du système</strong>.",
+            "Trouvez <strong>BiblioFuseNAS</strong>, cochez <strong>Lecture seule</strong> et enregistrez."
+          ],
+          "after": "<strong>Lecture seule</strong> suffit pour parcourir, lire et synchroniser votre progression. Choisissez <strong>Lecture/Écriture</strong> uniquement si vous voulez supprimer des livres, ou les compresser et les remplacer.",
+          "warning": "Le paquet ne définit pas de code PIN pour les connexions depuis l’application. En Lecture/Écriture, tout appareil de votre réseau pouvant joindre le NAS peut supprimer définitivement des livres."
+        },
+        {
+          "title": "Ajoutez votre bibliothèque",
+          "list": [
+            "De retour dans BiblioFuse NAS, ouvrez <strong>Paramètres</strong> et choisissez <strong>Attacher une bibliothèque</strong>.",
+            "Cliquez sur <strong>Actualiser l'accès</strong>, puis choisissez le dossier partagé ou un dossier qu’il contient.",
+            "Cliquez sur <strong>Actualiser les livres</strong>."
+          ],
+          "after": "Inutile de saisir un chemin ou de redémarrer. La première fois, une grande bibliothèque peut prendre du temps."
+        },
+        {
+          "title": "Commencez à lire",
+          "list": [
+            "<strong>N’importe quel navigateur :</strong> allez sur <code>http://your-nas-address:7343</code> et connectez-vous.",
+            "<strong>iPhone, iPad, Vision Pro :</strong> sur le même Wi-Fi, ouvrez BiblioFuse et choisissez votre NAS sous <strong>Hôte BiblioFuse</strong> dans la Bibliothèque. Autorisez l’accès au réseau local si on vous le demande.",
+            "<strong>Android :</strong> sur le même Wi-Fi, ouvrez BiblioFuse et choisissez votre NAS sous <strong>Streaming depuis l'ordinateur</strong> dans la Bibliothèque."
+          ],
+          "after": "La position de lecture, les signets et les surlignages se synchronisent entre le navigateur et l’application."
+        },
+        {
+          "title": "Lire hors de chez vous (facultatif)",
+          "intro": "Faites-le tant que vous êtes chez vous. L’application récupère le certificat de sécurité du NAS par votre Wi-Fi.",
+          "list": [
+            "Installez <strong>Tailscale</strong>, un VPN privé, sur le NAS (depuis le Centre de paquets) et sur votre appareil. Connectez-vous au même compte et laissez-le activé.",
+            "Trouvez l’adresse Tailscale du NAS dans l’application Tailscale. Elle commence par <code>100.</code>",
+            "<strong>iPhone, iPad, Vision Pro :</strong> dans les <strong>Réglages</strong> de BiblioFuse, réglez <strong>Hôte BiblioFuse</strong> sur <strong>Tailscale manuel</strong>, saisissez l’adresse et touchez <strong>Enregistrer et tester</strong>.",
+            "<strong>Android :</strong> dans les <strong>Réglages</strong> de BiblioFuse, sous <strong>Bibliothèque distante</strong>, choisissez <strong>Tailscale</strong>, saisissez l’adresse et touchez <strong>Enregistrer et tester</strong>."
+          ],
+          "after": "Les autres modes de connexion n’atteignent pas un Synology hors de chez vous, et l’application ne garde qu’une adresse distante à la fois. Si un Mac ou un PC partage aussi une bibliothèque BiblioFuse sur votre Wi-Fi, désactivez son streaming pendant la configuration. Dans un navigateur, allez sur <code>http://your-tailscale-address:7343</code>. N’ouvrez jamais le port 7343 sur votre routeur."
+        }
+      ],
+      "screens": {
+        "title": "Ce que vous obtenez",
+        "libraryAlt": "Bibliothèque web BiblioFuse NAS avec la description d’une série, des étiquettes et trois couvertures de BD d’exemple",
+        "libraryCaption": "Parcourez séries, couvertures et étiquettes dans le navigateur",
+        "readerAlt": "Lecteur web BiblioFuse NAS affichant une page de BD d’exemple avec les commandes de note et d’étiquettes",
+        "readerCaption": "Lisez, notez et étiquetez sans rien installer"
+      },
+      "faqTitle": "Questions fréquentes",
+      "faq": [
+        {
+          "q": "BiblioFuse NAS est-il gratuit ?",
+          "a": "Oui. Le paquet NAS et le lecteur web sont gratuits. Lire les livres du NAS dans l’application BiblioFuse nécessite BiblioFuse Pro."
+        },
+        {
+          "q": "Déplace-t-il ou modifie-t-il mes livres ?",
+          "a": "Non. Vos livres restent dans leur dossier partagé. En lecture seule, rien ne peut les modifier."
+        },
+        {
+          "q": "Pourquoi mon dossier partagé n’apparaît-il pas ?",
+          "a": "BiblioFuse NAS n’y a pas encore accès. Refaites l’étape 3, vérifiez que vous avez choisi Utilisateur interne du système, puis cliquez sur Actualiser l'accès."
+        },
+        {
+          "q": "Puis-je lire hors de chez moi ?",
+          "a": "Oui, avec Tailscale activé sur le NAS et sur votre appareil. Suivez l’étape 6 tant que vous êtes chez vous. Le lecteur web fonctionne aussi via Tailscale."
+        },
+        {
+          "q": "Que se passe-t-il si je le désinstalle ?",
+          "a": "Les données propres à BiblioFuse sont supprimées, dont votre compte, la progression et les réglages. Vos livres ne sont pas touchés."
+        },
+        {
+          "q": "Pourquoi la première page d’un livre est-elle lente ?",
+          "a": "Un NAS prépare les pages plus lentement qu’un Mac ou un PC, surtout depuis des disques durs. Les pages déjà ouvertes se chargent plus vite."
+        }
+      ],
+      "getApp": "Obtenir l’application BiblioFuse",
+      "getAppNote": "L’application est gratuite à télécharger. La lecture depuis votre NAS nécessite BiblioFuse Pro.",
+      "advanced": "Guide technique complet sur GitHub",
+      "disclaimer": "BiblioFuse n’est ni affilié à Synology Inc. ni approuvé par elle. Synology et DSM sont des marques de Synology Inc."
+    },
+    "serverNav": {
+      "servers": "Connectez votre serveur",
+      "hosts": "Hébergez votre bibliothèque",
+      "otherServers": "Vous utilisez un autre serveur ?",
+      "komga": "Lecteur Komga",
+      "kavita": "Lecteur Kavita",
+      "calibre": "Lecteur Calibre",
+      "opds": "Lecteur OPDS",
+      "synology": "Installation Synology",
+      "docker": "Installation Docker",
+      "setupAndFeatures": "installation et fonctions"
     }
   },
   "featureMatrix": {

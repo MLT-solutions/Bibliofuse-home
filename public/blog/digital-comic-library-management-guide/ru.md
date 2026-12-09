@@ -78,6 +78,8 @@ BiblioFuse — отличный выбор для управления библ�
 **Какие форматы BiblioFuse может управлять на iPhone?**
 BiblioFuse управляет файлами CBZ, CBR, EPUB, PDF, ZIP, RAR и TXT на iPhone. Вы можете открывать, читать, помечать тегами, оценивать и организовывать все эти форматы в рамках одной библиотеки.
 
+У вас свой сервер? Настройка и что синхронизируется: [Komga](https://bibliofuse.com/ru/komga-reader/), [Kavita](https://bibliofuse.com/ru/kavita-reader/), [Calibre](https://bibliofuse.com/ru/calibre-reader/) и [любой сервер OPDS 1.x](https://bibliofuse.com/ru/opds-reader/). Эти подключения входят в BiblioFuse Pro.
+
 Пользуетесь сервером Kavita? Смотрите [Приложение-читалка для Kavita на iPhone, iPad и Android: синхронизация прогресса, закладок и аннотаций](https://bibliofuse.com/ru/blog/kavita-reader-app-progress-bookmark-annotation-sync/).
 
 ## Создайте свою идеальную библиотеку комиксов уже сегодня

@@ -32,6 +32,8 @@ BiblioFuse 是专为 iPhone 和 iPad 打造的原生漫画阅读器，支持在 
 
 [BiblioFuse](/zh/)在App Store免费提供，适用于iPhone和iPad，阅读无需订阅。下载应用，使用Wi-Fi传输加载你的收藏，立即开始阅读。如果主要收藏在Mac上，启用Mac家庭媒体库，当天即可从手机访问全部内容。
 
+自己架设服务器？查看以下连接的设置步骤和同步内容：[Komga](https://bibliofuse.com/zh/komga-reader/)、[Kavita](https://bibliofuse.com/zh/kavita-reader/)、[Calibre](https://bibliofuse.com/zh/calibre-reader/)以及[任意 OPDS 1.x 服务器](https://bibliofuse.com/zh/opds-reader/)。这些连接属于 BiblioFuse Pro。
+
 ## 常见问题
 
 **2026年iPhone最佳漫画阅读器是什么？**

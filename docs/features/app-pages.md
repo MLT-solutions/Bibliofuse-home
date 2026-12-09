@@ -61,8 +61,8 @@ revisiting; it exists only because mlogictech.com wasn't ready.
   deliberately not translated. `/webapp` skips the row (it is itself the
   browser tool).
 - The header (`src/components/Navigation.jsx`) shows Home, Reader, Sync, and Feature
-  tabs, plus an Others dropdown for Guide, Blog, and About (and, on `/en/` only, the server
-  reader and NAS setup pages) and the existing Tools
+  tabs, plus an Others dropdown for Guide, Blog, About and the server
+  reader and NAS setup pages, and the existing Tools
   dropdown, from `md` (768 px) up. Below that a hamburger button opens `#mobile-menu`, a
   full-width panel with the same tabs and expandable Others and Tools sections, plus a
   "Get the app" button (otherwise hidden below `sm`). The panel closes on navigation, an
@@ -110,9 +110,11 @@ page's `compose.yaml` is a verbatim copy in `src/data/docker-files.js` (re-copy 
 `bibliofuse-nas-distribution/docker/` when it changes); its `.env` uses the `latest` tag and
 `BF_SERVER_PIN`. Apps reach a Docker server on the home network only.
 
-English only: other locales are noindexed, left out of the sitemap, and keep the badges on
-`/comicreader/` pointing at the translated GitHub guides. When translating, update those
-badges, `hreflangLocales`/`noindex` in the page, and the `NOINDEX_NON_EN_ROUTES` sets.
+Both pages are translated in all 11 locales and follow the normal indexing rule (`en`, `es`,
+`fr`, `ja` indexed). The "full technical guide" link points at the matching
+`docs/<guide>[.<lang>].md` in the distribution repo (`zh` → `zh-CN`). Menu names in a
+translation come from the NAS web UI's `i18n.js` and DSM's own language (English DSM terms
+for `id`/`ms`, which DSM does not offer).
 Screenshots in `public/image/nas/` are the NAS distribution repo's sample-library shots.
 
 ## Server reader pages
@@ -120,13 +122,16 @@ Screenshots in `public/image/nas/` are the NAS distribution repo's sample-librar
 `redesign.<id>Page`. `src/data/server-pages.js` lists them and drives the routes, the
 **Others** header menu, the "different server?" links and the per-source links on
 `/comicreader/sync/`. Another server needs a strings block, `public/image/<id>/`
-(`add-server-ios.jpg`, 600×1109, and `og.jpg`), an entry in that file and the three build
+(`add-server-ios.jpg`, 600×1109, and `og.jpg`, plus `.<lang>` copies of both), an entry in that file and the three build
 script route lists. Menu paths, field names and limits must match the iOS and Android apps;
 sync claims must match the matrix in `ReaderSyncCompatibility.jsx`. Pricing wording:
 lifetime Pro exists on Apple devices only.
 
-English only, like the NAS setup pages: menu entries and cross-links appear on `/en/` only.
-The screenshots are iPhone Simulator shots of the empty Add Server form.
+Translated in all 11 locales, like the NAS setup pages. A translated setup step must use the
+app's own labels (iOS `Localizable.xcstrings`, Android `values-<lang>`), which differ between
+the two platforms in places. The screenshots are iPhone Simulator shots of the empty Add
+Server form in each language. **Calibre uses the English shot everywhere** (`shotSuffix` in
+the page) until the app translates its four `opds.*calibre*` strings; recapture then.
 
 ## Android request page
 The homepage Android demand CTA routes to `/:lang/androidrequest/` instead of opening
@@ -493,14 +498,8 @@ Synology, NAS on GitHub — and a Discord badge on its own line. `HOST_BADGES` i
 `ComicReader.jsx` holds the label/sub/icon for each; `docker` and `synology` use stroke
 icons, `github` and `discord` filled brand marks.
 
-- Docker and Synology point at the two **install guides**, not the repo root, and are
-  **language-aware**: `nasDocUrl(guide, lang)` builds
-  `…/blob/main/docs/<guide>[.<lang>].md` using `NAS_DOC_LOCALES` (`zh` → `zh-CN`, English
-  has no suffix). All 22 combinations were verified 200 on 2026-09-10. If a locale is
-  dropped upstream this 404s silently, so re-check the repo's `docs/` listing before
-  adding a locale.
-- The exception is Synology in English: it links the on-site `/en/nas/synology/` page (see
-  "Synology setup page") in the same tab. `HostBadge` opens a new tab only for external URLs.
+- Docker and Synology link the on-site `/<lang>/nas/docker/` and `/<lang>/nas/synology/`
+  setup pages in the same tab. `HostBadge` opens a new tab only for external URLs.
 - `HOSTS.docker/synology.appLink` in `ReaderFamilyGuide.jsx` point at the repo root and
   the releases list instead. Those are **deliberately different targets** — the old
   "keep in sync" comment was removed.

@@ -78,6 +78,8 @@ Sim. O BiblioFuse usa o iCloud para sincronizar automaticamente a última págin
 **Que formatos pode o BiblioFuse gerir no iPhone?**
 O BiblioFuse gere ficheiros CBZ, CBR, EPUB, PDF, ZIP, RAR e TXT no iPhone. Pode abrir, ler, etiquetar, classificar e organizar todos estes formatos numa única biblioteca.
 
+Tem seu próprio servidor? Veja a configuração e o que sincroniza com [Komga](https://bibliofuse.com/pt/komga-reader/), [Kavita](https://bibliofuse.com/pt/kavita-reader/), [Calibre](https://bibliofuse.com/pt/calibre-reader/) e [qualquer servidor OPDS 1.x](https://bibliofuse.com/pt/opds-reader/). Essas conexões fazem parte do BiblioFuse Pro.
+
 Usa um servidor Kavita? Veja [App de leitura para Kavita no iPhone, iPad e Android: sincronização de progresso, marcadores e anotações](https://bibliofuse.com/pt/blog/kavita-reader-app-progress-bookmark-annotation-sync/).
 
 ## Construa hoje a sua biblioteca de BD perfeita

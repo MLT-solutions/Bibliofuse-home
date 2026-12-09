@@ -2,7 +2,7 @@
 
 **요약:** [BiblioFuse Reader](https://bibliofuse.com/ko/comicreader/)는 OPDS 피드만이 아니라 Kavita 자체 API를 통해 Kavita 서버에 연결합니다. 덕분에 읽기 진행 상황을 양방향으로 동기화하고, 북마크를 동기화하며, EPUB 하이라이트와 메모를 추가·편집·삭제까지 포함해 Kavita 웹 리더에서 보이는 주석과 동일하게 동기화할 수 있습니다. 설정은 QR 코드 한 번 스캔이면 끝납니다.
 
-이 가이드에서는 무엇이 동기화되고 무엇이 안 되는지, 어떤 파일 형식을 지원하는지, 그리고 1분 안에 연결하는 방법을 설명합니다. 스토어 링크와 설정 화면이 있는 간단한 버전은 [Kavita 리더 페이지](https://bibliofuse.com/en/kavita-reader/)(영어)를 참고하세요.
+이 가이드에서는 무엇이 동기화되고 무엇이 안 되는지, 어떤 파일 형식을 지원하는지, 그리고 1분 안에 연결하는 방법을 설명합니다. 스토어 링크와 설정 화면이 있는 간단한 버전은 [Kavita 리더 페이지](https://bibliofuse.com/ko/kavita-reader/)를 참고하세요.
 
 ## 리더 앱에서 Kavita 진행 상황이 동기화되지 않는 이유
 
@@ -99,7 +99,7 @@ Kavita는 훌륭한 서버이지만 꼭 필요한 것은 아닙니다. BiblioFus
 
 ## Komga 및 기타 OPDS 서버
 
-BiblioFuse는 [Komga](https://bibliofuse.com/en/komga-reader/)에도 네이티브로 연결하며, 읽기 진행 상황 양방향 동기화와 EPUB 정확한 위치를 지원합니다. Komga에는 해당 API가 없어 북마크와 주석은 Komga와 동기화되지 않습니다. [Calibre Content Server](https://bibliofuse.com/en/calibre-reader/)는 지원하는 형식의 진행 상황, 북마크, 하이라이트를 동기화합니다. 그 밖의 [OPDS 1.x 서버](https://bibliofuse.com/en/opds-reader/)는 카탈로그로 사용할 수 있고, 서버가 OPDS-PSE를 지원하면 한 페이지씩 스트리밍됩니다.
+BiblioFuse는 [Komga](https://bibliofuse.com/ko/komga-reader/)에도 네이티브로 연결하며, 읽기 진행 상황 양방향 동기화와 EPUB 정확한 위치를 지원합니다. Komga에는 해당 API가 없어 북마크와 주석은 Komga와 동기화되지 않습니다. [Calibre Content Server](https://bibliofuse.com/ko/calibre-reader/)는 지원하는 형식의 진행 상황, 북마크, 하이라이트를 동기화합니다. 그 밖의 [OPDS 1.x 서버](https://bibliofuse.com/ko/opds-reader/)는 카탈로그로 사용할 수 있고, 서버가 OPDS-PSE를 지원하면 한 페이지씩 스트리밍됩니다.
 
 서버에 올리기 전에 컬렉션을 어떻게 정리할지 고민 중이라면 [디지털 만화 라이브러리 관리 가이드](https://bibliofuse.com/ko/blog/digital-comic-library-management-guide/)와 [CBZ, CBR, EPUB 비교](https://bibliofuse.com/ko/blog/cbz-vs-cbr-vs-epub-formats-explained/)가 좋은 출발점입니다.
 

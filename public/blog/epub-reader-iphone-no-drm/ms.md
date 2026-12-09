@@ -104,6 +104,8 @@ Perpustakaan adalah milik anda untuk diatur. Fail disimpan secara tempatan. Peng
 Jika anda belum mencubanya, [BiblioFuse tersedia di App Store](/ms/) untuk iPhone dan iPad.
 
 
+Menjalankan pelayan sendiri? Lihat langkah tetapan dan apa yang disegerakkan untuk [Komga](https://bibliofuse.com/ms/komga-reader/), [Kavita](https://bibliofuse.com/ms/kavita-reader/), [Calibre](https://bibliofuse.com/ms/calibre-reader/) dan [mana-mana pelayan OPDS 1.x](https://bibliofuse.com/ms/opds-reader/).
+
 ## Soalan Lazim
 
 **Bolehkah BiblioFuse membaca fail EPUB bebas DRM di iPhone?**

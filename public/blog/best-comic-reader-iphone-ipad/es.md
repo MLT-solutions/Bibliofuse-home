@@ -64,6 +64,8 @@ El OCR te permite seleccionar y copiar texto de páginas escaneadas — útil pa
 
 Si tu colección principal está en un Mac, activa Mac Home Library y accede a todo desde tu teléfono el mismo día sin copiar un solo archivo.
 
+¿Tienes tu propio servidor? Consulta los pasos de configuración y lo que se sincroniza con [Komga](https://bibliofuse.com/es/komga-reader/), [Kavita](https://bibliofuse.com/es/kavita-reader/), [Calibre](https://bibliofuse.com/es/calibre-reader/) y [cualquier servidor OPDS 1.x](https://bibliofuse.com/es/opds-reader/). Estas conexiones forman parte de BiblioFuse Pro.
+
 ## Preguntas frecuentes
 
 **¿Cuál es la mejor app lectora de cómics para iPhone en 2026?**

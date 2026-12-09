@@ -57,6 +57,8 @@ Pour fusionner une série manga en un seul volume, maintenez appuyé pour sélec
 - **Comic Duplicate Scanner** — une application Mac complémentaire qui trouve les fichiers CBZ et photos en double grâce au hachage perceptuel.
 
 
+Vous avez votre propre serveur ? Consultez la configuration et ce qui se synchronise avec [Komga](https://bibliofuse.com/fr/komga-reader/), [Kavita](https://bibliofuse.com/fr/kavita-reader/), [Calibre](https://bibliofuse.com/fr/calibre-reader/) et [tout serveur OPDS 1.x](https://bibliofuse.com/fr/opds-reader/). Ces connexions font partie de BiblioFuse Pro.
+
 Vous utilisez un serveur Kavita ? Consultez [Application de lecture Kavita pour iPhone, iPad et Android : synchronisation de la progression, des signets et des annotations](https://bibliofuse.com/fr/blog/kavita-reader-app-progress-bookmark-annotation-sync/).
 
 ## Questions fréquentes

@@ -78,6 +78,8 @@ BiblioFuse 是 iPhone 漫画库管理的有力选择，因为它支持所有主�
 **BiblioFuse 在 iPhone 上可以管理哪些格式？**
 BiblioFuse 在 iPhone 上管理 CBZ、CBR、EPUB、PDF、ZIP、RAR 和 TXT 文件。您可以在一个书库中打开、阅读、标签、评分和整理所有这些格式。
 
+自己架设服务器？查看以下连接的设置步骤和同步内容：[Komga](https://bibliofuse.com/zh/komga-reader/)、[Kavita](https://bibliofuse.com/zh/kavita-reader/)、[Calibre](https://bibliofuse.com/zh/calibre-reader/)以及[任意 OPDS 1.x 服务器](https://bibliofuse.com/zh/opds-reader/)。这些连接属于 BiblioFuse Pro。
+
 在用 Kavita 服务器？请参阅 [适用于 iPhone、iPad 和 Android 的 Kavita 阅读应用：同步进度、书签与批注](https://bibliofuse.com/zh/blog/kavita-reader-app-progress-bookmark-annotation-sync/).
 
 ## 立即构建您的完美漫画书库

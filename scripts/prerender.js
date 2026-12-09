@@ -43,12 +43,6 @@ const SEO_READY_TIMEOUT_MS = Number(process.env.PRERENDER_SEO_READY_TIMEOUT_MS |
 // Keep these two sets in sync with generate-static-routes.js.
 const INDEXED_LANGUAGES = ['en', 'es', 'fr', 'ja'];
 const NOINDEX_NON_EN_ROUTES = new Set([
-    '/komga-reader',
-    '/nas/docker',
-    '/kavita-reader',
-    '/calibre-reader',
-    '/opds-reader',
-    '/nas/synology',
     '/guide',
     '/tools', '/tools/cbz-reducer', '/tools/epub-reducer', '/tools/pdf-to-cbz',
     '/tools/pdf-to-jpg', '/tools/qr-generator',

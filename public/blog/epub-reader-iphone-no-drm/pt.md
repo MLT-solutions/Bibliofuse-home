@@ -104,6 +104,8 @@ A biblioteca é sua para organizar. Os arquivos são armazenados localmente. A e
 Se você ainda não experimentou, [BiblioFuse está disponível na App Store](/pt/) para iPhone e iPad.
 
 
+Tem seu próprio servidor? Veja a configuração e o que sincroniza com [Komga](https://bibliofuse.com/pt/komga-reader/), [Kavita](https://bibliofuse.com/pt/kavita-reader/), [Calibre](https://bibliofuse.com/pt/calibre-reader/) e [qualquer servidor OPDS 1.x](https://bibliofuse.com/pt/opds-reader/).
+
 ## Perguntas frequentes
 
 **O BiblioFuse consegue ler arquivos EPUB sem DRM no iPhone?**

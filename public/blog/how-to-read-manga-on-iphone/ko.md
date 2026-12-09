@@ -132,6 +132,8 @@ iPhone과 iPad(또는 Mac) 모두에서 읽는 경우, BiblioFuse는 iCloud를 �
 올바른 설정이 독서를 방해하는 리더와 독서 경험에 자연스럽게 녹아드는 리더의 차이를 만들어냅니다. 오른쪽에서 왼쪽으로 manga를 읽고, 가로 모드로 스프레드를 보고, webtoon은 세로 스크롤로 즐기세요. 모든 것이 원래 그래야 하는 방식으로 작동합니다.
 
 
+직접 서버를 운영하시나요? 설정 방법과 동기화 항목을 확인하세요: [Komga](https://bibliofuse.com/ko/komga-reader/), [Kavita](https://bibliofuse.com/ko/kavita-reader/), [Calibre](https://bibliofuse.com/ko/calibre-reader/), [모든 OPDS 1.x 서버](https://bibliofuse.com/ko/opds-reader/). 이 연결 기능은 BiblioFuse Pro에 포함됩니다.
+
 ## 자주 묻는 질문
 
 **iPhone에서 최고의 망가 리더 앱은 무엇인가요?**

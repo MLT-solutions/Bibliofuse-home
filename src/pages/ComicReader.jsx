@@ -10,22 +10,6 @@ const appStoreUrl = 'https://apps.apple.com/app/bibliofuse-reader-compress/id675
 const playStoreUrl = 'https://play.google.com/store/apps/details?id=com.MLOGICTECH.bibliofusereader&hl=en-US&ah=423jBOeRoug68zOF2xwCeFuKVQQ';
 const bibliofusePcUrl = 'https://apps.microsoft.com/store/detail/9N77MZ509ML2';
 const nasRepoUrl = 'https://github.com/MLT-solutions/bibliofuse-nas-distribution';
-// The hero's Docker and Synology badges point at the two install guides rather
-// than at the repo root, which is what people actually need first. The repo
-// root and the releases list are reachable from the "NAS on GitHub" badge and
-// from HOSTS.docker/synology.appLink in ReaderFamilyGuide.jsx — those two are
-// deliberately different targets now, so they are no longer kept in sync.
-//
-// Both guides are translated in the repo as docs/<guide>.<lang>.md, with
-// English at docs/<guide>.md and Chinese at docs/<guide>.zh-CN.md. Verified
-// against the repo's docs/ listing on 2026-09-10 — every site locale except en
-// has a file. If a locale is ever dropped upstream this silently 404s, so
-// re-check the listing before adding a locale here.
-const NAS_DOC_LOCALES = { es: 'es', fr: 'fr', nl: 'nl', pt: 'pt', ru: 'ru', zh: 'zh-CN', ja: 'ja', ko: 'ko', id: 'id', ms: 'ms' };
-function nasDocUrl(guide, lang) {
-  const suffix = NAS_DOC_LOCALES[lang] ? `.${NAS_DOC_LOCALES[lang]}` : '';
-  return `${nasRepoUrl}/blob/main/docs/${guide}${suffix}.md`;
-}
 // Deliberately our own path, not a discord.gg URL. The invite code lives in exactly one
 // place — public/_redirects — so the apps, the store listing and the NAS README can all
 // link bibliofuse.com/discord and a dead invite becomes a one-line fix. Do not inline an
@@ -871,8 +855,8 @@ const ComicReader = () => {
             <div className="mt-3">
               <div className="mb-2 text-xs font-semibold text-slate-500">{t('redesign.comicReaderPage.ui.selfHost')}</div>
               <div className="flex flex-wrap items-center gap-3">
-                <HostBadge type="docker" href={lang === 'en' ? '/en/nas/docker/' : nasDocUrl('docker-install', lang)} />
-                <HostBadge type="synology" href={lang === 'en' ? '/en/nas/synology/' : nasDocUrl('synology-package', lang)} />
+                <HostBadge type="docker" href={`/${lang}/nas/docker/`} />
+                <HostBadge type="synology" href={`/${lang}/nas/synology/`} />
                 <HostBadge type="github" href={nasRepoUrl} />
               </div>
             </div>

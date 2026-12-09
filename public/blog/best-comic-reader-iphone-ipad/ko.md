@@ -32,6 +32,8 @@ BiblioFuse는 iOS 17 이상의 iPhone 및 iPad를 위한 네이티브 만화 리
 
 [BiblioFuse](/ko/)는 iPhone과 iPad용 App Store에서 무료로 제공된다. 독서에는 구독이 필요하지 않다. 앱을 다운로드하고 Wi-Fi 전송으로 컬렉션을 로드하면 라이브러리 준비 완료다. Mac에 주요 컬렉션이 있다면 Mac 홈 라이브러리를 활성화해 같은 날 파일 복사 없이 모든 것에 접근하자.
 
+직접 서버를 운영하시나요? 설정 방법과 동기화 항목을 확인하세요: [Komga](https://bibliofuse.com/ko/komga-reader/), [Kavita](https://bibliofuse.com/ko/kavita-reader/), [Calibre](https://bibliofuse.com/ko/calibre-reader/), [모든 OPDS 1.x 서버](https://bibliofuse.com/ko/opds-reader/). 이 연결 기능은 BiblioFuse Pro에 포함됩니다.
+
 ## 자주 묻는 질문
 
 **2026년 iPhone 최고의 만화 리더 앱은?**

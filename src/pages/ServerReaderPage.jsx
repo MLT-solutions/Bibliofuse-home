@@ -5,8 +5,8 @@
 // Menu paths, field names and sync claims must match the apps (bibliofuse_iosv2 and
 // bibliofuse-android-native, docs/features/remote-catalog.md) — re-check when they change.
 //
-// English only for now: other locales are noindexed and left out of the sitemap until
-// the copy is translated (see CLAUDE.md "New page/route rollout rules").
+// Images are per language: add-server-ios.<lang>.jpg and og.<lang>.jpg, the bare name
+// being English.
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -39,6 +39,10 @@ export default function ServerReaderPage({ id }) {
     const { lang = 'en' } = useParams();
     const p = t(`redesign.${id}Page`, { returnObjects: true });
     const { path } = SERVER_PAGES.find((page) => page.id === id);
+    const suffix = lang === 'en' ? '' : `.${lang}`;
+    // The app has no translations for its Calibre strings yet, so a localized capture would
+    // show raw keys. Use the per-language shot once iOS Localizable.xcstrings has them.
+    const shotSuffix = id === 'calibre' ? '' : suffix;
 
     return (
         <div className="min-h-screen bg-white text-slate-950">
@@ -47,11 +51,9 @@ export default function ServerReaderPage({ id }) {
                 description={p.seoDesc}
                 canonical={path}
                 schemaType="website"
-                image={`/image/${id}/og.jpg`}
+                image={`/image/${id}/og${suffix}.jpg`}
                 imageWidth={1200}
                 imageHeight={630}
-                noindex={lang !== 'en'}
-                hreflangLocales={['en']}
                 faqItems={p.faq}
                 breadcrumbs={[
                     { name: 'BiblioFuse', url: `https://bibliofuse.com/${lang}/` },
@@ -100,7 +102,7 @@ export default function ServerReaderPage({ id }) {
                     </div>
                     <figure className="mx-auto w-full max-w-[260px]">
                         <img
-                            src={`/image/${id}/add-server-ios.jpg`}
+                            src={`/image/${id}/add-server-ios${shotSuffix}.jpg`}
                             alt={p.shotAlt}
                             width={600}
                             height={1109}

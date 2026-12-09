@@ -2,7 +2,7 @@
 
 **Jawapan ringkas:** [BiblioFuse Reader](https://bibliofuse.com/ms/comicreader/) bersambung ke pelayan Kavita melalui API Kavita sendiri, bukan sekadar suapan OPDS-nya. Ini membolehkannya menyelaraskan kemajuan bacaan dua hala, menyelaraskan penanda buku, serta menyelaraskan serlahan dan nota EPUB — termasuk menambah, mengedit dan memadamnya — dengan anotasi yang sama seperti yang anda lihat dalam pembaca web Kavita. Persediaan hanya memerlukan satu imbasan QR.
 
-Panduan ini menerangkan apa yang diselaraskan, apa yang tidak, format fail yang disokong, dan cara menyambung dalam masa kurang seminit. Untuk versi ringkas dengan pautan kedai aplikasi dan tangkapan skrin persediaan, lihat [halaman pembaca Kavita](https://bibliofuse.com/en/kavita-reader/) (dalam bahasa Inggeris).
+Panduan ini menerangkan apa yang diselaraskan, apa yang tidak, format fail yang disokong, dan cara menyambung dalam masa kurang seminit. Untuk versi ringkas dengan pautan kedai aplikasi dan tangkapan skrin persediaan, lihat [halaman pembaca Kavita](https://bibliofuse.com/ms/kavita-reader/).
 
 ## Mengapa kemajuan Kavita sering tidak diselaraskan dalam aplikasi pembaca
 
@@ -99,7 +99,7 @@ Anda boleh menggunakan kedua-duanya. Ramai pembaca menyimpan manga di Kavita dan
 
 ## Komga dan pelayan OPDS lain
 
-BiblioFuse juga bersambung secara asli ke [Komga](https://bibliofuse.com/en/komga-reader/), dengan kemajuan bacaan diselaraskan dua hala dan kedudukan EPUB yang tepat. Penanda buku dan anotasi tidak diselaraskan dengan Komga, kerana Komga tiada API untuknya. [Calibre Content Server](https://bibliofuse.com/en/calibre-reader/) menyelaraskan kemajuan, penanda buku dan serlahan bagi format yang disokong. Mana-mana [pelayan OPDS 1.x](https://bibliofuse.com/en/opds-reader/) lain berfungsi sebagai katalog, dengan penstriman sehalaman demi sehalaman jika pelayan menyokong OPDS-PSE.
+BiblioFuse juga bersambung secara asli ke [Komga](https://bibliofuse.com/ms/komga-reader/), dengan kemajuan bacaan diselaraskan dua hala dan kedudukan EPUB yang tepat. Penanda buku dan anotasi tidak diselaraskan dengan Komga, kerana Komga tiada API untuknya. [Calibre Content Server](https://bibliofuse.com/ms/calibre-reader/) menyelaraskan kemajuan, penanda buku dan serlahan bagi format yang disokong. Mana-mana [pelayan OPDS 1.x](https://bibliofuse.com/ms/opds-reader/) lain berfungsi sebagai katalog, dengan penstriman sehalaman demi sehalaman jika pelayan menyokong OPDS-PSE.
 
 Jika anda masih menimbang cara menyusun koleksi sebelum meletakkannya pada pelayan, [panduan pengurusan pustaka komik digital](https://bibliofuse.com/ms/blog/digital-comic-library-management-guide/) dan [perbandingan CBZ, CBR dan EPUB](https://bibliofuse.com/ms/blog/cbz-vs-cbr-vs-epub-formats-explained/) ialah titik permulaan yang baik.
 

@@ -2,7 +2,7 @@
 
 **Jawaban singkat:** [BiblioFuse Reader](https://bibliofuse.com/id/comicreader/) terhubung ke server Kavita melalui API Kavita sendiri, bukan hanya feed OPDS-nya. Dengan begitu, aplikasi ini dapat menyinkronkan progres baca dua arah, menyinkronkan bookmark, serta menyinkronkan sorotan dan catatan EPUB — termasuk menambah, mengedit, dan menghapusnya — dengan anotasi yang sama seperti yang Anda lihat di pembaca web Kavita. Penyiapannya cukup dengan satu pindaian QR.
 
-Panduan ini membahas apa yang tersinkron, apa yang tidak, format file apa saja yang didukung, dan cara terhubung dalam waktu kurang dari satu menit. Untuk versi singkat dengan tautan toko aplikasi dan tangkapan layar pengaturan, lihat [halaman pembaca Kavita](https://bibliofuse.com/en/kavita-reader/) (dalam bahasa Inggris).
+Panduan ini membahas apa yang tersinkron, apa yang tidak, format file apa saja yang didukung, dan cara terhubung dalam waktu kurang dari satu menit. Untuk versi singkat dengan tautan toko aplikasi dan tangkapan layar pengaturan, lihat [halaman pembaca Kavita](https://bibliofuse.com/id/kavita-reader/).
 
 ## Mengapa progres Kavita sering tidak tersinkron di aplikasi pembaca
 
@@ -99,7 +99,7 @@ Anda bisa memakai keduanya. Banyak pembaca menyimpan manga di Kavita dan menamba
 
 ## Komga dan server OPDS lainnya
 
-BiblioFuse juga terhubung secara native ke [Komga](https://bibliofuse.com/en/komga-reader/), dengan progres baca tersinkron dua arah dan posisi EPUB yang tepat. Bookmark dan anotasi tidak tersinkron dengan Komga, karena Komga tidak memiliki API untuk itu. [Calibre Content Server](https://bibliofuse.com/en/calibre-reader/) menyinkronkan progres, bookmark, dan sorotan untuk format yang didukung. [Server OPDS 1.x](https://bibliofuse.com/en/opds-reader/) lainnya berfungsi sebagai katalog, dengan streaming halaman demi halaman jika server mendukung OPDS-PSE.
+BiblioFuse juga terhubung secara native ke [Komga](https://bibliofuse.com/id/komga-reader/), dengan progres baca tersinkron dua arah dan posisi EPUB yang tepat. Bookmark dan anotasi tidak tersinkron dengan Komga, karena Komga tidak memiliki API untuk itu. [Calibre Content Server](https://bibliofuse.com/id/calibre-reader/) menyinkronkan progres, bookmark, dan sorotan untuk format yang didukung. [Server OPDS 1.x](https://bibliofuse.com/id/opds-reader/) lainnya berfungsi sebagai katalog, dengan streaming halaman demi halaman jika server mendukung OPDS-PSE.
 
 Jika Anda masih menimbang cara menata koleksi sebelum menaruhnya di server, [panduan pengelolaan perpustakaan komik digital](https://bibliofuse.com/id/blog/digital-comic-library-management-guide/) dan [perbandingan CBZ, CBR, dan EPUB](https://bibliofuse.com/id/blog/cbz-vs-cbr-vs-epub-formats-explained/) adalah titik awal yang baik.
 

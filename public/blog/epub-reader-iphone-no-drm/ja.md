@@ -21,6 +21,8 @@ Wi-Fi転送ボタンをタップして表示されたURLをブラウザで開き
 [BiblioFuseはApp Storeで入手可能](/ja/)。iPhone・iPad対応。
 
 
+自分のサーバーをお使いですか？設定手順と同期内容はこちら：[Komga](https://bibliofuse.com/ja/komga-reader/)、[Kavita](https://bibliofuse.com/ja/kavita-reader/)、[Calibre](https://bibliofuse.com/ja/calibre-reader/)、[各種OPDS 1.xサーバー](https://bibliofuse.com/ja/opds-reader/)。
+
 ## よくある質問
 
 **BiblioFuseはiPhoneでDRMフリーのEPUBファイルを読めますか？**

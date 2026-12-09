@@ -1867,6 +1867,16 @@
               "q": "Bolehkah Android membaca daripada hos Mac atau PC?",
               "a": "Boleh. Aplikasi Android menjumpai hos pada rangkaian tempatan anda, dan sebaik sahaja hos dipasangkan di sana, ia juga boleh dicapai dengan memasukkan alamatnya secara manual. Aplikasi ini boleh menyalin buku daripada hos ke dalam pustakanya sendiri, dan kedudukan bacaan, penilaian serta tag dihantar semula kepada hos. Android tidak mempunyai akses iCloud, jadi membaca semasa jauh dari rumah bermakna memasukkan alamat hos secara manual melalui Tailscale dan bukannya ditemui secara automatik untuk anda."
             }
+          ],
+          "links": [
+            {
+              "to": "/nas/synology/",
+              "label": "Pelayan komik dan e-buku pada Synology: panduan pemasangan"
+            },
+            {
+              "to": "/nas/docker/",
+              "label": "Pelayan komik dan e-buku sendiri dengan Docker: panduan pemasangan"
+            }
           ]
         },
         {
@@ -1918,6 +1928,22 @@
             }
           ],
           "links": [
+            {
+              "to": "/komga-reader/",
+              "label": "Pembaca Komga untuk iPhone, iPad, Android dan Vision Pro"
+            },
+            {
+              "to": "/kavita-reader/",
+              "label": "Pembaca Kavita untuk iPhone, iPad, Android dan Vision Pro"
+            },
+            {
+              "to": "/calibre-reader/",
+              "label": "Pembaca Calibre untuk iPhone, iPad, Android dan Vision Pro"
+            },
+            {
+              "to": "/opds-reader/",
+              "label": "Pembaca OPDS untuk iPhone, iPad, Android dan Vision Pro"
+            },
             {
               "to": "/tools/qr-generator/",
               "label": "Hasilkan kod QR untuk pelayan Kavita, Komga atau Calibre anda"
@@ -2300,6 +2326,702 @@
         "cappedByHost": "Nota: {{hostLabel}} masih belum menyokong strim semasa bepergian, jadi pasangan ini buat masa ini hanya berfungsi melalui Wi-Fi tempatan, walaupun anda memilih kedua-duanya.",
         "cappedByClient": "Nota: {{clientLabel}} memang direka hanya untuk Wi-Fi tempatan — peranti ini tidak menyokong iCloud atau Tailscale — jadi pasangan ini hanya berfungsi di rumah, walaupun anda memilih kedua-duanya."
       }
+    },
+    "komgaPage": {
+      "seoTitle": "Pembaca Komga untuk iPhone, iPad, Android dan Vision Pro",
+      "seoDesc": "Baca pustaka Komga anda pada iPhone, iPad, Android dan Apple Vision Pro dengan BiblioFuse: strim komik, muat turun siri untuk bacaan luar talian dan segerakkan kemajuan. Memerlukan BiblioFuse Pro.",
+      "breadcrumb": "Pembaca Komga",
+      "h1": "Pembaca Komga untuk iPhone, iPad, Android dan Vision Pro",
+      "intro": "BiblioFuse bersambung terus ke pelayan Komga anda, supaya anda boleh melayari pustaka, membaca komik dan e-buku, serta menyambung dari tempat terakhir dalam pembaca web Komga.",
+      "pills": [
+        "Percuma dimuat turun",
+        "Sambungan Komga memerlukan BiblioFuse Pro",
+        "Tiada tetapan OPDS diperlukan"
+      ],
+      "setupTitle": "Tambah pelayan Komga anda",
+      "setup": [
+        {
+          "title": "iPhone dan iPad",
+          "list": [
+            "Buka <strong>Tetapan → Pustaka Jauh → Pelayan OPDS → Tambah pelayan</strong>.",
+            "Tetapkan <strong>Jenis sambungan</strong> kepada <strong>API Komga</strong>.",
+            "Masukkan alamat pelayan, contohnya <code>http://192.168.1.10:25600</code>. Guna alamat pelayan, bukan pautan OPDS, dan tanpa <code>/api</code>.",
+            "Tampal kunci API daripada Komga (<strong>Account Settings → API Keys</strong>), atau guna nama pengguna dan kata laluan.",
+            "Ketik <strong>Uji sambungan</strong>, kemudian <strong>Jimat</strong> (butang simpan)."
+          ]
+        },
+        {
+          "title": "Apple Vision Pro",
+          "list": [
+            "Buka <strong>Tetapan → Pustaka Jauh → Pelayan OPDS → Tambah pelayan</strong>, kemudian isi butiran yang sama."
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "Buka <strong>Tetapan → Pustaka Jauh → Pelayan OPDS → Tambah pelayan OPDS</strong>.",
+            "Tetapkan <strong>Jenis sambungan</strong> kepada <strong>Komga</strong>, masukkan alamat dan kunci API atau butiran log masuk, kemudian simpan."
+          ]
+        }
+      ],
+      "qrBefore": "Malas menaip? ",
+      "qrLink": "Buat kod QR untuk pelayan anda",
+      "qrAfter": " dan imbas dari skrin tambah pelayan.",
+      "shotAlt": "Skrin tambah pelayan BiblioFuse pada iPhone dengan API Komga dipilih serta medan alamat pelayan dan kunci API",
+      "shotCaption": "Menambah pelayan Komga pada iPhone",
+      "featuresTitle": "Apa yang anda boleh buat",
+      "features": [
+        {
+          "title": "Layari dan cari",
+          "items": [
+            "Pustaka, siri, koleksi dan senarai bacaan",
+            "Halaman siri dengan ringkasan, penulis, pelukis dan tag",
+            "Cari dan isih seluruh pustaka pada pelayan",
+            "Lihat dalam Terkini apa yang anda sedang baca pada semua pelayan (iPhone, iPad, Android)"
+          ]
+        },
+        {
+          "title": "Baca",
+          "items": [
+            "Komik CBZ dan CBR distrim satu halaman demi satu, tanpa muat turun dahulu",
+            "Buku EPUB dan PDF juga"
+          ]
+        },
+        {
+          "title": "Baca luar talian",
+          "items": [
+            "Muat turun buku untuk dibaca tanpa sambungan",
+            "Muat turun dan segerakkan seluruh siri, supaya buku baharu tiba sendiri (iPhone, iPad, Android)",
+            "Kemajuan semasa luar talian dihantar ke Komga apabila bersambung semula (iPhone, iPad, Android)"
+          ]
+        },
+        {
+          "title": "Penyegerakan",
+          "items": [
+            "Kemajuan bacaan disegerakkan dengan Komga untuk CBZ, CBR, EPUB dan PDF",
+            "EPUB disambung pada petikan tempat anda berhenti, bukan sekadar awal bab"
+          ]
+        }
+      ],
+      "limitsTitle": "Apa yang tidak disokong",
+      "limits": [
+        "Penanda buku, serlahan dan nota kekal pada peranti anda. Ia tidak disegerakkan ke Komga.",
+        "Tag dan penarafan tidak disegerakkan ke Komga.",
+        "BiblioFuse untuk Mac, Apple TV dan Windows tidak boleh bersambung ke Komga."
+      ],
+      "faqTitle": "Soalan lazim",
+      "faq": [
+        {
+          "q": "Adakah BiblioFuse percuma digunakan dengan Komga?",
+          "a": "Aplikasi percuma dimuat turun. Bersambung ke Komga memerlukan BiblioFuse Pro, bulanan atau tahunan, dengan pilihan sekali bayar seumur hidup pada peranti Apple. Buku yang sudah dimuat turun kekal boleh dibaca."
+        },
+        {
+          "q": "Perlukah saya hidupkan OPDS dalam Komga?",
+          "a": "Tidak. BiblioFuse menggunakan API Komga sendiri."
+        },
+        {
+          "q": "Bolehkah saya membaca di luar rumah?",
+          "a": "Boleh, jika peranti anda dapat mencapai pelayan. Dengan Tailscale atau VPN lain, masukkan alamat VPN pelayan semasa menambahnya dan biarkan VPN hidup. Melalui internet awam, guna alamat HTTPS."
+        },
+        {
+          "q": "Adakah kemajuan saya akan muncul dalam Komga?",
+          "a": "Ya. Kedudukan bacaan dihantar ke pelayan, jadi pembaca web Komga dan aplikasi lain anda boleh menyambungnya."
+        },
+        {
+          "q": "Patutkah guna kunci API atau kata laluan?",
+          "a": "Kedua-duanya boleh. Kunci API lebih selamat kerana boleh dibatalkan secara berasingan."
+        }
+      ],
+      "getApp": "Dapatkan BiblioFuse",
+      "getAppNote": "Percuma dimuat turun. Sambungan Komga memerlukan BiblioFuse Pro.",
+      "syncLink": "Apa yang disegerakkan bagi setiap jenis pelayan",
+      "featuresLink": "Semua ciri BiblioFuse",
+      "disclaimer": "BiblioFuse ialah aplikasi bebas, tidak bergabung dengan atau disokong oleh projek Komga."
+    },
+    "kavitaPage": {
+      "qrBefore": "Malas menaip? ",
+      "qrLink": "Buat kod QR untuk pelayan anda",
+      "qrAfter": " dan imbas dari skrin tambah pelayan.",
+      "featuresTitle": "Apa yang anda boleh buat",
+      "limitsTitle": "Apa yang tidak disokong",
+      "faqTitle": "Soalan lazim",
+      "getApp": "Dapatkan BiblioFuse",
+      "getAppNote": "Percuma dimuat turun. Sambungan Kavita memerlukan BiblioFuse Pro.",
+      "syncLink": "Apa yang disegerakkan bagi setiap jenis pelayan",
+      "featuresLink": "Semua ciri BiblioFuse",
+      "shotCaption": "Menambah pelayan Kavita pada iPhone",
+      "seoTitle": "Pembaca Kavita untuk iPhone, iPad, Android dan Vision Pro",
+      "seoDesc": "Baca pustaka Kavita anda pada iPhone, iPad, Android dan Apple Vision Pro dengan BiblioFuse: strim komik, baca luar talian dan segerakkan kemajuan, penanda buku serta serlahan EPUB. Memerlukan BiblioFuse Pro.",
+      "breadcrumb": "Pembaca Kavita",
+      "h1": "Pembaca Kavita untuk iPhone, iPad, Android dan Vision Pro",
+      "intro": "BiblioFuse bersambung terus ke pelayan Kavita anda, supaya kemajuan, penanda buku dan serlahan EPUB selari dengan pembaca web Kavita.",
+      "pills": [
+        "Percuma dimuat turun",
+        "Sambungan Kavita memerlukan BiblioFuse Pro",
+        "Tiada tetapan OPDS diperlukan"
+      ],
+      "setupTitle": "Tambah pelayan Kavita anda",
+      "setup": [
+        {
+          "title": "iPhone dan iPad",
+          "list": [
+            "Buka <strong>Tetapan → Pustaka Jauh → Pelayan OPDS → Tambah pelayan</strong>.",
+            "Tetapkan <strong>Jenis sambungan</strong> kepada <strong>API Kavita</strong>.",
+            "Masukkan alamat pelayan, contohnya <code>http://192.168.1.10:5000</code>. Guna alamat pelayan, bukan pautan OPDS, dan tanpa <code>/api</code>.",
+            "Tampal kunci API daripada Kavita (<strong>Account → Auth Key/OPDS</strong>).",
+            "Ketik <strong>Uji sambungan</strong>, kemudian <strong>Jimat</strong> (butang simpan)."
+          ]
+        },
+        {
+          "title": "Apple Vision Pro",
+          "list": [
+            "Buka <strong>Tetapan → Pustaka Jauh → Pelayan OPDS → Tambah pelayan</strong>, kemudian isi butiran yang sama."
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "Buka <strong>Tetapan → Pustaka Jauh → Pelayan OPDS → Tambah pelayan OPDS</strong>.",
+            "Tetapkan <strong>Jenis sambungan</strong> kepada <strong>Kavita</strong>, masukkan alamat dan kunci API, kemudian simpan."
+          ]
+        }
+      ],
+      "shotAlt": "Skrin tambah pelayan BiblioFuse pada iPhone dengan API Kavita dipilih serta medan alamat pelayan dan kunci API",
+      "features": [
+        {
+          "title": "Layari dan cari",
+          "items": [
+            "Pustaka, siri, koleksi dan senarai bacaan",
+            "Halaman siri dibahagikan kepada jilid, bab dan edisi khas",
+            "Ringkasan, penulis, pelukis, genre dan tag",
+            "Cari dan isih siri pada pelayan",
+            "Lihat dalam Terkini apa yang anda sedang baca pada semua pelayan (iPhone, iPad, Android)"
+          ]
+        },
+        {
+          "title": "Baca",
+          "items": [
+            "Komik CBZ dan CBR distrim satu halaman demi satu, tanpa muat turun dahulu",
+            "Buku EPUB dan PDF juga"
+          ]
+        },
+        {
+          "title": "Baca luar talian",
+          "items": [
+            "Muat turun buku untuk dibaca tanpa sambungan",
+            "Muat turun dan segerakkan seluruh siri, supaya buku baharu tiba sendiri (iPhone, iPad, Android)",
+            "Perubahan semasa luar talian dihantar ke Kavita apabila bersambung semula (iPhone, iPad, Android)"
+          ]
+        },
+        {
+          "title": "Penyegerakan",
+          "items": [
+            "Kemajuan bacaan dan penanda buku untuk CBZ, CBR, EPUB dan PDF",
+            "Serlahan dan nota EPUB, dua hala, dalam warna serlahan pelayan anda"
+          ]
+        }
+      ],
+      "limits": [
+        "Serlahan dan nota pada komik dan PDF kekal pada peranti. Kavita menyimpannya untuk EPUB sahaja.",
+        "Tag dan penarafan tidak disegerakkan ke Kavita.",
+        "BiblioFuse untuk Mac, Apple TV dan Windows tidak boleh bersambung ke Kavita."
+      ],
+      "faq": [
+        {
+          "q": "Adakah BiblioFuse percuma digunakan dengan Kavita?",
+          "a": "Aplikasi percuma dimuat turun. Bersambung ke Kavita memerlukan BiblioFuse Pro, bulanan atau tahunan, dengan pilihan sekali bayar seumur hidup pada peranti Apple. Buku yang sudah dimuat turun kekal boleh dibaca."
+        },
+        {
+          "q": "Perlukah saya hidupkan OPDS dalam Kavita?",
+          "a": "Tidak. BiblioFuse menggunakan API Kavita sendiri."
+        },
+        {
+          "q": "Adakah serlahan saya akan muncul dalam Kavita?",
+          "a": "Ya, untuk buku EPUB. Serlahan dan nota yang anda tambah, sunting atau padam dalam BiblioFuse disimpan ke Kavita, dan yang dibuat di web muncul dalam BiblioFuse."
+        },
+        {
+          "q": "Di manakah kunci API Kavita saya?",
+          "a": "Dalam Kavita, buka tetapan akaun dan lihat bahagian Auth Key / OPDS. Jaga kunci itu seperti kata laluan."
+        },
+        {
+          "q": "Bolehkah saya membaca di luar rumah?",
+          "a": "Boleh, jika peranti anda dapat mencapai pelayan. Dengan Tailscale atau VPN lain, masukkan alamat VPN pelayan semasa menambahnya dan biarkan VPN hidup. Melalui internet awam, guna alamat HTTPS."
+        }
+      ],
+      "article": {
+        "to": "/blog/kavita-reader-app-progress-bookmark-annotation-sync/",
+        "label": "Penerangan terperinci penyegerakan Kavita"
+      },
+      "disclaimer": "BiblioFuse ialah aplikasi bebas, tidak bergabung dengan atau disokong oleh projek Kavita."
+    },
+    "calibrePage": {
+      "qrBefore": "Malas menaip? ",
+      "qrLink": "Buat kod QR untuk pelayan anda",
+      "qrAfter": " dan imbas dari skrin tambah pelayan.",
+      "featuresTitle": "Apa yang anda boleh buat",
+      "limitsTitle": "Apa yang tidak disokong",
+      "faqTitle": "Soalan lazim",
+      "getApp": "Dapatkan BiblioFuse",
+      "getAppNote": "Percuma dimuat turun. Sambungan Calibre memerlukan BiblioFuse Pro.",
+      "syncLink": "Apa yang disegerakkan bagi setiap jenis pelayan",
+      "featuresLink": "Semua ciri BiblioFuse",
+      "shotCaption": "Menambah pelayan Calibre pada iPhone",
+      "seoTitle": "Pembaca Calibre untuk iPhone, iPad, Android dan Vision Pro",
+      "seoDesc": "Baca pustaka Calibre anda pada iPhone, iPad, Android dan Apple Vision Pro. BiblioFuse bersambung ke pelayan kandungan Calibre dan menyegerakkan kemajuan, penanda buku serta serlahan. Memerlukan BiblioFuse Pro.",
+      "breadcrumb": "Pembaca Calibre",
+      "h1": "Pembaca Calibre untuk iPhone, iPad, Android dan Vision Pro",
+      "intro": "BiblioFuse bersambung ke pelayan kandungan terbina Calibre, supaya anda boleh melayari pustaka dari mana sahaja peranti dapat mencapainya tanpa kehilangan tempat bacaan.",
+      "pills": [
+        "Percuma dimuat turun",
+        "Sambungan Calibre memerlukan BiblioFuse Pro",
+        "Berfungsi dengan Calibre Content Server"
+      ],
+      "setupTitle": "Sambungkan pustaka Calibre anda",
+      "setup": [
+        {
+          "title": "Pertama, dalam Calibre pada komputer",
+          "list": [
+            "Buka <strong>Pilihan → Perkongsian melalui rangkaian</strong>.",
+            "Tandakan <strong>Require username and password to access the Content server</strong>, kemudian tambah akaun pada tab <strong>Akaun pengguna</strong>. Tanpa akaun anda boleh membaca, tetapi tiada apa yang disegerakkan.",
+            "Klik <strong>Mula pelayan</strong>. Ia menggunakan port <code>8080</code> melainkan anda mengubahnya."
+          ]
+        },
+        {
+          "title": "iPhone dan iPad",
+          "list": [
+            "Buka <strong>Tetapan → Pustaka Jauh → Pelayan OPDS → Tambah pelayan</strong>.",
+            "Tetapkan <strong>Jenis sambungan</strong> kepada <strong>Calibre Content Server</strong>.",
+            "Masukkan alamat pelayan, contohnya <code>http://192.168.1.10:8080</code>.",
+            "Masukkan nama pengguna dan kata laluan yang anda cipta dalam Calibre.",
+            "Ketik <strong>Uji sambungan</strong>, kemudian <strong>Jimat</strong> (butang simpan)."
+          ]
+        },
+        {
+          "title": "Apple Vision Pro",
+          "list": [
+            "Buka <strong>Tetapan → Pustaka Jauh → Pelayan OPDS → Tambah pelayan</strong>, kemudian isi butiran yang sama."
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "Buka <strong>Tetapan → Pustaka Jauh → Pelayan OPDS → Tambah pelayan OPDS</strong>.",
+            "Tetapkan <strong>Jenis sambungan</strong> kepada <strong>Calibre Content Server</strong>, masukkan alamat, nama pengguna dan kata laluan, kemudian simpan."
+          ]
+        }
+      ],
+      "shotAlt": "Skrin tambah pelayan BiblioFuse pada iPhone dengan Calibre Content Server dipilih serta medan alamat, nama pengguna dan kata laluan",
+      "features": [
+        {
+          "title": "Layari dan cari",
+          "items": [
+            "Katalog Calibre anda dengan kulit buku, mengikut kumpulan yang diterbitkan Calibre",
+            "Cari di seluruh pustaka pada pelayan"
+          ]
+        },
+        {
+          "title": "Baca",
+          "items": [
+            "Buku EPUB, PDF, CBZ, CBR dan TXT"
+          ]
+        },
+        {
+          "title": "Baca luar talian",
+          "items": [
+            "Muat turun buku untuk dibaca tanpa sambungan",
+            "Muat turun dan segerakkan seluruh folder katalog (iPhone, iPad, Android)",
+            "Perubahan semasa luar talian dihantar ke Calibre apabila bersambung semula (iPhone, iPad, Android)"
+          ]
+        },
+        {
+          "title": "Penyegerakan",
+          "items": [
+            "Kemajuan bacaan dan penanda buku untuk TXT, EPUB, CBZ dan CBR",
+            "Serlahan dan nota untuk TXT dan EPUB"
+          ]
+        }
+      ],
+      "limits": [
+        "Kedudukan bacaan PDF tidak disegerakkan dengan Calibre.",
+        "Tag dan penarafan tidak disegerakkan ke Calibre.",
+        "Menyimpan penanda buku dan serlahan ke pelayan memerlukan Calibre 9.12 atau lebih baharu.",
+        "BiblioFuse untuk Mac, Apple TV dan Windows tidak boleh bersambung ke Calibre."
+      ],
+      "faq": [
+        {
+          "q": "Adakah BiblioFuse percuma digunakan dengan Calibre?",
+          "a": "Aplikasi percuma dimuat turun. Bersambung ke Calibre memerlukan BiblioFuse Pro, bulanan atau tahunan, dengan pilihan sekali bayar seumur hidup pada peranti Apple. Buku yang sudah dimuat turun kekal boleh dibaca."
+        },
+        {
+          "q": "Adakah ia berfungsi dengan Calibre-Web?",
+          "a": "Calibre-Web ialah pelayan berasingan. Tambahnya sebagai pelayan OPDS standard, dengan alamatnya diikuti /opds. Anda boleh melayari dan membaca, tetapi kemajuan tidak disegerakkan."
+        },
+        {
+          "q": "Mengapa kemajuan saya tidak disegerakkan?",
+          "a": "Calibre hanya menyimpan kedudukan bacaan bagi pengguna yang log masuk. Wajibkan nama pengguna dan kata laluan dalam Calibre, kemudian masukkan akaun itu dalam BiblioFuse."
+        },
+        {
+          "q": "Perubahan tidak kelihatan dalam pemapar web Calibre. Mengapa?",
+          "a": "Pemapar web menyimpan salinan lama. Guna butang Sync, kemudian muat semula buku."
+        },
+        {
+          "q": "Bolehkah saya membaca di luar rumah?",
+          "a": "Boleh, jika peranti anda dapat mencapai pelayan. Dengan Tailscale atau VPN lain, masukkan alamat VPN pelayan semasa menambahnya dan biarkan VPN hidup. Melalui internet awam, guna alamat HTTPS."
+        }
+      ],
+      "disclaimer": "BiblioFuse ialah aplikasi bebas, tidak bergabung dengan atau disokong oleh projek Calibre."
+    },
+    "opdsPage": {
+      "qrBefore": "",
+      "qrLink": "",
+      "qrAfter": "",
+      "featuresTitle": "Apa yang anda boleh buat",
+      "limitsTitle": "Apa yang tidak disokong",
+      "faqTitle": "Soalan lazim",
+      "getApp": "Dapatkan BiblioFuse",
+      "getAppNote": "Percuma dimuat turun. Sambungan OPDS memerlukan BiblioFuse Pro.",
+      "syncLink": "Apa yang disegerakkan bagi setiap jenis pelayan",
+      "featuresLink": "Semua ciri BiblioFuse",
+      "shotCaption": "Menambah pelayan OPDS pada iPhone",
+      "seoTitle": "Pembaca OPDS untuk iPhone, iPad, Android dan Vision Pro",
+      "seoDesc": "BiblioFuse ialah pembaca OPDS untuk iPhone, iPad, Android dan Apple Vision Pro. Layari Calibre-Web, COPS, Ubooquity dan katalog OPDS 1.x lain, strim komik serta muat turun untuk bacaan luar talian. Memerlukan BiblioFuse Pro.",
+      "breadcrumb": "Pembaca OPDS",
+      "h1": "Pembaca OPDS untuk iPhone, iPad, Android dan Vision Pro",
+      "intro": "OPDS ialah format katalog yang disokong banyak pelayan buku dan komik. Halakan BiblioFuse ke alamat katalog dan layari pustaka tanpa menyalin semuanya ke peranti.",
+      "pills": [
+        "Percuma dimuat turun",
+        "Sambungan OPDS memerlukan BiblioFuse Pro",
+        "Katalog OPDS 1.x"
+      ],
+      "setupTitle": "Tambah katalog OPDS anda",
+      "setup": [
+        {
+          "title": "iPhone dan iPad",
+          "list": [
+            "Buka <strong>Tetapan → Pustaka Jauh → Pelayan OPDS → Tambah pelayan</strong>.",
+            "Tetapkan <strong>Jenis sambungan</strong> kepada <strong>OPDS (piawai)</strong>.",
+            "Masukkan alamat katalog. Selalunya berakhir dengan <code>/opds</code>.",
+            "Masukkan nama pengguna dan kata laluan, atau biarkan kosong untuk katalog awam.",
+            "Ketik <strong>Uji sambungan</strong>, kemudian <strong>Jimat</strong> (butang simpan)."
+          ]
+        },
+        {
+          "title": "Apple Vision Pro",
+          "list": [
+            "Buka <strong>Tetapan → Pustaka Jauh → Pelayan OPDS → Tambah pelayan</strong>, kemudian isi butiran yang sama."
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "Buka <strong>Tetapan → Pustaka Jauh → Pelayan OPDS → Tambah pelayan OPDS</strong>.",
+            "Tetapkan <strong>Jenis sambungan</strong> kepada <strong>OPDS</strong>, masukkan alamat katalog dan butiran log masuk, kemudian simpan."
+          ]
+        }
+      ],
+      "shotAlt": "Skrin tambah pelayan BiblioFuse pada iPhone dengan OPDS piawai dipilih serta medan alamat, nama pengguna dan kata laluan",
+      "features": [
+        {
+          "title": "Berfungsi dengan",
+          "items": [
+            "Calibre-Web, COPS, Ubooquity dan pelayan OPDS 1.x lain",
+            "Komga, Kavita dan Calibre Content Server mempunyai jenis sambungan sendiri yang menambah penyegerakan kemajuan"
+          ]
+        },
+        {
+          "title": "Layari dan cari",
+          "items": [
+            "Folder dan rak katalog itu sendiri, dengan kulit buku",
+            "Carian menggunakan fungsi cari katalog, jika ada"
+          ]
+        },
+        {
+          "title": "Baca",
+          "items": [
+            "Komik distrim satu halaman demi satu pada pelayan yang menyokong penstriman halaman OPDS (OPDS-PSE)",
+            "Buku lain dimuat turun apabila anda membukanya"
+          ]
+        },
+        {
+          "title": "Baca luar talian",
+          "items": [
+            "Muat turun buku untuk dibaca tanpa sambungan",
+            "Muat turun dan segerakkan seluruh folder katalog (iPhone, iPad, Android)"
+          ]
+        }
+      ],
+      "limits": [
+        "Kemajuan, penanda buku dan nota tidak dihantar balik ke pelayan OPDS standard. OPDS tiada cara umum untuk itu.",
+        "Katalog OPDS 2.0 tidak disokong.",
+        "BiblioFuse untuk Mac, Apple TV dan Windows tidak boleh bersambung ke katalog OPDS."
+      ],
+      "faq": [
+        {
+          "q": "Adakah BiblioFuse percuma digunakan dengan OPDS?",
+          "a": "Aplikasi percuma dimuat turun. Bersambung ke katalog OPDS memerlukan BiblioFuse Pro, bulanan atau tahunan, dengan pilihan sekali bayar seumur hidup pada peranti Apple. Buku yang sudah dimuat turun kekal boleh dibaca."
+        },
+        {
+          "q": "Apakah itu OPDS?",
+          "a": "Cara piawai bagi pelayan buku menerbitkan katalog supaya aplikasi bacaan boleh melayari, mencari dan mendapatkan buku."
+        },
+        {
+          "q": "Adakah kemajuan bacaan disegerakkan melalui OPDS?",
+          "a": "Tidak. Tempat bacaan anda disimpan pada peranti. Untuk segerak dengan pelayan, guna sambungan Komga, Kavita atau Calibre jika anda menjalankan salah satu daripadanya."
+        },
+        {
+          "q": "Mengapa saya tidak boleh menambah Calibre Content Server sebagai OPDS?",
+          "a": "Calibre secara lalai menggunakan cara log masuk yang berbeza. Pilih Calibre Content Server sebagai jenis sambungan."
+        },
+        {
+          "q": "Bolehkah saya membaca di luar rumah?",
+          "a": "Boleh, jika peranti anda dapat mencapai pelayan. Dengan Tailscale atau VPN lain, masukkan alamat VPN pelayan semasa menambahnya dan biarkan VPN hidup. Melalui internet awam, guna alamat HTTPS."
+        }
+      ],
+      "disclaimer": "BiblioFuse ialah aplikasi bebas, tidak bergabung dengan atau disokong oleh pelayan yang disebut pada halaman ini."
+    },
+    "dockerPage": {
+      "seoTitle": "Pelayan komik dan e-buku sendiri dengan Docker: panduan pemasangan",
+      "seoDesc": "Jalankan pelayan BiblioFuse NAS percuma dengan Docker Compose pada Intel, AMD atau ARM64 dan baca buku CBZ, CBR serta EPUB dalam pelayar web atau aplikasi BiblioFuse.",
+      "breadcrumb": "Pemasangan Docker",
+      "h1": "Baca komik dan e-buku daripada pelayan Docker anda sendiri",
+      "intro": "BiblioFuse NAS ialah kontena percuma yang menukar folder buku menjadi pustaka yang boleh dibaca dalam mana-mana pelayar web. Buku anda dipasang baca sahaja dan kekal di tempatnya.",
+      "pills": [
+        "Pelayan dan pembaca web: percuma",
+        "Membaca dalam aplikasi BiblioFuse: Pro",
+        "Intel, AMD dan ARM64",
+        "Beta awam"
+      ],
+      "before": {
+        "title": "Sebelum bermula",
+        "items": [
+          "Pelayan Linux atau NAS dengan Docker Compose. Pada Mac atau PC Windows, guna aplikasi BiblioFuse untuk komputer itu.",
+          "Folder yang sudah mengandungi buku anda (CBZ, CBR, ZIP, RAR, EPUB atau TXT).",
+          "Pada Synology berpemproses Intel atau AMD, <a href=\"/ms/nas/synology/\">pakej Synology</a> lebih mudah. Jangan jalankan kedua-duanya pada satu NAS."
+        ]
+      },
+      "stepsTitle": "Pemasangan",
+      "copy": "Salin",
+      "copied": "Disalin",
+      "steps": [
+        {
+          "title": "Buat folder",
+          "list": [
+            "Satu folder untuk tetapan BiblioFuse, satu untuk cache, dan catat lokasi buku anda."
+          ],
+          "code": "sudo mkdir -p /srv/bibliofuse/config /srv/bibliofuse/cache\nsudo chown -R \"$(id -u):$(id -g)\" /srv/bibliofuse\ncd /srv/bibliofuse"
+        },
+        {
+          "title": "Simpan compose.yaml",
+          "list": [
+            "Buat fail bernama <code>compose.yaml</code> dalam folder itu dan tampal kandungan ini. Tidak perlu disunting."
+          ],
+          "file": "compose"
+        },
+        {
+          "title": "Isi laluan anda sendiri",
+          "list": [
+            "Buat fail bernama <code>.env</code> di sebelahnya dan tampal kandungan ini.",
+            "Tukar <code>LIBRARY_PATH</code> kepada folder buku anda.",
+            "Jalankan <code>id</code> dan masukkan nombor anda dalam <code>PUID</code> dan <code>PGID</code>.",
+            "Tetapkan PIN dalam <code>BF_SERVER_PIN</code>, supaya hanya peranti yang mengetahuinya boleh menstrim ke aplikasi."
+          ],
+          "file": "env",
+          "after": "Tag imej <code>latest</code> yang membolehkan kemas kini sampai kepada anda."
+        },
+        {
+          "title": "Mulakan",
+          "list": [
+            "Jalankan arahan di bawah (tambah <code>sudo</code> jika Docker memintanya), kemudian buka <code>http://your-server-address:7343</code>.",
+            "Cipta akaun pentadbir. Guna sekurang-kurangnya 12 aksara; tiada set semula melalui e-mel.",
+            "Dalam <strong>Tetapan</strong>, pilih <strong>Lampirkan perpustakaan</strong>, pilih <strong>Library</strong> dan segar semula."
+          ],
+          "code": "docker compose up -d"
+        },
+        {
+          "title": "Mula membaca",
+          "list": [
+            "<strong>Mana-mana pelayar web:</strong> pergi ke <code>http://your-server-address:7343</code> dan log masuk.",
+            "<strong>iPhone, iPad, Vision Pro:</strong> pada Wi-Fi yang sama, buka BiblioFuse dan pilih pelayan anda di bawah <strong>Hos BiblioFuse</strong> dalam Perpustakaan. Benarkan akses rangkaian setempat jika diminta.",
+            "<strong>Android:</strong> pada Wi-Fi yang sama, buka BiblioFuse dan pilih pelayan anda di bawah <strong>Penstriman Komputer</strong> dalam Perpustakaan."
+          ]
+        },
+        {
+          "title": "Kemas kini",
+          "list": [
+            "Untuk mengemas kini secara manual, jalankan ini dalam folder yang sama."
+          ],
+          "code": "docker compose pull && docker compose up -d",
+          "after": "Untuk kemas kini automatik setiap Ahad pukul 4 pagi, jalankan <code>crontab -e</code> (sebagai pengguna yang boleh menjalankan Docker) dan tambah: <code>0 4 * * 0 cd /srv/bibliofuse && docker compose pull && docker compose up -d</code>"
+        }
+      ],
+      "screens": {
+        "title": "Rupanya",
+        "libraryAlt": "Pustaka BiblioFuse NAS dalam pelayar web dengan kulit buku contoh",
+        "libraryCaption": "Pustaka anda dalam pelayar web (buku contoh)",
+        "readerAlt": "Pembaca web BiblioFuse NAS memaparkan halaman komik contoh",
+        "readerCaption": "Pembaca web (komik contoh)"
+      },
+      "faqTitle": "Soalan lazim",
+      "faq": [
+        {
+          "q": "Adakah ia percuma?",
+          "a": "Pelayan dan pembaca web percuma. Membaca daripadanya dalam aplikasi BiblioFuse memerlukan BiblioFuse Pro."
+        },
+        {
+          "q": "Bolehkah ia mengubah atau memadam buku saya?",
+          "a": "Tidak. Pemasangan Docker memasang folder buku anda sebagai baca sahaja."
+        },
+        {
+          "q": "Bolehkah saya membaca di luar rumah?",
+          "a": "Dalam pelayar web, boleh: guna Tailscale atau VPN lain dan buka alamat VPN pelayan pada port 7343. Aplikasi hanya bersambung ke pelayan Docker pada Wi-Fi rumah. Jangan majukan port pada penghala."
+        },
+        {
+          "q": "Format apa yang berfungsi dalam pelayar web?",
+          "a": "CBZ, ZIP, CBR, RAR, EPUB, TXT dan Markdown. PDF belum ada dalam pembaca web."
+        },
+        {
+          "q": "Pemilih folder kosong. Apa masalahnya?",
+          "a": "Pastikan LIBRARY_PATH menunjuk ke folder buku sebenar dan PUID serta PGID boleh membacanya, kemudian jalankan docker compose up -d sekali lagi."
+        }
+      ],
+      "getApp": "Dapatkan aplikasi BiblioFuse",
+      "getAppNote": "Percuma dimuat turun. Penstriman daripada pelayan anda memerlukan BiblioFuse Pro.",
+      "advanced": "Panduan teknikal penuh (sandaran, folder tambahan, penyelesaian masalah)",
+      "disclaimer": "BiblioFuse ialah aplikasi bebas. Docker ialah tanda dagangan Docker, Inc."
+    },
+    "synologyPage": {
+      "seoTitle": "Pelayan komik dan e-buku pada Synology: panduan pemasangan",
+      "seoDesc": "Pasang pakej BiblioFuse NAS percuma pada NAS Synology (DSM 7, Intel atau AMD) dan baca buku CBZ, CBR serta EPUB dalam pelayar web atau aplikasi BiblioFuse.",
+      "breadcrumb": "Pemasangan Synology",
+      "h1": "Baca komik dan e-buku daripada NAS Synology anda",
+      "intro": "BiblioFuse NAS ialah pakej percuma yang menukar folder kongsi berisi buku menjadi pustaka yang boleh dibaca dalam mana-mana pelayar web. Buku anda kekal di tempatnya.",
+      "pills": [
+        "Pelayan dan pembaca web: percuma",
+        "Membaca dalam aplikasi BiblioFuse: Pro",
+        "DSM 7, model Intel atau AMD"
+      ],
+      "before": {
+        "title": "Sebelum bermula",
+        "items": [
+          "NAS Synology dengan DSM 7 dan pemproses Intel atau AMD. Pakej ini tidak berjalan pada model ARM; guna <a href=\"https://github.com/MLT-solutions/bibliofuse-nas-distribution/blob/main/docs/synology-container-manager.ms.md\">Container Manager</a>.",
+          "Folder kongsi yang sudah mengandungi buku anda (CBZ, CBR, ZIP, RAR, EPUB atau TXT).",
+          "Guna pakej atau versi Docker, bukan kedua-duanya pada NAS yang sama."
+        ]
+      },
+      "stepsTitle": "Pemasangan",
+      "copy": "Salin",
+      "copied": "Disalin",
+      "steps": [
+        {
+          "title": "Tambah BiblioFuse sebagai sumber pakej",
+          "list": [
+            "Dalam DSM, buka <strong>Package Center → Settings → Package Sources → Add</strong>.",
+            "Nama: <strong>BiblioFuse NAS</strong>.",
+            "Lokasi: tampal alamat di bawah, kemudian simpan."
+          ],
+          "code": "https://mlt-solutions.github.io/bibliofuse-nas-distribution/synology-repo.json",
+          "after": "Buka semula Package Center dan pasang <strong>BiblioFuse NAS</strong> daripada <strong>Community</strong>. Kemas kini juga akan muncul di situ."
+        },
+        {
+          "title": "Cipta akaun pentadbir",
+          "list": [
+            "Buka BiblioFuse NAS daripada menu utama DSM.",
+            "Pilih kata laluan sekurang-kurangnya 12 aksara dan simpan dengan selamat. Tiada set semula melalui e-mel."
+          ]
+        },
+        {
+          "title": "Benarkan BiblioFuse membaca folder buku",
+          "intro": "Akses tidak diberikan secara automatik. Hanya DSM membolehkan anda memberikannya.",
+          "list": [
+            "Buka <strong>Control Panel → Shared Folder</strong>.",
+            "Pilih folder yang mengandungi buku dan klik <strong>Edit</strong>.",
+            "Buka <strong>Permissions</strong>.",
+            "Tukar menu lungsur daripada <strong>Local users</strong> kepada <strong>System internal user</strong>.",
+            "Cari <strong>BiblioFuseNAS</strong>, tandakan <strong>Read only</strong> dan simpan."
+          ],
+          "after": "<strong>Read only</strong> sudah cukup untuk melayari, membaca dan menyegerakkan kemajuan. Pilih <strong>Read/Write</strong> hanya jika mahu memadam buku, atau memampat dan menggantikannya.",
+          "warning": "Pakej ini tidak menetapkan PIN untuk sambungan aplikasi. Dengan Read/Write, mana-mana peranti dalam rangkaian anda yang boleh mencapai NAS boleh memadam buku secara kekal."
+        },
+        {
+          "title": "Tambah pustaka anda",
+          "list": [
+            "Kembali ke BiblioFuse NAS, buka <strong>Tetapan</strong> dan pilih <strong>Lampirkan perpustakaan</strong>.",
+            "Klik <strong>Segar semula akses</strong>, kemudian pilih folder kongsi atau folder di dalamnya.",
+            "Klik <strong>Segar semula buku</strong>."
+          ],
+          "after": "Anda tidak perlu menaip laluan atau memulakan semula apa-apa. Pustaka yang besar mungkin mengambil masa pada kali pertama."
+        },
+        {
+          "title": "Mula membaca",
+          "list": [
+            "<strong>Mana-mana pelayar web:</strong> pergi ke <code>http://your-nas-address:7343</code> dan log masuk.",
+            "<strong>iPhone, iPad, Vision Pro:</strong> pada Wi-Fi yang sama, buka BiblioFuse dan pilih NAS anda di bawah <strong>Hos BiblioFuse</strong> dalam Perpustakaan. Benarkan akses rangkaian setempat jika diminta.",
+            "<strong>Android:</strong> pada Wi-Fi yang sama, buka BiblioFuse dan pilih NAS anda di bawah <strong>Penstriman Komputer</strong> dalam Perpustakaan."
+          ],
+          "after": "Kedudukan bacaan, penanda buku dan serlahan disegerakkan antara pelayar web dan aplikasi."
+        },
+        {
+          "title": "Membaca di luar rumah (pilihan)",
+          "intro": "Lakukan semasa anda masih di rumah. Aplikasi mendapatkan sijil keselamatan NAS melalui Wi-Fi rumah.",
+          "list": [
+            "Pasang <strong>Tailscale</strong>, VPN peribadi, pada NAS (daripada Package Center) dan pada peranti anda. Log masuk ke akaun yang sama dan biarkan hidup.",
+            "Cari alamat Tailscale NAS dalam aplikasi Tailscale. Ia bermula dengan <code>100.</code>",
+            "<strong>iPhone, iPad, Vision Pro:</strong> dalam <strong>Tetapan</strong> BiblioFuse, tetapkan <strong>Hos BiblioFuse</strong> kepada <strong>Tailscale Manual</strong>, masukkan alamat dan ketik <strong>Simpan & Uji</strong>.",
+            "<strong>Android:</strong> dalam <strong>Tetapan</strong> BiblioFuse, di bawah <strong>Pustaka Jauh</strong>, pilih <strong>Tailscale</strong>, masukkan alamat dan ketik <strong>Simpan & uji</strong>."
+          ],
+          "after": "Pilihan sambungan lain tidak dapat mencapai Synology dari luar rumah, dan aplikasi hanya menyimpan satu alamat jauh pada satu masa. Jika Mac atau PC turut berkongsi pustaka BiblioFuse pada Wi-Fi anda, matikan penstrimannya semasa tetapan. Dalam pelayar web, pergi ke <code>http://your-tailscale-address:7343</code>. Jangan sekali-kali majukan port 7343 pada penghala."
+        }
+      ],
+      "screens": {
+        "title": "Apa yang anda dapat",
+        "libraryAlt": "Pustaka web BiblioFuse NAS dengan penerangan siri, tag dan tiga kulit komik contoh",
+        "libraryCaption": "Layari siri, kulit buku dan tag dalam pelayar web",
+        "readerAlt": "Pembaca web BiblioFuse NAS dengan halaman komik contoh serta kawalan penarafan dan tag",
+        "readerCaption": "Baca, nilai dan tag tanpa memasang apa-apa"
+      },
+      "faqTitle": "Soalan lazim",
+      "faq": [
+        {
+          "q": "Adakah BiblioFuse NAS percuma?",
+          "a": "Ya. Pakej NAS dan pembaca web percuma. Menstrim buku NAS ke aplikasi BiblioFuse memerlukan BiblioFuse Pro."
+        },
+        {
+          "q": "Adakah ia memindahkan atau mengubah buku saya?",
+          "a": "Tidak. Buku kekal dalam folder kongsi. Dengan akses baca sahaja, tiada apa yang boleh mengubahnya."
+        },
+        {
+          "q": "Mengapa folder kongsi saya tidak kelihatan?",
+          "a": "BiblioFuse NAS belum mempunyai akses. Ulang langkah 3, pastikan anda memilih System internal user, kemudian klik Segar semula akses."
+        },
+        {
+          "q": "Bolehkah saya membaca di luar rumah?",
+          "a": "Boleh, dengan Tailscale hidup pada NAS dan peranti. Ikut langkah 6 semasa masih di rumah. Pembaca web juga berfungsi melalui Tailscale."
+        },
+        {
+          "q": "Apa berlaku jika saya menyahpasangnya?",
+          "a": "Data BiblioFuse sendiri dibuang, termasuk akaun, kemajuan bacaan dan tetapan. Buku anda tidak disentuh."
+        },
+        {
+          "q": "Mengapa halaman pertama buku lambat?",
+          "a": "NAS menyediakan halaman lebih perlahan daripada Mac atau PC, terutamanya daripada cakera keras. Halaman yang pernah dibuka dimuatkan lebih pantas."
+        }
+      ],
+      "getApp": "Dapatkan aplikasi BiblioFuse",
+      "getAppNote": "Aplikasi percuma dimuat turun. Penstriman daripada NAS memerlukan BiblioFuse Pro.",
+      "advanced": "Panduan teknikal penuh di GitHub",
+      "disclaimer": "BiblioFuse tidak bergabung dengan atau disokong oleh Synology Inc. Synology dan DSM ialah tanda dagangan Synology Inc."
+    },
+    "serverNav": {
+      "servers": "Sambungkan pelayan anda",
+      "hosts": "Hos pustaka anda",
+      "otherServers": "Guna pelayan lain?",
+      "komga": "Pembaca Komga",
+      "kavita": "Pembaca Kavita",
+      "calibre": "Pembaca Calibre",
+      "opds": "Pembaca OPDS",
+      "synology": "Pemasangan Synology",
+      "docker": "Pemasangan Docker",
+      "setupAndFeatures": "tetapan dan ciri"
     }
   },
   "featureMatrix": {

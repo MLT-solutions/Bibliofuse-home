@@ -2,7 +2,7 @@
 
 **简短回答：** [BiblioFuse Reader](https://bibliofuse.com/zh/comicreader/) 通过 Kavita 自身的 API 连接 Kavita 服务器，而不只是 OPDS 目录。因此它可以双向同步阅读进度、同步书签，并同步 EPUB 的高亮和笔记——包括添加、编辑和删除——与你在 Kavita 网页阅读器中看到的批注完全一致。设置只需扫一次二维码。
 
-本指南说明哪些内容会同步、哪些不会、支持哪些文件格式，以及如何在一分钟内完成连接。如需带应用商店链接和设置截图的简要版本，请参阅 [Kavita 阅读器页面](https://bibliofuse.com/en/kavita-reader/)（英文）。
+本指南说明哪些内容会同步、哪些不会、支持哪些文件格式，以及如何在一分钟内完成连接。如需带应用商店链接和设置截图的简要版本，请参阅 [Kavita 阅读器页面](https://bibliofuse.com/zh/kavita-reader/)。
 
 ## 为什么 Kavita 的进度在阅读应用里常常不同步
 
@@ -99,7 +99,7 @@ Kavita 是一款出色的服务器，但你并不一定需要它。BiblioFuse �
 
 ## Komga 和其他 OPDS 服务器
 
-BiblioFuse 也可原生连接 [Komga](https://bibliofuse.com/en/komga-reader/)，支持阅读进度双向同步和 EPUB 精确位置。书签和批注不会与 Komga 同步，因为 Komga 没有相应的 API。[Calibre Content Server](https://bibliofuse.com/en/calibre-reader/) 可为支持的格式同步进度、书签和高亮。其他任何 [OPDS 1.x 服务器](https://bibliofuse.com/en/opds-reader/)都可作为目录使用，如果服务器支持 OPDS-PSE，还可逐页串流。
+BiblioFuse 也可原生连接 [Komga](https://bibliofuse.com/zh/komga-reader/)，支持阅读进度双向同步和 EPUB 精确位置。书签和批注不会与 Komga 同步，因为 Komga 没有相应的 API。[Calibre Content Server](https://bibliofuse.com/zh/calibre-reader/) 可为支持的格式同步进度、书签和高亮。其他任何 [OPDS 1.x 服务器](https://bibliofuse.com/zh/opds-reader/)都可作为目录使用，如果服务器支持 OPDS-PSE，还可逐页串流。
 
 如果你还在考虑把藏书放上服务器之前如何整理，可以先看看[数字漫画书库管理指南](https://bibliofuse.com/zh/blog/digital-comic-library-management-guide/)和 [CBZ、CBR 与 EPUB 格式对比](https://bibliofuse.com/zh/blog/cbz-vs-cbr-vs-epub-formats-explained/)。
 

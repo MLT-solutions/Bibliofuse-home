@@ -132,6 +132,8 @@ Nu je leesconfiguratie is ingesteld, heeft [BiblioFuse](/nl/) nog een paar funct
 De juiste instellingen maken het verschil tussen een lezer die je hindert en een die in de leeservaring verdwijnt. Manga lezen van rechts naar links, met spreads in landschap en webtoons in verticaal scrollen, werkt precies zoals het hoort.
 
 
+Draai je een eigen server? Bekijk de instelstappen en wat er synchroniseert voor [Komga](https://bibliofuse.com/nl/komga-reader/), [Kavita](https://bibliofuse.com/nl/kavita-reader/), [Calibre](https://bibliofuse.com/nl/calibre-reader/) en [elke OPDS 1.x-server](https://bibliofuse.com/nl/opds-reader/). Deze verbindingen horen bij BiblioFuse Pro.
+
 ## Veelgestelde vragen
 
 **Wat is de beste manga-lezer-app voor iPhone?**

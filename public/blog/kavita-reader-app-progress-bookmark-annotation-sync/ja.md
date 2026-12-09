@@ -2,7 +2,7 @@
 
 **結論：** [BiblioFuse Reader](https://bibliofuse.com/ja/comicreader/)は、OPDSフィードだけでなくKavita独自のAPIを使ってKavitaサーバーに接続します。そのため、読書の進捗を双方向に同期し、ブックマークを同期し、EPUBのハイライトとメモも（追加・編集・削除を含めて）KavitaのWebリーダーで見えるものと同じ注釈として同期できます。設定はQRコードを1回スキャンするだけです。
 
-このガイドでは、何が同期され、何が同期されないのか、対応するファイル形式、そして1分以内に接続する方法を説明します。ストアへのリンクと設定画面の画像がある簡易版は、[Kavitaリーダーのページ](https://bibliofuse.com/en/kavita-reader/)（英語）をご覧ください。
+このガイドでは、何が同期され、何が同期されないのか、対応するファイル形式、そして1分以内に接続する方法を説明します。ストアへのリンクと設定画面の画像がある簡易版は、[Kavitaリーダーのページ](https://bibliofuse.com/ja/kavita-reader/)をご覧ください。
 
 ## なぜリーダーアプリではKavitaの進捗が同期されないことが多いのか
 
@@ -99,7 +99,7 @@ Kavitaは優れたサーバーですが、必須ではありません。BiblioFu
 
 ## KomgaとそのほかのOPDSサーバー
 
-BiblioFuseは[Komga](https://bibliofuse.com/en/komga-reader/)にもネイティブ接続でき、読書の進捗の双方向同期とEPUBの正確な位置に対応します。KomgaにはAPIがないため、ブックマークと注釈はKomgaと同期されません。[Calibre Content Server](https://bibliofuse.com/en/calibre-reader/)では、対応する形式の進捗、ブックマーク、ハイライトが同期されます。そのほかの[OPDS 1.xサーバー](https://bibliofuse.com/en/opds-reader/)はカタログとして利用でき、サーバーがOPDS-PSEに対応していれば1ページずつのストリーミングも可能です。
+BiblioFuseは[Komga](https://bibliofuse.com/ja/komga-reader/)にもネイティブ接続でき、読書の進捗の双方向同期とEPUBの正確な位置に対応します。KomgaにはAPIがないため、ブックマークと注釈はKomgaと同期されません。[Calibre Content Server](https://bibliofuse.com/ja/calibre-reader/)では、対応する形式の進捗、ブックマーク、ハイライトが同期されます。そのほかの[OPDS 1.xサーバー](https://bibliofuse.com/ja/opds-reader/)はカタログとして利用でき、サーバーがOPDS-PSEに対応していれば1ページずつのストリーミングも可能です。
 
 サーバーに置く前のコレクション整理で迷っているなら、[デジタルコミックライブラリ管理ガイド](https://bibliofuse.com/ja/blog/digital-comic-library-management-guide/)と[CBZ・CBR・EPUBの比較](https://bibliofuse.com/ja/blog/cbz-vs-cbr-vs-epub-formats-explained/)が参考になります。
 

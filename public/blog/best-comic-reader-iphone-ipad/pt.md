@@ -64,6 +64,8 @@ O [BiblioFuse](/pt/) é gratuito na App Store para iPhone e iPad. Baixe, use o W
 
 Se sua coleção principal está em um Mac, ative o Mac Home Library e acesse tudo pelo seu telefone no mesmo dia sem copiar um único arquivo.
 
+Tem seu próprio servidor? Veja a configuração e o que sincroniza com [Komga](https://bibliofuse.com/pt/komga-reader/), [Kavita](https://bibliofuse.com/pt/kavita-reader/), [Calibre](https://bibliofuse.com/pt/calibre-reader/) e [qualquer servidor OPDS 1.x](https://bibliofuse.com/pt/opds-reader/). Essas conexões fazem parte do BiblioFuse Pro.
+
 ## Perguntas frequentes
 
 **Qual é o melhor aplicativo de leitura de quadrinhos para iPhone em 2026?**

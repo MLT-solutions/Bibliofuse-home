@@ -2,7 +2,7 @@
 
 **Kort antwoord:** [BiblioFuse Reader](https://bibliofuse.com/nl/comicreader/) maakt verbinding met een Kavita-server via de eigen API van Kavita, niet alleen via de OPDS-feed. Daardoor kan de app leesvoortgang in beide richtingen synchroniseren, bladwijzers synchroniseren en EPUB-markeringen en -notities synchroniseren — inclusief toevoegen, bewerken en verwijderen — met dezelfde annotaties die je in de weblezer van Kavita ziet. De installatie kost één QR-scan.
 
-Deze gids behandelt wat wel en niet synchroniseert, welke bestandsformaten worden ondersteund en hoe je in minder dan een minuut verbinding maakt. Voor de korte versie, met links naar de appwinkels en schermafbeeldingen van het instellen, zie de [pagina over de Kavita-lezer](https://bibliofuse.com/en/kavita-reader/) (in het Engels).
+Deze gids behandelt wat wel en niet synchroniseert, welke bestandsformaten worden ondersteund en hoe je in minder dan een minuut verbinding maakt. Voor de korte versie, met links naar de appwinkels en schermafbeeldingen van het instellen, zie de [pagina over de Kavita-lezer](https://bibliofuse.com/nl/kavita-reader/).
 
 ## Waarom Kavita-voortgang in leesapps vaak niet synchroniseert
 
@@ -99,7 +99,7 @@ Je kunt beide gebruiken. Veel lezers houden manga op Kavita en voegen een Biblio
 
 ## Komga en andere OPDS-servers
 
-BiblioFuse maakt ook native verbinding met [Komga](https://bibliofuse.com/en/komga-reader/), met leesvoortgang die in beide richtingen synchroniseert en exacte EPUB-positie. Bladwijzers en annotaties synchroniseren niet met Komga, omdat Komga daar geen API voor heeft. [Calibre Content Server](https://bibliofuse.com/en/calibre-reader/) synchroniseert voortgang, bladwijzers en markeringen voor de ondersteunde formaten. Elke andere [OPDS 1.x-server](https://bibliofuse.com/en/opds-reader/) werkt als catalogus, met streaming per pagina wanneer de server OPDS-PSE ondersteunt.
+BiblioFuse maakt ook native verbinding met [Komga](https://bibliofuse.com/nl/komga-reader/), met leesvoortgang die in beide richtingen synchroniseert en exacte EPUB-positie. Bladwijzers en annotaties synchroniseren niet met Komga, omdat Komga daar geen API voor heeft. [Calibre Content Server](https://bibliofuse.com/nl/calibre-reader/) synchroniseert voortgang, bladwijzers en markeringen voor de ondersteunde formaten. Elke andere [OPDS 1.x-server](https://bibliofuse.com/nl/opds-reader/) werkt als catalogus, met streaming per pagina wanneer de server OPDS-PSE ondersteunt.
 
 Ben je nog aan het bepalen hoe je een collectie ordent voordat je die op een server zet? Dan zijn de [gids voor het beheren van een digitale stripbibliotheek](https://bibliofuse.com/nl/blog/digital-comic-library-management-guide/) en de [vergelijking van CBZ, CBR en EPUB](https://bibliofuse.com/nl/blog/cbz-vs-cbr-vs-epub-formats-explained/) goede startpunten.
 

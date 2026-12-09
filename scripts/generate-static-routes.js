@@ -15,12 +15,6 @@ const INDEXED_LANGUAGES = ['en', 'es', 'fr', 'ja'];
 // (see docs/gsc-cloudflare-findings.md). Injected directly into the static HTML
 // so Googlebot sees it on the raw crawl, not just after client-side JS renders Helmet.
 const NOINDEX_NON_EN_ROUTES = new Set([
-    '/komga-reader',
-    '/nas/docker',
-    '/kavita-reader',
-    '/calibre-reader',
-    '/opds-reader',
-    '/nas/synology',
     '/guide', '/tools',
     '/tools/cbz-reducer',
     '/tools/epub-reducer',

@@ -132,6 +132,8 @@ Ahora que tu configuración de lectura está lista, [BiblioFuse](/es/) tiene alg
 La configuración correcta marca la diferencia entre un lector que te complica la vida y uno que desaparece en la experiencia de lectura. El manga leído de derecha a izquierda, con páginas dobles en horizontal y webtoons en desplazamiento vertical, funciona exactamente como debe.
 
 
+¿Tienes tu propio servidor? Consulta los pasos de configuración y lo que se sincroniza con [Komga](https://bibliofuse.com/es/komga-reader/), [Kavita](https://bibliofuse.com/es/kavita-reader/), [Calibre](https://bibliofuse.com/es/calibre-reader/) y [cualquier servidor OPDS 1.x](https://bibliofuse.com/es/opds-reader/). Estas conexiones forman parte de BiblioFuse Pro.
+
 ## Preguntas frecuentes
 
 **¿Cual es la mejor app de lectura de manga para iPhone?**

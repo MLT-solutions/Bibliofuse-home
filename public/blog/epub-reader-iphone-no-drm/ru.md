@@ -104,6 +104,8 @@ Apple Books — хорошее приложение для тех, кто пок
 Если вы ещё не пробовали, [BiblioFuse доступен в App Store](/ru/) для iPhone и iPad.
 
 
+У вас свой сервер? Настройка и что синхронизируется: [Komga](https://bibliofuse.com/ru/komga-reader/), [Kavita](https://bibliofuse.com/ru/kavita-reader/), [Calibre](https://bibliofuse.com/ru/calibre-reader/) и [любой сервер OPDS 1.x](https://bibliofuse.com/ru/opds-reader/).
+
 ## Часто задаваемые вопросы
 
 **BiblioFuse может читать EPUB без DRM на iPhone?**

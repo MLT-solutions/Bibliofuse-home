@@ -132,6 +132,8 @@ Setelah persediaan membaca kamu dikonfigurasi, [BiblioFuse](/ms/) mempunyai bebe
 Tetapan yang betul membuat perbezaan antara pembaca yang melawan kamu dan satu yang hilang dalam pengalaman membaca. Manga dibaca dari kanan ke kiri, dengan spread dalam landskap dan webtoon dalam tatal menegak, berfungsi tepat seperti yang sepatutnya.
 
 
+Menjalankan pelayan sendiri? Lihat langkah tetapan dan apa yang disegerakkan untuk [Komga](https://bibliofuse.com/ms/komga-reader/), [Kavita](https://bibliofuse.com/ms/kavita-reader/), [Calibre](https://bibliofuse.com/ms/calibre-reader/) dan [mana-mana pelayan OPDS 1.x](https://bibliofuse.com/ms/opds-reader/). Sambungan ini termasuk dalam BiblioFuse Pro.
+
 ## Soalan Lazim
 
 **Apakah aplikasi pembaca manga terbaik untuk iPhone?**

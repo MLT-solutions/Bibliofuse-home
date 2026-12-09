@@ -78,6 +78,8 @@ Ja. BiblioFuse gebruikt iCloud om automatisch je laatste gelezen pagina, labels 
 **Welke formaten kan BiblioFuse beheren op iPhone?**
 BiblioFuse beheert CBZ-, CBR-, EPUB-, PDF-, ZIP-, RAR- en TXT-bestanden op iPhone. Je kunt al deze formaten openen, lezen, labelen, beoordelen en organiseren binnen één bibliotheek.
 
+Draai je een eigen server? Bekijk de instelstappen en wat er synchroniseert voor [Komga](https://bibliofuse.com/nl/komga-reader/), [Kavita](https://bibliofuse.com/nl/kavita-reader/), [Calibre](https://bibliofuse.com/nl/calibre-reader/) en [elke OPDS 1.x-server](https://bibliofuse.com/nl/opds-reader/). Deze verbindingen horen bij BiblioFuse Pro.
+
 Gebruik je een Kavita-server? Zie [Kavita-leesapp voor iPhone, iPad en Android: voortgang, bladwijzers en annotaties synchroniseren](https://bibliofuse.com/nl/blog/kavita-reader-app-progress-bookmark-annotation-sync/).
 
 ## Bouw vandaag nog je perfecte stripbibliotheek

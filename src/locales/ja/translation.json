@@ -1867,6 +1867,16 @@
               "q": "AndroidはMacやPCのホストから読み込めますか?",
               "a": "はい。Androidアプリはローカルネットワーク上でホストを検出し、一度ペアリングしたホストであれば、その後はアドレスを手入力して接続することもできます。ホストから本をコピーして自分のライブラリに取り込むことができ、読書位置、評価、タグはホストに送り返されます。AndroidにはiCloudへのアクセスがないため、外出先で読むにはTailscale経由でホストのアドレスを手入力する必要があり、自動検出はされません。"
             }
+          ],
+          "links": [
+            {
+              "to": "/nas/synology/",
+              "label": "Synologyで作るコミック・電子書籍サーバー：セットアップガイド"
+            },
+            {
+              "to": "/nas/docker/",
+              "label": "Dockerで作るコミック・電子書籍サーバー：セットアップガイド"
+            }
           ]
         },
         {
@@ -1918,6 +1928,22 @@
             }
           ],
           "links": [
+            {
+              "to": "/komga-reader/",
+              "label": "iPhone・iPad・Android・Vision Pro向けKomgaリーダー"
+            },
+            {
+              "to": "/kavita-reader/",
+              "label": "iPhone・iPad・Android・Vision Pro向けKavitaリーダー"
+            },
+            {
+              "to": "/calibre-reader/",
+              "label": "iPhone・iPad・Android・Vision Pro向けCalibreリーダー"
+            },
+            {
+              "to": "/opds-reader/",
+              "label": "iPhone・iPad・Android・Vision Pro向けOPDSリーダー"
+            },
             {
               "to": "/tools/qr-generator/",
               "label": "Kavita、Komga、Calibreサーバー用のQRコードを作成する"
@@ -2300,6 +2326,702 @@
         "cappedByHost": "注：{{hostLabel}}はまだ外出先でのストリーミングに対応していないため、「自宅でも外出先でも」を選択した場合でも、現時点ではこの組み合わせはローカルWi-Fiのみとなります。",
         "cappedByClient": "注：{{clientLabel}}は仕様上ローカルWi-Fiのみに対応しています——このデバイスはiCloudにもTailscaleにも対応していません——そのため「自宅でも外出先でも」を選択した場合でも、この組み合わせは自宅でのみ利用できます。"
       }
+    },
+    "komgaPage": {
+      "seoTitle": "iPhone・iPad・Android・Vision Pro向けKomgaリーダー",
+      "seoDesc": "BiblioFuseならiPhone、iPad、Android、Apple Vision ProでKomgaライブラリを読めます。コミックのストリーミング、シリーズのダウンロードでのオフライン読書、読書の進捗の同期に対応。BiblioFuse Proが必要です。",
+      "breadcrumb": "Komgaリーダー",
+      "h1": "iPhone・iPad・Android・Vision Pro向けのKomgaリーダー",
+      "intro": "BiblioFuseはKomgaサーバーに直接接続します。ライブラリを閲覧し、コミックや電子書籍を読み、KomgaのWebリーダーの続きから読めます。",
+      "pills": [
+        "ダウンロード無料",
+        "Komgaへの接続にはBiblioFuse Proが必要",
+        "OPDSの設定は不要"
+      ],
+      "setupTitle": "Komgaサーバーを追加する",
+      "setup": [
+        {
+          "title": "iPhoneとiPad",
+          "list": [
+            "<strong>設定 → リモートライブラリ → OPDSサーバー → サーバーを追加</strong> を開きます。",
+            "<strong>接続タイプ</strong>で<strong>Komga API</strong>を選びます。",
+            "サーバーのアドレスを入力します（例：<code>http://192.168.1.10:25600</code>）。OPDSのリンクではなくサーバーのアドレスを使い、<code>/api</code>は付けません。",
+            "KomgaのAPIキー（<strong>Account Settings → API Keys</strong>）を貼り付けるか、ユーザー名とパスワードを使います。",
+            "<strong>接続テスト</strong>をタップしてから<strong>保存</strong>します。"
+          ]
+        },
+        {
+          "title": "Apple Vision Pro",
+          "list": [
+            "<strong>設定 → リモートライブラリ → OPDSサーバー → サーバーを追加</strong> を開き、同じ内容を入力します。"
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "<strong>設定 → リモートライブラリ → OPDSサーバー → OPDSサーバーを追加</strong> を開きます。",
+            "<strong>接続タイプ</strong>で<strong>Komga</strong>を選び、アドレスとAPIキーまたはログイン情報を入力して保存します。"
+          ]
+        }
+      ],
+      "qrBefore": "手入力が面倒なら、",
+      "qrLink": "サーバー用のQRコードを作成し",
+      "qrAfter": "、サーバー追加画面からスキャンできます。",
+      "shotAlt": "iPhoneのBiblioFuseのサーバー追加画面。Komga APIが選択され、サーバーアドレスとAPIキーの入力欄がある",
+      "shotCaption": "iPhoneでKomgaサーバーを追加",
+      "featuresTitle": "できること",
+      "features": [
+        {
+          "title": "閲覧と検索",
+          "items": [
+            "ライブラリ、シリーズ、コレクション、リーディングリスト",
+            "あらすじ、作者、作画、タグを表示するシリーズページ",
+            "サーバー側でライブラリ全体を検索・並べ替え",
+            "「最近」で全サーバーの読みかけを確認（iPhone、iPad、Android）"
+          ]
+        },
+        {
+          "title": "読む",
+          "items": [
+            "CBZ・CBRのコミックはダウンロードせずに1ページずつストリーミング",
+            "EPUBとPDFの本にも対応"
+          ]
+        },
+        {
+          "title": "オフラインで読む",
+          "items": [
+            "本をダウンロードして接続なしで読む",
+            "シリーズ全体をダウンロードして同期。新刊は自動で追加されます（iPhone、iPad、Android）",
+            "オフラインで読んだ進捗は再接続時にKomgaへ送信（iPhone、iPad、Android）"
+          ]
+        },
+        {
+          "title": "同期",
+          "items": [
+            "CBZ、CBR、EPUB、PDFの読書の進捗をKomgaと同期",
+            "EPUBは章の頭ではなく、読み終えた箇所から再開"
+          ]
+        }
+      ],
+      "limitsTitle": "できないこと",
+      "limits": [
+        "ブックマーク、ハイライト、メモは端末に保存され、Komgaとは同期しません。",
+        "タグと評価はKomgaと同期しません。",
+        "Mac、Apple TV、Windows版のBiblioFuseはKomgaに接続できません。"
+      ],
+      "faqTitle": "よくある質問",
+      "faq": [
+        {
+          "q": "KomgaでBiblioFuseを無料で使えますか？",
+          "a": "アプリのダウンロードは無料です。Komgaへの接続にはBiblioFuse Pro（月額または年額、Appleデバイスでは買い切りも可）が必要です。ダウンロード済みの本は引き続き読めます。"
+        },
+        {
+          "q": "KomgaでOPDSを有効にする必要はありますか？",
+          "a": "いいえ。BiblioFuseはKomga独自のAPIを使います。"
+        },
+        {
+          "q": "外出先でも読めますか？",
+          "a": "はい、端末からサーバーに到達できれば読めます。TailscaleなどのVPNを使う場合は、追加時にサーバーのVPNアドレスを入力し、VPNをオンにしておきます。インターネット経由ではHTTPSアドレスを使ってください。"
+        },
+        {
+          "q": "進捗はKomgaに反映されますか？",
+          "a": "はい。読書位置がサーバーに送られるため、KomgaのWebリーダーやほかのアプリでも続きから読めます。"
+        },
+        {
+          "q": "APIキーとパスワードのどちらを使うべきですか？",
+          "a": "どちらでも使えます。APIキーは個別に無効化できるため、より安全です。"
+        }
+      ],
+      "getApp": "BiblioFuseを入手",
+      "getAppNote": "ダウンロード無料。Komgaへの接続にはBiblioFuse Proが必要です。",
+      "syncLink": "サーバーの種類ごとの同期内容",
+      "featuresLink": "BiblioFuseの全機能",
+      "disclaimer": "BiblioFuseは独立したアプリであり、Komgaプロジェクトとの提携や公認はありません。"
+    },
+    "kavitaPage": {
+      "qrBefore": "手入力が面倒なら、",
+      "qrLink": "サーバー用のQRコードを作成し",
+      "qrAfter": "、サーバー追加画面からスキャンできます。",
+      "featuresTitle": "できること",
+      "limitsTitle": "できないこと",
+      "faqTitle": "よくある質問",
+      "getApp": "BiblioFuseを入手",
+      "getAppNote": "ダウンロード無料。Kavitaへの接続にはBiblioFuse Proが必要です。",
+      "syncLink": "サーバーの種類ごとの同期内容",
+      "featuresLink": "BiblioFuseの全機能",
+      "shotCaption": "iPhoneでKavitaサーバーを追加",
+      "seoTitle": "iPhone・iPad・Android・Vision Pro向けKavitaリーダー",
+      "seoDesc": "BiblioFuseならiPhone、iPad、Android、Apple Vision ProでKavitaライブラリを読めます。コミックのストリーミング、オフライン読書、進捗・ブックマーク・EPUBハイライトの同期に対応。BiblioFuse Proが必要です。",
+      "breadcrumb": "Kavitaリーダー",
+      "h1": "iPhone・iPad・Android・Vision Pro向けのKavitaリーダー",
+      "intro": "BiblioFuseはKavitaサーバーに直接接続するので、進捗、ブックマーク、EPUBのハイライトがKavitaのWebリーダーと揃います。",
+      "pills": [
+        "ダウンロード無料",
+        "Kavitaへの接続にはBiblioFuse Proが必要",
+        "OPDSの設定は不要"
+      ],
+      "setupTitle": "Kavitaサーバーを追加する",
+      "setup": [
+        {
+          "title": "iPhoneとiPad",
+          "list": [
+            "<strong>設定 → リモートライブラリ → OPDSサーバー → サーバーを追加</strong> を開きます。",
+            "<strong>接続タイプ</strong>で<strong>Kavita API</strong>を選びます。",
+            "サーバーのアドレスを入力します（例：<code>http://192.168.1.10:5000</code>）。OPDSのリンクではなくサーバーのアドレスを使い、<code>/api</code>は付けません。",
+            "KavitaのAPIキー（<strong>Account → Auth Key/OPDS</strong>）を貼り付けます。",
+            "<strong>接続テスト</strong>をタップしてから<strong>保存</strong>します。"
+          ]
+        },
+        {
+          "title": "Apple Vision Pro",
+          "list": [
+            "<strong>設定 → リモートライブラリ → OPDSサーバー → サーバーを追加</strong> を開き、同じ内容を入力します。"
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "<strong>設定 → リモートライブラリ → OPDSサーバー → OPDSサーバーを追加</strong> を開きます。",
+            "<strong>接続タイプ</strong>で<strong>Kavita</strong>を選び、アドレスとAPIキーを入力して保存します。"
+          ]
+        }
+      ],
+      "shotAlt": "iPhoneのBiblioFuseのサーバー追加画面。Kavita APIが選択され、サーバーアドレスとAPIキーの入力欄がある",
+      "features": [
+        {
+          "title": "閲覧と検索",
+          "items": [
+            "ライブラリ、シリーズ、コレクション、リーディングリスト",
+            "巻・話・特別編に分かれたシリーズページ",
+            "あらすじ、作者、作画、ジャンル、タグ",
+            "サーバー側でシリーズを検索・並べ替え",
+            "「最近」で全サーバーの読みかけを確認（iPhone、iPad、Android）"
+          ]
+        },
+        {
+          "title": "読む",
+          "items": [
+            "CBZ・CBRのコミックはダウンロードせずに1ページずつストリーミング",
+            "EPUBとPDFの本にも対応"
+          ]
+        },
+        {
+          "title": "オフラインで読む",
+          "items": [
+            "本をダウンロードして接続なしで読む",
+            "シリーズ全体をダウンロードして同期。新刊は自動で追加されます（iPhone、iPad、Android）",
+            "オフラインでの変更は再接続時にKavitaへ送信（iPhone、iPad、Android）"
+          ]
+        },
+        {
+          "title": "同期",
+          "items": [
+            "CBZ、CBR、EPUB、PDFの読書の進捗とブックマーク",
+            "EPUBのハイライトとメモを双方向で同期。色はサーバーの設定どおり"
+          ]
+        }
+      ],
+      "limits": [
+        "コミックやPDFのハイライトとメモは端末に保存されます。KavitaはEPUBのみ保存します。",
+        "タグと評価はKavitaと同期しません。",
+        "Mac、Apple TV、Windows版のBiblioFuseはKavitaに接続できません。"
+      ],
+      "faq": [
+        {
+          "q": "KavitaでBiblioFuseを無料で使えますか？",
+          "a": "アプリのダウンロードは無料です。Kavitaへの接続にはBiblioFuse Pro（月額または年額、Appleデバイスでは買い切りも可）が必要です。ダウンロード済みの本は引き続き読めます。"
+        },
+        {
+          "q": "KavitaでOPDSを有効にする必要はありますか？",
+          "a": "いいえ。BiblioFuseはKavita独自のAPIを使います。"
+        },
+        {
+          "q": "ハイライトはKavitaに表示されますか？",
+          "a": "はい、EPUBの本では表示されます。BiblioFuseで追加・編集・削除したハイライトやメモはKavitaに保存され、Webで作成したものはBiblioFuseに表示されます。"
+        },
+        {
+          "q": "KavitaのAPIキーはどこにありますか？",
+          "a": "Kavitaのアカウント設定を開き、Auth Key / OPDSを確認してください。キーはパスワードと同じように扱ってください。"
+        },
+        {
+          "q": "外出先でも読めますか？",
+          "a": "はい、端末からサーバーに到達できれば読めます。TailscaleなどのVPNを使う場合は、追加時にサーバーのVPNアドレスを入力し、VPNをオンにしておきます。インターネット経由ではHTTPSアドレスを使ってください。"
+        }
+      ],
+      "article": {
+        "to": "/blog/kavita-reader-app-progress-bookmark-annotation-sync/",
+        "label": "Kavitaとの同期の詳しい解説"
+      },
+      "disclaimer": "BiblioFuseは独立したアプリであり、Kavitaプロジェクトとの提携や公認はありません。"
+    },
+    "calibrePage": {
+      "qrBefore": "手入力が面倒なら、",
+      "qrLink": "サーバー用のQRコードを作成し",
+      "qrAfter": "、サーバー追加画面からスキャンできます。",
+      "featuresTitle": "できること",
+      "limitsTitle": "できないこと",
+      "faqTitle": "よくある質問",
+      "getApp": "BiblioFuseを入手",
+      "getAppNote": "ダウンロード無料。Calibreへの接続にはBiblioFuse Proが必要です。",
+      "syncLink": "サーバーの種類ごとの同期内容",
+      "featuresLink": "BiblioFuseの全機能",
+      "shotCaption": "iPhoneでCalibreサーバーを追加",
+      "seoTitle": "iPhone・iPad・Android・Vision Pro向けCalibreリーダー",
+      "seoDesc": "iPhone、iPad、Android、Apple Vision ProでCalibreライブラリを読めます。BiblioFuseはCalibreのコンテンツサーバーに接続し、進捗・ブックマーク・ハイライトを同期します。BiblioFuse Proが必要です。",
+      "breadcrumb": "Calibreリーダー",
+      "h1": "iPhone・iPad・Android・Vision Pro向けのCalibreリーダー",
+      "intro": "BiblioFuseはCalibre内蔵のコンテンツサーバーに接続します。端末が到達できる場所ならどこでもライブラリを閲覧でき、読書位置も保たれます。",
+      "pills": [
+        "ダウンロード無料",
+        "Calibreへの接続にはBiblioFuse Proが必要",
+        "Calibre Content Serverに対応"
+      ],
+      "setupTitle": "Calibreライブラリを接続する",
+      "setup": [
+        {
+          "title": "まず、パソコンのCalibreで",
+          "list": [
+            "<strong>環境設定 → ネット共有</strong> を開きます。",
+            "<strong>コンテンツサーバへのアクセスにユーザ名とパスワードを要求</strong>にチェックを入れ、<strong>ユーザアカウント</strong>タブでアカウントを追加します。アカウントがないと読むことはできますが、何も同期されません。",
+            "<strong>サーバを起動</strong>をクリックします。変更しない限りポートは<code>8080</code>です。"
+          ]
+        },
+        {
+          "title": "iPhoneとiPad",
+          "list": [
+            "<strong>設定 → リモートライブラリ → OPDSサーバー → サーバーを追加</strong> を開きます。",
+            "<strong>接続タイプ</strong>で<strong>Calibre Content Server</strong>を選びます。",
+            "サーバーのアドレスを入力します（例：<code>http://192.168.1.10:8080</code>）。",
+            "Calibreで作成したユーザー名とパスワードを入力します。",
+            "<strong>接続テスト</strong>をタップしてから<strong>保存</strong>します。"
+          ]
+        },
+        {
+          "title": "Apple Vision Pro",
+          "list": [
+            "<strong>設定 → リモートライブラリ → OPDSサーバー → サーバーを追加</strong> を開き、同じ内容を入力します。"
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "<strong>設定 → リモートライブラリ → OPDSサーバー → OPDSサーバーを追加</strong> を開きます。",
+            "<strong>接続タイプ</strong>で<strong>Calibre Content Server</strong>を選び、アドレス、ユーザー名、パスワードを入力して保存します。"
+          ]
+        }
+      ],
+      "shotAlt": "iPhoneのBiblioFuseのサーバー追加画面。Calibre Content Serverが選択され、アドレス、ユーザー名、パスワードの入力欄がある",
+      "features": [
+        {
+          "title": "閲覧と検索",
+          "items": [
+            "Calibreが公開する分類ごとに、表紙付きでカタログを表示",
+            "サーバー側でライブラリ全体を検索"
+          ]
+        },
+        {
+          "title": "読む",
+          "items": [
+            "EPUB、PDF、CBZ、CBR、TXTの本"
+          ]
+        },
+        {
+          "title": "オフラインで読む",
+          "items": [
+            "本をダウンロードして接続なしで読む",
+            "カタログのフォルダ全体をダウンロードして同期（iPhone、iPad、Android）",
+            "オフラインでの変更は再接続時にCalibreへ送信（iPhone、iPad、Android）"
+          ]
+        },
+        {
+          "title": "同期",
+          "items": [
+            "TXT、EPUB、CBZ、CBRの読書の進捗とブックマーク",
+            "TXTとEPUBのハイライトとメモ"
+          ]
+        }
+      ],
+      "limits": [
+        "PDFの読書位置はCalibreと同期しません。",
+        "タグと評価はCalibreと同期しません。",
+        "ブックマークやハイライトをサーバーに保存するにはCalibre 9.12以降が必要です。",
+        "Mac、Apple TV、Windows版のBiblioFuseはCalibreに接続できません。"
+      ],
+      "faq": [
+        {
+          "q": "CalibreでBiblioFuseを無料で使えますか？",
+          "a": "アプリのダウンロードは無料です。Calibreへの接続にはBiblioFuse Pro（月額または年額、Appleデバイスでは買い切りも可）が必要です。ダウンロード済みの本は引き続き読めます。"
+        },
+        {
+          "q": "Calibre-Webでも使えますか？",
+          "a": "Calibre-Webは別のサーバーです。アドレスの末尾に /opds を付けて、標準のOPDSサーバーとして追加してください。閲覧と読書はできますが、進捗は同期しません。"
+        },
+        {
+          "q": "進捗が同期されないのはなぜですか？",
+          "a": "Calibreはログインしたユーザーの読書位置だけを保存します。Calibreでユーザー名とパスワードを必須にし、そのアカウントをBiblioFuseに入力してください。"
+        },
+        {
+          "q": "変更がCalibreのWebビューアに表示されないのはなぜですか？",
+          "a": "Webビューアが古いコピーを保持しています。ビューアのSyncボタンを押してから、本を読み込み直してください。"
+        },
+        {
+          "q": "外出先でも読めますか？",
+          "a": "はい、端末からサーバーに到達できれば読めます。TailscaleなどのVPNを使う場合は、追加時にサーバーのVPNアドレスを入力し、VPNをオンにしておきます。インターネット経由ではHTTPSアドレスを使ってください。"
+        }
+      ],
+      "disclaimer": "BiblioFuseは独立したアプリであり、Calibreプロジェクトとの提携や公認はありません。"
+    },
+    "opdsPage": {
+      "qrBefore": "",
+      "qrLink": "",
+      "qrAfter": "",
+      "featuresTitle": "できること",
+      "limitsTitle": "できないこと",
+      "faqTitle": "よくある質問",
+      "getApp": "BiblioFuseを入手",
+      "getAppNote": "ダウンロード無料。OPDSへの接続にはBiblioFuse Proが必要です。",
+      "syncLink": "サーバーの種類ごとの同期内容",
+      "featuresLink": "BiblioFuseの全機能",
+      "shotCaption": "iPhoneでOPDSサーバーを追加",
+      "seoTitle": "iPhone・iPad・Android・Vision Pro向けOPDSリーダー",
+      "seoDesc": "BiblioFuseはiPhone、iPad、Android、Apple Vision Pro向けのOPDSリーダーです。Calibre-Web、COPS、UbooquityなどのOPDS 1.xカタログを閲覧し、コミックのストリーミングやオフライン読書ができます。BiblioFuse Proが必要です。",
+      "breadcrumb": "OPDSリーダー",
+      "h1": "iPhone・iPad・Android・Vision Pro向けのOPDSリーダー",
+      "intro": "OPDSは多くの書籍・コミックサーバーが対応するカタログ形式です。カタログのアドレスをBiblioFuseに登録すれば、すべてを端末にコピーせずにライブラリを閲覧できます。",
+      "pills": [
+        "ダウンロード無料",
+        "OPDSへの接続にはBiblioFuse Proが必要",
+        "OPDS 1.xカタログ"
+      ],
+      "setupTitle": "OPDSカタログを追加する",
+      "setup": [
+        {
+          "title": "iPhoneとiPad",
+          "list": [
+            "<strong>設定 → リモートライブラリ → OPDSサーバー → サーバーを追加</strong> を開きます。",
+            "<strong>接続タイプ</strong>で<strong>OPDS（標準）</strong>を選びます。",
+            "カタログのアドレスを入力します。多くは<code>/opds</code>で終わります。",
+            "ユーザー名とパスワードを入力します。公開カタログの場合は空欄のままにします。",
+            "<strong>接続テスト</strong>をタップしてから<strong>保存</strong>します。"
+          ]
+        },
+        {
+          "title": "Apple Vision Pro",
+          "list": [
+            "<strong>設定 → リモートライブラリ → OPDSサーバー → サーバーを追加</strong> を開き、同じ内容を入力します。"
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "<strong>設定 → リモートライブラリ → OPDSサーバー → OPDSサーバーを追加</strong> を開きます。",
+            "<strong>接続タイプ</strong>で<strong>OPDS</strong>を選び、カタログのアドレスとログイン情報を入力して保存します。"
+          ]
+        }
+      ],
+      "shotAlt": "iPhoneのBiblioFuseのサーバー追加画面。標準OPDSが選択され、アドレス、ユーザー名、パスワードの入力欄がある",
+      "features": [
+        {
+          "title": "対応サーバー",
+          "items": [
+            "Calibre-Web、COPS、UbooquityなどのOPDS 1.xサーバー",
+            "Komga、Kavita、Calibre Content Serverには専用の接続タイプがあり、進捗の同期も利用できます"
+          ]
+        },
+        {
+          "title": "閲覧と検索",
+          "items": [
+            "カタログ独自のフォルダや本棚を表紙付きで表示",
+            "カタログに検索機能があれば、それを使って検索"
+          ]
+        },
+        {
+          "title": "読む",
+          "items": [
+            "OPDSのページストリーミング（OPDS-PSE）対応サーバーでは、コミックを1ページずつ読み込み",
+            "その他の本は開くときにダウンロード"
+          ]
+        },
+        {
+          "title": "オフラインで読む",
+          "items": [
+            "本をダウンロードして接続なしで読む",
+            "カタログのフォルダ全体をダウンロードして同期（iPhone、iPad、Android）"
+          ]
+        }
+      ],
+      "limits": [
+        "読書の進捗、ブックマーク、メモは標準のOPDSサーバーには同期されません。OPDSには共通の仕組みがありません。",
+        "OPDS 2.0のカタログには対応していません。",
+        "Mac、Apple TV、Windows版のBiblioFuseはOPDSカタログに接続できません。"
+      ],
+      "faq": [
+        {
+          "q": "OPDSでBiblioFuseを無料で使えますか？",
+          "a": "アプリのダウンロードは無料です。OPDSカタログへの接続にはBiblioFuse Pro（月額または年額、Appleデバイスでは買い切りも可）が必要です。ダウンロード済みの本は引き続き読めます。"
+        },
+        {
+          "q": "OPDSとは何ですか？",
+          "a": "書籍サーバーがカタログを公開するための標準規格で、読書アプリが閲覧、検索、本の取得を行えます。"
+        },
+        {
+          "q": "OPDSで読書の進捗は同期されますか？",
+          "a": "いいえ。読書位置は端末に保存されます。サーバーと同期したい場合、Komga、Kavita、Calibreを運用していればそれぞれの接続タイプを使ってください。"
+        },
+        {
+          "q": "Calibre Content ServerをOPDSとして追加できないのはなぜですか？",
+          "a": "Calibreは標準で異なるログイン方式を使います。接続タイプでCalibre Content Serverを選んでください。"
+        },
+        {
+          "q": "外出先でも読めますか？",
+          "a": "はい、端末からサーバーに到達できれば読めます。TailscaleなどのVPNを使う場合は、追加時にサーバーのVPNアドレスを入力し、VPNをオンにしておきます。インターネット経由ではHTTPSアドレスを使ってください。"
+        }
+      ],
+      "disclaimer": "BiblioFuseは独立したアプリであり、このページに記載のサーバーとの提携や公認はありません。"
+    },
+    "dockerPage": {
+      "seoTitle": "Dockerで作るコミック・電子書籍サーバー：セットアップガイド",
+      "seoDesc": "無料のBiblioFuse NASサーバーをDocker Composeで実行（Intel、AMD、ARM64対応）。CBZ、CBR、EPUBの本をブラウザやBiblioFuseアプリで読めます。",
+      "breadcrumb": "Dockerのセットアップ",
+      "h1": "自分のDockerサーバーからコミックや電子書籍を読む",
+      "intro": "BiblioFuse NASは、本のフォルダをどのWebブラウザでも読めるライブラリに変える無料のコンテナです。本は読み取り専用でマウントされ、元の場所に残ります。",
+      "pills": [
+        "サーバーとWebリーダー：無料",
+        "BiblioFuseアプリで読む：Pro",
+        "Intel・AMD・ARM64",
+        "公開ベータ版"
+      ],
+      "before": {
+        "title": "始める前に",
+        "items": [
+          "Docker Composeを使えるLinuxサーバーまたはNAS。MacやWindows PCでは、代わりにそのパソコン用のBiblioFuseアプリを使ってください。",
+          "本が入っているフォルダ（CBZ、CBR、ZIP、RAR、EPUB、TXT）。",
+          "IntelまたはAMD搭載のSynologyでは、<a href=\"/ja/nas/synology/\">Synologyパッケージ</a>のほうが簡単です。同じNASで両方を動かさないでください。"
+        ]
+      },
+      "stepsTitle": "セットアップ手順",
+      "copy": "コピー",
+      "copied": "コピーしました",
+      "steps": [
+        {
+          "title": "フォルダを作る",
+          "list": [
+            "BiblioFuseの設定用とキャッシュ用のフォルダを作り、本のある場所を控えておきます。"
+          ],
+          "code": "sudo mkdir -p /srv/bibliofuse/config /srv/bibliofuse/cache\nsudo chown -R \"$(id -u):$(id -g)\" /srv/bibliofuse\ncd /srv/bibliofuse"
+        },
+        {
+          "title": "compose.yamlを保存する",
+          "list": [
+            "そのフォルダに<code>compose.yaml</code>というファイルを作り、次の内容を貼り付けます。編集は不要です。"
+          ],
+          "file": "compose"
+        },
+        {
+          "title": "自分のパスを指定する",
+          "list": [
+            "同じ場所に<code>.env</code>というファイルを作り、次の内容を貼り付けます。",
+            "<code>LIBRARY_PATH</code>を本のフォルダに変更します。",
+            "<code>id</code>を実行し、表示された番号を<code>PUID</code>と<code>PGID</code>に入れます。",
+            "<code>BF_SERVER_PIN</code>にPINを設定すると、PINを知っている端末だけがアプリで読めます。"
+          ],
+          "file": "env",
+          "after": "<code>latest</code>タグを指定することで、更新を受け取れます。"
+        },
+        {
+          "title": "起動する",
+          "list": [
+            "次のコマンドを実行し（Dockerに求められたら<code>sudo</code>を付けます）、<code>http://your-server-address:7343</code>を開きます。",
+            "管理者アカウントを作成します。パスワードは12文字以上。メールでの再設定はできません。",
+            "<strong>設定</strong>で<strong>ライブラリを追加</strong>を選び、<strong>Library</strong>を指定して更新します。"
+          ],
+          "code": "docker compose up -d"
+        },
+        {
+          "title": "読み始める",
+          "list": [
+            "<strong>ブラウザ：</strong><code>http://your-server-address:7343</code>にアクセスしてログインします。",
+            "<strong>iPhone、iPad、Vision Pro：</strong>同じWi-Fiに接続してBiblioFuseを開き、図書館の<strong>BiblioFuseホスト</strong>からサーバーを選びます。ローカルネットワークへのアクセスを求められたら許可してください。",
+            "<strong>Android：</strong>同じWi-Fiに接続してBiblioFuseを開き、図書館の<strong>コンピューターからのストリーミング</strong>からサーバーを選びます。"
+          ]
+        },
+        {
+          "title": "更新する",
+          "list": [
+            "手動で更新するには、同じフォルダで次を実行します。"
+          ],
+          "code": "docker compose pull && docker compose up -d",
+          "after": "毎週日曜の午前4時に自動更新するには、<code>crontab -e</code>を実行し（Dockerを実行できるユーザーで）、次を追加します：<code>0 4 * * 0 cd /srv/bibliofuse && docker compose pull && docker compose up -d</code>"
+        }
+      ],
+      "screens": {
+        "title": "画面イメージ",
+        "libraryAlt": "ブラウザに表示したBiblioFuse NASのライブラリ（サンプルの表紙）",
+        "libraryCaption": "ブラウザで見るライブラリ（サンプル）",
+        "readerAlt": "サンプルのコミックページを表示するBiblioFuse NASのWebリーダー",
+        "readerCaption": "Webリーダー（サンプルコミック）"
+      },
+      "faqTitle": "よくある質問",
+      "faq": [
+        {
+          "q": "無料ですか？",
+          "a": "サーバーとWebリーダーは無料です。BiblioFuseアプリで読むにはBiblioFuse Proが必要です。"
+        },
+        {
+          "q": "本が変更されたり削除されたりしませんか？",
+          "a": "いいえ。Dockerの構成では本のフォルダを読み取り専用でマウントします。"
+        },
+        {
+          "q": "外出先でも読めますか？",
+          "a": "ブラウザなら可能です。TailscaleなどのVPNを使い、サーバーのVPNアドレスのポート7343を開きます。アプリがDockerサーバーに接続できるのは自宅のWi-Fi内だけです。ルーターでポートを開放しないでください。"
+        },
+        {
+          "q": "ブラウザで読める形式は？",
+          "a": "CBZ、ZIP、CBR、RAR、EPUB、TXT、Markdown。PDFはまだWebリーダーで開けません。"
+        },
+        {
+          "q": "フォルダ選択に何も表示されません。",
+          "a": "LIBRARY_PATHが実際の本のフォルダを指していること、PUIDとPGIDに読み取り権限があることを確認してから、docker compose up -d をもう一度実行してください。"
+        }
+      ],
+      "getApp": "BiblioFuseアプリを入手",
+      "getAppNote": "ダウンロード無料。サーバーから読むにはBiblioFuse Proが必要です。",
+      "advanced": "詳しい技術ガイド（バックアップ、フォルダの追加、トラブル対応）",
+      "disclaimer": "BiblioFuseは独立したアプリです。DockerはDocker, Inc.の商標です。"
+    },
+    "synologyPage": {
+      "seoTitle": "Synologyで作るコミック・電子書籍サーバー：セットアップガイド",
+      "seoDesc": "無料のBiblioFuse NASパッケージをSynology NAS（DSM 7、IntelまたはAMD）にインストールし、CBZ、CBR、EPUBの本をブラウザやBiblioFuseアプリで読めます。",
+      "breadcrumb": "Synologyのセットアップ",
+      "h1": "Synology NASからコミックや電子書籍を読む",
+      "intro": "BiblioFuse NASは、本の共有フォルダをどのWebブラウザでも読めるライブラリに変える無料パッケージです。本は元の場所に残ります。",
+      "pills": [
+        "サーバーとWebリーダー：無料",
+        "BiblioFuseアプリで読む：Pro",
+        "DSM 7・IntelまたはAMDモデル"
+      ],
+      "before": {
+        "title": "始める前に",
+        "items": [
+          "DSM 7を搭載したIntelまたはAMDのSynology NAS。ARMモデルではパッケージが動かないため、<a href=\"https://github.com/MLT-solutions/bibliofuse-nas-distribution/blob/main/docs/synology-container-manager.ja.md\">Container Manager</a>を使ってください。",
+          "本が入っている共有フォルダ（CBZ、CBR、ZIP、RAR、EPUB、TXT）。",
+          "同じNASでは、パッケージ版かDocker版のどちらか一方を使ってください。"
+        ]
+      },
+      "stepsTitle": "セットアップ手順",
+      "copy": "コピー",
+      "copied": "コピーしました",
+      "steps": [
+        {
+          "title": "BiblioFuseをパッケージソースに追加する",
+          "list": [
+            "DSMで<strong>パッケージセンター → 設定 → パッケージソース → 追加</strong>を開きます。",
+            "名前：<strong>BiblioFuse NAS</strong>。",
+            "場所：下のアドレスを貼り付けて保存します。"
+          ],
+          "code": "https://mlt-solutions.github.io/bibliofuse-nas-distribution/synology-repo.json",
+          "after": "パッケージセンターを開き直し、<strong>コミュニティ</strong>から<strong>BiblioFuse NAS</strong>をインストールします。更新もここに表示されます。"
+        },
+        {
+          "title": "管理者アカウントを作成する",
+          "list": [
+            "DSMのメインメニューからBiblioFuse NASを開きます。",
+            "12文字以上のパスワードを設定し、大切に保管してください。メールでの再設定はできません。"
+          ]
+        },
+        {
+          "title": "本のフォルダの読み取りを許可する",
+          "intro": "アクセス権は自動では付きません。DSMで許可する必要があります。",
+          "list": [
+            "<strong>コントロールパネル → 共有フォルダ</strong>を開きます。",
+            "本のあるフォルダを選び、<strong>編集</strong>をクリックします。",
+            "<strong>権限</strong>を開きます。",
+            "ドロップダウンを<strong>ローカルユーザー</strong>から<strong>システム内部ユーザー</strong>に切り替えます。",
+            "<strong>BiblioFuseNAS</strong>を探し、<strong>読み取り専用</strong>にチェックして保存します。"
+          ],
+          "after": "閲覧、読書、進捗の同期には<strong>読み取り専用</strong>で十分です。<strong>読み取り/書き込み</strong>は、本を削除したり圧縮して置き換えたりする場合だけ選んでください。",
+          "warning": "パッケージはアプリ接続用のPINを設定しません。読み取り/書き込みにすると、NASに到達できるネットワーク内のどの端末からも本を完全に削除できます。"
+        },
+        {
+          "title": "ライブラリを追加する",
+          "list": [
+            "BiblioFuse NASに戻り、<strong>設定</strong>を開いて<strong>ライブラリを追加</strong>を選びます。",
+            "<strong>アクセスを更新</strong>をクリックし、共有フォルダまたはその中のフォルダを選びます。",
+            "<strong>書籍を更新</strong>をクリックします。"
+          ],
+          "after": "パスの入力や再起動は不要です。大きなライブラリは初回に時間がかかることがあります。"
+        },
+        {
+          "title": "読み始める",
+          "list": [
+            "<strong>ブラウザ：</strong><code>http://your-nas-address:7343</code>にアクセスしてログインします。",
+            "<strong>iPhone、iPad、Vision Pro：</strong>同じWi-Fiに接続してBiblioFuseを開き、図書館の<strong>BiblioFuseホスト</strong>からNASを選びます。ローカルネットワークへのアクセスを求められたら許可してください。",
+            "<strong>Android：</strong>同じWi-Fiに接続してBiblioFuseを開き、図書館の<strong>コンピューターからのストリーミング</strong>からNASを選びます。"
+          ],
+          "after": "読書位置、ブックマーク、ハイライトはブラウザとアプリの間で同期されます。"
+        },
+        {
+          "title": "外出先で読む（任意）",
+          "intro": "自宅にいるうちに設定してください。アプリは自宅のWi-Fi経由でNASのセキュリティ証明書を取得します。",
+          "list": [
+            "プライベートVPNの<strong>Tailscale</strong>をNAS（パッケージセンターから）と端末にインストールします。同じアカウントでログインし、オンにしておきます。",
+            "TailscaleアプリでNASのTailscaleアドレスを確認します。<code>100.</code>で始まります。",
+            "<strong>iPhone、iPad、Vision Pro：</strong>BiblioFuseの<strong>設定</strong>で<strong>BiblioFuseホスト</strong>を<strong>手動Tailscale</strong>にし、アドレスを入力して<strong>保存してテスト</strong>をタップします。",
+            "<strong>Android：</strong>BiblioFuseの<strong>設定</strong>の<strong>リモートライブラリ</strong>で<strong>Tailscale</strong>を選び、アドレスを入力して<strong>保存してテスト</strong>をタップします。"
+          ],
+          "after": "ほかの接続方法では外出先からSynologyに接続できません。また、アプリに保存できるリモートアドレスは1つです。同じWi-FiでMacやPCもBiblioFuseライブラリを共有している場合は、設定中はそのストリーミングをオフにしてください。ブラウザでは<code>http://your-tailscale-address:7343</code>を開きます。ルーターでポート7343を開放しないでください。"
+        }
+      ],
+      "screens": {
+        "title": "利用できる画面",
+        "libraryAlt": "シリーズの説明、タグ、サンプルコミックの表紙3点を表示するBiblioFuse NASのWebライブラリ",
+        "libraryCaption": "ブラウザでシリーズ、表紙、タグを閲覧",
+        "readerAlt": "サンプルのコミックページと評価・タグの操作を表示するBiblioFuse NASのWebリーダー",
+        "readerCaption": "何もインストールせずに読書、評価、タグ付け"
+      },
+      "faqTitle": "よくある質問",
+      "faq": [
+        {
+          "q": "BiblioFuse NASは無料ですか？",
+          "a": "はい。NASパッケージとWebリーダーは無料です。NASの本をBiblioFuseアプリで読むにはBiblioFuse Proが必要です。"
+        },
+        {
+          "q": "本が移動されたり変更されたりしませんか？",
+          "a": "いいえ。本は共有フォルダに残ります。読み取り専用なら変更されることはありません。"
+        },
+        {
+          "q": "共有フォルダが表示されないのはなぜですか？",
+          "a": "BiblioFuse NASにまだアクセス権がありません。手順3をやり直し、システム内部ユーザーを選んだことを確認してから、アクセスを更新をクリックしてください。"
+        },
+        {
+          "q": "外出先でも読めますか？",
+          "a": "はい、NASと端末の両方でTailscaleをオンにすれば読めます。自宅にいるうちに手順6を済ませてください。WebリーダーもTailscale経由で使えます。"
+        },
+        {
+          "q": "アンインストールするとどうなりますか？",
+          "a": "アカウント、読書の進捗、設定などBiblioFuse自身のデータは削除されます。本は削除されません。"
+        },
+        {
+          "q": "本の最初のページが遅いのはなぜですか？",
+          "a": "NASはMacやPCよりページの準備に時間がかかり、HDDでは特にそうです。一度開いたページは速く表示されます。"
+        }
+      ],
+      "getApp": "BiblioFuseアプリを入手",
+      "getAppNote": "アプリのダウンロードは無料です。NASから読むにはBiblioFuse Proが必要です。",
+      "advanced": "GitHubの詳しい技術ガイド",
+      "disclaimer": "BiblioFuseはSynology Inc.との提携や公認はありません。SynologyとDSMはSynology Inc.の商標です。"
+    },
+    "serverNav": {
+      "servers": "サーバーに接続",
+      "hosts": "ライブラリをホストする",
+      "otherServers": "ほかのサーバーをお使いですか？",
+      "komga": "Komgaリーダー",
+      "kavita": "Kavitaリーダー",
+      "calibre": "Calibreリーダー",
+      "opds": "OPDSリーダー",
+      "synology": "Synologyのセットアップ",
+      "docker": "Dockerのセットアップ",
+      "setupAndFeatures": "セットアップと機能"
     }
   },
   "featureMatrix": {

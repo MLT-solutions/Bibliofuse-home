@@ -57,6 +57,8 @@ BiblioFuse поддерживает EPUB, PDF, CBZ, CBR, ZIP, RAR и TXT. Ест
 - **Comic Duplicate Scanner** — приложение для Mac, которое находит дублирующиеся CBZ и фотографии с помощью перцептивного хеширования.
 
 
+У вас свой сервер? Настройка и что синхронизируется: [Komga](https://bibliofuse.com/ru/komga-reader/), [Kavita](https://bibliofuse.com/ru/kavita-reader/), [Calibre](https://bibliofuse.com/ru/calibre-reader/) и [любой сервер OPDS 1.x](https://bibliofuse.com/ru/opds-reader/). Эти подключения входят в BiblioFuse Pro.
+
 Пользуетесь сервером Kavita? Смотрите [Приложение-читалка для Kavita на iPhone, iPad и Android: синхронизация прогресса, закладок и аннотаций](https://bibliofuse.com/ru/blog/kavita-reader-app-progress-bookmark-annotation-sync/).
 
 ## Часто задаваемые вопросы

@@ -142,7 +142,7 @@ const HOSTS = {
     tailscaleCapable: false,
     icloudRelay: false,
     appLink: 'https://github.com/MLT-solutions/bibliofuse-nas-distribution',
-    enPage: '/en/nas/docker/',
+    sitePage: '/nas/docker/',
   },
   opds: { kind: 'opds', tailscaleCapable: false, icloudRelay: false },
 };
@@ -413,7 +413,7 @@ function Recommendation({ hostKey, clientKey, wantsAway, lang, rfg }) {
           <Html html={fill(r.unsupportedHost, { hostLabel, clientLabel })} />
         </p>
         {host.appLink && (
-          <a href={(lang === 'en' && host.enPage) || host.appLink} target="_blank" rel="noopener" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-amber-800 hover:text-amber-950">
+          <a href={host.sitePage ? `/${lang}${host.sitePage}` : host.appLink} target="_blank" rel="noopener" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-amber-800 hover:text-amber-950">
             {rfg.hosts[hostKey].appLinkLabel}
           </a>
         )}
@@ -437,7 +437,7 @@ function Recommendation({ hostKey, clientKey, wantsAway, lang, rfg }) {
             <Html html={fill(r.step1, { hostLabel })} />
             {rfg.hosts[hostKey].note && <span className="block text-slate-500">{rfg.hosts[hostKey].note}</span>}
             {host.appLink && (
-              <a href={(lang === 'en' && host.enPage) || host.appLink} target="_blank" rel="noopener" className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-blue-900">
+              <a href={host.sitePage ? `/${lang}${host.sitePage}` : host.appLink} target="_blank" rel="noopener" className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-blue-900">
                 {rfg.hosts[hostKey].appLinkLabel}
               </a>
             )}

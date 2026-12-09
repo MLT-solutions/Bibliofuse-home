@@ -218,9 +218,9 @@ export default function ReaderSyncCompatibility() {
                     />
                   </a>}
                   <SyncTable source={source} copy={copy} visible={!showImage} />
-                  {lang === 'en' && SERVER_PAGES.filter((page) => page.id === source.id).map((page) => (
+                  {SERVER_PAGES.filter((page) => page.id === source.id).map((page) => (
                     <p key={page.id} className="mt-4 text-sm font-semibold">
-                      <Link to={`/${lang}${page.path}`} className="text-blue-700 underline">{t(`redesign.serverNav.${page.id}`)}: setup and features →</Link>
+                      <Link to={`/${lang}${page.path}`} className="text-blue-700 underline">{t(`redesign.serverNav.${page.id}`)}: {t('redesign.serverNav.setupAndFeatures')} →</Link>
                     </p>
                   ))}
                 </article>

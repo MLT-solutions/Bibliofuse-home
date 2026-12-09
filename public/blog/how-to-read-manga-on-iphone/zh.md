@@ -132,6 +132,8 @@ BiblioFuse 提供竖向滚动模式来解决这一问题：
 正确的设置决定了阅读器是碍手碍脚还是无缝融入阅读体验。从右到左阅读漫画，横屏展开跨页，条漫竖向滚动——一切都该如此运作。
 
 
+自己架设服务器？查看以下连接的设置步骤和同步内容：[Komga](https://bibliofuse.com/zh/komga-reader/)、[Kavita](https://bibliofuse.com/zh/kavita-reader/)、[Calibre](https://bibliofuse.com/zh/calibre-reader/)以及[任意 OPDS 1.x 服务器](https://bibliofuse.com/zh/opds-reader/)。这些连接属于 BiblioFuse Pro。
+
 ## 常见问题解答
 
 **iPhone 上最好的漫画阅读应用是什么？**

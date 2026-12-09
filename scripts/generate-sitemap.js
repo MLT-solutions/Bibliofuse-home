@@ -47,12 +47,6 @@ const ROUTES = [
 // (see docs/gsc-cloudflare-findings.md) — keep them out of the sitemap. English stays indexed.
 const NOINDEX_NON_EN_ROUTES = new Set([
     '/guide/',
-    '/nas/synology/',
-    '/komga-reader/',
-    '/nas/docker/',
-    '/kavita-reader/',
-    '/calibre-reader/',
-    '/opds-reader/',
     '/tools/',
     '/tools/cbz-reducer/',
     '/tools/epub-reducer/',

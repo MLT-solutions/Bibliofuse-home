@@ -64,6 +64,8 @@ OCR позволяет выделять и копировать текст с о
 
 Если основная коллекция на Mac — включите Mac Home Library и получите доступ ко всему с телефона в тот же день, не копируя ни одного файла.
 
+У вас свой сервер? Настройка и что синхронизируется: [Komga](https://bibliofuse.com/ru/komga-reader/), [Kavita](https://bibliofuse.com/ru/kavita-reader/), [Calibre](https://bibliofuse.com/ru/calibre-reader/) и [любой сервер OPDS 1.x](https://bibliofuse.com/ru/opds-reader/). Эти подключения входят в BiblioFuse Pro.
+
 ## Часто задаваемые вопросы
 
 **Какое лучшее приложение для чтения комиксов на iPhone в 2026 году?**

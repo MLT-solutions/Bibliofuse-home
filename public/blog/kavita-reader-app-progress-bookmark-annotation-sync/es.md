@@ -2,7 +2,7 @@
 
 **Respuesta corta:** [BiblioFuse Reader](https://bibliofuse.com/es/comicreader/) se conecta a un servidor Kavita mediante la propia API de Kavita, no solo a través de su feed OPDS. Eso le permite sincronizar el progreso de lectura en ambos sentidos, sincronizar los marcadores y sincronizar los subrayados y notas de EPUB —incluido añadirlos, editarlos y eliminarlos— con las mismas anotaciones que ves en el lector web de Kavita. La configuración se hace con un solo escaneo de QR.
 
-Esta guía explica qué se sincroniza, qué no, qué formatos de archivo son compatibles y cómo conectarte en menos de un minuto. Para la versión breve, con enlaces a las tiendas y capturas de la configuración, consulta la [página del lector para Kavita](https://bibliofuse.com/en/kavita-reader/) (en inglés).
+Esta guía explica qué se sincroniza, qué no, qué formatos de archivo son compatibles y cómo conectarte en menos de un minuto. Para la versión breve, con enlaces a las tiendas y capturas de la configuración, consulta la [página del lector para Kavita](https://bibliofuse.com/es/kavita-reader/).
 
 ## Por qué el progreso de Kavita no suele sincronizarse en las apps de lectura
 
@@ -99,7 +99,7 @@ Puedes usar ambos. Muchos lectores mantienen el manga en Kavita y añaden un hos
 
 ## Komga y otros servidores OPDS
 
-BiblioFuse también se conecta de forma nativa a [Komga](https://bibliofuse.com/en/komga-reader/), con el progreso de lectura sincronizado en ambos sentidos y posición exacta en EPUB. Los marcadores y las anotaciones no se sincronizan con Komga, porque no tiene API para ello. [Calibre Content Server](https://bibliofuse.com/en/calibre-reader/) sincroniza el progreso, los marcadores y los resaltados en los formatos compatibles. Cualquier otro [servidor OPDS 1.x](https://bibliofuse.com/en/opds-reader/) funciona como catálogo, con streaming página a página cuando el servidor admite OPDS-PSE.
+BiblioFuse también se conecta de forma nativa a [Komga](https://bibliofuse.com/es/komga-reader/), con el progreso de lectura sincronizado en ambos sentidos y posición exacta en EPUB. Los marcadores y las anotaciones no se sincronizan con Komga, porque no tiene API para ello. [Calibre Content Server](https://bibliofuse.com/es/calibre-reader/) sincroniza el progreso, los marcadores y los resaltados en los formatos compatibles. Cualquier otro [servidor OPDS 1.x](https://bibliofuse.com/es/opds-reader/) funciona como catálogo, con streaming página a página cuando el servidor admite OPDS-PSE.
 
 Si aún estás decidiendo cómo organizar una colección antes de ponerla en un servidor, la [guía de gestión de bibliotecas de cómics digitales](https://bibliofuse.com/es/blog/digital-comic-library-management-guide/) y la [comparativa CBZ vs CBR vs EPUB](https://bibliofuse.com/es/blog/cbz-vs-cbr-vs-epub-formats-explained/) son buenos puntos de partida.
 

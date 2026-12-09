@@ -57,6 +57,8 @@ Untuk menggabungkan siri manga menjadi satu jilid, tekan lama untuk memilih bebe
 - **Comic Duplicate Scanner** — aplikasi pendamping Mac yang mencari fail CBZ dan foto pendua menggunakan perceptual hashing.
 
 
+Menjalankan pelayan sendiri? Lihat langkah tetapan dan apa yang disegerakkan untuk [Komga](https://bibliofuse.com/ms/komga-reader/), [Kavita](https://bibliofuse.com/ms/kavita-reader/), [Calibre](https://bibliofuse.com/ms/calibre-reader/) dan [mana-mana pelayan OPDS 1.x](https://bibliofuse.com/ms/opds-reader/). Sambungan ini termasuk dalam BiblioFuse Pro.
+
 Menggunakan pelayan Kavita? Lihat [Aplikasi Pembaca Kavita untuk iPhone, iPad dan Android: Penyelarasan Kemajuan, Penanda Buku dan Anotasi](https://bibliofuse.com/ms/blog/kavita-reader-app-progress-bookmark-annotation-sync/).
 
 ## Soalan Lazim

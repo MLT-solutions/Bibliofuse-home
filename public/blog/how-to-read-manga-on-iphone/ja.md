@@ -132,6 +132,8 @@ iPhoneとiPad（またはMac）の両方で読んでいる場合、BiblioFuseは
 正しい設定が、読書の邪魔をするリーダーと、読書体験の中に溶け込むリーダーの違いを生みます。右から左に読むマンガを、横向きで見開き表示・webtoonは縦スクロールで——すべてが本来あるべき形で機能します。
 
 
+自分のサーバーをお使いですか？設定手順と同期内容はこちら：[Komga](https://bibliofuse.com/ja/komga-reader/)、[Kavita](https://bibliofuse.com/ja/kavita-reader/)、[Calibre](https://bibliofuse.com/ja/calibre-reader/)、[各種OPDS 1.xサーバー](https://bibliofuse.com/ja/opds-reader/)。これらの接続はBiblioFuse Proの機能です。
+
 ## よくある質問
 
 **iPhoneで最も優れたマンガリーダーアプリは何ですか？**
