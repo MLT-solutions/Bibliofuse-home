@@ -2,7 +2,7 @@
 
 **简短回答：** [BiblioFuse Reader](https://bibliofuse.com/zh/comicreader/) 通过 Kavita 自身的 API 连接 Kavita 服务器，而不只是 OPDS 目录。因此它可以双向同步阅读进度、同步书签，并同步 EPUB 的高亮和笔记——包括添加、编辑和删除——与你在 Kavita 网页阅读器中看到的批注完全一致。设置只需扫一次二维码。
 
-本指南说明哪些内容会同步、哪些不会、支持哪些文件格式，以及如何在一分钟内完成连接。
+本指南说明哪些内容会同步、哪些不会、支持哪些文件格式，以及如何在一分钟内完成连接。如需带应用商店链接和设置截图的简要版本，请参阅 [Kavita 阅读器页面](https://bibliofuse.com/en/kavita-reader/)（英文）。
 
 ## 为什么 Kavita 的进度在阅读应用里常常不同步
 
@@ -50,14 +50,14 @@ BiblioFuse 直接使用 Kavita API。你的系列、卷、章节、特别篇、�
 
 1. 在电脑上打开 [BiblioFuse Kavita 与 Komga 二维码生成器](https://bibliofuse.com/zh/tools/qr-generator/)。
 2. 选择 **Kavita**，输入服务器地址并粘贴认证密钥。二维码在你的浏览器中生成，不会发送到任何地方。
-3. 在手机或平板上打开 **BiblioFuse > 设置 > OPDS**，点按**二维码扫描图标**。
+3. 在手机或平板上打开 **BiblioFuse > 设置 > 远程图书馆 > OPDS 服务器**，添加服务器，然后点按**二维码扫描图标**。
 4. 扫描二维码。服务器会连同地址和密钥一并添加好。
 
 请像对待密码一样对待这个二维码。它包含你的认证密钥，不要公开发布截图。
 
 ### 方式二：手动输入
 
-打开 **BiblioFuse > 设置 > OPDS > 添加服务器**，选择 Kavita，手动输入地址（例如 `http://192.168.1.20:5000`）和认证密钥。
+打开 **BiblioFuse > 设置 > 远程图书馆 > OPDS 服务器 > 添加服务器**，选择 Kavita，手动输入地址（例如 `http://192.168.1.20:5000`）和认证密钥。
 
 添加服务器后，打开书库顶部的位置面板并选择你的 Kavita 服务器。完整的[设置指南](https://bibliofuse.com/zh/guide/)为每一步提供了截图。
 
@@ -99,7 +99,7 @@ Kavita 是一款出色的服务器，但你并不一定需要它。BiblioFuse �
 
 ## Komga 和其他 OPDS 服务器
 
-BiblioFuse 也可原生连接 Komga，支持阅读进度双向同步和 EPUB 精确位置。书签和批注同步仅限 Kavita，因为 Komga 没有相应的 API。其他任何 OPDS 1.x 服务器都可作为目录使用，如果服务器支持 OPDS-PSE，还可逐页串流。
+BiblioFuse 也可原生连接 [Komga](https://bibliofuse.com/en/komga-reader/)，支持阅读进度双向同步和 EPUB 精确位置。书签和批注不会与 Komga 同步，因为 Komga 没有相应的 API。[Calibre Content Server](https://bibliofuse.com/en/calibre-reader/) 可为支持的格式同步进度、书签和高亮。其他任何 [OPDS 1.x 服务器](https://bibliofuse.com/en/opds-reader/)都可作为目录使用，如果服务器支持 OPDS-PSE，还可逐页串流。
 
 如果你还在考虑把藏书放上服务器之前如何整理，可以先看看[数字漫画书库管理指南](https://bibliofuse.com/zh/blog/digital-comic-library-management-guide/)和 [CBZ、CBR 与 EPUB 格式对比](https://bibliofuse.com/zh/blog/cbz-vs-cbr-vs-epub-formats-explained/)。
 
@@ -118,10 +118,10 @@ Kavita 只为 EPUB 存储批注。漫画和 PDF 仍会同步阅读进度和页�
 不需要。CBZ 和 CBR 逐页串流。你也可以选择保存一本书以便离线阅读。
 
 **把 Kavita 服务器添加到 BiblioFuse 最快的方法是什么?**
-在浏览器中用 BiblioFuse 二维码生成器创建二维码，然后在应用中打开 设置 > OPDS 并点按二维码扫描图标。服务器地址和认证密钥会自动填好。
+在浏览器中用 BiblioFuse 二维码生成器创建二维码，然后在应用的服务器设置中添加服务器，并点按二维码扫描图标。服务器地址和认证密钥会自动填好。
 
 **BiblioFuse 的 Kavita 支持是免费的吗?**
-阅读本地文件免费。连接 Kavita、Komga 和 OPDS 服务器属于 BiblioFuse Pro，可选择按月或按年订阅，也可一次性买断终身版。
+阅读本地文件免费。连接 Kavita、Komga 和 OPDS 服务器属于 BiblioFuse Pro，可选择按月或按年订阅；在 Apple 设备上也可一次性买断终身版。
 
 **BiblioFuse 能通过互联网连接 Kavita 吗?**
 可以。如果你的 Kavita 服务器能从家庭网络之外访问——通过反向代理、VPN 或 Tailscale——输入该地址即可，BiblioFuse 的连接方式相同。

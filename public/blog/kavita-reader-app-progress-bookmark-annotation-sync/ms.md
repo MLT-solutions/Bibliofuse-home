@@ -2,7 +2,7 @@
 
 **Jawapan ringkas:** [BiblioFuse Reader](https://bibliofuse.com/ms/comicreader/) bersambung ke pelayan Kavita melalui API Kavita sendiri, bukan sekadar suapan OPDS-nya. Ini membolehkannya menyelaraskan kemajuan bacaan dua hala, menyelaraskan penanda buku, serta menyelaraskan serlahan dan nota EPUB — termasuk menambah, mengedit dan memadamnya — dengan anotasi yang sama seperti yang anda lihat dalam pembaca web Kavita. Persediaan hanya memerlukan satu imbasan QR.
 
-Panduan ini menerangkan apa yang diselaraskan, apa yang tidak, format fail yang disokong, dan cara menyambung dalam masa kurang seminit.
+Panduan ini menerangkan apa yang diselaraskan, apa yang tidak, format fail yang disokong, dan cara menyambung dalam masa kurang seminit. Untuk versi ringkas dengan pautan kedai aplikasi dan tangkapan skrin persediaan, lihat [halaman pembaca Kavita](https://bibliofuse.com/en/kavita-reader/) (dalam bahasa Inggeris).
 
 ## Mengapa kemajuan Kavita sering tidak diselaraskan dalam aplikasi pembaca
 
@@ -50,14 +50,14 @@ Anda memerlukan BiblioFuse Pro untuk sambungan pelayan, alamat pelayan Kavita an
 
 1. Pada komputer, buka [penjana QR BiblioFuse untuk Kavita & Komga](https://bibliofuse.com/ms/tools/qr-generator/).
 2. Pilih **Kavita**, masukkan alamat pelayan anda dan tampal kunci pengesahan. Kod QR dibina dalam pelayar anda; tiada apa-apa dihantar ke mana-mana.
-3. Pada telefon atau tablet anda, buka **BiblioFuse > Tetapan > OPDS** dan ketik **ikon imbas QR**.
+3. Pada telefon atau tablet anda, buka **BiblioFuse > Tetapan > Pustaka Jauh > Pelayan OPDS**, tambah pelayan dan ketik **ikon imbas QR**.
 4. Imbas kod itu. Pelayan ditambah dengan alamat dan kunci yang sudah diisi.
 
 Anggap kod QR itu seperti kata laluan. Ia mengandungi kunci pengesahan anda, jadi jangan siarkan tangkapan skrinnya.
 
 ### Pilihan 2: taip sendiri
 
-Buka **BiblioFuse > Tetapan > OPDS > Tambah pelayan**, pilih Kavita, dan masukkan alamat (contohnya `http://192.168.1.20:5000`) serta kunci pengesahan secara manual.
+Buka **BiblioFuse > Tetapan > Pustaka Jauh > Pelayan OPDS > Tambah pelayan**, pilih Kavita, dan masukkan alamat (contohnya `http://192.168.1.20:5000`) serta kunci pengesahan secara manual.
 
 Setelah pelayan ditambah, buka panel Lokasi di bahagian atas Pustaka dan pilih pelayan Kavita anda. [Panduan persediaan](https://bibliofuse.com/ms/guide/) penuh mempunyai tangkapan skrin bagi setiap langkah.
 
@@ -99,7 +99,7 @@ Anda boleh menggunakan kedua-duanya. Ramai pembaca menyimpan manga di Kavita dan
 
 ## Komga dan pelayan OPDS lain
 
-BiblioFuse juga bersambung secara asli ke Komga, dengan kemajuan bacaan diselaraskan dua hala dan kedudukan EPUB yang tepat. Penyelarasan penanda buku dan anotasi hanya untuk Kavita, kerana Komga tiada API untuknya. Mana-mana pelayan OPDS 1.x lain berfungsi sebagai katalog, dengan penstriman sehalaman demi sehalaman jika pelayan menyokong OPDS-PSE.
+BiblioFuse juga bersambung secara asli ke [Komga](https://bibliofuse.com/en/komga-reader/), dengan kemajuan bacaan diselaraskan dua hala dan kedudukan EPUB yang tepat. Penanda buku dan anotasi tidak diselaraskan dengan Komga, kerana Komga tiada API untuknya. [Calibre Content Server](https://bibliofuse.com/en/calibre-reader/) menyelaraskan kemajuan, penanda buku dan serlahan bagi format yang disokong. Mana-mana [pelayan OPDS 1.x](https://bibliofuse.com/en/opds-reader/) lain berfungsi sebagai katalog, dengan penstriman sehalaman demi sehalaman jika pelayan menyokong OPDS-PSE.
 
 Jika anda masih menimbang cara menyusun koleksi sebelum meletakkannya pada pelayan, [panduan pengurusan pustaka komik digital](https://bibliofuse.com/ms/blog/digital-comic-library-management-guide/) dan [perbandingan CBZ, CBR dan EPUB](https://bibliofuse.com/ms/blog/cbz-vs-cbr-vs-epub-formats-explained/) ialah titik permulaan yang baik.
 
@@ -118,10 +118,10 @@ Kavita hanya menyimpan anotasi untuk EPUB. Komik dan PDF masih menyelaraskan kem
 Tidak. CBZ dan CBR distrim sehalaman demi sehalaman. Anda boleh memilih untuk menyimpan buku bagi bacaan luar talian.
 
 **Apakah cara terpantas untuk menambah pelayan Kavita ke BiblioFuse?**
-Cipta kod QR dengan penjana QR BiblioFuse dalam pelayar anda, kemudian buka Tetapan > OPDS dalam aplikasi dan ketik ikon imbas QR. Alamat pelayan dan kunci pengesahan diisi untuk anda.
+Cipta kod QR dengan penjana QR BiblioFuse dalam pelayar anda, kemudian tambah pelayan dalam tetapan pelayan aplikasi dan ketik ikon imbas QR. Alamat pelayan dan kunci pengesahan diisi untuk anda.
 
 **Adakah sokongan Kavita percuma dalam BiblioFuse?**
-Membaca fail tempatan adalah percuma. Sambungan ke pelayan Kavita, Komga dan OPDS ialah sebahagian daripada BiblioFuse Pro, yang tersedia sebagai langganan bulanan atau tahunan, atau pembelian seumur hidup sekali sahaja.
+Membaca fail tempatan adalah percuma. Sambungan ke pelayan Kavita, Komga dan OPDS ialah sebahagian daripada BiblioFuse Pro, yang tersedia sebagai langganan bulanan atau tahunan, atau pembelian seumur hidup sekali sahaja pada peranti Apple.
 
 **Adakah BiblioFuse berfungsi dengan Kavita melalui internet?**
 Ya. Jika pelayan Kavita anda boleh dicapai dari luar rumah — melalui proksi songsang, VPN atau Tailscale — masukkan alamat itu dan BiblioFuse bersambung dengan cara yang sama.

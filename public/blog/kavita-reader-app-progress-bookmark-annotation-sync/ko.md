@@ -2,7 +2,7 @@
 
 **요약:** [BiblioFuse Reader](https://bibliofuse.com/ko/comicreader/)는 OPDS 피드만이 아니라 Kavita 자체 API를 통해 Kavita 서버에 연결합니다. 덕분에 읽기 진행 상황을 양방향으로 동기화하고, 북마크를 동기화하며, EPUB 하이라이트와 메모를 추가·편집·삭제까지 포함해 Kavita 웹 리더에서 보이는 주석과 동일하게 동기화할 수 있습니다. 설정은 QR 코드 한 번 스캔이면 끝납니다.
 
-이 가이드에서는 무엇이 동기화되고 무엇이 안 되는지, 어떤 파일 형식을 지원하는지, 그리고 1분 안에 연결하는 방법을 설명합니다.
+이 가이드에서는 무엇이 동기화되고 무엇이 안 되는지, 어떤 파일 형식을 지원하는지, 그리고 1분 안에 연결하는 방법을 설명합니다. 스토어 링크와 설정 화면이 있는 간단한 버전은 [Kavita 리더 페이지](https://bibliofuse.com/en/kavita-reader/)(영어)를 참고하세요.
 
 ## 리더 앱에서 Kavita 진행 상황이 동기화되지 않는 이유
 
@@ -50,14 +50,14 @@ BiblioFuse에서 만든 하이라이트와 메모는 Kavita 웹 리더의 주석
 
 1. 컴퓨터에서 [BiblioFuse Kavita 및 Komga QR 생성기](https://bibliofuse.com/ko/tools/qr-generator/)를 엽니다.
 2. **Kavita**를 선택하고 서버 주소를 입력한 뒤 인증 키를 붙여 넣습니다. QR 코드는 브라우저에서 생성되며 어디로도 전송되지 않습니다.
-3. 휴대폰이나 태블릿에서 **BiblioFuse > 설정 > OPDS**를 열고 **QR 스캔 아이콘**을 탭합니다.
+3. 휴대폰이나 태블릿에서 **BiblioFuse > 설정 > 원격 라이브러리 > OPDS 서버**를 열고 서버를 추가한 다음 **QR 스캔 아이콘**을 탭합니다.
 4. 코드를 스캔합니다. 주소와 키가 채워진 상태로 서버가 추가됩니다.
 
 QR 코드는 비밀번호처럼 다루세요. 인증 키가 들어 있으므로 스크린샷을 공개하지 마세요.
 
 ### 방법 2: 직접 입력
 
-**BiblioFuse > 설정 > OPDS > 서버 추가**를 열고 Kavita를 선택한 다음 주소(예: `http://192.168.1.20:5000`)와 인증 키를 직접 입력합니다.
+**BiblioFuse > 설정 > 원격 라이브러리 > OPDS 서버 > 서버 추가**를 열고 Kavita를 선택한 다음 주소(예: `http://192.168.1.20:5000`)와 인증 키를 직접 입력합니다.
 
 서버를 추가했다면 라이브러리 상단의 위치 패널을 열고 Kavita 서버를 선택하세요. 단계별 스크린샷은 [설정 가이드](https://bibliofuse.com/ko/guide/)에 있습니다.
 
@@ -99,7 +99,7 @@ Kavita는 훌륭한 서버이지만 꼭 필요한 것은 아닙니다. BiblioFus
 
 ## Komga 및 기타 OPDS 서버
 
-BiblioFuse는 Komga에도 네이티브로 연결하며, 읽기 진행 상황 양방향 동기화와 EPUB 정확한 위치를 지원합니다. 북마크와 주석 동기화는 Kavita 전용입니다. Komga에는 이를 위한 API가 없기 때문입니다. 그 밖의 OPDS 1.x 서버는 카탈로그로 사용할 수 있고, 서버가 OPDS-PSE를 지원하면 한 페이지씩 스트리밍됩니다.
+BiblioFuse는 [Komga](https://bibliofuse.com/en/komga-reader/)에도 네이티브로 연결하며, 읽기 진행 상황 양방향 동기화와 EPUB 정확한 위치를 지원합니다. Komga에는 해당 API가 없어 북마크와 주석은 Komga와 동기화되지 않습니다. [Calibre Content Server](https://bibliofuse.com/en/calibre-reader/)는 지원하는 형식의 진행 상황, 북마크, 하이라이트를 동기화합니다. 그 밖의 [OPDS 1.x 서버](https://bibliofuse.com/en/opds-reader/)는 카탈로그로 사용할 수 있고, 서버가 OPDS-PSE를 지원하면 한 페이지씩 스트리밍됩니다.
 
 서버에 올리기 전에 컬렉션을 어떻게 정리할지 고민 중이라면 [디지털 만화 라이브러리 관리 가이드](https://bibliofuse.com/ko/blog/digital-comic-library-management-guide/)와 [CBZ, CBR, EPUB 비교](https://bibliofuse.com/ko/blog/cbz-vs-cbr-vs-epub-formats-explained/)가 좋은 출발점입니다.
 
@@ -118,10 +118,10 @@ Kavita는 EPUB에 대해서만 주석을 저장합니다. 만화와 PDF도 읽�
 아니요. CBZ와 CBR은 한 페이지씩 스트리밍됩니다. 원하면 오프라인용으로 책을 저장할 수 있습니다.
 
 **BiblioFuse에 Kavita 서버를 추가하는 가장 빠른 방법은 무엇인가요?**
-브라우저에서 BiblioFuse QR 생성기로 QR 코드를 만든 다음, 앱에서 설정 > OPDS를 열고 QR 스캔 아이콘을 탭하세요. 서버 주소와 인증 키가 자동으로 입력됩니다.
+브라우저에서 BiblioFuse QR 생성기로 QR 코드를 만든 다음, 앱의 서버 설정에서 서버를 추가하고 QR 스캔 아이콘을 탭하세요. 서버 주소와 인증 키가 자동으로 입력됩니다.
 
 **BiblioFuse의 Kavita 지원은 무료인가요?**
-로컬 파일 읽기는 무료입니다. Kavita, Komga, OPDS 서버 연결은 BiblioFuse Pro에 포함되며, Pro는 월간 또는 연간 구독이나 일회성 평생 구매로 이용할 수 있습니다.
+로컬 파일 읽기는 무료입니다. Kavita, Komga, OPDS 서버 연결은 BiblioFuse Pro에 포함되며, Pro는 월간 또는 연간 구독으로 이용할 수 있고 Apple 기기에서는 일회성 평생 구매도 가능합니다.
 
 **BiblioFuse는 인터넷을 통해 Kavita에 연결할 수 있나요?**
 네. 리버스 프록시, VPN 또는 Tailscale로 집 밖에서 Kavita 서버에 접속할 수 있다면 그 주소를 입력하세요. BiblioFuse는 같은 방식으로 연결합니다.
