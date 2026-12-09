@@ -1,6 +1,6 @@
 // A "<server> reader" landing page, for people searching for an app that opens their
-// self-hosted library. Everything specific to the server lives in the locale file under
-// `copyKey`, so another server is a new strings block, a screenshot and a route.
+// self-hosted library. Everything specific to the server lives in `redesign.<id>Page`, so
+// another server is a new strings block, two images and an entry in data/server-pages.js.
 //
 // Menu paths, field names and sync claims must match the apps (bibliofuse_iosv2 and
 // bibliofuse-android-native, docs/features/remote-catalog.md) — re-check when they change.
@@ -11,6 +11,7 @@ import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import SEO from '../components/SEO';
+import { SERVER_PAGES } from '../data/server-pages';
 
 const APP_STORE_URL = 'https://apps.apple.com/app/bibliofuse-reader-compress/id6758330093';
 const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.MLOGICTECH.bibliofusereader';
@@ -33,10 +34,11 @@ function StoreBadges({ t }) {
     );
 }
 
-export default function ServerReaderPage({ copyKey, path, screenshot, ogImage }) {
+export default function ServerReaderPage({ id }) {
     const { t } = useTranslation();
     const { lang = 'en' } = useParams();
-    const p = t(copyKey, { returnObjects: true });
+    const p = t(`redesign.${id}Page`, { returnObjects: true });
+    const { path } = SERVER_PAGES.find((page) => page.id === id);
 
     return (
         <div className="min-h-screen bg-white text-slate-950">
@@ -45,7 +47,7 @@ export default function ServerReaderPage({ copyKey, path, screenshot, ogImage })
                 description={p.seoDesc}
                 canonical={path}
                 schemaType="website"
-                image={ogImage}
+                image={`/image/${id}/og.jpg`}
                 imageWidth={1200}
                 imageHeight={630}
                 noindex={lang !== 'en'}
@@ -88,18 +90,20 @@ export default function ServerReaderPage({ copyKey, path, screenshot, ogImage })
                                 </div>
                             ))}
                         </div>
-                        <p className="mt-4 text-sm leading-relaxed text-slate-600">
-                            {p.qrBefore}
-                            <Link to={`/${lang}/tools/qr-generator/`} className="font-semibold text-blue-700 underline">{p.qrLink}</Link>
-                            {p.qrAfter}
-                        </p>
+                        {p.qrLink && (
+                            <p className="mt-4 text-sm leading-relaxed text-slate-600">
+                                {p.qrBefore}
+                                <Link to={`/${lang}/tools/qr-generator/`} className="font-semibold text-blue-700 underline">{p.qrLink}</Link>
+                                {p.qrAfter}
+                            </p>
+                        )}
                     </div>
                     <figure className="mx-auto w-full max-w-[260px]">
                         <img
-                            src={screenshot.src}
+                            src={`/image/${id}/add-server-ios.jpg`}
                             alt={p.shotAlt}
-                            width={screenshot.width}
-                            height={screenshot.height}
+                            width={600}
+                            height={1109}
                             className="w-full rounded-3xl border border-slate-200 shadow-lg"
                         />
                         <figcaption className="mt-2 text-center text-xs text-slate-500">{p.shotCaption}</figcaption>
@@ -153,8 +157,15 @@ export default function ServerReaderPage({ copyKey, path, screenshot, ogImage })
                         <StoreBadges t={t} />
                     </div>
                     <p className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold text-blue-700">
+                        {p.article && <Link to={`/${lang}${p.article.to}`} className="underline">{p.article.label}</Link>}
                         <Link to={`/${lang}/comicreader/sync/`} className="underline">{p.syncLink}</Link>
                         <Link to={`/${lang}/features/`} className="underline">{p.featuresLink}</Link>
+                    </p>
+                    <h2 className="mt-10 text-sm font-bold text-slate-900">{t('redesign.serverNav.otherServers')}</h2>
+                    <p className="mt-3 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold text-blue-700">
+                        {SERVER_PAGES.filter((page) => page.id !== id).map((page) => (
+                            <Link key={page.id} to={`/${lang}${page.path}`} className="underline">{t(`redesign.serverNav.${page.id}`)}</Link>
+                        ))}
                     </p>
                     <p className="mt-6 text-xs text-slate-500">{p.disclaimer}</p>
                 </div>

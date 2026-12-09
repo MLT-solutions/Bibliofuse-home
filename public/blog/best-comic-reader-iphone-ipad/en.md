@@ -71,6 +71,8 @@ If your main library lives on a Mac, Mac Home Library lets you stream volumes di
 
 This matters if you have a collection that's 100 GB or larger. You're not limited by what fits on iPhone storage — you can access everything while connected to your home network, then download specific volumes for offline reading when you're traveling.
 
+Running your own server? See setup steps and what syncs for [Komga](https://bibliofuse.com/en/komga-reader/), [Kavita](https://bibliofuse.com/en/kavita-reader/), [Calibre](https://bibliofuse.com/en/calibre-reader/) and [any OPDS 1.x server](https://bibliofuse.com/en/opds-reader/). These connections are part of BiblioFuse Pro.
+
 ### iPad: Double-Page Spreads and Sidebar Navigation
 
 On iPad, [BiblioFuse](/en/) adds two layout features that take advantage of the larger screen.

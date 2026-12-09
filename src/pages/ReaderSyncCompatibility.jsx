@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowDownUp, Cloud, FolderOpen, Server, Smartphone, Tablet } from 'lucide-react';
 import SEO from '../components/SEO';
+import { SERVER_PAGES } from '../data/server-pages';
 
 const SOURCES = [
   { id: 'icloud', icon: '☁' },
@@ -217,6 +218,11 @@ export default function ReaderSyncCompatibility() {
                     />
                   </a>}
                   <SyncTable source={source} copy={copy} visible={!showImage} />
+                  {lang === 'en' && SERVER_PAGES.filter((page) => page.id === source.id).map((page) => (
+                    <p key={page.id} className="mt-4 text-sm font-semibold">
+                      <Link to={`/${lang}${page.path}`} className="text-blue-700 underline">{t(`redesign.serverNav.${page.id}`)}: setup and features →</Link>
+                    </p>
+                  ))}
                 </article>
               );
             })}

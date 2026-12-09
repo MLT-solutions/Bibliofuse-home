@@ -1,19 +1,28 @@
-// /nas/synology/ — the consumer setup guide for the BiblioFuse NAS Synology package.
+// /nas/synology/ and /nas/docker/ — consumer setup guides for BiblioFuse NAS. The copy
+// (`redesign.<id>Page`) drives the whole layout.
 //
-// The GitHub guide stays the technical reference; this page is the short version. The DSM
-// menu path, button names and read-only/Read-Write wording must match the NAS web UI
-// (bibliofuse-nas internal/webui) — re-check them when the package changes.
+// The GitHub guides stay the technical reference; these are the short version. Menu paths,
+// button names and file contents must match the NAS web UI (bibliofuse-nas internal/webui)
+// and bibliofuse-nas-distribution — re-check them when either changes.
 //
-// English only for now: other locales are noindexed and left out of the sitemap until
-// `redesign.synologyPage` is translated (see CLAUDE.md "New page/route rollout rules").
+// English only for now: other locales are noindexed and left out of the sitemap until the
+// copy is translated (see CLAUDE.md "New page/route rollout rules").
 import React, { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import SEO from '../components/SEO';
+import { COMPOSE_YAML, ENV_FILE } from '../data/docker-files';
 
 const APP_STORE_URL = 'https://apps.apple.com/app/bibliofuse-reader-compress/id6758330093';
 const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.MLOGICTECH.bibliofusereader';
-const GITHUB_GUIDE_URL = 'https://github.com/MLT-solutions/bibliofuse-nas-distribution/blob/main/docs/synology-package.md';
+const GITHUB_DOCS = 'https://github.com/MLT-solutions/bibliofuse-nas-distribution/blob/main/docs/';
+
+const PAGES = {
+    synology: { path: '/nas/synology/', guide: 'synology-package.md' },
+    docker: { path: '/nas/docker/', guide: 'docker-install.md' },
+};
+
+const FILES = { compose: COMPOSE_YAML, env: ENV_FILE };
 
 // Copy in the locale file carries <strong>, <code> and the occasional <a>.
 function Rich({ text }) {
@@ -33,8 +42,8 @@ function CopyLine({ value, copyLabel, copiedLabel }) {
         });
     };
     return (
-        <div className="mt-3 flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
-            <code className="min-w-0 flex-1 break-all text-xs text-slate-800">{value}</code>
+        <div className="mt-3 flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+            <code className="min-w-0 flex-1 overflow-x-auto whitespace-pre-wrap break-words text-xs text-slate-800">{value}</code>
             <button
                 type="button"
                 onClick={copy}
@@ -62,17 +71,18 @@ function Shot({ src, alt, caption, width, height }) {
     );
 }
 
-export default function SynologySetup() {
+export default function NasSetupPage({ id }) {
     const { t } = useTranslation();
     const { lang = 'en' } = useParams();
-    const p = t('redesign.synologyPage', { returnObjects: true });
+    const p = t(`redesign.${id}Page`, { returnObjects: true });
+    const { path, guide } = PAGES[id];
 
     return (
         <div className="min-h-screen bg-white text-slate-950">
             <SEO
                 title={p.seoTitle}
                 description={p.seoDesc}
-                canonical="/nas/synology/"
+                canonical={path}
                 schemaType="website"
                 image="/image/nas/synology-web-library.jpg"
                 imageWidth={1190}
@@ -82,7 +92,7 @@ export default function SynologySetup() {
                 faqItems={p.faq.map(({ q, a }) => ({ q, a: stripTags(a) }))}
                 breadcrumbs={[
                     { name: 'BiblioFuse', url: `https://bibliofuse.com/${lang}/` },
-                    { name: p.breadcrumb, url: `https://bibliofuse.com/${lang}/nas/synology/` },
+                    { name: p.breadcrumb, url: `https://bibliofuse.com/${lang}${path}` },
                 ]}
             />
 
@@ -117,7 +127,7 @@ export default function SynologySetup() {
                                     </span>
                                     <span className="pt-0.5">{step.title}</span>
                                 </h3>
-                                <div className="mt-3 text-sm leading-relaxed text-slate-600 [&_code]:break-all [&_code]:rounded [&_code]:bg-slate-100 [&_code]:px-1 [&_strong]:font-semibold [&_strong]:text-slate-900">
+                                <div className="mt-3 text-sm leading-relaxed text-slate-600 [&_code]:break-words [&_code]:rounded [&_code]:bg-slate-100 [&_code]:px-1 [&_strong]:font-semibold [&_strong]:text-slate-900">
                                     {step.intro && <p className="mb-2">{step.intro}</p>}
                                     <ul className="list-disc space-y-1.5 pl-5">
                                         {step.list.map((item) => (
@@ -125,6 +135,7 @@ export default function SynologySetup() {
                                         ))}
                                     </ul>
                                     {step.code && <CopyLine value={step.code} copyLabel={p.copy} copiedLabel={p.copied} />}
+                                    {step.file && <CopyLine value={FILES[step.file]} copyLabel={p.copy} copiedLabel={p.copied} />}
                                     {step.after && <p className="mt-3"><Rich text={step.after} /></p>}
                                     {step.warning && (
                                         <p className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-amber-900">
@@ -175,7 +186,7 @@ export default function SynologySetup() {
                         </a>
                     </div>
                     <p className="mt-6">
-                        <a href={GITHUB_GUIDE_URL} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-blue-700 underline">
+                        <a href={GITHUB_DOCS + guide} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-blue-700 underline">
                             {p.advanced}
                         </a>
                     </p>

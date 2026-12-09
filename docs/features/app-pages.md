@@ -61,7 +61,8 @@ revisiting; it exists only because mlogictech.com wasn't ready.
   deliberately not translated. `/webapp` skips the row (it is itself the
   browser tool).
 - The header (`src/components/Navigation.jsx`) shows Home, Reader, Sync, and Feature
-  tabs, plus an Others dropdown for Guide, Blog, and About and the existing Tools
+  tabs, plus an Others dropdown for Guide, Blog, and About (and, on `/en/` only, the server
+  reader and NAS setup pages) and the existing Tools
   dropdown, from `md` (768 px) up. Below that a hamburger button opens `#mobile-menu`, a
   full-width panel with the same tabs and expandable Others and Tools sections, plus a
   "Get the app" button (otherwise hidden below `sm`). The panel closes on navigation, an
@@ -99,27 +100,33 @@ In every locale, the reading controls row introduces
 Panel Navigation for iPhone and iPad, including compatible streamed PDFs, and Page
 Tone and Image Cleanup for iPhone, iPad, and Vision Pro.
 
-## Synology setup page
-`/:lang/nas/synology/` (`src/pages/SynologySetup.jsx`, copy under `redesign.synologyPage`)
-is the short consumer guide for the BiblioFuse NAS Synology package; the GitHub guide stays
-the technical reference. Menu paths, button names and the Read only / Read/Write wording
-must match the NAS web UI (`bibliofuse-nas` `internal/webui`). The package sets no PIN for
-app connections, which is why the page warns about Read/Write.
+## NAS setup pages
+`/:lang/nas/synology/` and `/:lang/nas/docker/` (`src/pages/NasSetupPage.jsx`, copy under
+`redesign.synologyPage` / `redesign.dockerPage`) are the short consumer guides; the GitHub
+guides stay the technical reference. Menu paths, button names and the Read only / Read/Write
+wording must match the NAS web UI (`bibliofuse-nas` `internal/webui`). The Synology package
+sets no PIN for app connections, which is why that page warns about Read/Write. The Docker
+page's `compose.yaml` is a verbatim copy in `src/data/docker-files.js` (re-copy from
+`bibliofuse-nas-distribution/docker/` when it changes); its `.env` uses the `latest` tag and
+`BF_SERVER_PIN`. Apps reach a Docker server on the home network only.
 
-English only: other locales are noindexed, left out of the sitemap, and keep the Synology
-badge on `/comicreader/` pointing at the translated GitHub guide. When translating, update
-that badge, `hreflangLocales`/`noindex` in the page, and the `NOINDEX_NON_EN_ROUTES` sets.
+English only: other locales are noindexed, left out of the sitemap, and keep the badges on
+`/comicreader/` pointing at the translated GitHub guides. When translating, update those
+badges, `hreflangLocales`/`noindex` in the page, and the `NOINDEX_NON_EN_ROUTES` sets.
 Screenshots in `public/image/nas/` are the NAS distribution repo's sample-library shots.
 
 ## Server reader pages
-`src/pages/ServerReaderPage.jsx` is the landing page for people searching for a reader for
-their server; `/:lang/komga-reader/` is the first (copy under `redesign.komgaPage`). Another
-server needs a strings block, a screenshot, a route and the three script route lists. Menu
-paths, field names and sync claims must match the iOS and Android apps. Pricing wording:
+`src/pages/ServerReaderPage.jsx` renders `/:lang/{komga,kavita,calibre,opds}-reader/` from
+`redesign.<id>Page`. `src/data/server-pages.js` lists them and drives the routes, the
+**Others** header menu, the "different server?" links and the per-source links on
+`/comicreader/sync/`. Another server needs a strings block, `public/image/<id>/`
+(`add-server-ios.jpg`, 600×1109, and `og.jpg`), an entry in that file and the three build
+script route lists. Menu paths, field names and limits must match the iOS and Android apps;
+sync claims must match the matrix in `ReaderSyncCompatibility.jsx`. Pricing wording:
 lifetime Pro exists on Apple devices only.
 
-English only, like the Synology page. `/guide/` links to both. `public/image/komga/` holds an
-iPhone Simulator shot of the empty Add Server form (no real server details) and the social card.
+English only, like the NAS setup pages: menu entries and cross-links appear on `/en/` only.
+The screenshots are iPhone Simulator shots of the empty Add Server form.
 
 ## Android request page
 The homepage Android demand CTA routes to `/:lang/androidrequest/` instead of opening

@@ -2,7 +2,7 @@
 
 **Short answer:** [BiblioFuse Reader](https://bibliofuse.com/en/comicreader/) connects to a Kavita server through Kavita's own API, not only its OPDS feed. That lets it sync reading progress both ways, sync bookmarks, and sync EPUB highlights and notes — including adding, editing and deleting them — with the same annotations you see in Kavita's web reader. Setup takes one QR scan.
 
-This guide covers what syncs, what does not, which file formats are supported, and how to connect in under a minute.
+This guide covers what syncs, what does not, which file formats are supported, and how to connect in under a minute. For the short version with store links and setup screenshots, see the [Kavita reader page](https://bibliofuse.com/en/kavita-reader/).
 
 ## Why Kavita progress often does not sync in reader apps
 
@@ -50,14 +50,14 @@ You need BiblioFuse Pro for server connections, your Kavita server address, and 
 
 1. On a computer, open the [BiblioFuse Kavita & Komga QR generator](https://bibliofuse.com/en/tools/qr-generator/).
 2. Choose **Kavita**, enter your server address and paste your auth key. The QR code is built in your browser; nothing is sent anywhere.
-3. On your phone or tablet, open **BiblioFuse > Settings > OPDS** and tap the **QR scan icon**.
+3. On your phone or tablet, open **BiblioFuse > Settings > Remote Library > OPDS Servers** (on Android, **Remote Servers**), add a server and tap the **QR scan icon**.
 4. Scan the code. The server is added with the address and key filled in.
 
 Treat the QR code like a password. It contains your auth key, so do not post a screenshot of it.
 
 ### Option 2: type it in
 
-Open **BiblioFuse > Settings > OPDS > Add server**, choose Kavita, and enter the address (for example `http://192.168.1.20:5000`) and auth key by hand.
+Open **BiblioFuse > Settings > Remote Library > OPDS Servers > Add Server** (on Android, **Remote Servers > Add Server**), choose Kavita, and enter the address (for example `http://192.168.1.20:5000`) and auth key by hand.
 
 Once the server is added, open the Location panel at the top of the Library and pick your Kavita server. The full [setup guide](https://bibliofuse.com/en/guide/) has screenshots for each step.
 
@@ -99,7 +99,7 @@ You can use both. Plenty of readers keep manga on Kavita and add a BiblioFuse ho
 
 ## Komga and other OPDS servers
 
-BiblioFuse also connects natively to Komga, with reading progress syncing both ways and exact EPUB position. Bookmark and annotation sync are Kavita-only, because Komga has no API for them. Any other OPDS 1.x server works as a catalogue, with page-at-a-time streaming where the server supports OPDS-PSE.
+BiblioFuse also connects natively to [Komga](https://bibliofuse.com/en/komga-reader/), with reading progress syncing both ways and exact EPUB position. Bookmarks and annotations do not sync with Komga, which has no API for them. [Calibre Content Server](https://bibliofuse.com/en/calibre-reader/) syncs progress, bookmarks and highlights for supported formats. Any other [OPDS 1.x server](https://bibliofuse.com/en/opds-reader/) works as a catalogue, with page-at-a-time streaming where the server supports OPDS-PSE.
 
 If you are still deciding how to organise a collection before putting it on a server, the [digital comic library management guide](https://bibliofuse.com/en/blog/digital-comic-library-management-guide/) and the [CBZ vs CBR vs EPUB comparison](https://bibliofuse.com/en/blog/cbz-vs-cbr-vs-epub-formats-explained/) are good starting points.
 
@@ -118,10 +118,10 @@ Kavita stores annotations for EPUB only. Comics and PDF still sync reading progr
 No. CBZ and CBR are streamed a page at a time. You can optionally save a book for offline reading.
 
 **What is the fastest way to add a Kavita server to BiblioFuse?**
-Create a QR code with the BiblioFuse QR generator in your browser, then open Settings > OPDS in the app and tap the QR scan icon. The server address and auth key are filled in for you.
+Create a QR code with the BiblioFuse QR generator in your browser, then add a server in the app's server settings and tap the QR scan icon. The server address and auth key are filled in for you.
 
 **Is Kavita support free in BiblioFuse?**
-Reading local files is free. Connecting to Kavita, Komga and OPDS servers is part of BiblioFuse Pro, which you can get as a monthly or yearly subscription or as a one-time lifetime purchase.
+Reading local files is free. Connecting to Kavita, Komga and OPDS servers is part of BiblioFuse Pro, which you can get as a monthly or yearly subscription, or as a one-time lifetime purchase on Apple devices.
 
 **Does BiblioFuse work with Kavita over the internet?**
 Yes. If your Kavita server is reachable from outside your home — through a reverse proxy, a VPN or Tailscale — enter that address and BiblioFuse connects the same way.

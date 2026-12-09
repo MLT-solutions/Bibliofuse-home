@@ -58,6 +58,8 @@ Once your library is set up, a few things are worth trying:
 - **iCloud Bookshelf** — enable it under Settings to sync your entire library, reading positions, tags, and ratings across iPhone, iPad, and Mac automatically.
 - **Comic Duplicate Scanner** — a companion Mac app that finds duplicate CBZ and photo files using perceptual hashing, so you can clean up without reviewing every file by hand.
 
+Running your own server? See setup steps and what syncs for [Komga](https://bibliofuse.com/en/komga-reader/), [Kavita](https://bibliofuse.com/en/kavita-reader/), [Calibre](https://bibliofuse.com/en/calibre-reader/) and [any OPDS 1.x server](https://bibliofuse.com/en/opds-reader/). These connections are part of BiblioFuse Pro.
+
 Using a Kavita server? See [Kavita Reader App for iPhone, iPad and Android: Progress, Bookmark and Annotation Sync](https://bibliofuse.com/en/blog/kavita-reader-app-progress-bookmark-annotation-sync/).
 
 ## Frequently Asked Questions

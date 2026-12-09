@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TOOLS } from '../data/tools';
+import { NAS_PAGES, SERVER_PAGES } from '../data/server-pages';
 
 // Mirrors the card accents in src/pages/tools/ToolsHub.jsx
 const TOOL_BADGE = {
@@ -64,6 +65,14 @@ const Navigation = () => {
         { id: 'blog', label: t('nav.blog'), path: '/blog/' },
         { id: 'about', label: t('nav.about'), path: '/about/' },
     ];
+    // Extra groups under Others. English only, like the pages themselves.
+    const otherGroups = lang === 'en'
+        ? [['servers', SERVER_PAGES], ['hosts', NAS_PAGES]].map(([key, pages]) => ({
+            key,
+            title: t(`redesign.serverNav.${key}`),
+            links: pages.map((page) => ({ ...page, label: t(`redesign.serverNav.${page.id}`) })),
+        }))
+        : [];
     // Built from src/data/tools.js so the menu can never drift from the actual routes.
     // Until 2026-09-10 this menu was labelled "Tools" but listed BiblioFuse Reader, one
     // generic "BiblioFuse Tools" link, and two sister apps that live on mlogictech.com —
@@ -147,7 +156,7 @@ const Navigation = () => {
             : currentPath.startsWith('/features')
             ? 'features'
             : tabs.find(tab => tab.path === currentPath && !tab.hash)?.id || null));
-    const activeOther = otherLinks.some((item) => currentPath.startsWith(item.path.replace(/\/$/, '')));
+    const activeOther = [...otherLinks, ...otherGroups.flatMap((group) => group.links)].some((item) => currentPath.startsWith(item.path.replace(/\/$/, '')));
 
     return (
         <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-200/80 transition-all duration-300">
@@ -197,8 +206,8 @@ const Navigation = () => {
                                         </svg>
                                     </button>
                                     {isOthersOpen && (
-                                        <div className="absolute right-0 top-full w-48 pt-2">
-                                            <div className="rounded-2xl border border-slate-200 bg-white p-2 shadow-2xl">
+                                        <div className="absolute right-0 top-full w-56 pt-2">
+                                            <div className="max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-2 shadow-2xl">
                                                 {otherLinks.map((item) => (
                                                     <Link
                                                         key={item.id}
@@ -208,6 +217,21 @@ const Navigation = () => {
                                                     >
                                                         {item.label}
                                                     </Link>
+                                                ))}
+                                                {otherGroups.map((group) => (
+                                                    <div key={group.key} className="mt-1 border-t border-slate-100 pt-1">
+                                                        <div className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-slate-400">{group.title}</div>
+                                                        {group.links.map((item) => (
+                                                            <Link
+                                                                key={item.id}
+                                                                to={`/${lang}${item.path}`}
+                                                                onClick={() => setIsOthersOpen(false)}
+                                                                className={`block rounded-xl px-3 py-2 text-sm font-semibold transition hover:bg-slate-50 ${currentPath.startsWith(item.path.replace(/\/$/, '')) ? 'text-slate-950' : 'text-slate-600 hover:text-slate-950'}`}
+                                                            >
+                                                                {item.label}
+                                                            </Link>
+                                                        ))}
+                                                    </div>
                                                 ))}
                                             </div>
                                         </div>
@@ -367,6 +391,21 @@ const Navigation = () => {
                                             >
                                                 {item.label}
                                             </Link>
+                                        ))}
+                                        {isMobileOthersOpen && otherGroups.map((group) => (
+                                            <div key={group.key}>
+                                                <div className="px-6 pb-1 pt-3 text-[11px] font-bold uppercase tracking-wide text-slate-400">{group.title}</div>
+                                                {group.links.map((item) => (
+                                                    <Link
+                                                        key={item.id}
+                                                        to={`/${lang}${item.path}`}
+                                                        onClick={() => setIsMobileOpen(false)}
+                                                        className="block rounded-lg px-6 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 hover:text-slate-950"
+                                                    >
+                                                        {item.label}
+                                                    </Link>
+                                                ))}
+                                            </div>
                                         ))}
                                     </div>
 

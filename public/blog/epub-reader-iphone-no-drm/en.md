@@ -50,6 +50,8 @@ Reading is the free part. BiblioFuse is free to download, and opening an EPUB st
 
 The paid tier is about **where a book lives** — a cloud folder, a server on your network — not about which formats you can open. Nothing gates a locally stored EPUB behind a purchase.
 
+Running your own server? See setup steps and what syncs for [Komga](https://bibliofuse.com/en/komga-reader/), [Kavita](https://bibliofuse.com/en/kavita-reader/), [Calibre](https://bibliofuse.com/en/calibre-reader/) and [any OPDS 1.x server](https://bibliofuse.com/en/opds-reader/).
+
 ## Reading it once it is there
 
 EPUB files come in two shapes, and both are handled.

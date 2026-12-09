@@ -871,7 +871,7 @@ const ComicReader = () => {
             <div className="mt-3">
               <div className="mb-2 text-xs font-semibold text-slate-500">{t('redesign.comicReaderPage.ui.selfHost')}</div>
               <div className="flex flex-wrap items-center gap-3">
-                <HostBadge type="docker" href={nasDocUrl('docker-install', lang)} />
+                <HostBadge type="docker" href={lang === 'en' ? '/en/nas/docker/' : nasDocUrl('docker-install', lang)} />
                 <HostBadge type="synology" href={lang === 'en' ? '/en/nas/synology/' : nasDocUrl('synology-package', lang)} />
                 <HostBadge type="github" href={nasRepoUrl} />
               </div>
