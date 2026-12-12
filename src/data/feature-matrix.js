@@ -87,7 +87,7 @@
 export const PLATFORMS = [
   { id: 'ios', label: 'iOS / iPadOS', version: '2.1.24', family: 'apple' },
   { id: 'watchos', label: 'Apple Watch', version: '2.1.16', family: 'apple' },
-  { id: 'macos', label: 'macOS', version: '2.1.23', family: 'apple' },
+  { id: 'macos', label: 'macOS', version: '2.1.24', family: 'apple' },
   { id: 'visionos', label: 'visionOS', version: '2.1.24', family: 'apple' },
   { id: 'tvos', label: 'tvOS', version: '2.1.17', family: 'apple' },
   { id: 'android', label: 'Android', version: '2.0.23', family: 'android' },
@@ -132,6 +132,7 @@ export const RELEASES = {
     ['2.1.7', '2026-07-27'], ['2.1.8', '2026-08-09'], ['2.1.9', '2026-08-18'],
     ['2.1.15', '2026-10-12'], ['2.1.16', '2026-10-28'], ['2.1.17', '2026-11-01'],
     ['2.1.21', '2026-11-14'], ['2.1.23', '2026-12-08'],
+    ['2.1.24', '2026-12-12'],
   ],
   visionos: [
     ['2.1.4', '2026-07-11'], ['2.1.5', '2026-07-17'], ['2.1.6', '2026-07-23'],
@@ -1174,7 +1175,7 @@ export const FEATURES = [
     pro: false,
     aliases: ['rename', 'title', 'file name', 'long press', 'context menu'],
     platforms: {
-      ios: s('2026-05-10'), macos: m('2026-12-09'), visionos: s('2026-12-09'),
+      ios: s('2026-05-10'), macos: s('2026-12-09'), visionos: s('2026-12-09'),
       android: p('2026-10-05', 'renameTitleOnly'), windows: m('2026-12-09'),
     },
   },
@@ -1254,7 +1255,7 @@ export const FEATURES = [
     aliases: ['copy', 'upload', 'send', 'transfer', 'move books', 'SMB', 'OneDrive', 'NAS', 'host', 'resume copy', 'long press'],
     platforms: {
       ios: s('2026-12-09'), visionos: s('2026-12-09'), android: s('2026-12-09'),
-      macos: m('2026-12-09'), windows: m('2026-12-09'), nas: m('2026-12-09'),
+      macos: s('2026-12-09'), windows: m('2026-12-09'), nas: m('2026-12-09'),
     },
   },
   {
@@ -1266,7 +1267,7 @@ export const FEATURES = [
     aliases: ['rename', 'host', 'server', 'NAS', 'Mac', 'PC', 'file name', 'remote', 'paired'],
     platforms: {
       ios: s('2026-12-09'), visionos: s('2026-12-09'), android: s('2026-12-09'),
-      macos: m('2026-12-09'), windows: m('2026-12-09'), nas: m('2026-12-09'),
+      macos: s('2026-12-09'), windows: m('2026-12-09'), nas: m('2026-12-09'),
     },
   },
   {
@@ -1277,7 +1278,7 @@ export const FEATURES = [
     pro: true,
     aliases: ['convert', 'conversion', 'EPUB 2', 'EPUB 3', 'PDF to EPUB', 'CBZ to EPUB', 'CBR', 'RAR', 'tools', 'fixed layout'],
     platforms: {
-      ios: s('2026-12-09'), macos: m('2026-12-09'), visionos: s('2026-12-09'),
+      ios: s('2026-12-09'), macos: s('2026-12-09'), visionos: s('2026-12-09'),
       android: s('2026-12-09'), windows: m('2026-12-09'),
     },
   },
