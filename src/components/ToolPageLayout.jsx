@@ -160,7 +160,7 @@ export default function ToolPageLayout({ slug, children }) {
             {/* 3 — the app pitch, last, to someone who already got what they came for */}
             <section className="border-t border-slate-100 bg-white py-12">
                 <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
-                    <p className="text-sm text-slate-600">{t('redesign.toolsPages.appPitch')}</p>
+                    <p className="text-sm text-slate-600">{page.appPitch || t('redesign.toolsPages.appPitch')}</p>
                     <StoreBadges className="mt-4 justify-center" />
                     <Link
                         to={`/${lang}/comicreader/`}

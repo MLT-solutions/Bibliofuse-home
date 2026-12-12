@@ -43,9 +43,17 @@ try {
           ? '<html xmlns="' + htmlNS + '" dir="rtl"><head><title/></head>' +
             '<body class="z">\n<span id="c1"><div class="title1"><p>Chapter</p></div><p>Text</p></span>\n</body></html>'
           : chapterXML;
-        const chapterBody = html === chapterXML && withImage
+        let chapterBody = html === chapterXML && withImage
           ? html.replace('</body>', '<p><img src="../image.png" alt="Orange square"/></p></body>')
           : html;
+        if (options.svg) chapterBody = chapterBody.replace('</body>', '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/></body>');
+        const creator = options.creator
+          ? '<dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:opf="' + opfNS +
+            '" opf:role="aut" opf:file-as="Doe, Jane">Jane Doe</dc:creator>' : '';
+        const fallbackItems = options.fallback
+          ? '<item id="gif" href="a.gif" media-type="image/gif" fallback="alt"/>' +
+            '<item id="alt" href="a.png" media-type="image/png"/>' : '';
+        const reservedItem = options.reserveID ? '<item id="' + options.reserveID + '" href="r.txt" media-type="text/plain"/>' : '';
         const writer = new ZipWriter(new BlobWriter('application/epub+zip'));
         const entries = {
           mimetype: 'application/epub+zip',
@@ -53,15 +61,16 @@ try {
             '<rootfile full-path="' + opfPath + '" media-type="application/oebps-package+xml"/></rootfiles></container>',
           [opfPath]: '<package xmlns="' + opfNS + '" version="' + version + '.0" unique-identifier="pub"><metadata>' +
             '<dc:identifier xmlns:dc="http://purl.org/dc/elements/1.1/" id="pub">urn:fixture</dc:identifier>' +
-            (layout ? '<meta property="rendition:layout">' + layout + '</meta>' : '') +
+            (layout ? '<meta property="rendition:layout">' + layout + '</meta>' : '') + creator +
             (cover && version === 2 ? '<meta name="cover" content="cover-img"/>' : '') + '</metadata><manifest>' +
             '<item id="toc" href="' + nav + '"' + (version === 2 ? ' media-type="application/x-dtbncx+xml"' :
               ' media-type="application/xhtml+xml" properties="nav"') + '/>' +
             '<item id="c" href="' + href + '" media-type="application/xhtml+xml"/>' +
-            (withImage ? '<item id="image" href="image.png" media-type="image/png"/>' : '') +
+            (withImage ? '<item id="image" href="image.png" media-type="image/png"/>' : '') + fallbackItems + reservedItem +
             (cover ? '<item id="cover-img" href="images/cover.jpg" media-type="image/jpg"' +
               (version === 3 ? ' properties="cover-image"' : '') + '/>' : '') +
-            '</manifest><spine' + (version === 2 ? ' toc="toc"' : '') + '><itemref idref="c"/></spine>' +
+            '</manifest><spine' + (version === 2 ? ' toc="toc"' : '') + (options.ppd ? ' page-progression-direction="' + options.ppd + '"' : '') + '>' +
+            (options.navInSpine && version === 3 ? '<itemref idref="toc"/>' : '') + '<itemref idref="c"/></spine>' +
             (cover && version === 2 ? '<guide><reference href="images/cover.jpg" title="cover" type="cover"/></guide>' : '') +
             '</package>',
           [chapterPath]: chapterBody,
@@ -71,6 +80,13 @@ try {
             : '<html xmlns="' + htmlNS + '" xmlns:epub="http://www.idpf.org/2007/ops"><body><nav epub:type="toc"><ol><li>' +
               '<a href="' + navHref + '">' + title + '</a></li></ol></nav></body></html>',
         };
+        if (options.fallback) { entries[folder + 'a.gif'] = 'GIF'; entries[folder + 'a.png'] = 'PNG'; }
+        if (options.reserveID) entries[folder + 'r.txt'] = 'reserved';
+        if (options.encrypted) {
+          entries['META-INF/encryption.xml'] = '<encryption xmlns="urn:oasis:names:tc:opendocument:xmlns:container">' +
+            '<EncryptedData xmlns="http://www.w3.org/2001/04/xmlenc#"><EncryptionMethod Algorithm="' + options.encrypted +
+            '"/><CipherData><CipherReference URI="' + chapterPath + '"/></CipherData></EncryptedData></encryption>';
+        }
         for (const [path, value] of Object.entries(entries)) await writer.add(path, new TextReader(value));
         if (withImage) {
           const canvas = document.createElement('canvas');
@@ -153,7 +169,21 @@ try {
           const coverImages = [...manifest.values()]
             .filter((item) => (item.getAttribute('properties') || '').split(/\s+/).includes('cover-image'))
             .map((item) => item.getAttribute('id'));
-          return { spineProperties, dimensions, declaredImages, linkedImages, vipsAttempts, skippedImages, validMimetypeHeader, spine, srcs,
+          const allIds = [...opf.getElementsByTagName('*')].map((node) => node.getAttribute('id')).filter(Boolean);
+          const manifestItems = [...manifest.values()];
+          const danglingIdrefs = [...opf.getElementsByTagNameNS(opfNS, 'itemref')]
+            .map((ref) => ref.getAttribute('idref')).filter((id) => !manifest.has(id));
+          const danglingFallbacks = manifestItems.flatMap((item) => ['fallback', 'media-overlay']
+            .map((name) => item.getAttribute(name)).filter((id) => id && !manifest.has(id)));
+          const navItemIds = manifestItems.filter((item) => (item.getAttribute('properties') || '').split(/\s+/).includes('nav'))
+            .map((item) => item.id);
+          const chapterProps = manifestItems.filter((item) => item.getAttribute('media-type') === 'application/xhtml+xml'
+            && item.getAttribute('href') !== 'nav.xhtml').map((item) => item.getAttribute('properties'));
+          const fallbacks = Object.fromEntries(manifestItems.filter((item) => item.hasAttribute('fallback'))
+            .map((item) => [item.id, item.getAttribute('fallback')]));
+          return { allIds, danglingIdrefs, danglingFallbacks, navItemIds, chapterProps, fallbacks, manifestIds: manifestItems.map((item) => item.id),
+            progression: opf.getElementsByTagNameNS(opfNS, 'spine')[0].getAttribute('page-progression-direction'),
+            spineProperties, dimensions, declaredImages, linkedImages, vipsAttempts, skippedImages, validMimetypeHeader, spine, srcs,
             ncxPaths: srcs.map((src) => resolve(ncxPath, src)), navPaths, navPath, ncxPath, ncxText: await read(ncxPath), ncxMeta, playOrders, opfText, opfDir,
             expectedNcxPath: opfDir + 'toc.ncx', expectedNavPath: opfDir + 'nav.xhtml',
             guideCount: opf.getElementsByTagNameNS(opfNS, 'guide').length,
@@ -178,6 +208,17 @@ try {
           await fixture(2, 'OPS/', 'One', false, false, null, { ncxHref: 'nav/toc.ncx', cover: true, bodySpan: true }),
           await fixture(2, 'OPS/', 'Two', false, false, null, { ncxHref: 'nav/toc.ncx', cover: true, bodySpan: true }),
         ]),
+        navInSpine: await merge([await fixture(3, '', 'First', false, false, null, { navInSpine: true }), await fixture(3, '', 'Second')]),
+        svgBase: await merge([await fixture(2, '', 'First', false, false, null, { svg: true }), await fixture(3, '', 'Second')]),
+        svgLater: await merge([await fixture(3, '', 'First'), await fixture(2, '', 'Second', false, false, null, { svg: true })]),
+        creator: await merge([await fixture(2, '', 'First', false, false, null, { creator: true }), await fixture(3, '', 'Second')]),
+        progression: await merge([await fixture(3, '', 'First'), await fixture(3, '', 'Second', false, false, null, { ppd: 'rtl' })]),
+        fallback: await merge([await fixture(3, '', 'First', false, false, null, { reserveID: 'bf_book_2_alt' }),
+          await fixture(3, '', 'Second', false, false, null, { fallback: true })]),
+        drm: await merge([await fixture(3, '', 'First', false, false, null, { encrypted: 'http://www.w3.org/2001/04/xmlenc#aes128-cbc' }),
+          await fixture(3, '', 'Second')]).then(() => 'merged', (error) => error.message),
+        fontsOnly: await merge([await fixture(3, '', 'First', false, false, null, { encrypted: 'http://www.idpf.org/2008/embedding' }),
+          await fixture(3, '', 'Second')]),
         mixedCover: await merge([
           await fixture(2, 'OPS/', 'One', false, false, null, { ncxHref: 'nav/toc.ncx', cover: true, bodySpan: true }),
           await fixture(3, 'OPS/', 'Two', false, false, null, { cover: true }),
@@ -188,7 +229,14 @@ try {
     assert.deepEqual(result.layoutFixedFirst.spineProperties, [null, 'rendition:layout-reflowable']);
     assert.deepEqual(result.layoutReflowableFirst.spineProperties, [null, 'rendition:layout-pre-paginated']);
     assert.deepEqual(result.layoutSame.spineProperties, [null, null]);
+    const extra = ['navInSpine', 'svgBase', 'svgLater', 'creator', 'progression', 'fallback', 'drm', 'fontsOnly'];
+    assert.match(result.drm, /DRM-protected/, 'real DRM is refused with a clear message');
     for (const [scenario, value] of Object.entries(result)) {
+      if (scenario === 'drm') continue;
+      assert.deepEqual(value.danglingIdrefs, [], scenario + ': every itemref resolves');
+      assert.deepEqual(value.danglingFallbacks, [], scenario + ': every fallback resolves');
+      assert.equal(new Set(value.allIds).size, value.allIds.length, scenario + ': ids are unique');
+      if (extra.includes(scenario)) continue;
       const epub3 = scenario.startsWith('mixed') || scenario.startsWith('layout');
       assert.equal(value.version, epub3 ? '3.0' : '2.0');
       assert.ok(value.validMimetypeHeader, scenario);
@@ -233,7 +281,26 @@ try {
         assert.ok(!value.chapterTexts[0].includes('<title/>'));
       }
     }
-    console.log('EPUB merge passed for root-level EPUB 2, mixed inputs in both orders, broken TOC recovery, per-book layout overrides, Canvas resizing of both books, NCX-beside-OPF strictness, guide pruning, media-type normalization, FB2 body spans, single cover-image, and EPUB 3 title filling.');
+    // A navigation document the first book also reads as a chapter stays a chapter.
+    assert.equal(result.navInSpine.spine.length, 3);
+    assert.equal(result.navInSpine.navItemIds.length, 1);
+    assert.notEqual(result.navInSpine.navItemIds[0], 'toc', 'the merged nav gets a fresh id; the old item keeps being a chapter');
+    assert.ok(result.navInSpine.manifestIds.includes('toc'));
+    assert.deepEqual(result.fontsOnly.spine.length, 2, 'font obfuscation does not block a merge');
+    // EPUB 2 sources gain the content properties EPUB 3 requires, whichever side they are on.
+    assert.deepEqual(result.svgBase.chapterProps, ['svg', null]);
+    assert.deepEqual(result.svgLater.chapterProps, [null, 'svg']);
+    // opf:role / opf:file-as become refinements.
+    assert.ok(!/opf:(?:role|file-as)=/.test(result.creator.opfText), 'no opf: attributes left in EPUB 3 metadata');
+    assert.ok(/property="role"[^>]*>aut</.test(result.creator.opfText) || /scheme="marc:relators"/.test(result.creator.opfText));
+    assert.ok(result.creator.opfText.includes('property="file-as"') && result.creator.opfText.includes('refines="#bf_metadata"'));
+    assert.equal(result.progression.progression, 'rtl', 'page progression comes from the first book that has one');
+    // Forward fallbacks resolve even when the guessed id is already taken.
+    const imported = result.fallback.fallbacks;
+    assert.equal(Object.keys(imported).length, 1);
+    assert.ok(result.fallback.manifestIds.includes(Object.values(imported)[0]));
+    assert.notEqual(Object.values(imported)[0], 'bf_book_2_alt', 'the taken id was not reused');
+    console.log('EPUB merge passed for root-level EPUB 2, mixed inputs in both orders, broken TOC recovery, per-book layout overrides, Canvas resizing of both books, NCX-beside-OPF strictness, guide pruning, media-type normalization, FB2 body spans, single cover-image, EPUB 3 title filling, a navigation document read as a chapter, content properties for EPUB 2 sources, metadata refinements, page progression, forward fallbacks and DRM refusal.');
   } finally {
     await browser.close();
   }

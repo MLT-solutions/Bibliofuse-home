@@ -47,10 +47,11 @@ The three build scripts still hold their own hardcoded route lists — see
 | `pdf-to-jpg` | pdf.js + jszip |
 | `qr-generator` | qrcode-generator |
 
-The EPUB Reducer shows its build marker (`Tool v2026.12.09.1`) below the title so users
-can distinguish the loaded tool revision when a cached page looks stale. Update
-`EPUB_TOOL_VERSION` in `src/tools/EPUBReducer.jsx` when the EPUB tool implementation
-changes. Merge reads EPUB 2 NCX and EPUB 3 navigation links relative to their own
+The EPUB Reducer shows the current live iOS app release (`Tool v2.1.23`) below the title.
+Keep `EPUB_TOOL_VERSION` in `src/tools/EPUBReducer.jsx` aligned with the latest iOS App
+Store release. The browser tool is an app-install driver; future EPUB tool improvements
+belong in the BiblioFuse app's Tools tab, and its page pitch directs users there. Merge
+reads EPUB 2 NCX and EPUB 3 navigation links relative to their own
 archive directories, including navigation files at the ZIP root. It checks targets
 against the reading order and builds navigation from the spine if a book has no
 usable TOC links. The merged NCX and EPUB 3 navigation document are always written

@@ -108,6 +108,71 @@ function pruneGuide(root, manifest, opfDir) {
   if (!Array.from(guide.children || []).some((child) => localName(child) === 'reference')) root.removeChild(guide);
 }
 
+// Only real DRM blocks a merge. Font obfuscation (IDPF, Adobe) leaves the text readable.
+const FONT_OBFUSCATION = new Set(['http://www.idpf.org/2008/embedding', 'http://ns.adobe.com/pdf/enc#RC']);
+
+async function rejectDRM(file, byPath) {
+  const entry = byPath.get('META-INF/encryption.xml');
+  if (!entry) return;
+  let algorithms;
+  try {
+    algorithms = elements(parseXML(await entry.getData(new TextWriter()), 'encryption.xml'), 'EncryptionMethod')
+      .map((method) => method.getAttribute('Algorithm'));
+  } catch {
+    algorithms = ['unreadable'];
+  }
+  if (algorithms.some((algorithm) => !FONT_OBFUSCATION.has(algorithm))) {
+    throw new Error(`${file.name} is DRM-protected, so it can't be merged.`);
+  }
+}
+
+// EPUB 3 wants svg / mathml / scripted declared on every content document that uses them, and
+// an EPUB 2 book never declared them. `nav` belongs only to the merged navigation document.
+const CONTENT_PROPERTIES = [['svg', 'svg'], ['math', 'mathml'], ['script', 'scripted']];
+
+async function packageItemProperties(book, item, outputVersion) {
+  const tokens = (item.element.getAttribute('properties') || '').split(/\s+/).filter((token) => token && token !== 'nav');
+  if (outputVersion === 3 && book.version === 2 && item.mediaType === 'application/xhtml+xml') {
+    const entry = book.byPath.get(item.archivePath);
+    if (entry) {
+      const text = await entry.getData(new TextWriter());
+      for (const [tag, property] of CONTENT_PROPERTIES) {
+        if (new RegExp(`<(?:[\\w.-]+:)?${tag}\\b`, 'i').test(text) && !tokens.includes(property)) tokens.push(property);
+      }
+    }
+  }
+  return tokens.join(' ');
+}
+
+// EPUB 2 metadata carries opf:file-as / opf:role as attributes; EPUB 3 rejects them and wants
+// <meta refines> instead. opf:scheme and opf:event have no EPUB 3 equivalent and are dropped.
+function upgradeMetadata(doc, metadata) {
+  const used = new Set(Array.from(doc.getElementsByTagName('*')).map((node) => node.getAttribute('id')).filter(Boolean));
+  const uniqueId = (preferred) => {
+    let candidate = preferred;
+    while (used.has(candidate)) candidate += '_merge';
+    used.add(candidate);
+    return candidate;
+  };
+  for (const element of Array.from(metadata.children)) {
+    if (localName(element) === 'meta') continue;
+    for (const attribute of Array.from(element.attributes)) {
+      const property = attribute.localName;
+      if (!attribute.name.includes(':') || !['file-as', 'role', 'scheme', 'event'].includes(property)) continue;
+      element.removeAttributeNode(attribute);
+      if (property !== 'file-as' && property !== 'role') continue;
+      const id = element.getAttribute('id') || uniqueId('bf_metadata');
+      element.setAttribute('id', id);
+      const refinement = doc.createElementNS(OPF_NS, 'meta');
+      refinement.setAttribute('property', property);
+      refinement.setAttribute('refines', `#${id}`);
+      if (property === 'role' && attribute.value.length === 3) refinement.setAttribute('scheme', 'marc:relators');
+      refinement.textContent = attribute.value;
+      metadata.appendChild(refinement);
+    }
+  }
+}
+
 // A merged package takes the first book's layout, so a chapter of a book with another layout
 // carries its own as a spine override (EPUB 3.3). A chapter that already overrides keeps that.
 export function packageLayout(root) {
@@ -210,6 +275,7 @@ async function readPackage(file) {
   const reader = new ZipReader(new BlobReader(file));
   const entries = await reader.getEntries();
   const byPath = new Map(entries.filter((entry) => !entry.directory).map((entry) => [entry.filename, entry]));
+  await rejectDRM(file, byPath);
   let opfPath = '';
   const container = byPath.get('META-INF/container.xml');
   if (container) {
@@ -598,9 +664,12 @@ export async function processMergeEPUB(files, settings, loadVips, onProgress, on
   const outputLayout = packageLayout(root);
   const baseToc = await extractTOC(base);
   const baseNavItem = findNavigationItem(baseManifest);
+  // A book can also read its navigation document as a chapter. It then stays a resource and
+  // only gives up the `nav` property; removing it would leave an itemref pointing nowhere.
+  const baseNavInSpine = Boolean(baseNavItem) && base.spineItems.some(({ item }) => item.element === baseNavItem);
   const baseNCXItem = findNCXItem(baseManifest, baseSpine);
   const defaultDir = base.opfDir ? `${base.opfDir}/` : '';
-  const sourceBaseNavPath = baseNavItem
+  const sourceBaseNavPath = baseNavInSpine ? null : baseNavItem
     ? resolveArchivePath(base.opfDir, baseNavItem.getAttribute('href'))
     : baseToc.navPath;
   const sourceBaseNCXPath = baseNCXItem
@@ -616,7 +685,7 @@ export async function processMergeEPUB(files, settings, loadVips, onProgress, on
   const baseNCXPath = uniqueArchivePath(`${defaultDir}toc.ncx`, occupiedPaths);
   occupiedPaths.add(baseNCXPath);
   const outputToc = [];
-  if (baseNavItem) baseManifest.removeChild(baseNavItem);
+  if (baseNavItem && !baseNavInSpine) baseManifest.removeChild(baseNavItem);
   if (baseNCXItem) baseManifest.removeChild(baseNCXItem);
 
   const writer = new ZipWriter(new BlobWriter('application/epub+zip'));
@@ -645,6 +714,14 @@ export async function processMergeEPUB(files, settings, loadVips, onProgress, on
     item.element.setAttribute('media-type', 'image/jpeg');
     if (basePathMap.get(item.archivePath) !== item.archivePath) {
       item.element.setAttribute('href', encodeHref(relativePath(base.opfDir, basePathMap.get(item.archivePath))));
+    }
+  }
+  if (outputVersion === 3) {
+    for (const item of base.items) {
+      if (item.element.parentNode !== baseManifest) continue;
+      const properties = await packageItemProperties(base, item, outputVersion);
+      if (properties) item.element.setAttribute('properties', properties);
+      else item.element.removeAttribute('properties');
     }
   }
   for (const reference of elements(direct(root, 'guide'), 'reference')) {
@@ -713,23 +790,26 @@ export async function processMergeEPUB(files, settings, loadVips, onProgress, on
     }
 
     const idMap = new Map();
-    for (const item of book.items) {
-      if (item.element === ncxItem || item.mediaType === 'application/x-dtbncx+xml') continue;
+    const reservedIds = new Set();
+    const imported = book.items.filter((item) => item.element !== ncxItem
+      && item.mediaType !== 'application/x-dtbncx+xml' && pathMap.has(item.archivePath));
+    // Every id is assigned before any item is written, so a fallback or media overlay that
+    // points forward in the manifest still resolves.
+    for (const item of imported) {
+      idMap.set(item.id, uniqueManifestId(baseManifest, `bf_book_${bookIndex + 1}_${item.id || 'item'}`, reservedIds));
+    }
+    for (const item of imported) {
       const target = pathMap.get(item.archivePath);
-      if (!target) continue;
-      const newId = uniqueManifestId(baseManifest, `bf_book_${bookIndex + 1}_${item.id || 'item'}`);
-      idMap.set(item.id, newId);
       const manifestItem = base.opfDoc.createElementNS(OPF_NS, 'item');
-      manifestItem.setAttribute('id', newId);
+      manifestItem.setAttribute('id', idMap.get(item.id));
       manifestItem.setAttribute('href', encodeHref(relativePath(base.opfDir, target)));
       const convertedImage = imageTargets.has(item.archivePath);
       manifestItem.setAttribute('media-type', convertedImage ? 'image/jpeg' : normalizeMediaType(item.mediaType));
-      const properties = item.element.getAttribute('properties');
-      const resourceProperties = properties?.split(/\s+/).filter((property) => property && property !== 'nav').join(' ');
+      const resourceProperties = await packageItemProperties(book, item, outputVersion);
       if (resourceProperties) manifestItem.setAttribute('properties', resourceProperties);
       for (const attr of ['fallback', 'media-overlay']) {
-        const value = item.element.getAttribute(attr);
-        if (value) manifestItem.setAttribute(attr, idMap.get(value) || `bf_book_${bookIndex + 1}_${value}`);
+        const mapped = idMap.get(item.element.getAttribute(attr));
+        if (mapped) manifestItem.setAttribute(attr, mapped);
       }
       baseManifest.appendChild(manifestItem);
     }
@@ -759,7 +839,7 @@ export async function processMergeEPUB(files, settings, loadVips, onProgress, on
 
   if (outputVersion === 3) {
     const nav = base.opfDoc.createElementNS(OPF_NS, 'item');
-    nav.setAttribute('id', baseNavItem?.getAttribute('id') || uniqueManifestId(baseManifest, 'bf_merged_nav'));
+    nav.setAttribute('id', (!baseNavInSpine && baseNavItem?.getAttribute('id')) || uniqueManifestId(baseManifest, 'bf_merged_nav'));
     nav.setAttribute('href', encodeHref(relativePath(base.opfDir, baseNavPath)));
     nav.setAttribute('media-type', 'application/xhtml+xml');
     nav.setAttribute('properties', 'nav');
@@ -792,6 +872,11 @@ export async function processMergeEPUB(files, settings, loadVips, onProgress, on
       modified.textContent = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
       metadata.appendChild(modified);
     }
+    if (!baseSpine.getAttribute('page-progression-direction')) {
+      const direction = books.map((book) => book.spine.getAttribute('page-progression-direction')).find(Boolean);
+      if (direction) baseSpine.setAttribute('page-progression-direction', direction);
+    }
+    if (base.version === 2 && metadata) upgradeMetadata(base.opfDoc, metadata);
   }
 
   for (const item of itemList(baseManifest)) {
@@ -806,11 +891,12 @@ export async function processMergeEPUB(files, settings, loadVips, onProgress, on
   return writer.close();
 }
 
-function uniqueManifestId(manifest, baseId) {
+function uniqueManifestId(manifest, baseId, reserved = new Set()) {
   const used = new Set(itemList(manifest).map((item) => item.getAttribute('id')));
   let candidate = baseId;
   let suffix = 2;
-  while (used.has(candidate)) candidate = `${baseId}_${suffix++}`;
+  while (used.has(candidate) || reserved.has(candidate)) candidate = `${baseId}_${suffix++}`;
+  reserved.add(candidate);
   return candidate;
 }
 
