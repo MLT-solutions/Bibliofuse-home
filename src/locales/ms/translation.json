@@ -578,7 +578,7 @@
       "text": "Dapatkan BiblioFuse"
     },
     "altTexts": {
-      "heroImage": "Perpustakaan BiblioFuse pada iPhone",
+      "heroImage": "Skrin Laman Utama BiblioFuse pada iPhone: Sambung membaca, buku yang baru diubah dan anotasi terkini",
       "logo": "Logo BiblioFuse",
       "appStore": "Muat turun di App Store",
       "googlePlay": "Dapatkan di Google Play",
@@ -3308,6 +3308,26 @@
       "tts-skip-rules": {
         "label": "Peraturan langkau untuk baca kuat",
         "note": "Pilih apa yang dilangkau suara, seperti pautan, nombor halaman dan nota kaki."
+      },
+      "home-dashboard": {
+        "label": "Dasbor Laman Utama",
+        "note": "Sambung membaca, buku yang baru diubah, serlahan terkini dan kemajuan bacaan untuk rak yang anda pilih. Peranti ini percuma; rak lain memerlukan Pro."
+      },
+      "kavita-reading-stats": {
+        "label": "Statistik bacaan Kavita pada Laman Utama",
+        "note": "Aktiviti bacaan dan statistik tahunan Kavita anda, dipaparkan pada Laman Utama."
+      },
+      "copy-to-remote": {
+        "label": "Salin buku ke SMB, OneDrive atau hos",
+        "note": "Salin buku dari peranti ini ke folder SMB, OneDrive atau hos BiblioFuse. Salinan yang terganggu disambung semula. Hos memerlukan aplikasi terbarunya untuk menerima."
+      },
+      "host-rename": {
+        "label": "Namakan semula buku pada hos anda",
+        "note": "Namakan semula buku pada Mac, PC atau NAS yang menyimpannya, daripada aplikasi yang dipasangkan. Memerlukan aplikasi hos terkini."
+      },
+      "convert-to-epub": {
+        "label": "Tukar komik kepada EPUB",
+        "note": "Tukar komik PDF, CBZ, ZIP, CBR dan RAR kepada EPUB 2 atau EPUB 3."
       }
     },
     "specs": {

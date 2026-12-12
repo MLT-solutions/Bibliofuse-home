@@ -85,13 +85,13 @@
 // English (OPDS, RTL, tategaki, CBZ) whatever language the UI is in.
 
 export const PLATFORMS = [
-  { id: 'ios', label: 'iOS / iPadOS', version: '2.1.23', family: 'apple' },
+  { id: 'ios', label: 'iOS / iPadOS', version: '2.1.24', family: 'apple' },
   { id: 'watchos', label: 'Apple Watch', version: '2.1.16', family: 'apple' },
   { id: 'macos', label: 'macOS', version: '2.1.23', family: 'apple' },
-  { id: 'visionos', label: 'visionOS', version: '2.1.23', family: 'apple' },
+  { id: 'visionos', label: 'visionOS', version: '2.1.24', family: 'apple' },
   { id: 'tvos', label: 'tvOS', version: '2.1.17', family: 'apple' },
-  { id: 'android', label: 'Android', version: '2.0.21', family: 'android' },
-  { id: 'androidtv', label: 'Android TV', version: '2.0.21', family: 'android' },
+  { id: 'android', label: 'Android', version: '2.0.23', family: 'android' },
+  { id: 'androidtv', label: 'Android TV', version: '2.0.23', family: 'android' },
   { id: 'windows', label: 'Windows', version: '1.0.21.0', family: 'desktop' },
   { id: 'nas', label: 'NAS', version: '0.1.18', family: 'server', sublabel: 'Docker / Synology' },
 ];
@@ -122,6 +122,7 @@ export const RELEASES = {
     ['2.1.17', '2026-11-01'], ['2.1.18', '2026-11-02'],
     ['2.1.19', '2026-11-07'], ['2.1.20', '2026-11-12'], ['2.1.21', '2026-11-13'],
     ['2.1.22', '2026-12-01'], ['2.1.23', '2026-12-08'],
+    ['2.1.24', '2026-12-11'],
   ],
   watchos: [['2.1.16', '2026-10-28']],
   macos: [
@@ -137,6 +138,7 @@ export const RELEASES = {
     ['2.1.7', '2026-07-27'], ['2.1.8', '2026-08-09'], ['2.1.9', '2026-08-18'],
     ['2.1.12', '2026-08-24'], ['2.1.15', '2026-10-13'], ['2.1.20', '2026-11-12'],
     ['2.1.22', '2026-12-01'], ['2.1.23', '2026-12-08'],
+    ['2.1.24', '2026-12-11'],
   ],
   tvos: [
     ['2.1.5', '2026-07-15'], ['2.1.7', '2026-07-27'], ['2.1.15', '2026-10-12'], ['2.1.17', '2026-11-02'],
@@ -147,6 +149,7 @@ export const RELEASES = {
     ['2.0.13', '2026-09-03'], ['2.0.15', '2026-09-08'], ['2.0.16', '2026-10-09'],
     ['2.0.17', '2026-11-11'], ['2.0.18', '2026-11-13'],
     ['2.0.19', '2026-11-20'], ['2.0.20', '2026-12-08'], ['2.0.21', '2026-12-08'],
+    ['2.0.22', '2026-12-11'], ['2.0.23', '2026-12-11'],
   ],
   androidtv: [
     ['2.0.0', '2026-07-22'], ['2.0.3', '2026-07-23'], ['2.0.6', '2026-07-26'],
@@ -154,6 +157,7 @@ export const RELEASES = {
     ['2.0.13', '2026-09-03'], ['2.0.15', '2026-09-08'], ['2.0.16', '2026-10-09'],
     ['2.0.17', '2026-11-11'], ['2.0.18', '2026-11-13'],
     ['2.0.19', '2026-11-20'], ['2.0.20', '2026-12-08'], ['2.0.21', '2026-12-08'],
+    ['2.0.22', '2026-12-11'], ['2.0.23', '2026-12-11'],
   ],
   windows: [
     ['1.0.5.0', '2026-07-01'], ['1.0.6.0', '2026-07-02'], ['1.0.8.0', '2026-07-18'],
@@ -1170,7 +1174,8 @@ export const FEATURES = [
     pro: false,
     aliases: ['rename', 'title', 'file name', 'long press', 'context menu'],
     platforms: {
-      ios: s('2026-05-10'), android: p('2026-10-05', 'renameTitleOnly'),
+      ios: s('2026-05-10'), macos: m('2026-12-09'), visionos: s('2026-12-09'),
+      android: p('2026-10-05', 'renameTitleOnly'), windows: m('2026-12-09'),
     },
   },
   {
@@ -1216,6 +1221,64 @@ export const FEATURES = [
     aliases: ['TTS', 'text to speech', 'skip', 'footnotes', 'furigana', 'read aloud'],
     platforms: {
       ios: s('2026-10-27'), visionos: s('2026-11-12'), android: s('2026-11-02'), windows: s('2026-11-12'),
+    },
+  },
+  {
+    id: 'home-dashboard',
+    group: 'libraries',
+    label: 'Home dashboard',
+    note: 'Continue reading, recently modified books, recent highlights and reading progress for the bookshelf you pick. This device is free; other bookshelves need Pro.',
+    pro: false,
+    aliases: ['home', 'dashboard', 'continue reading', 'resume', 'history', 'recent', 'progress', 'bookshelf', 'start screen'],
+    platforms: {
+      ios: s('2026-12-11'), android: s('2026-12-11'),
+    },
+  },
+  {
+    id: 'kavita-reading-stats',
+    group: 'sync',
+    label: 'Kavita reading stats on Home',
+    note: 'Your Kavita reading activity and yearly stats, shown on Home.',
+    pro: true,
+    aliases: ['Kavita', 'stats', 'statistics', 'heatmap', 'reading activity', 'yearly', 'home'],
+    platforms: {
+      ios: s('2026-12-11'), android: s('2026-12-11'),
+    },
+  },
+  {
+    id: 'copy-to-remote',
+    group: 'libraries',
+    label: 'Copy books to SMB, OneDrive or a host',
+    note: 'Copy books from this device to an SMB folder, OneDrive or a BiblioFuse host. Interrupted copies resume. A host needs its latest app to receive them.',
+    pro: true,
+    aliases: ['copy', 'upload', 'send', 'transfer', 'move books', 'SMB', 'OneDrive', 'NAS', 'host', 'resume copy', 'long press'],
+    platforms: {
+      ios: s('2026-12-09'), visionos: s('2026-12-09'), android: s('2026-12-09'),
+      macos: m('2026-12-09'), windows: m('2026-12-09'), nas: m('2026-12-09'),
+    },
+  },
+  {
+    id: 'host-rename',
+    group: 'streaming',
+    label: 'Rename books on your host',
+    note: 'Rename a book on the Mac, PC or NAS that holds it, from a paired app. Needs the latest host app.',
+    pro: true,
+    aliases: ['rename', 'host', 'server', 'NAS', 'Mac', 'PC', 'file name', 'remote', 'paired'],
+    platforms: {
+      ios: s('2026-12-09'), visionos: s('2026-12-09'), android: s('2026-12-09'),
+      macos: m('2026-12-09'), windows: m('2026-12-09'), nas: m('2026-12-09'),
+    },
+  },
+  {
+    id: 'convert-to-epub',
+    group: 'libraries',
+    label: 'Convert comics to EPUB',
+    note: 'Turn PDF, CBZ, ZIP, CBR and RAR comics into EPUB 2 or EPUB 3.',
+    pro: true,
+    aliases: ['convert', 'conversion', 'EPUB 2', 'EPUB 3', 'PDF to EPUB', 'CBZ to EPUB', 'CBR', 'RAR', 'tools', 'fixed layout'],
+    platforms: {
+      ios: s('2026-12-09'), macos: m('2026-12-09'), visionos: s('2026-12-09'),
+      android: s('2026-12-09'), windows: m('2026-12-09'),
     },
   },
 ];

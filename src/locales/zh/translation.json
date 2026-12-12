@@ -578,7 +578,7 @@
       "text": "获取 BiblioFuse"
     },
     "altTexts": {
-      "heroImage": "BiblioFuse 在 iPhone 上的图书馆",
+      "heroImage": "iPhone 上 BiblioFuse 的“首页”界面：继续阅读、最近修改的书籍和最近的批注",
       "logo": "BiblioFuse 标志",
       "appStore": "在 App Store 下载",
       "googlePlay": "在 Google Play 获取",
@@ -3308,6 +3308,26 @@
       "tts-skip-rules": {
         "label": "朗读跳过规则",
         "note": "选择朗读时跳过的内容，例如链接、页码和脚注。"
+      },
+      "home-dashboard": {
+        "label": "首页面板",
+        "note": "继续阅读、最近修改的书籍、最近的高亮和所选书架的阅读进度。本设备免费；其他书架需要 Pro。"
+      },
+      "kavita-reading-stats": {
+        "label": "首页显示 Kavita 阅读统计",
+        "note": "在首页查看你的 Kavita 阅读动态和年度统计。"
+      },
+      "copy-to-remote": {
+        "label": "将书籍复制到 SMB、OneDrive 或主机",
+        "note": "将本设备上的书籍复制到 SMB 文件夹、OneDrive 或 BiblioFuse 主机。中断的复制可继续。主机需使用其最新版应用才能接收。"
+      },
+      "host-rename": {
+        "label": "在主机上重命名书籍",
+        "note": "通过配对的应用，在存放书籍的 Mac、PC 或 NAS 上重命名书籍。需要最新版主机应用。"
+      },
+      "convert-to-epub": {
+        "label": "将漫画转换为 EPUB",
+        "note": "将 PDF、CBZ、ZIP、CBR 和 RAR 漫画转换为 EPUB 2 或 EPUB 3。"
       }
     },
     "specs": {

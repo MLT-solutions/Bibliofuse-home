@@ -578,7 +578,7 @@
       "text": "Obter o BiblioFuse"
     },
     "altTexts": {
-      "heroImage": "Biblioteca BiblioFuse no iPhone",
+      "heroImage": "Ecrã Início do BiblioFuse no iPhone: Continuar a ler, livros modificados recentemente e anotações recentes",
       "logo": "Logótipo BiblioFuse",
       "appStore": "Descarregar na App Store",
       "googlePlay": "Descarregar no Google Play",
@@ -3308,6 +3308,26 @@
       "tts-skip-rules": {
         "label": "Regras para saltar na leitura em voz alta",
         "note": "Escolha o que a voz salta, como ligações, números de página e notas de rodapé."
+      },
+      "home-dashboard": {
+        "label": "Painel Início",
+        "note": "Continue a ler, livros modificados recentemente, destaques recentes e progresso de leitura da estante que escolher. Este dispositivo é gratuito; as outras estantes requerem Pro."
+      },
+      "kavita-reading-stats": {
+        "label": "Estatísticas de leitura do Kavita no Início",
+        "note": "A sua atividade de leitura e as estatísticas anuais do Kavita, no Início."
+      },
+      "copy-to-remote": {
+        "label": "Copiar livros para SMB, OneDrive ou um anfitrião",
+        "note": "Copie livros deste dispositivo para uma pasta SMB, o OneDrive ou um anfitrião BiblioFuse. As cópias interrompidas são retomadas. O anfitrião precisa da sua app mais recente para as receber."
+      },
+      "host-rename": {
+        "label": "Renomear livros no seu anfitrião",
+        "note": "Renomeie um livro no Mac, PC ou NAS que o guarda, a partir de uma app emparelhada. Requer a app mais recente do anfitrião."
+      },
+      "convert-to-epub": {
+        "label": "Converter banda desenhada para EPUB",
+        "note": "Converta banda desenhada em PDF, CBZ, ZIP, CBR e RAR para EPUB 2 ou EPUB 3."
       }
     },
     "specs": {

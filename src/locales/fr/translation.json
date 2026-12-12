@@ -578,7 +578,7 @@
       "text": "Obtenir BiblioFuse"
     },
     "altTexts": {
-      "heroImage": "Bibliothèque BiblioFuse sur iPhone",
+      "heroImage": "Écran Accueil de BiblioFuse sur iPhone : Reprendre la lecture, livres modifiés récemment et annotations récentes",
       "logo": "Logo BiblioFuse",
       "appStore": "Télécharger sur l'App Store",
       "googlePlay": "Télécharger sur Google Play",
@@ -3308,6 +3308,26 @@
       "tts-skip-rules": {
         "label": "Règles d’exclusion pour la lecture à voix haute",
         "note": "Choisissez ce que la voix ignore : liens, numéros de page, notes de bas de page."
+      },
+      "home-dashboard": {
+        "label": "Tableau de bord Accueil",
+        "note": "Reprise de lecture, livres modifiés récemment, surlignages récents et progression pour l’étagère de votre choix. Cet appareil est gratuit ; les autres étagères nécessitent Pro."
+      },
+      "kavita-reading-stats": {
+        "label": "Statistiques de lecture Kavita sur Accueil",
+        "note": "Votre activité de lecture et vos statistiques annuelles Kavita, affichées sur Accueil."
+      },
+      "copy-to-remote": {
+        "label": "Copier des livres vers SMB, OneDrive ou un hôte",
+        "note": "Copiez des livres de cet appareil vers un dossier SMB, OneDrive ou un hôte BiblioFuse. Les copies interrompues reprennent. L’hôte doit avoir sa dernière app pour les recevoir."
+      },
+      "host-rename": {
+        "label": "Renommer des livres sur votre hôte",
+        "note": "Renommez un livre sur le Mac, PC ou NAS qui l’héberge, depuis une app associée. Nécessite la dernière app hôte."
+      },
+      "convert-to-epub": {
+        "label": "Convertir des BD en EPUB",
+        "note": "Transformez des BD PDF, CBZ, ZIP, CBR et RAR en EPUB 2 ou EPUB 3."
       }
     },
     "specs": {

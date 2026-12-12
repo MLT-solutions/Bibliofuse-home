@@ -578,7 +578,7 @@
       "text": "Download BiblioFuse"
     },
     "altTexts": {
-      "heroImage": "BiblioFuse-bibliotheek op iPhone",
+      "heroImage": "Startscherm van BiblioFuse op iPhone: Verder lezen, onlangs gewijzigde boeken en recente annotaties",
       "logo": "BiblioFuse-logo",
       "appStore": "Download in de App Store",
       "googlePlay": "Download op Google Play",
@@ -3308,6 +3308,26 @@
       "tts-skip-rules": {
         "label": "Overslaregels voor voorlezen",
         "note": "Kies wat de stem overslaat, zoals links, paginanummers en voetnoten."
+      },
+      "home-dashboard": {
+        "label": "Startscherm-dashboard",
+        "note": "Verder lezen, onlangs gewijzigde boeken, recente markeringen en leesvoortgang voor de boekenkast die je kiest. Dit apparaat is gratis; andere boekenkasten vragen Pro."
+      },
+      "kavita-reading-stats": {
+        "label": "Kavita-leesstatistieken op Start",
+        "note": "Je Kavita-leesactiviteit en jaarstatistieken, getoond op Start."
+      },
+      "copy-to-remote": {
+        "label": "Boeken kopiëren naar SMB, OneDrive of een host",
+        "note": "Kopieer boeken van dit apparaat naar een SMB-map, OneDrive of een BiblioFuse-host. Onderbroken kopieën worden hervat. De host heeft zijn nieuwste app nodig om ze te ontvangen."
+      },
+      "host-rename": {
+        "label": "Boeken op je host hernoemen",
+        "note": "Hernoem een boek op de Mac, pc of NAS die het bewaart, vanuit een gekoppelde app. Vereist de nieuwste host-app."
+      },
+      "convert-to-epub": {
+        "label": "Strips omzetten naar EPUB",
+        "note": "Zet PDF-, CBZ-, ZIP-, CBR- en RAR-strips om naar EPUB 2 of EPUB 3."
       }
     },
     "specs": {

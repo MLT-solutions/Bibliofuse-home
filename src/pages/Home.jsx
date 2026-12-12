@@ -149,7 +149,7 @@ function Hero({ lang }) {
 
         <div className="relative mx-auto w-full max-w-[min(380px,100%)] lg:justify-self-end">
           <div className="absolute -inset-10 -z-0 rounded-full bg-[radial-gradient(circle,rgba(45,124,246,0.18),transparent_68%)]" />
-          <img src="/image/home/hero-formats.jpg" alt={t('redesign.altTexts.heroImage')} width="416" height="900" className="relative z-10 block w-full drop-shadow-2xl motion-safe:animate-[float_7s_ease-in-out_infinite]" fetchpriority="high" />
+          <img src={`/image/home/hero-formats-${heroImageLang(lang)}.jpg`} alt={t('redesign.altTexts.heroImage')} width="720" height="1564" className="relative z-10 block w-full drop-shadow-2xl motion-safe:animate-[float_7s_ease-in-out_infinite]" fetchpriority="high" />
           <div className="absolute -left-3 bottom-8 z-20 hidden items-center gap-2.5 rounded-2xl border border-slate-200 bg-white px-3 py-2.5 shadow-xl md:flex lg:-left-6">
             <span className="grid h-9 w-9 place-items-center rounded-lg bg-blue-50 text-blue-600">
               <ProductIcon kind="book" />

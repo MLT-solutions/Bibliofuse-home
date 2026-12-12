@@ -578,7 +578,7 @@
       "text": "BiblioFuse を入手"
     },
     "altTexts": {
-      "heroImage": "iPhone 上の BiblioFuse ライブラリ",
+      "heroImage": "iPhoneのBiblioFuseの「ホーム」画面。続きを読む、最近更新した本、最近の注釈を表示",
       "logo": "BiblioFuse ロゴ",
       "appStore": "App Store でダウンロード",
       "googlePlay": "Google Play で入手",
@@ -3308,6 +3308,26 @@
       "tts-skip-rules": {
         "label": "読み上げのスキップルール",
         "note": "リンク、ページ番号、脚注など、読み上げない内容を選べます。"
+      },
+      "home-dashboard": {
+        "label": "ホームダッシュボード",
+        "note": "続きから読む、最近更新した本、最近のハイライト、選んだ本棚の読書進捗。この端末は無料、ほかの本棚はProが必要です。"
+      },
+      "kavita-reading-stats": {
+        "label": "ホームにKavitaの読書統計",
+        "note": "Kavitaでの読書アクティビティと年間統計をホームに表示。"
+      },
+      "copy-to-remote": {
+        "label": "本をSMB・OneDrive・ホストにコピー",
+        "note": "この端末の本をSMBフォルダ、OneDrive、BiblioFuseホストにコピー。中断したコピーは再開できます。受け取るホストは最新のアプリが必要です。"
+      },
+      "host-rename": {
+        "label": "ホスト上の本の名前を変更",
+        "note": "ペアリングしたアプリから、本があるMac・PC・NAS上で名前を変更。最新のホストアプリが必要です。"
+      },
+      "convert-to-epub": {
+        "label": "コミックをEPUBに変換",
+        "note": "PDF・CBZ・ZIP・CBR・RARのコミックをEPUB 2またはEPUB 3に変換。"
       }
     },
     "specs": {

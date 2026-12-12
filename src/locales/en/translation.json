@@ -714,7 +714,7 @@
       "text": "Get BiblioFuse"
     },
     "altTexts": {
-      "heroImage": "BiblioFuse library on iPhone",
+      "heroImage": "BiblioFuse Home screen on iPhone: Continue reading, recently modified books and recent annotations",
       "logo": "BiblioFuse logo",
       "appStore": "Download on the App Store",
       "googlePlay": "Get it on Google Play",
@@ -3299,6 +3299,26 @@
       "tts-skip-rules": {
         "label": "Read Aloud skip rules",
         "note": "Choose what the voice skips, such as links, page numbers and footnotes."
+      },
+      "home-dashboard": {
+        "label": "Home dashboard",
+        "note": "Continue reading, recently modified books, recent highlights and reading progress for the bookshelf you pick. This device is free; other bookshelves need Pro."
+      },
+      "kavita-reading-stats": {
+        "label": "Kavita reading stats on Home",
+        "note": "Your Kavita reading activity and yearly stats, shown on Home."
+      },
+      "copy-to-remote": {
+        "label": "Copy books to SMB, OneDrive or a host",
+        "note": "Copy books from this device to an SMB folder, OneDrive or a BiblioFuse host. Interrupted copies resume. A host needs its latest app to receive them."
+      },
+      "host-rename": {
+        "label": "Rename books on your host",
+        "note": "Rename a book on the Mac, PC or NAS that holds it, from a paired app. Needs the latest host app."
+      },
+      "convert-to-epub": {
+        "label": "Convert comics to EPUB",
+        "note": "Turn PDF, CBZ, ZIP, CBR and RAR comics into EPUB 2 or EPUB 3."
       }
     },
     "specs": {
