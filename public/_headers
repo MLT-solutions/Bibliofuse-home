@@ -44,3 +44,26 @@
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: credentialless
   Access-Control-Allow-Origin: *
+
+/opds/index.xml
+  Content-Type: application/atom+xml;profile=opds-catalog;kind=acquisition
+  Cache-Control: public, max-age=3600
+
+/opds/LICENSE.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/opds/books/*.cbz
+  Content-Type: application/vnd.comicbook+zip
+  Cache-Control: public, max-age=86400
+
+/opds/books/*.epub
+  Content-Type: application/epub+zip
+  Cache-Control: public, max-age=86400
+
+/opds/books/*.m4b
+  Content-Type: audio/mp4
+  Cache-Control: public, max-age=86400
+
+/opds/covers/*
+  Cache-Control: public, max-age=86400
