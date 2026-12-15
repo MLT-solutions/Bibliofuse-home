@@ -5,8 +5,8 @@
   <updated>2026-12-15T00:00:00Z</updated>
   <author><name>BiblioFuse</name><uri>https://bibliofuse.com/</uri></author>
   <icon>https://bibliofuse.com/app-icon.png</icon>
-  <link rel="self" href="https://bibliofuse.com/opds/index.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
-  <link rel="start" href="https://bibliofuse.com/opds/index.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  <link rel="self" href="https://bibliofuse.pages.dev/opds/index.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  <link rel="start" href="https://bibliofuse.pages.dev/opds/index.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <entry>
     <id>urn:bibliofuse:demo:the-lantern-fox-comic</id>
     <title>The Lantern Fox (Comic)</title>
@@ -15,9 +15,9 @@
     <summary>Mara and Pip follow a moth-lit map to help a drifting lighthouse. Original two-page illustrated sample.</summary>
     <language>en</language>
     <content type="text">Original BiblioFuse demo sample. See the demo license for reuse terms.</content>
-    <link rel="http://opds-spec.org/image" href="https://bibliofuse.com/opds/covers/the-lantern-fox.jpg" type="image/jpeg"/>
-    <link rel="http://opds-spec.org/image/thumbnail" href="https://bibliofuse.com/opds/covers/the-lantern-fox.jpg" type="image/jpeg"/>
-    <link rel="http://opds-spec.org/acquisition/open-access" href="https://bibliofuse.com/opds/books/the-lantern-fox.cbz" type="application/vnd.comicbook+zip"/>
+    <link rel="http://opds-spec.org/image" href="https://bibliofuse.pages.dev/opds/covers/the-lantern-fox.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://bibliofuse.pages.dev/opds/covers/the-lantern-fox.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://bibliofuse.pages.dev/opds/books/the-lantern-fox.cbz" type="application/vnd.comicbook+zip"/>
   </entry>
   <entry>
     <id>urn:bibliofuse:demo:the-lantern-fox-ebook</id>
@@ -27,9 +27,9 @@
     <summary>An original four-chapter story about Mara, a clockwork fox, and a lighthouse lost in the mangroves.</summary>
     <language>en</language>
     <content type="text">Original BiblioFuse demo sample. See the demo license for reuse terms.</content>
-    <link rel="http://opds-spec.org/image" href="https://bibliofuse.com/opds/covers/the-lantern-fox.jpg" type="image/jpeg"/>
-    <link rel="http://opds-spec.org/image/thumbnail" href="https://bibliofuse.com/opds/covers/the-lantern-fox.jpg" type="image/jpeg"/>
-    <link rel="http://opds-spec.org/acquisition/open-access" href="https://bibliofuse.com/opds/books/the-lantern-fox.epub" type="application/epub+zip"/>
+    <link rel="http://opds-spec.org/image" href="https://bibliofuse.pages.dev/opds/covers/the-lantern-fox.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://bibliofuse.pages.dev/opds/covers/the-lantern-fox.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://bibliofuse.pages.dev/opds/books/the-lantern-fox.epub" type="application/epub+zip"/>
   </entry>
   <entry>
     <id>urn:bibliofuse:demo:paperclerk-audio-test</id>
@@ -39,8 +39,8 @@
     <summary>Short narrated welcome clip from the PaperClerk tutorial series, provided as a one-chapter M4B format test.</summary>
     <language>en</language>
     <content type="text">Narration generated with a prebuilt Azure neural voice. Audio test sample; not a full-length audiobook.</content>
-    <link rel="http://opds-spec.org/image" href="https://bibliofuse.com/opds/covers/demo-audiobook.jpg" type="image/jpeg"/>
-    <link rel="http://opds-spec.org/image/thumbnail" href="https://bibliofuse.com/opds/covers/demo-audiobook.jpg" type="image/jpeg"/>
-    <link rel="http://opds-spec.org/acquisition/open-access" href="https://bibliofuse.com/opds/books/paperclerk-audio-test.m4b" type="audio/mp4"/>
+    <link rel="http://opds-spec.org/image" href="https://bibliofuse.pages.dev/opds/covers/demo-audiobook.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://bibliofuse.pages.dev/opds/covers/demo-audiobook.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="https://bibliofuse.pages.dev/opds/books/paperclerk-audio-test.m4b" type="audio/mp4"/>
   </entry>
 </feed>
