@@ -3578,6 +3578,17 @@
             "La progression d'écoute se synchronise par piste et par livre entre iOS et Android",
             "En cas de modifications contradictoires, l'app vous demande de choisir quelle version conserver"
           ]
+        },
+        {
+          "title": "Actions par appui long",
+          "items": [
+            "Appuyez longuement sur un livre pour Ouvrir, Partager, Modifier les métadonnées (note et tags), Analyser la taille du fichier…, Télécharger ou Supprimer le téléchargement, et Supprimer",
+            "Renommer un livre sur un partage accessible en écriture (iPhone et iPad) ; le fichier est renommé sur le partage SMB",
+            "Appuyez longuement sur un dossier pour Télécharger et synchroniser, ou Arrêter la synchronisation du dossier une fois synchronisé (cela supprime ses copies hors ligne)",
+            "Le mode Sélection télécharge ou retire plusieurs livres et dossiers à la fois",
+            "Audio sur Android : appuyez longuement sur une piste ou un dossier pour Ajouter à la playlist… ou Ajouter à la collection…, créez de nouvelles playlists et collections, retirez des entrées et supprimez une liste depuis son en-tête",
+            "SMB n’a pas de listes de lecture ni de À lire ; les playlists et collections audio sur Android sont stockées dans un sidecar dans le partage"
+          ]
         }
       ],
       "limitsTitle": "Bon à savoir",

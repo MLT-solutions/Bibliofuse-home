@@ -3578,6 +3578,17 @@
             "El progreso de escucha se sincroniza por pista y por libro entre iOS y Android",
             "Si hay ediciones en conflicto, la app te pide que elijas qué versión conservar"
           ]
+        },
+        {
+          "title": "Acciones de pulsación larga",
+          "items": [
+            "Mantén pulsado un libro para Abrir, Compartir, Editar metadatos (valoración y etiquetas), Analizar tamaño del archivo…, Descargar o Eliminar descarga, y Eliminar",
+            "Renombrar un libro en un recurso compartido escribible (iPhone y iPad); el archivo se renombra en el recurso compartido SMB",
+            "Mantén pulsada una carpeta para Descargar y sincronizar, o Dejar de sincronizar carpeta una vez sincronizada (elimina sus copias sin conexión)",
+            "El modo de selección descarga o elimina varios libros y carpetas a la vez",
+            "Audio en Android: mantén pulsada una pista o carpeta para Añadir a lista de reproducción… o Añadir a colección…, crea listas de reproducción y colecciones nuevas, elimina entradas y elimina una lista desde su encabezado",
+            "SMB no tiene listas de lectura ni Quiero leer; las listas de reproducción y colecciones de audio en Android se guardan en un sidecar en el recurso compartido"
+          ]
         }
       ],
       "limitsTitle": "Conviene saber",

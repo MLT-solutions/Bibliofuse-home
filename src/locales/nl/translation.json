@@ -3578,6 +3578,17 @@
             "Luistervoortgang wordt per nummer en per boek gesynchroniseerd tussen iOS en Android",
             "Bij conflicterende bewerkingen vraagt de app je te kiezen welke versie je wilt behouden"
           ]
+        },
+        {
+          "title": "Acties bij lang indrukken",
+          "items": [
+            "Houd een boek ingedrukt voor Openen, Delen, Metadata bewerken (beoordeling en tags), Bestandsgrootte analyseren…, Downloaden of Download verwijderen, en Verwijderen",
+            "Hernoem een boek op een beschrijfbare share (iPhone en iPad); het bestand wordt hernoemd op de SMB-share",
+            "Houd een map ingedrukt voor Downloaden en synchroniseren, of Map niet meer synchroniseren zodra deze is gesynchroniseerd (verwijdert de offline kopieën)",
+            "De selectiemodus downloadt of verwijdert meerdere boeken en mappen tegelijk",
+            "Audio op Android: houd een nummer of map ingedrukt voor Toevoegen aan afspeellijst… of Toevoegen aan collectie…, maak nieuwe afspeellijsten en collecties aan, verwijder items en verwijder een lijst via de kop",
+            "SMB heeft geen leeslijsten of Wil ik lezen; audio-afspeellijsten en -collecties op Android worden opgeslagen in een sidecar in de share"
+          ]
         }
       ],
       "limitsTitle": "Goed om te weten",

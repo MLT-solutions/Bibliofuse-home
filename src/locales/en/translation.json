@@ -3570,6 +3570,17 @@
             "Listening progress syncs per track and per book across iOS and Android",
             "Conflicting edits prompt you to choose which version to keep"
           ]
+        },
+        {
+          "title": "Long-press actions",
+          "items": [
+            "Long-press a book for Open, Share, Edit metadata (rating and tags), Analyze file size…, Download or Remove Download, and Delete",
+            "Rename a book on a writable share (iPhone and iPad); the file is renamed on the SMB share",
+            "Long-press a folder for Download & Sync, or Stop Syncing Folder once synced (removes its offline copies)",
+            "Select mode downloads or removes several books and folders at once",
+            "Audio on Android: long-press a track or folder for Add to playlist… or Add to collection…, create new playlists and collections, remove entries, and delete a list from its header",
+            "SMB has no reading lists or Want to Read; audio playlists and collections on Android are stored in a sidecar in the share"
+          ]
         }
       ],
       "limitsTitle": "Good to know",

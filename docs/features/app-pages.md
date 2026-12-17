@@ -151,8 +151,10 @@ iCloud and OneDrive (open, share, rename, edit metadata/rating/tags, analyze fil
 copy to Remote on iCloud, download/remove download, folder Download & Sync, audio
 long-press actions; Android OneDrive audio adds playlist/collection creation and
 removal), and Calibre/OPDS (managed offline download actions and folder sync only,
-read-only server lists). SMB and Docker pages are excluded because their right-click
-context menus are not enabled. NAS setup guides (`NasSetupPage.jsx`) now render a "What you can do"
+read-only server lists), plus direct SMB (same long-press actions as OneDrive, with
+rename applied to the file on a writable share; Android audio adds playlist/collection
+creation and removal stored in the share sidecar). The Docker page is excluded because
+its right-click context menu is not enabled. NAS setup guides (`NasSetupPage.jsx`) now render a "What you can do"
 `featuresTitle`/`features` grid between the screenshots and FAQ, mirroring Kavita.
 
 Translated in all 11 locales, like the NAS setup pages. A translated setup step must use the

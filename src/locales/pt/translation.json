@@ -3578,6 +3578,17 @@
             "O progresso de audição é sincronizado por faixa e por livro entre iOS e Android",
             "Edições em conflito solicitam que você escolha qual versão manter"
           ]
+        },
+        {
+          "title": "Ações de toque longo",
+          "items": [
+            "Toque sem soltar num livro para Abrir, Partilhar, Editar metadados (classificação e etiquetas), Analisar tamanho do ficheiro…, Transferir ou Remover transferência, e Eliminar",
+            "Renomear um livro numa partilha com permissão de escrita (iPhone e iPad); o ficheiro é renomeado na partilha SMB",
+            "Toque sem soltar numa pasta para Transferir e sincronizar, ou Parar de sincronizar pasta depois de sincronizada (remove as respetivas cópias offline)",
+            "O modo de seleção transfere ou remove vários livros e pastas de uma vez",
+            "Áudio no Android: toque sem soltar numa faixa ou pasta para Adicionar à lista de reprodução… ou Adicionar à coleção…, crie novas listas de reprodução e coleções, remova entradas e elimine uma lista a partir do cabeçalho",
+            "O SMB não tem listas de leitura nem Quero ler; as listas de reprodução e coleções de áudio no Android são guardadas num sidecar na partilha"
+          ]
         }
       ],
       "limitsTitle": "Convém saber",
