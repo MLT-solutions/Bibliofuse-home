@@ -1206,9 +1206,9 @@
         "buttonLabel": "Tabla de compatibilidad de sincronización del servidor",
         "eyebrow": "Guía de sincronización del lector",
         "title": "Compatibilidad de sincronización del lector de cómics por fuente de contenido",
-        "description": "Compara la sincronización de BiblioFuse con iCloud, SMB, OneDrive, OPDS, Kavita, Komga, Calibre Content Server y BiblioFuse Host para TXT, EPUB, PDF, CBZ y CBR.",
-        "intro": "Elige tu dispositivo y consulta las tablas para ver qué acciones y formatos se sincronizan con tu fuente.",
-        "note": "Una marca verde indica que la integración admite esa acción y formato. Una celda vacía indica que no es compatible. La compatibilidad también puede depender de las capacidades del servidor y de que se pueda asociar la ubicación entre formatos. Calibre Content Server no tiene un lector PDF integrado; por eso su columna PDF está vacía.",
+        "description": "Compara la compatibilidad de sincronización y gestión mediante pulsación larga de BiblioFuse con iCloud, SMB, OneDrive, OPDS, Kavita, Komga, Calibre Content Server, Host BiblioFuse y Audiobookshelf en formatos de ebook, cómic y audio.",
+        "intro": "Empieza por tu dispositivo de lectura y luego abre la pestaña E-book o Audiolibro de cada fuente para ver sus tablas de acciones de sincronización y gestión mediante pulsación larga.",
+        "note": "Una marca verde indica que la fuente admite esa acción para el formato; — significa que no es compatible. Las capacidades del servidor y la asignación verificable de formatos pueden afectar a la compatibilidad. Calibre Content Server no tiene un lector PDF integrado, así que sus celdas PDF están vacías. La gestión mediante pulsación larga refleja los menús de las apps de iPhone, iPad y Android; el lector web no tiene menú de clic derecho.",
         "formatList": "Formatos incluidos: TXT, EPUB, PDF, CBZ y CBR.",
         "sourcesHeading": "Compatibilidad por fuente de contenido",
         "imageCaption": "Compatibilidad de sincronización por acción y formato.",
@@ -1236,35 +1236,44 @@
           "Kavita",
           "Komga",
           "Calibre Content Server",
-          "Host BiblioFuse"
+          "Host BiblioFuse",
+          "Audiobookshelf"
         ],
         "faqs": [
           {
-            "q": "¿BiblioFuse sincroniza el progreso con cualquier servidor OPDS?",
-            "a": "No. OPDS estándar no define un contrato común para que la aplicación sincronice progreso, marcadores o anotaciones. Las integraciones nativas pueden ofrecer más funciones; consulta la tabla de cada fuente y formato."
+            "q": "¿BiblioFuse sincroniza el progreso de lectura con todos los servidores OPDS?",
+            "a": "No. El OPDS estándar no define un contrato común de sincronización dirigido por la app para el progreso de lectura, los marcadores ni las anotaciones. Las integraciones nativas pueden ofrecer funciones de sincronización adicionales; compara cada fuente y formato en las tablas de compatibilidad."
           },
           {
-            "q": "¿Qué formatos de cómic y libros incluye la tabla?",
-            "a": "La tabla incluye TXT, EPUB, PDF, CBZ y CBR. La compatibilidad varía según la fuente y la posibilidad de asociar de forma segura la posición o anotación con el formato."
+            "q": "¿Qué formatos de ebook, cómic y audio se incluyen en las tablas?",
+            "a": "Las tablas de ebook y cómic cubren TXT, EPUB, PDF, CBZ y CBR. Las tablas de audio cubren M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF, Opus, OGG, MKA y AMR. La compatibilidad varía según la fuente, el códec de la plataforma y si una posición o anotación se asocia de forma segura con ese formato."
           },
           {
-            "q": "¿Calibre Content Server sincroniza el progreso de PDF?",
-            "a": "La columna PDF está vacía porque Calibre Content Server no tiene un lector PDF integrado en esta comparación. Las demás marcas de Calibre se limitan a formatos y ubicaciones que BiblioFuse puede asociar."
+            "q": "¿Calibre Content Server sincroniza el progreso de lectura de PDF?",
+            "a": "No. La columna PDF está vacía porque Calibre Content Server no tiene un lector PDF integrado en esta comparación. El resto de marcas de Calibre se limitan a los formatos y ubicaciones que BiblioFuse puede asociar."
+          },
+          {
+            "q": "¿Qué fuentes admiten la sincronización de audiolibros?",
+            "a": "SMB y OneDrive sincronizan el progreso de escucha, las estadísticas de escucha y las listas de reproducción/colecciones en iOS y Android mediante archivos auxiliares. iCloud sincroniza las estadísticas de escucha y las listas de reproducción/colecciones en iOS, mientras que su progreso de audio permanece en el dispositivo. Audiobookshelf sincroniza el progreso, los marcadores, las estadísticas de escucha y las listas de reproducción/colecciones a través del servidor. El audio OPDS mantiene el progreso en este dispositivo."
+          },
+          {
+            "q": "¿Qué muestran las tablas de gestión mediante pulsación larga?",
+            "a": "Muestran las acciones de pulsación larga en las apps de iPhone, iPad y Android: mantener sin conexión, renombrar, valoración y etiquetas, compartir, analizar tamaño del archivo, copiar a remoto, eliminar, marcar como leído/no leído, colecciones, listas de lectura, Want to Read, listas de reproducción y colecciones de audio. El lector web no tiene menú de clic derecho."
           }
         ],
         "platformHeading": "Fuentes de sincronización por dispositivo",
         "platforms": [
           {
             "devices": "iPhone y iPad",
-            "sources": "iCloud, SMB, OneDrive, Kavita, Komga, Calibre Content Server, Host BiblioFuse"
+            "sources": "iCloud, SMB, OneDrive, Kavita, Komga, Calibre Content Server, Host BiblioFuse y Audiobookshelf."
           },
           {
             "devices": "Apple Vision Pro",
-            "sources": "iCloud, Kavita, Komga, Calibre Content Server, Host BiblioFuse"
+            "sources": "iCloud, SMB, OneDrive, Kavita, Komga, Calibre Content Server y Host BiblioFuse."
           },
           {
             "devices": "Teléfonos y tablets Android",
-            "sources": "Kavita, Komga, Calibre Content Server, Host BiblioFuse"
+            "sources": "SMB, OneDrive, Kavita, Komga, Calibre Content Server, Host BiblioFuse y Audiobookshelf."
           },
           {
             "devices": "Mac y PC con Windows",
@@ -1282,6 +1291,62 @@
           "optional": "Carpeta opcional para imágenes incrustadas en notas.",
           "api": "API directa",
           "apiDetail": "Los datos de lectura compatibles se sincronizan mediante el servidor."
+        },
+        "audioFormatList": "Formatos de audio incluidos: M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF, Opus, OGG, MKA y AMR. AIFF y CAF son exclusivos de iOS; OGG, MKA y AMR son exclusivos de Android; Opus necesita iOS 18.4 o posterior.",
+        "tabs": {
+          "ebook": "E-book",
+          "audiobook": "Audiolibro"
+        },
+        "syncHeading": "Acciones de sincronización por formato",
+        "managementHeading": "Gestión mediante pulsación larga por formato",
+        "managementCaption": "Mantén pulsado un libro en la app de iPhone, iPad o Android. Las tarjetas de carpeta también ofrecen Descargar y sincronizar en las fuentes compatibles; el lector web no tiene menú de clic derecho.",
+        "formatHeader": "Formato",
+        "notSupportedEbook": "El e-book no es compatible con {{source}}.",
+        "notSupportedAudio": "El audiolibro no es compatible con {{source}}.",
+        "sourceNotes": {
+          "icloudEbook": "Copiar a remoto está disponible en los libros de iCloud; los libros de SMB y OneDrive ya son remotos. Renombrar en OneDrive establece un título de visualización local en iPhone y iPad, mientras que en iCloud y SMB se renombra el archivo. Eliminar se oculta mientras «Ocultar opciones de eliminación» esté activado. Las tarjetas de carpeta también ofrecen Descargar y sincronizar.",
+          "icloudAudio": "El progreso de escucha se sincroniza mediante archivos auxiliares para SMB y OneDrive en iOS y Android. En iCloud, el progreso de audio permanece en este dispositivo; las estadísticas de escucha y las listas de reproducción/colecciones se sincronizan mediante iCloud en iOS. Reproducir carpeta como audiolibro aparece en las filas locales y de iCloud; las carpetas conectadas continúan automáticamente las secuencias numeradas.",
+          "opdsEbook": "El OPDS estándar guarda los datos de lectura en este dispositivo. Las descargas sin conexión, la sincronización de carpetas y la selección múltiple se gestionan desde el menú de pulsación larga.",
+          "opdsAudio": "El audio OPDS se reproduce en la pestaña Audio cuando un catálogo ofrece un archivo de audio directo. Los formatos dependen de los códecs del dispositivo; el progreso permanece en este dispositivo y no hay acciones de menú para listas de reproducción, colecciones ni sin conexión.",
+          "kavita": "TXT se lee localmente y queda fuera de la sincronización con el servidor. Las colecciones se añaden desde series; las listas de lectura, desde libros o series. Crea, renombra y elimina listas desde sus menús de pulsación larga.",
+          "komga": "TXT se lee localmente. Las colecciones contienen series; las listas de lectura contienen libros. Crea, renombra y elimina listas desde sus menús de pulsación larga.",
+          "calibre": "Calibre Content Server es de solo lectura para las listas del servidor: no hay acciones de colección, lista de lectura ni Want to Read. El PDF no es compatible con la sincronización de Calibre.",
+          "host": "Abrir aparece en el menú de Android (tocar abre en iOS). Las acciones del host dependen de las capacidades que anuncie tu Host BiblioFuse. Eliminar se oculta mientras «Ocultar opciones de eliminación» esté activado.",
+          "abs": "La reproducción directa usa los códecs del dispositivo; los demás archivos recurren a la transcodificación HLS del servidor cuando ffmpeg está habilitado. Las series son de solo lectura y no se ofrece renombrar."
+        },
+        "syncActions": {
+          "progress": "Progreso de lectura",
+          "bookmark": "Marcador",
+          "annotation": "Nota / subrayado",
+          "tags": "Etiquetas del libro",
+          "rating": "Valoración",
+          "listeningProgress": "Progreso de escucha",
+          "audioBookmarks": "Marcadores",
+          "listeningStats": "Estadísticas de escucha",
+          "playlists": "Listas de reproducción y colecciones"
+        },
+        "capabilities": {
+          "open": "Abrir",
+          "offline": "Descargar / eliminar",
+          "editMetadata": "Valoración y etiquetas",
+          "rename": "Renombrar",
+          "share": "Compartir",
+          "analyze": "Analizar tamaño del archivo",
+          "copyToRemote": "Copiar a remoto",
+          "delete": "Eliminar",
+          "folderSync": "Descarga y sincronización de carpetas",
+          "select": "Seleccionar varios",
+          "markRead": "Marcar como leído / no leído",
+          "collections": "Colecciones",
+          "readingLists": "Listas de lectura",
+          "wantToRead": "Want to Read",
+          "createLists": "Crear / eliminar listas",
+          "removeFromList": "Quitar de la lista",
+          "saveCopy": "Guardar copia",
+          "details": "Detalles",
+          "playFolder": "Reproducir carpeta",
+          "playlists": "Listas de reproducción",
+          "markFinished": "Marcar como terminado"
         }
       },
       "manage": {
@@ -3074,7 +3139,10 @@
             "Elige tu NAS en BiblioFuse Host dentro de la Biblioteca de la app (Pro)",
             "Transmite CBZ, CBR, ZIP, RAR, EPUB, PDF y TXT desde tu NAS",
             "Descarga libros para leer sin conexión",
-            "El progreso, los marcadores, los resaltados y las notas se sincronizan entre el navegador y la app"
+            "El progreso, los marcadores, los resaltados y las notas se sincronizan entre el navegador y la app",
+            "Mantén pulsado un libro en las apps de iOS y Android para Editar etiquetas y valoración, Renombrar en el host (cuando sea compatible), Analizar tamaño del archivo… (cuando sea compatible), Descargar para uso sin conexión o Eliminar descarga, Guardar en la biblioteca (iOS) / Guardar en el dispositivo (Android), y Eliminar cuando esté activado",
+            "Mantén pulsada una carpeta para Descargar y sincronizar, o Dejar de sincronizar carpeta para eliminar sus copias sin conexión",
+            "Las acciones de pulsación larga están en las apps de iOS y Android; el lector web no tiene menú de clic derecho"
           ]
         },
         {
@@ -3235,7 +3303,10 @@
             "Elige tu NAS en BiblioFuse Host dentro de la Biblioteca de la app (Pro)",
             "Transmite CBZ, CBR, ZIP, RAR, EPUB, PDF y TXT desde tu NAS",
             "Descarga libros para leer sin conexión",
-            "El progreso, los marcadores, los resaltados y las notas se sincronizan entre el navegador y la app"
+            "El progreso, los marcadores, los resaltados y las notas se sincronizan entre el navegador y la app",
+            "Mantén pulsado un libro en las apps de iOS y Android para Editar etiquetas y valoración, Renombrar en el host (cuando sea compatible), Analizar tamaño del archivo… (cuando sea compatible), Descargar para uso sin conexión o Eliminar descarga, Guardar en la biblioteca (iOS) / Guardar en el dispositivo (Android), y Eliminar cuando esté activado",
+            "Mantén pulsada una carpeta para Descargar y sincronizar, o Dejar de sincronizar carpeta para eliminar sus copias sin conexión",
+            "Las acciones de pulsación larga están en las apps de iOS y Android; el lector web no tiene menú de clic derecho"
           ]
         },
         {
@@ -4105,7 +4176,7 @@
       },
       "audio-lists": {
         "label": "Listas de reproducción y colecciones de audio",
-        "note": "Listas de reproducción y colecciones limitadas a la fuente para carpetas de audio conectadas, con sincronización mediante archivos auxiliares para SMB y OneDrive. Las listas locales permanecen en el dispositivo."
+        "note": "Listas de reproducción y colecciones limitadas a la fuente para audio local, de iCloud, SMB y OneDrive, con sincronización mediante archivos auxiliares para carpetas conectadas. Las listas locales del dispositivo permanecen en el dispositivo."
       },
       "abs-lists": {
         "label": "Listas de reproducción y colecciones de Audiobookshelf",
@@ -4113,7 +4184,7 @@
       },
       "audio-playback-modes": {
         "label": "Modos de reproducción al final de pista",
-        "note": "Elige siguiente automático, repetir carpeta, repetir pista o detener tras la pista para secuencias de audio locales, SMB y OneDrive."
+        "note": "Elige siguiente automático, repetir carpeta, repetir pista o detener tras la pista para colas de carpetas y listas de reproducción locales, de iCloud, SMB y OneDrive."
       },
       "listening-stats": {
         "label": "Estadísticas de escucha de Audiobookshelf",
@@ -4121,7 +4192,7 @@
       },
       "consumption-stats": {
         "label": "Estadísticas de lectura y escucha por fuente",
-        "note": "Actividad de lectura y escucha por fuente: tiempo leído, páginas leídas, tiempo de escucha, mapas de calor y rachas, con sincronización mediante archivos auxiliares para carpetas y hosts conectados."
+        "note": "Actividad por fuente para fuentes de ebooks locales, iCloud (iOS), SMB, OneDrive y host BiblioFuse: tiempo leído, páginas leídas, tiempo de escucha, mapas de calor y rachas, sincronizados entre dispositivos."
       },
       "premium-themes": {
         "label": "Temas Pro de la app",
@@ -4141,7 +4212,35 @@
       },
       "rebuild-thumbnails": {
         "label": "Reconstruir miniaturas de carpetas",
-        "note": "Borra las miniaturas de carpetas en caché y reconstruye portadas, incluidos mosaicos de cuatro portadas."
+        "note": "Borra las miniaturas de carpetas en caché y reconstruye portadas, incluidos los mosaicos recursivos de cuatro portadas de carpetas."
+      },
+      "audio-playlist-playback": {
+        "label": "Reproducción secuencial de listas",
+        "note": "Las listas de reproducción locales, de iCloud, SMB y OneDrive se reproducen como una cola plana desde la entrada tocada; repetir carpeta envuelve la lista y las colecciones reproducen solo la entrada seleccionada."
+      },
+      "player-waveform": {
+        "label": "Forma de onda animada del reproductor",
+        "note": "Forma de onda de tres bandas sobre la barra de tiempo del reproductor, recortada en el cabezal de reproducción y coloreada para los temas Estándar y Pro."
+      },
+      "player-artwork-fallbacks": {
+        "label": "Portada y vinilo de respaldo del reproductor",
+        "note": "Portada incrustada o de la misma carpeta en el reproductor y en Now Playing del sistema o la pantalla de bloqueo; un vinilo renderizado como respaldo cuando no existe portada."
+      },
+      "folder-artwork-fallbacks": {
+        "label": "Mosaicos de portadas de carpeta y marcador de estantería",
+        "note": "Mosaicos recursivos de cuatro portadas de carpetas a partir de libros anidados, y una ilustración de estantería adaptable al tema para carpetas sin portada real."
+      },
+      "abs-list-management": {
+        "label": "Gestión de listas de Audiobookshelf y pestaña Series",
+        "note": "Crea y elimina listas de reproducción y colecciones de Audiobookshelf, quita o selecciona varios libros y explora Series del servidor en modo de solo lectura."
+      },
+      "animated-launch-screen": {
+        "label": "Pantalla de inicio animada",
+        "note": "Revelado limpio del logotipo de BiblioFuse con animación de resorte, aura pulsante, barrido de luz enmascarado y fundido de salida, más una pantalla de presentación con reflejo enmascarado negro."
+      },
+      "icloud-audio-folders": {
+        "label": "Carpetas de audio de iCloud en Ubicaciones",
+        "note": "Ubicaciones muestra carpetas locales y de iCloud con audio, incluidas las carpetas solo de audio, con pistas hermanas de iCloud que se cargan a pedido."
       }
     },
     "specs": {

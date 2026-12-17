@@ -1272,28 +1272,28 @@
         "buttonLabel": "Server Sync Compatibility Table",
         "eyebrow": "Book reader sync guide",
         "title": "Comic Reader Sync Compatibility by Content Source",
-        "description": "Compare BiblioFuse comic reader sync support for iCloud, SMB, OneDrive, OPDS, Kavita, Komga, Calibre Content Server, and BiblioFuse Host across TXT, EPUB, PDF, CBZ, and CBR.",
-        "intro": "Start with your reading device, then check the tables below to see which actions and book formats sync with your source.",
+        "description": "Compare BiblioFuse sync and long-press management support for iCloud, SMB, OneDrive, OPDS, Kavita, Komga, Calibre Content Server, BiblioFuse Host and Audiobookshelf across ebook, comic and audio formats.",
+        "intro": "Start with your reading device, then open each source's E-Book or Audiobook tab for its sync-action and long-press management tables.",
         "platformHeading": "Sync sources by device",
         "platforms": [
           {
             "devices": "iPhone and iPad",
-            "sources": "iCloud, SMB, OneDrive, Kavita, Komga, Calibre Content Server, and BiblioFuse Host."
+            "sources": "iCloud, SMB, OneDrive, Kavita, Komga, Calibre Content Server, BiblioFuse Host, and Audiobookshelf."
           },
           {
             "devices": "Apple Vision Pro",
-            "sources": "iCloud, Kavita, Komga, Calibre Content Server, and BiblioFuse Host."
+            "sources": "iCloud, SMB, OneDrive, Kavita, Komga, Calibre Content Server, and BiblioFuse Host."
           },
           {
             "devices": "Android phones and tablets",
-            "sources": "Kavita, Komga, Calibre Content Server, and BiblioFuse Host."
+            "sources": "SMB, OneDrive, Kavita, Komga, Calibre Content Server, BiblioFuse Host, and Audiobookshelf."
           },
           {
             "devices": "Mac and Windows PC",
             "sources": "Add SMB shares as library sources. iCloud Drive supports reading sync. On Windows, use iCloud for Windows."
           }
         ],
-        "note": "A green check means the source integration supports that sync action and format. A blank cell means it is not supported by that integration. Server capabilities and verifiable format mapping can affect support. Calibre Content Server has no built-in PDF reader, so its PDF column is blank.",
+        "note": "A green check means the source supports that action for the format; — means it is not supported. Server capabilities and verifiable format mapping can affect support. Calibre Content Server has no built-in PDF reader, so its PDF cells are blank. Long-press management reflects the iPhone, iPad and Android app menus; the web reader has no right-click menu.",
         "formatList": "Formats covered: TXT, EPUB, PDF, CBZ, and CBR.",
         "sourcesHeading": "Sync compatibility by content source",
         "overviewAlt": "BiblioFuse sync overview. Source readers and managed downloads sync through the remote library. iCloud, SMB, and OneDrive keep sidecar files beside the book. Kavita, Komga, Calibre, and BiblioFuse Host sync supported reading data through their server APIs. The sidecar assets folder is optional and holds embedded note images.",
@@ -1324,7 +1324,8 @@
           "Kavita",
           "Komga",
           "Calibre Content Server",
-          "BiblioFuse Host"
+          "BiblioFuse Host",
+          "Audiobookshelf"
         ],
         "faqs": [
           {
@@ -1332,14 +1333,78 @@
             "a": "No. Standard OPDS does not define one common app-driven sync contract for reading progress, bookmarks, or annotations. Native integrations can expose additional sync features; compare each source and format in the compatibility tables."
           },
           {
-            "q": "Which comic and ebook formats are included in the sync table?",
-            "a": "The table covers TXT, EPUB, PDF, CBZ, and CBR. Support varies by source and by whether a reading position or annotation can be mapped safely to that format."
+            "q": "Which ebook, comic and audio formats are included in the tables?",
+            "a": "Ebook and comic tables cover TXT, EPUB, PDF, CBZ and CBR. Audio tables cover M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF, Opus, OGG, MKA and AMR. Support varies by source, platform codec and whether a position or annotation maps safely to that format."
           },
           {
             "q": "Does Calibre Content Server sync PDF reading progress?",
-            "a": "The PDF column is blank because Calibre Content Server does not have a built-in PDF reader in this comparison. The other Calibre checks are limited to formats and locations BiblioFuse can map."
+            "a": "No. The PDF column is blank because Calibre Content Server does not have a built-in PDF reader in this comparison. The other Calibre checks are limited to formats and locations BiblioFuse can map."
+          },
+          {
+            "q": "Which sources support audiobook sync?",
+            "a": "SMB and OneDrive sync listening progress, listening stats and playlists/collections across iOS and Android through sidecars. iCloud syncs listening stats and playlists/collections on iOS, while its audio progress stays on the device. Audiobookshelf syncs progress, bookmarks, listening stats and playlists/collections through the server. OPDS audio keeps progress on this device."
+          },
+          {
+            "q": "What do the long-press management tables show?",
+            "a": "They list long-press actions in the iPhone, iPad and Android apps: keep offline, rename, rating & tags, share, analyze file size, copy to remote, delete, mark read/unread, collections, reading lists, Want to Read, audio playlists and collections. The web reader has no right-click menu."
           }
-        ]
+        ],
+        "audioFormatList": "Audio formats covered: M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF, Opus, OGG, MKA, and AMR. AIFF and CAF are iOS-only; OGG, MKA and AMR are Android-only; Opus needs iOS 18.4 or later.",
+        "tabs": {
+          "ebook": "E-Book",
+          "audiobook": "Audiobook"
+        },
+        "syncHeading": "Sync actions by format",
+        "managementHeading": "Long-press management by format",
+        "managementCaption": "Long-press a book in the iPhone, iPad or Android app. Folder cards also offer Download & Sync on supported sources; the web reader has no right-click menu.",
+        "formatHeader": "Format",
+        "notSupportedEbook": "E-book is not supported for {{source}}.",
+        "notSupportedAudio": "Audiobook is not supported for {{source}}.",
+        "sourceNotes": {
+          "icloudEbook": "Copy to Remote is available on iCloud books; SMB and OneDrive books are already remote. OneDrive Rename sets a local display title on iPhone and iPad, while iCloud and SMB rename the file. Delete is hidden while Hide delete options is on. Folder cards also offer Download & Sync.",
+          "icloudAudio": "Listening progress syncs through sidecars for SMB and OneDrive on iOS and Android. On iCloud, audio progress stays on this device; listening stats and playlists/collections sync through iCloud on iOS. Play folder as audiobook appears on local and iCloud rows; connected folders auto-continue numbered sequences.",
+          "opdsEbook": "Standard OPDS keeps reading data on this device. Offline downloads, folder sync and multi-select are managed from the long-press menu.",
+          "opdsAudio": "OPDS audio plays in the Audio tab when a catalog offers a direct audio file. Formats follow device codecs; progress stays on this device and there are no playlist, collection or offline menu actions.",
+          "kavita": "TXT is read locally and stays out of server sync. Collections are added from series; Reading Lists from books or series. Create, rename and delete lists from their long-press menus.",
+          "komga": "TXT is read locally. Collections hold series; Reading Lists hold books. Create, rename and delete lists from their long-press menus.",
+          "calibre": "Calibre Content Server is read-only for server lists: there are no collection, reading-list or Want to Read actions. PDF is not supported for Calibre sync.",
+          "host": "Open appears in the Android menu (tap opens on iOS). Host actions depend on the capabilities advertised by your BiblioFuse Host. Delete is hidden while Hide delete options is on.",
+          "abs": "Direct play uses device codecs; other files fall back to the server's HLS transcode when ffmpeg is enabled. Series are read-only and rename is not offered."
+        },
+        "syncActions": {
+          "progress": "Reading progress",
+          "bookmark": "Bookmark",
+          "annotation": "Note / highlight",
+          "tags": "Book tags",
+          "rating": "Rating",
+          "listeningProgress": "Listening progress",
+          "audioBookmarks": "Bookmarks",
+          "listeningStats": "Listening stats",
+          "playlists": "Playlists & collections"
+        },
+        "capabilities": {
+          "open": "Open",
+          "offline": "Download / remove",
+          "editMetadata": "Rating & tags",
+          "rename": "Rename",
+          "share": "Share",
+          "analyze": "Analyze file size",
+          "copyToRemote": "Copy to Remote",
+          "delete": "Delete",
+          "folderSync": "Folder download & sync",
+          "select": "Select multiple",
+          "markRead": "Mark read / unread",
+          "collections": "Collections",
+          "readingLists": "Reading lists",
+          "wantToRead": "Want to Read",
+          "createLists": "Create / delete lists",
+          "removeFromList": "Remove from list",
+          "saveCopy": "Save copy",
+          "details": "Details",
+          "playFolder": "Play folder",
+          "playlists": "Playlists",
+          "markFinished": "Mark finished"
+        }
       },
       "manage": {
         "eyebrow": "Easy library management",
@@ -1951,7 +2016,10 @@
             "Choose your NAS under BiblioFuse Host in the app Library (Pro)",
             "Stream CBZ, CBR, ZIP, RAR, EPUB, PDF and TXT from your NAS",
             "Download books for offline reading",
-            "Progress, bookmarks, highlights and notes sync between the browser and the app"
+            "Progress, bookmarks, highlights and notes sync between the browser and the app",
+            "Long-press a book in the iOS and Android apps for Edit Tags & Rating, Rename on the host (when supported), Analyze file size… (when supported), Download for Offline or Remove Download, Save to Library (iOS) / Save to Device (Android), and Delete when enabled",
+            "Long-press a folder for Download & Sync, or Stop Syncing Folder to remove its offline copies",
+            "Long-press actions live in the iOS and Android apps; the web reader has no right-click menu"
           ]
         },
         {
@@ -2590,7 +2658,10 @@
             "Choose your NAS under BiblioFuse Host in the app Library (Pro)",
             "Stream CBZ, CBR, ZIP, RAR, EPUB, PDF and TXT from your NAS",
             "Download books for offline reading",
-            "Progress, bookmarks, highlights and notes sync between the browser and the app"
+            "Progress, bookmarks, highlights and notes sync between the browser and the app",
+            "Long-press a book in the iOS and Android apps for Edit Tags & Rating, Rename on the host (when supported), Analyze file size… (when supported), Download for Offline or Remove Download, Save to Library (iOS) / Save to Device (Android), and Delete when enabled",
+            "Long-press a folder for Download & Sync, or Stop Syncing Folder to remove its offline copies",
+            "Long-press actions live in the iOS and Android apps; the web reader has no right-click menu"
           ]
         },
         {
@@ -4097,7 +4168,7 @@
       },
       "audio-lists": {
         "label": "Audio playlists & collections",
-        "note": "Source-scoped playlists and collections for connected audio folders, with sidecar sync for SMB and OneDrive. Local-device lists stay on the device."
+        "note": "Source-scoped playlists and collections for local, iCloud, SMB and OneDrive audio, with sidecar sync for connected folders. Local-device lists stay on the device."
       },
       "abs-lists": {
         "label": "Audiobookshelf playlists & collections",
@@ -4105,7 +4176,7 @@
       },
       "audio-playback-modes": {
         "label": "Track-end playback modes",
-        "note": "Choose auto next, repeat folder, repeat track or stop after track for local, SMB and OneDrive audio sequences."
+        "note": "Choose auto next, repeat folder, repeat track or stop after track for local, iCloud, SMB and OneDrive folder and playlist queues."
       },
       "listening-stats": {
         "label": "Audiobookshelf listening stats",
@@ -4113,7 +4184,7 @@
       },
       "consumption-stats": {
         "label": "Reading & listening stats per source",
-        "note": "Per-source reading and listening activity: time read, pages read, listening time, heatmaps and streaks, with sidecar sync for connected folders and hosts."
+        "note": "Per-source activity for local, iCloud (iOS), SMB, OneDrive and BiblioFuse host ebook sources: time read, pages read, listening time, heatmaps and streaks, synced across devices."
       },
       "premium-themes": {
         "label": "Pro app themes",
@@ -4133,7 +4204,35 @@
       },
       "rebuild-thumbnails": {
         "label": "Rebuild folder thumbnails",
-        "note": "Clear cached folder thumbnails and rebuild covers, including four-cover folder mosaics."
+        "note": "Clear cached folder thumbnails and rebuild covers, including recursive four-cover folder mosaics."
+      },
+      "audio-playlist-playback": {
+        "label": "Sequential playlist playback",
+        "note": "Local, iCloud, SMB and OneDrive playlists play as one flattened queue from the tapped entry; repeat folder wraps the playlist and collections play only the selected entry."
+      },
+      "player-waveform": {
+        "label": "Animated player waveform",
+        "note": "Three-band waveform above the player time bar, clipped at the playhead and coloured for standard and Pro themes."
+      },
+      "player-artwork-fallbacks": {
+        "label": "Player artwork & vinyl fallback",
+        "note": "Embedded or same-folder cover art in the player and system Now Playing or lock screen; a rendered vinyl fallback when no cover exists."
+      },
+      "folder-artwork-fallbacks": {
+        "label": "Folder cover mosaics & bookshelf placeholder",
+        "note": "Recursive four-cover folder mosaics from nested books, and a theme-adaptive bookshelf illustration for folders without real cover art."
+      },
+      "abs-list-management": {
+        "label": "Audiobookshelf list management & Series tab",
+        "note": "Create and delete Audiobookshelf playlists and collections, remove or multi-select books, and browse server Series read-only."
+      },
+      "animated-launch-screen": {
+        "label": "Animated launch screen",
+        "note": "Clean BiblioFuse mark reveal with spring animation, pulsing aura, masked light sweep and fade-out, plus a black masked-reflection splash."
+      },
+      "icloud-audio-folders": {
+        "label": "iCloud audio folders in Locations",
+        "note": "Locations lists local and iCloud folders containing audio, including audio-only folders, with iCloud sibling tracks loading on demand."
       }
     },
     "specs": {

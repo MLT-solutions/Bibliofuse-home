@@ -1206,9 +1206,9 @@
         "buttonLabel": "Tabel kompatibilitas sinkronisasi server",
         "eyebrow": "Panduan sinkronisasi pembaca",
         "title": "Kompatibilitas sinkronisasi pembaca komik menurut sumber konten",
-        "description": "Bandingkan sinkronisasi BiblioFuse dengan iCloud, SMB, OneDrive, OPDS, Kavita, Komga, Calibre Content Server, dan BiblioFuse Host untuk format TXT, EPUB, PDF, CBZ, dan CBR.",
-        "intro": "Sinkronkan posisi baca dan data bacaan lainnya antarperangkat melalui sumber yang kompatibel. Lihat opsi untuk perangkat Anda dan periksa tabel untuk setiap format buku.",
-        "note": "Tanda centang hijau berarti integrasi sumber mendukung sinkronisasi untuk tindakan dan format tersebut. Sel kosong berarti tidak didukung. Dukungan dapat bergantung pada kemampuan server dan pemetaan posisi yang dapat diverifikasi antarformat. Calibre Content Server tidak memiliki pembaca PDF bawaan, sehingga kolom PDF kosong.",
+        "description": "Bandingkan dukungan sinkronisasi BiblioFuse dan manajemen tekan lama untuk iCloud, SMB, OneDrive, OPDS, Kavita, Komga, Calibre Content Server, BiblioFuse Host, dan Audiobookshelf di seluruh format ebook, komik, dan audio.",
+        "intro": "Mulai dari perangkat baca Anda, lalu buka tab E-Book atau Audiobook setiap sumber untuk tabel tindakan sinkronisasi dan manajemen tekan lamanya.",
+        "note": "Tanda centang hijau berarti sumber mendukung tindakan tersebut untuk format itu; — berarti tidak didukung. Kemampuan server dan pemetaan format yang dapat diverifikasi dapat memengaruhi dukungan. Calibre Content Server tidak memiliki pembaca PDF bawaan, sehingga sel PDF-nya kosong. Manajemen tekan lama mencerminkan menu aplikasi iPhone, iPad, dan Android; pembaca web tidak memiliki menu klik kanan.",
         "formatList": "Format yang tercakup: TXT, EPUB, PDF, CBZ, dan CBR.",
         "sourcesHeading": "Kompatibilitas sinkronisasi menurut sumber konten",
         "imageCaption": "Dukungan sinkronisasi menurut tindakan membaca dan format.",
@@ -1236,35 +1236,44 @@
           "Kavita",
           "Komga",
           "Calibre Content Server",
-          "Host BiblioFuse"
+          "Host BiblioFuse",
+          "Audiobookshelf"
         ],
         "faqs": [
           {
-            "q": "Apakah BiblioFuse menyinkronkan progres membaca dengan semua server OPDS?",
-            "a": "Tidak. OPDS standar tidak memiliki kontrak umum untuk sinkronisasi progres, penanda, atau anotasi di aplikasi. Integrasi native dapat menyediakan fitur tambahan; lihat tabel setiap sumber dan format."
+            "q": "Apakah BiblioFuse menyinkronkan progres membaca dengan setiap server OPDS?",
+            "a": "Tidak. OPDS standar tidak mendefinisikan satu kontrak sinkronisasi umum yang digerakkan aplikasi untuk progres membaca, penanda, atau anotasi. Integrasi native dapat menyediakan fitur sinkronisasi tambahan; bandingkan setiap sumber dan format dalam tabel kompatibilitas."
           },
           {
-            "q": "Format komik dan ebook apa saja yang dicakup tabel ini?",
-            "a": "Tabel ini mencakup TXT, EPUB, PDF, CBZ, dan CBR. Dukungan berbeda menurut sumber dan kemampuan memetakan posisi atau anotasi ke format dengan aman."
+            "q": "Format ebook, komik, dan audio apa saja yang disertakan dalam tabel?",
+            "a": "Tabel ebook dan komik mencakup TXT, EPUB, PDF, CBZ, dan CBR. Tabel audio mencakup M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF, Opus, OGG, MKA, dan AMR. Dukungan bervariasi menurut sumber, codec platform, dan apakah posisi atau anotasi dapat dipetakan dengan aman ke format tersebut."
           },
           {
             "q": "Apakah Calibre Content Server menyinkronkan progres membaca PDF?",
-            "a": "Kolom PDF kosong karena Calibre Content Server tidak memiliki pembaca PDF bawaan dalam perbandingan ini. Tanda Calibre lainnya terbatas pada format dan lokasi yang dapat dipetakan BiblioFuse."
+            "a": "Tidak. Kolom PDF kosong karena Calibre Content Server tidak memiliki pembaca PDF bawaan dalam perbandingan ini. Tanda Calibre lainnya terbatas pada format dan lokasi yang dapat dipetakan BiblioFuse."
+          },
+          {
+            "q": "Sumber mana yang mendukung sinkronisasi buku audio?",
+            "a": "SMB dan OneDrive menyinkronkan progres mendengarkan, statistik mendengarkan, serta daftar putar/koleksi di iOS dan Android melalui sidecar. iCloud menyinkronkan statistik mendengarkan serta daftar putar/koleksi di iOS, sedangkan progres audionya tetap di perangkat. Audiobookshelf menyinkronkan progres, penanda, statistik mendengarkan, serta daftar putar/koleksi melalui server. Audio OPDS menyimpan progres di perangkat ini."
+          },
+          {
+            "q": "Apa yang ditampilkan tabel manajemen tekan lama?",
+            "a": "Tabel ini mencantumkan tindakan tekan lama di aplikasi iPhone, iPad, dan Android: simpan offline, ganti nama, peringkat & tag, bagikan, analisis ukuran berkas, salin ke jarak jauh, hapus, tandai sudah/belum dibaca, koleksi, daftar baca, Ingin Dibaca, daftar putar dan koleksi audio. Pembaca web tidak memiliki menu klik kanan."
           }
         ],
         "platformHeading": "Sumber sinkronisasi menurut perangkat",
         "platforms": [
           {
             "devices": "iPhone dan iPad",
-            "sources": "iCloud, SMB, OneDrive, Kavita, Komga, Calibre Content Server, Host BiblioFuse"
+            "sources": "iCloud, SMB, OneDrive, Kavita, Komga, Calibre Content Server, Host BiblioFuse, dan Audiobookshelf."
           },
           {
             "devices": "Apple Vision Pro",
-            "sources": "iCloud, Kavita, Komga, Calibre Content Server, Host BiblioFuse"
+            "sources": "iCloud, SMB, OneDrive, Kavita, Komga, Calibre Content Server, dan Host BiblioFuse."
           },
           {
             "devices": "Ponsel dan tablet Android",
-            "sources": "Kavita, Komga, Calibre Content Server, Host BiblioFuse"
+            "sources": "SMB, OneDrive, Kavita, Komga, Calibre Content Server, Host BiblioFuse, dan Audiobookshelf."
           },
           {
             "devices": "Mac dan PC Windows",
@@ -1282,6 +1291,62 @@
           "optional": "Folder opsional untuk gambar yang disematkan dalam catatan.",
           "api": "API langsung",
           "apiDetail": "Data bacaan yang didukung disinkronkan melalui server."
+        },
+        "audioFormatList": "Format audio yang tercakup: M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF, Opus, OGG, MKA, dan AMR. AIFF dan CAF khusus iOS; OGG, MKA, dan AMR khusus Android; Opus memerlukan iOS 18.4 atau lebih baru.",
+        "tabs": {
+          "ebook": "E-Book",
+          "audiobook": "Audiobook"
+        },
+        "syncHeading": "Tindakan sinkronisasi menurut format",
+        "managementHeading": "Manajemen tekan lama menurut format",
+        "managementCaption": "Tekan lama buku di aplikasi iPhone, iPad, atau Android. Kartu folder juga menawarkan Unduh & Sinkronkan pada sumber yang didukung; pembaca web tidak memiliki menu klik kanan.",
+        "formatHeader": "Format",
+        "notSupportedEbook": "E-Book tidak didukung untuk {{source}}.",
+        "notSupportedAudio": "Audiobook tidak didukung untuk {{source}}.",
+        "sourceNotes": {
+          "icloudEbook": "Salin ke Jarak Jauh tersedia pada buku iCloud; buku SMB dan OneDrive sudah berada di jarak jauh. Ganti Nama di OneDrive menetapkan judul tampilan lokal di iPhone dan iPad, sedangkan iCloud dan SMB mengganti nama berkasnya. Hapus disembunyikan saat Sembunyikan opsi hapus aktif. Kartu folder juga menawarkan Unduh & Sinkronkan.",
+          "icloudAudio": "Progres mendengarkan disinkronkan melalui sidecar untuk SMB dan OneDrive di iOS dan Android. Di iCloud, progres audio tetap di perangkat ini; statistik mendengarkan serta daftar putar/koleksi disinkronkan melalui iCloud di iOS. Putar folder sebagai buku audio muncul pada baris lokal dan iCloud; folder yang terhubung melanjutkan urutan bernomor secara otomatis.",
+          "opdsEbook": "OPDS standar menyimpan data bacaan di perangkat ini. Unduhan offline, sinkronisasi folder, dan pilih beberapa dikelola dari menu tekan lama.",
+          "opdsAudio": "Audio OPDS diputar di tab Audio saat katalog menawarkan berkas audio langsung. Format mengikuti codec perangkat; progres tetap di perangkat ini dan tidak ada tindakan daftar putar, koleksi, atau menu offline.",
+          "kavita": "TXT dibaca secara lokal dan tidak ikut sinkronisasi server. Koleksi ditambahkan dari seri; Daftar Baca dari buku atau seri. Buat, ganti nama, dan hapus daftar dari menu tekan lamanya.",
+          "komga": "TXT dibaca secara lokal. Koleksi berisi seri; Daftar Baca berisi buku. Buat, ganti nama, dan hapus daftar dari menu tekan lamanya.",
+          "calibre": "Calibre Content Server bersifat baca-saja untuk daftar server: tidak ada tindakan koleksi, daftar baca, atau Ingin Dibaca. PDF tidak didukung untuk sinkronisasi Calibre.",
+          "host": "Buka muncul di menu Android (ketuk membuka di iOS). Tindakan host bergantung pada kemampuan yang diiklankan oleh Host BiblioFuse Anda. Hapus disembunyikan saat Sembunyikan opsi hapus aktif.",
+          "abs": "Pemutaran langsung menggunakan codec perangkat; berkas lain beralih ke transkode HLS server saat ffmpeg diaktifkan. Seri bersifat baca-saja dan ganti nama tidak tersedia."
+        },
+        "syncActions": {
+          "progress": "Progres membaca",
+          "bookmark": "Penanda",
+          "annotation": "Catatan / sorotan",
+          "tags": "Tag buku",
+          "rating": "Peringkat",
+          "listeningProgress": "Progres mendengarkan",
+          "audioBookmarks": "Penanda",
+          "listeningStats": "Statistik mendengarkan",
+          "playlists": "Daftar putar & koleksi"
+        },
+        "capabilities": {
+          "open": "Buka",
+          "offline": "Unduh / hapus",
+          "editMetadata": "Peringkat & tag",
+          "rename": "Ganti nama",
+          "share": "Bagikan",
+          "analyze": "Analisis ukuran berkas",
+          "copyToRemote": "Salin ke Jarak Jauh",
+          "delete": "Hapus",
+          "folderSync": "Unduh & sinkronkan folder",
+          "select": "Pilih beberapa",
+          "markRead": "Tandai sudah / belum dibaca",
+          "collections": "Koleksi",
+          "readingLists": "Daftar baca",
+          "wantToRead": "Ingin Dibaca",
+          "createLists": "Buat / hapus daftar",
+          "removeFromList": "Hapus dari daftar",
+          "saveCopy": "Simpan salinan",
+          "details": "Detail",
+          "playFolder": "Putar folder",
+          "playlists": "Daftar putar",
+          "markFinished": "Tandai selesai"
         }
       },
       "manage": {
@@ -3074,7 +3139,10 @@
             "Pilih NAS Anda di bawah BiblioFuse Host di Pustaka aplikasi (Pro)",
             "Streaming CBZ, CBR, ZIP, RAR, EPUB, PDF, dan TXT dari NAS Anda",
             "Unduh buku untuk dibaca offline",
-            "Progres, penanda, sorotan, dan catatan disinkronkan antara peramban dan aplikasi"
+            "Progres, penanda, sorotan, dan catatan disinkronkan antara peramban dan aplikasi",
+            "Tekan lama buku di aplikasi iOS dan Android untuk Edit Tag & Peringkat, Ganti Nama di host (bila didukung), Analisis ukuran berkas… (bila didukung), Unduh untuk Offline atau Hapus Unduhan, Simpan ke Pustaka (iOS) / Simpan ke Perangkat (Android), dan Hapus bila diaktifkan",
+            "Tekan lama folder untuk Unduh & Sinkronkan, atau Hentikan Sinkronisasi Folder untuk menghapus salinan offline-nya",
+            "Tindakan tekan lama tersedia di aplikasi iOS dan Android; pembaca web tidak memiliki menu klik kanan"
           ]
         },
         {
@@ -3235,7 +3303,10 @@
             "Pilih NAS Anda di bawah BiblioFuse Host di Pustaka aplikasi (Pro)",
             "Streaming CBZ, CBR, ZIP, RAR, EPUB, PDF, dan TXT dari NAS Anda",
             "Unduh buku untuk dibaca offline",
-            "Progres, penanda, sorotan, dan catatan disinkronkan antara peramban dan aplikasi"
+            "Progres, penanda, sorotan, dan catatan disinkronkan antara peramban dan aplikasi",
+            "Tekan lama buku di aplikasi iOS dan Android untuk Edit Tag & Peringkat, Ganti Nama di host (bila didukung), Analisis ukuran berkas… (bila didukung), Unduh untuk Offline atau Hapus Unduhan, Simpan ke Pustaka (iOS) / Simpan ke Perangkat (Android), dan Hapus bila diaktifkan",
+            "Tekan lama folder untuk Unduh & Sinkronkan, atau Hentikan Sinkronisasi Folder untuk menghapus salinan offline-nya",
+            "Tindakan tekan lama tersedia di aplikasi iOS dan Android; pembaca web tidak memiliki menu klik kanan"
           ]
         },
         {
@@ -4105,7 +4176,7 @@
       },
       "audio-lists": {
         "label": "Daftar putar & koleksi audio",
-        "note": "Daftar putar dan koleksi per sumber untuk folder audio yang terhubung, dengan sinkron sidecar untuk SMB dan OneDrive. Daftar perangkat lokal tetap di perangkat."
+        "note": "Daftar putar dan koleksi per sumber untuk audio lokal, iCloud, SMB, dan OneDrive, dengan sinkron sidecar untuk folder yang terhubung. Daftar perangkat lokal tetap di perangkat."
       },
       "abs-lists": {
         "label": "Daftar putar & koleksi Audiobookshelf",
@@ -4113,7 +4184,7 @@
       },
       "audio-playback-modes": {
         "label": "Mode pemutaran akhir trek",
-        "note": "Pilih lanjut otomatis, ulangi folder, ulangi trek, atau berhenti setelah trek untuk urutan audio lokal, SMB, dan OneDrive."
+        "note": "Pilih lanjut otomatis, ulangi folder, ulangi trek, atau berhenti setelah trek untuk antrean folder dan daftar putar lokal, iCloud, SMB, dan OneDrive."
       },
       "listening-stats": {
         "label": "Statistik mendengarkan Audiobookshelf",
@@ -4121,7 +4192,7 @@
       },
       "consumption-stats": {
         "label": "Statistik membaca & mendengarkan per sumber",
-        "note": "Aktivitas membaca dan mendengarkan per sumber: waktu membaca, halaman dibaca, waktu mendengarkan, peta panas, dan rentetan, dengan sinkron sidecar untuk folder dan host yang terhubung."
+        "note": "Aktivitas per sumber untuk sumber ebook lokal, iCloud (iOS), SMB, OneDrive, dan host BiblioFuse: waktu membaca, halaman dibaca, waktu mendengarkan, peta panas, dan rentetan, tersinkron di seluruh perangkat."
       },
       "premium-themes": {
         "label": "Tema aplikasi Pro",
@@ -4141,7 +4212,35 @@
       },
       "rebuild-thumbnails": {
         "label": "Bangun ulang thumbnail folder",
-        "note": "Hapus thumbnail folder yang di-cache dan bangun ulang sampul, termasuk mosaik empat sampul folder."
+        "note": "Hapus thumbnail folder yang di-cache dan bangun ulang sampul, termasuk mosaik empat sampul folder rekursif."
+      },
+      "audio-playlist-playback": {
+        "label": "Pemutaran daftar putar berurutan",
+        "note": "Daftar putar lokal, iCloud, SMB, dan OneDrive diputar sebagai satu antrean datar mulai dari entri yang diketuk; ulangi folder memutar ulang seluruh daftar putar dan koleksi hanya memutar entri yang dipilih."
+      },
+      "player-waveform": {
+        "label": "Gelombang pemutar beranimasi",
+        "note": "Gelombang tiga pita di atas bilah waktu pemutar, terpotong di posisi pemutaran dan berwarna untuk tema standar dan Pro."
+      },
+      "player-artwork-fallbacks": {
+        "label": "Sampul pemutar & fallback vinyl",
+        "note": "Sampul tertanam atau dari folder yang sama di pemutar dan Now Playing sistem atau layar kunci; fallback vinyl yang dirender saat tidak ada sampul."
+      },
+      "folder-artwork-fallbacks": {
+        "label": "Mosaik sampul folder & ilustrasi rak buku",
+        "note": "Mosaik empat sampul folder rekursif dari buku bertingkat, dan ilustrasi rak buku yang adaptif terhadap tema untuk folder tanpa sampul asli."
+      },
+      "abs-list-management": {
+        "label": "Manajemen daftar Audiobookshelf & tab Seri",
+        "note": "Buat dan hapus daftar putar serta koleksi Audiobookshelf, hapus atau pilih beberapa buku, dan jelajahi Seri server secara baca-saja."
+      },
+      "animated-launch-screen": {
+        "label": "Layar peluncuran beranimasi",
+        "note": "Penampakan mark BiblioFuse yang bersih dengan animasi pegas, aura berdenyut, sapuan cahaya bertopeng dan fade-out, plus splash pemantulan bertopeng hitam."
+      },
+      "icloud-audio-folders": {
+        "label": "Folder audio iCloud di Lokasi",
+        "note": "Lokasi mencantumkan folder lokal dan iCloud yang berisi audio, termasuk folder khusus audio, dengan trek saudara iCloud dimuat sesuai permintaan."
       }
     },
     "specs": {

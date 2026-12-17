@@ -80,10 +80,17 @@ as library sources and describes iCloud Drive reading sync separately. The Engli
 guide links to the full-size overview artwork. The other locales render the overview
 as translated HTML.
 
-The first card groups iCloud, SMB, and OneDrive. English shows the updated graphic
-with an expandable data table. Other locales show the translated data table directly.
-The cards for Standard OPDS, Kavita, Komga, Calibre Content Server, and BiblioFuse Host
-use localized graphics and expandable semantic HTML tables.
+Each source card now leads with **E-Book** and **Audiobook** tabs (added 2026-12-17). Inside
+a supported tab are two format tables: **Sync actions by format** and **Long-press
+management by format** (actions from the iPhone, iPad and Android context menus). A tab
+the source does not support renders an empty table with a not-supported note. Audiobook
+data covers supported audio formats, listening progress, listening stats, playlists and
+collections; the compatibility matrix lives in `DATA` inside
+`ReaderSyncCompatibility.jsx`. The old per-source PNG table cards and their `<details>`
+tables were removed from the page; the English overview graphic and the localized HTML
+overview remain. Source cards link to their reader/direct-cloud pages, with the combined
+iCloud / SMB / OneDrive card linking to all three. Audiobookshelf is now a source card
+too (audio-only; its E-Book tab is the empty not-supported state).
 
 The route uses the `redesign.comicReaderPage.syncCompatibility` locale copy, FAQPage,
 ItemList, and BreadcrumbList schema, and the shared SEO component's canonical, Open Graph,
@@ -115,6 +122,10 @@ Both pages are translated in all 11 locales and follow the normal indexing rule 
 `docs/<guide>[.<lang>].md` in the distribution repo (`zh` → `zh-CN`). Menu names in a
 translation come from the NAS web UI's `i18n.js` and DSM's own language (English DSM terms
 for `id`/`ms`, which DSM does not offer).
+The "Read in the BiblioFuse app" feature group now lists the iOS/Android long-press
+management capabilities for host books (Edit Tags & Rating, Rename on the host, Analyze
+file size, Download/Remove Download, Save to Library/Save to Device, Delete, folder
+Download & Sync) and notes that the web reader has no right-click menu.
 Screenshots in `public/image/nas/` are the NAS distribution repo's sample-library shots.
 Social cards are `public/image/nas/og-<id>[.<lang>].jpg` (1200×630, one per page and language). SEO titles
 stay ≤ 47 columns and descriptions ≤ 155 (CJK counts double) so Google shows them whole; the
@@ -664,21 +675,24 @@ The homepage FAQ is down to **four** top-level questions. The rest moved to `/gu
 reader page's own FAQ. The four that remain keep the FAQPage schema on the site's
 strongest page.
 
-### Feature matrix refresh (2026-12-17)
-`PLATFORMS` now lists iOS 2.1.25, Android/Android TV 2.0.25 and NAS 0.1.20. `RELEASES`
-adds iOS 2.1.25 (2026-12-16), Android/Android TV 2.0.24 (2026-12-15) and 2.0.25
-(2026-12-16), and NAS 0.1.19 (2026-12-12) and 0.1.20 (2026-12-15). New `FEATURES` rows
-cover the Audio tab and audiobook player, audio formats, Audiobookshelf, SMB/OneDrive
-audio streaming, OPDS audio, audio playlists/collections (Android merged only), ABS
-playlists/collections, track-end playback modes, ABS listening stats, per-source
-consumption stats (Android/Windows/NAS merged), Pro app themes, Reader Look, the free demo
-catalog, generated covers and thumbnail rebuild. `SPECS` gains an `audio-formats` row and
-adds Audiobookshelf to `library-sources` for iOS/Android. Existing rows updated:
-`smb-onedrive`, `library-fast-scroll`, `opds` and `home-dashboard` notes/aliases;
-`copy-to-remote` and `host-rename` NAS cells are shipped (0.1.19). All English locale
-keys (`featureMatrix.features.*` and `specs.*`) are mirrored across the 11 locales.
-Do not mark iOS audio playlists, iOS consumption stats, or iOS ABS create/delete as
-shipped from main until `research-consumption-stats-tracking` merges.
+### Feature matrix refresh (2026-12-17, latest submissions)
+`PLATFORMS` now lists iOS 2.1.26, Android/Android TV 2.0.26 and NAS 0.1.20. `RELEASES`
+adds iOS 2.1.26 (2026-12-17) and Android/Android TV 2.0.26 (2026-12-17). Because the site
+treats submitted builds as released (product decision 2026-12-08), the 2.1.26 / 2.0.26
+cells are `shipped` green cells: audio playlists/collections (now iOS + Android),
+sequential playlist playback, animated player waveform, player artwork/vinyl fallback,
+folder cover mosaics/bookshelf placeholder, ABS list management/Series tab, Android
+animated launch screen, and iOS iCloud audio folders. `consumption-stats` moves to
+shipped on iOS/Android (time and pages summary) with macOS host merged; track-end
+playback modes are shipped on Android too. Feature cells render only a green dot and the
+resolved version (no In App Review / not-yet subtext or partial/review legend); merged
+cells stay hidden unless "Include features built but not yet released" is on. New row
+labels/notes and changed notes are mirrored across all 11 locales.
+
+Earlier 2026-12-17 update: `PLATFORMS` versions moved to iOS 2.1.25 / Android 2.0.25 /
+NAS 0.1.20, with 15 new audio/ABS/theme/stats rows and an `audio-formats` SPECS row. The
+old instruction to hold iOS audio lists/stats until the branch merged is superseded by
+the 2.1.26 submission in the release ladder.
 
 ## `/comicreader/` edition chooser replaced the compare table
 

@@ -1206,9 +1206,9 @@
         "buttonLabel": "服务器同步兼容性表",
         "eyebrow": "阅读器同步指南",
         "title": "按内容来源查看漫画阅读器同步兼容性",
-        "description": "比较 BiblioFuse 在 iCloud、SMB、OneDrive、OPDS、Kavita、Komga、Calibre Content Server 和 BiblioFuse Host 中对 TXT、EPUB、PDF、CBZ、CBR 的同步支持。",
-        "intro": "通过兼容的内容源，在不同设备之间同步阅读进度和其他阅读数据。请查看你的设备支持哪些内容源，以及各图书格式支持哪些同步项目。",
-        "note": "绿色勾号表示该来源集成支持对应操作和格式；空白表示该集成不支持。支持情况可能取决于服务器能力，以及阅读位置能否在格式间可靠映射。Calibre Content Server 没有内置 PDF 阅读器，因此 PDF 列留空。",
+        "description": "比较 BiblioFuse 在 iCloud、SMB、OneDrive、OPDS、Kavita、Komga、Calibre Content Server、BiblioFuse 主机和 Audiobookshelf 中对电子书、漫画和音频格式的同步与长按管理支持。",
+        "intro": "请先选择你的阅读设备，然后打开各来源的「电子书」或「有声书」标签页，查看其同步操作与长按管理表格。",
+        "note": "绿色勾号表示该来源对该格式支持此操作；— 表示不支持。服务器能力和可验证的格式映射可能影响支持情况。Calibre Content Server 没有内置 PDF 阅读器，因此其 PDF 单元格留空。长按管理反映 iPhone、iPad 和 Android 应用的菜单；网页阅读器没有右键菜单。",
         "formatList": "包含格式：TXT、EPUB、PDF、CBZ 和 CBR。",
         "sourcesHeading": "按内容来源查看同步兼容性",
         "imageCaption": "按阅读操作和图书格式查看同步支持。",
@@ -1236,35 +1236,44 @@
           "Kavita",
           "Komga",
           "Calibre Content Server",
-          "BiblioFuse 主机"
+          "BiblioFuse 主机",
+          "Audiobookshelf"
         ],
         "faqs": [
           {
             "q": "BiblioFuse 能与所有 OPDS 服务器同步阅读进度吗？",
-            "a": "不能。标准 OPDS 没有统一定义应用端的阅读进度、书签或批注同步协议。原生集成可能提供更多同步功能；请查看各来源和格式的兼容性表。"
+            "a": "不能。标准 OPDS 没有为阅读进度、书签或批注统一定义一种由应用驱动的通用同步协议。原生集成可提供额外的同步功能；请在兼容性表中比较各来源和格式。"
           },
           {
-            "q": "同步表涵盖哪些漫画和电子书格式？",
-            "a": "本表涵盖 TXT、EPUB、PDF、CBZ 和 CBR。支持情况取决于来源，以及阅读位置或批注能否可靠映射到相应格式。"
+            "q": "表格涵盖哪些电子书、漫画和音频格式？",
+            "a": "电子书和漫画表格涵盖 TXT、EPUB、PDF、CBZ 和 CBR。音频表格涵盖 M4B、MP3、M4A、AAC、FLAC、WAV、AIFF、CAF、Opus、OGG、MKA 和 AMR。支持情况因来源、平台编解码器以及阅读位置或批注能否安全映射到该格式而异。"
           },
           {
             "q": "Calibre Content Server 会同步 PDF 阅读进度吗？",
-            "a": "PDF 列留空，因为 Calibre Content Server 在此比较范围内没有内置 PDF 阅读器。Calibre 的其他勾选也仅适用于 BiblioFuse 能可靠映射的位置和格式。"
+            "a": "不会。PDF 列为空，因为在此比较范围内 Calibre Content Server 没有内置 PDF 阅读器。Calibre 的其他勾选仅限于 BiblioFuse 能映射的格式和位置。"
+          },
+          {
+            "q": "哪些来源支持有声书同步？",
+            "a": "SMB 和 OneDrive 在 iOS 与 Android 上通过附属文件同步收听进度、收听统计以及播放列表/收藏集。iCloud 在 iOS 上同步收听统计和播放列表/收藏集，而其音频进度保留在设备上。Audiobookshelf 通过服务器同步进度、书签、收听统计和播放列表/收藏集。OPDS 音频将进度保留在此设备。"
+          },
+          {
+            "q": "长按管理表格显示什么内容？",
+            "a": "它们列出 iPhone、iPad 和 Android 应用中的长按操作：保留离线、重命名、评分与标签、分享、分析文件大小、复制到远程、删除、标记已读/未读、收藏集、阅读清单、想读、音频播放列表和收藏集。网页阅读器没有右键菜单。"
           }
         ],
         "platformHeading": "各设备支持的同步来源",
         "platforms": [
           {
             "devices": "iPhone 和 iPad",
-            "sources": "iCloud、SMB、OneDrive、Kavita、Komga、Calibre Content Server、BiblioFuse 主机"
+            "sources": "iCloud、SMB、OneDrive、Kavita、Komga、Calibre Content Server、BiblioFuse 主机和 Audiobookshelf。"
           },
           {
             "devices": "Apple Vision Pro",
-            "sources": "iCloud、Kavita、Komga、Calibre Content Server、BiblioFuse 主机"
+            "sources": "iCloud、SMB、OneDrive、Kavita、Komga、Calibre Content Server 和 BiblioFuse 主机。"
           },
           {
             "devices": "Android 手机和平板电脑",
-            "sources": "Kavita、Komga、Calibre Content Server、BiblioFuse 主机"
+            "sources": "SMB、OneDrive、Kavita、Komga、Calibre Content Server、BiblioFuse 主机和 Audiobookshelf。"
           },
           {
             "devices": "Mac 和 Windows PC",
@@ -1282,6 +1291,62 @@
           "optional": "用于存放笔记内嵌图片的可选文件夹。",
           "api": "直接 API 同步",
           "apiDetail": "通过服务器同步受支持的阅读数据。"
+        },
+        "audioFormatList": "涵盖的音频格式：M4B、MP3、M4A、AAC、FLAC、WAV、AIFF、CAF、Opus、OGG、MKA 和 AMR。AIFF 和 CAF 仅限 iOS；OGG、MKA 和 AMR 仅限 Android；Opus 需要 iOS 18.4 或更高版本。",
+        "tabs": {
+          "ebook": "电子书",
+          "audiobook": "有声书"
+        },
+        "syncHeading": "按格式划分的同步操作",
+        "managementHeading": "按格式划分的长按管理",
+        "managementCaption": "在 iPhone、iPad 或 Android 应用中长按书籍。支持的来源上，文件夹卡片还提供「下载并同步」；网页阅读器没有右键菜单。",
+        "formatHeader": "格式",
+        "notSupportedEbook": "{{source}} 不支持电子书。",
+        "notSupportedAudio": "{{source}} 不支持有声书。",
+        "sourceNotes": {
+          "icloudEbook": "iCloud 图书可使用「复制到远程」；SMB 和 OneDrive 图书已经位于远程。OneDrive 的「重命名」会在 iPhone 和 iPad 上设置本地显示标题，而 iCloud 和 SMB 会重命名文件。开启「隐藏删除选项」时会隐藏删除。文件夹卡片还提供「下载并同步」。",
+          "icloudAudio": "在 iOS 和 Android 上，SMB 和 OneDrive 的收听进度通过附属文件同步。在 iCloud 上，音频进度保留在此设备；收听统计和播放列表/收藏集在 iOS 上通过 iCloud 同步。「将文件夹作为有声书播放」出现在本地和 iCloud 行中；已连接文件夹会自动继续编号序列。",
+          "opdsEbook": "标准 OPDS 将阅读数据保留在此设备。离线下载、文件夹同步和多选通过长按菜单管理。",
+          "opdsAudio": "当目录提供直接音频文件时，OPDS 音频在音频标签页中播放。格式取决于设备编解码器；进度保留在此设备，且没有播放列表、收藏集或离线菜单操作。",
+          "kavita": "TXT 在本地读取，不参与服务器同步。收藏集从系列添加；阅读清单从图书或系列添加。可通过长按菜单创建、重命名和删除列表。",
+          "komga": "TXT 在本地读取。收藏集包含系列；阅读清单包含图书。可通过长按菜单创建、重命名和删除列表。",
+          "calibre": "Calibre Content Server 的服务器列表为只读：没有收藏集、阅读清单或想读操作。Calibre 同步不支持 PDF。",
+          "host": "「打开」出现在 Android 菜单中（iOS 上点按即可打开）。主机操作取决于你的 BiblioFuse Host 所公布的能力。开启「隐藏删除选项」时会隐藏删除。",
+          "abs": "直接播放使用设备编解码器；启用 ffmpeg 时，其他文件会回退到服务器的 HLS 转码。系列为只读，不提供重命名。"
+        },
+        "syncActions": {
+          "progress": "阅读进度",
+          "bookmark": "书签",
+          "annotation": "笔记／高亮",
+          "tags": "图书标签",
+          "rating": "评分",
+          "listeningProgress": "收听进度",
+          "audioBookmarks": "书签",
+          "listeningStats": "收听统计",
+          "playlists": "播放列表与收藏集"
+        },
+        "capabilities": {
+          "open": "打开",
+          "offline": "下载／移除",
+          "editMetadata": "评分与标签",
+          "rename": "重命名",
+          "share": "分享",
+          "analyze": "分析文件大小",
+          "copyToRemote": "复制到远程",
+          "delete": "删除",
+          "folderSync": "文件夹下载与同步",
+          "select": "多选",
+          "markRead": "标记已读／未读",
+          "collections": "收藏集",
+          "readingLists": "阅读清单",
+          "wantToRead": "想读",
+          "createLists": "创建／删除列表",
+          "removeFromList": "从列表移除",
+          "saveCopy": "保存副本",
+          "details": "详细信息",
+          "playFolder": "播放文件夹",
+          "playlists": "播放列表",
+          "markFinished": "标记已完成"
         }
       },
       "manage": {
@@ -3074,7 +3139,10 @@
             "在应用「书库」的 BiblioFuse Host 下选择你的 NAS（Pro）",
             "从你的 NAS 流式读取 CBZ、CBR、ZIP、RAR、EPUB、PDF 和 TXT",
             "下载书籍以供离线阅读",
-            "进度、书签、高亮和笔记在浏览器与应用之间同步"
+            "进度、书签、高亮和笔记在浏览器与应用之间同步",
+            "在 iOS 和 Android 应用中长按图书，可使用编辑标签与评分、在主机上重命名（支持时）、分析文件大小…（支持时）、下载以供离线使用或移除下载、存入书库（iOS）／保存到设备（Android），以及启用时的删除",
+            "长按文件夹可选择「下载并同步」，或选择「停止同步文件夹」以移除其离线副本",
+            "长按操作适用于 iOS 和 Android 应用；网页阅读器没有右键菜单"
           ]
         },
         {
@@ -3235,7 +3303,10 @@
             "在应用「书库」的 BiblioFuse Host 下选择你的 NAS（Pro）",
             "从你的 NAS 流式读取 CBZ、CBR、ZIP、RAR、EPUB、PDF 和 TXT",
             "下载书籍以供离线阅读",
-            "进度、书签、高亮和笔记在浏览器与应用之间同步"
+            "进度、书签、高亮和笔记在浏览器与应用之间同步",
+            "在 iOS 和 Android 应用中长按图书，可使用编辑标签与评分、在主机上重命名（支持时）、分析文件大小…（支持时）、下载以供离线使用或移除下载、存入书库（iOS）／保存到设备（Android），以及启用时的删除",
+            "长按文件夹可选择「下载并同步」，或选择「停止同步文件夹」以移除其离线副本",
+            "长按操作适用于 iOS 和 Android 应用；网页阅读器没有右键菜单"
           ]
         },
         {
@@ -4105,7 +4176,7 @@
       },
       "audio-lists": {
         "label": "音频播放列表与收藏集",
-        "note": "针对已连接音频文件夹的按来源划分的播放列表和收藏集，SMB 和 OneDrive 支持附属文件同步。本地设备的列表保留在设备上。"
+        "note": "针对本地、iCloud、SMB 和 OneDrive 音频的按来源划分的播放列表和收藏集，已连接文件夹支持附属文件同步。本地设备的列表保留在设备上。"
       },
       "abs-lists": {
         "label": "Audiobookshelf 播放列表与收藏集",
@@ -4113,7 +4184,7 @@
       },
       "audio-playback-modes": {
         "label": "曲目结束播放模式",
-        "note": "为本地、SMB 和 OneDrive 音频序列选择自动下一首、重复文件夹、重复曲目或曲目结束后停止。"
+        "note": "为本地、iCloud、SMB 和 OneDrive 的文件夹与播放列表队列选择自动下一首、重复文件夹、重复曲目或曲目结束后停止。"
       },
       "listening-stats": {
         "label": "Audiobookshelf 收听统计",
@@ -4121,7 +4192,7 @@
       },
       "consumption-stats": {
         "label": "按来源的阅读与收听统计",
-        "note": "按来源的阅读和收听活动：阅读时长、阅读页数、收听时长、热力图和连续天数，已连接文件夹和主机支持附属文件同步。"
+        "note": "本地、iCloud（iOS）、SMB、OneDrive 和 BiblioFuse 主机电子书来源的按来源活动：阅读时长、阅读页数、收听时长、热力图和连续天数，可在设备间同步。"
       },
       "premium-themes": {
         "label": "Pro 应用主题",
@@ -4141,7 +4212,35 @@
       },
       "rebuild-thumbnails": {
         "label": "重建文件夹缩略图",
-        "note": "清除缓存的文件夹缩略图并重建封面，包括四封面文件夹拼贴。"
+        "note": "清除缓存的文件夹缩略图并重建封面，包括递归四封面文件夹拼贴。"
+      },
+      "audio-playlist-playback": {
+        "label": "按顺序播放播放列表",
+        "note": "本地、iCloud、SMB 和 OneDrive 播放列表会从点按的条目开始，作为单一扁平队列播放；重复文件夹会循环整个播放列表，而收藏集只播放所选条目。"
+      },
+      "player-waveform": {
+        "label": "动态播放器波形",
+        "note": "播放器时间栏上方的三段式波形，在播放头处裁切，并采用标准主题和 Pro 主题配色。"
+      },
+      "player-artwork-fallbacks": {
+        "label": "播放器封面与黑胶备用图",
+        "note": "播放器和系统「正在播放」或锁屏中显示内嵌或同文件夹封面图；没有封面时显示渲染的黑胶备用图。"
+      },
+      "folder-artwork-fallbacks": {
+        "label": "文件夹封面拼贴与书架占位图",
+        "note": "由嵌套图书生成的四封面递归文件夹拼贴，以及为没有真实封面图的文件夹提供的主题自适应书架插图。"
+      },
+      "abs-list-management": {
+        "label": "Audiobookshelf 列表管理与系列标签页",
+        "note": "创建和删除 Audiobookshelf 播放列表与收藏集、移除或多选图书，并只读浏览服务器系列。"
+      },
+      "animated-launch-screen": {
+        "label": "动态启动画面",
+        "note": "简洁呈现 BiblioFuse 标志，带弹性动画、脉动光晕、遮罩光线扫过和淡出，另有黑色遮罩反射启动画面。"
+      },
+      "icloud-audio-folders": {
+        "label": "位置中的 iCloud 音频文件夹",
+        "note": "位置会列出包含音频的本地和 iCloud 文件夹，包括纯音频文件夹，并按需加载 iCloud 中的同级曲目。"
       }
     },
     "specs": {

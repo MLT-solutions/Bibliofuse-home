@@ -1206,9 +1206,9 @@
         "buttonLabel": "서버 동기화 호환성 표",
         "eyebrow": "리더 동기화 안내",
         "title": "콘텐츠 소스별 만화 리더 동기화 호환성",
-        "description": "iCloud, SMB, OneDrive, OPDS, Kavita, Komga, Calibre Content Server, BiblioFuse Host의 동기화를 TXT, EPUB, PDF, CBZ, CBR 형식별로 비교합니다.",
-        "intro": "호환되는 소스를 통해 읽던 위치와 기타 독서 데이터를 기기 간에 동기화할 수 있습니다. 기기별로 사용할 수 있는 소스와 도서 형식별 지원 항목을 확인하세요.",
-        "note": "초록색 체크는 해당 연동이 작업과 형식의 동기화를 지원함을 뜻합니다. 빈칸은 지원하지 않습니다. 서버 기능과 형식 간 위치 매핑 검증에 따라 달라질 수 있습니다. Calibre Content Server에는 내장 PDF 리더가 없으므로 PDF 열은 비어 있습니다.",
+        "description": "iCloud, SMB, OneDrive, OPDS, Kavita, Komga, Calibre Content Server, BiblioFuse Host, Audiobookshelf의 동기화 및 길게 누르기 관리 지원을 전자책, 만화, 오디오 형식별로 비교합니다.",
+        "intro": "먼저 사용 중인 독서 기기를 선택한 다음, 각 소스의 전자책 또는 오디오북 탭을 열어 동기화 작업과 길게 누르기 관리 표를 확인하세요.",
+        "note": "초록색 체크는 해당 소스가 그 형식에서 그 작업을 지원함을 뜻합니다. —는 지원하지 않음을 뜻합니다. 서버 기능과 검증 가능한 형식 매핑에 따라 지원 여부가 달라질 수 있습니다. Calibre Content Server에는 내장 PDF 리더가 없으므로 PDF 셀은 비어 있습니다. 길게 누르기 관리는 iPhone, iPad 및 Android 앱 메뉴를 반영하며, 웹 리더에는 오른쪽 클릭 메뉴가 없습니다.",
         "formatList": "포함 형식: TXT, EPUB, PDF, CBZ, CBR.",
         "sourcesHeading": "콘텐츠 소스별 동기화 호환성",
         "imageCaption": "읽기 작업 및 파일 형식별 동기화 지원.",
@@ -1236,35 +1236,44 @@
           "Kavita",
           "Komga",
           "Calibre Content Server",
-          "BiblioFuse 호스트"
+          "BiblioFuse 호스트",
+          "Audiobookshelf"
         ],
         "faqs": [
           {
             "q": "BiblioFuse는 모든 OPDS 서버와 읽기 진행률을 동기화하나요?",
-            "a": "아니요. 표준 OPDS에는 진행률, 책갈피, 주석을 앱 간에 동기화하는 공통 규약이 없습니다. 네이티브 연동은 추가 기능을 제공할 수 있으니 소스와 형식별 표를 확인하세요."
+            "a": "아니요. 표준 OPDS에는 읽기 진행률, 책갈피, 주석을 앱이 주도하는 공통 동기화 규약이 없습니다. 네이티브 연동은 추가 동기화 기능을 제공할 수 있으니 호환성 표에서 소스와 형식별로 비교하세요."
           },
           {
-            "q": "동기화 표에는 어떤 만화 및 전자책 형식이 포함되나요?",
-            "a": "TXT, EPUB, PDF, CBZ, CBR 형식을 비교합니다. 지원 여부는 소스와 읽기 위치 또는 주석을 해당 형식에 안전하게 매핑할 수 있는지에 따라 달라집니다."
+            "q": "표에는 어떤 전자책, 만화, 오디오 형식이 포함되나요?",
+            "a": "전자책 및 만화 표는 TXT, EPUB, PDF, CBZ, CBR을 다루며, 오디오 표는 M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF, Opus, OGG, MKA, AMR을 다룹니다. 지원 여부는 소스, 플랫폼 코덱, 읽기 위치나 주석이 해당 형식에 안전하게 매핑되는지에 따라 달라집니다."
           },
           {
             "q": "Calibre Content Server는 PDF 읽기 진행률을 동기화하나요?",
-            "a": "Calibre Content Server에는 내장 PDF 리더가 없어서 PDF 열은 비어 있습니다. 나머지 체크도 BiblioFuse가 위치를 정확하게 매핑할 수 있는 형식에 한정됩니다."
+            "a": "아니요. 이 비교에서 Calibre Content Server에는 내장 PDF 리더가 없으므로 PDF 열은 비어 있습니다. 다른 Calibre 항목의 체크도 BiblioFuse가 매핑할 수 있는 형식과 위치에만 한정됩니다."
+          },
+          {
+            "q": "오디오북 동기화를 지원하는 소스는 무엇인가요?",
+            "a": "SMB와 OneDrive는 사이드카를 통해 iOS와 Android 모두에서 청취 진행률, 청취 통계, 재생목록/컬렉션을 동기화합니다. iCloud는 iOS에서 청취 통계와 재생목록/컬렉션을 동기화하지만 오디오 진행률은 기기에 남습니다. Audiobookshelf는 서버를 통해 진행률, 책갈피, 청취 통계, 재생목록/컬렉션을 동기화합니다. OPDS 오디오는 진행률을 이 기기에 유지합니다."
+          },
+          {
+            "q": "길게 누르기 관리 표에는 무엇이 표시되나요?",
+            "a": "iPhone, iPad, Android 앱의 길게 누르기 작업을 나열합니다. 오프라인 보관, 이름 바꾸기, 평점 & 태그, 공유, 파일 크기 분석, 원격으로 복사, 삭제, 읽음/읽지 않음으로 표시, 컬렉션, 읽기 목록, 읽고 싶은 책, 오디오 재생목록과 컬렉션입니다. 웹 리더에는 오른쪽 클릭 메뉴가 없습니다."
           }
         ],
         "platformHeading": "기기별 동기화 소스",
         "platforms": [
           {
             "devices": "iPhone 및 iPad",
-            "sources": "iCloud, SMB, OneDrive, Kavita, Komga, Calibre Content Server, BiblioFuse 호스트"
+            "sources": "iCloud, SMB, OneDrive, Kavita, Komga, Calibre Content Server, BiblioFuse 호스트, Audiobookshelf"
           },
           {
             "devices": "Apple Vision Pro",
-            "sources": "iCloud, Kavita, Komga, Calibre Content Server, BiblioFuse 호스트"
+            "sources": "iCloud, SMB, OneDrive, Kavita, Komga, Calibre Content Server, BiblioFuse 호스트"
           },
           {
             "devices": "Android 휴대전화 및 태블릿",
-            "sources": "Kavita, Komga, Calibre Content Server, BiblioFuse 호스트"
+            "sources": "SMB, OneDrive, Kavita, Komga, Calibre Content Server, BiblioFuse 호스트, Audiobookshelf"
           },
           {
             "devices": "Mac 및 Windows PC",
@@ -1282,6 +1291,62 @@
           "optional": "노트에 삽입한 이미지를 저장하는 선택 폴더입니다.",
           "api": "직접 API",
           "apiDetail": "지원되는 독서 데이터가 서버를 통해 동기화됩니다."
+        },
+        "audioFormatList": "포함된 오디오 형식: M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF, Opus, OGG, MKA, AMR. AIFF와 CAF는 iOS 전용, OGG, MKA, AMR은 Android 전용이며, Opus는 iOS 18.4 이상이 필요합니다.",
+        "tabs": {
+          "ebook": "전자책",
+          "audiobook": "오디오북"
+        },
+        "syncHeading": "형식별 동기화 작업",
+        "managementHeading": "형식별 길게 누르기 관리",
+        "managementCaption": "iPhone, iPad 또는 Android 앱에서 책을 길게 누르세요. 지원되는 소스의 폴더 카드에서는 다운로드 및 동기화도 제공됩니다. 웹 리더에는 오른쪽 클릭 메뉴가 없습니다.",
+        "formatHeader": "형식",
+        "notSupportedEbook": "{{source}}에서는 전자책을 지원하지 않습니다.",
+        "notSupportedAudio": "{{source}}에서는 오디오북을 지원하지 않습니다.",
+        "sourceNotes": {
+          "icloudEbook": "원격으로 복사는 iCloud 책에서 사용할 수 있으며 SMB 및 OneDrive 책은 이미 원격에 있습니다. OneDrive의 이름 바꾸기는 iPhone 및 iPad에서 로컬 표시 제목을 설정하고, iCloud와 SMB에서는 파일 이름을 바꿉니다. “삭제 옵션 숨기기”가 켜져 있으면 삭제가 숨겨집니다. 폴더 카드에서도 다운로드 및 동기화를 사용할 수 있습니다.",
+          "icloudAudio": "SMB 및 OneDrive의 경우 iOS와 Android에서 사이드카를 통해 청취 진행률이 동기화됩니다. iCloud에서는 오디오 진행률이 이 기기에 남으며, iOS에서 청취 통계와 재생목록/컬렉션이 iCloud를 통해 동기화됩니다. 폴더를 오디오북으로 재생은 로컬 및 iCloud 행에 표시되며, 연결된 폴더는 번호가 매겨진 시퀀스를 자동으로 이어서 재생합니다.",
+          "opdsEbook": "표준 OPDS에서는 읽기 데이터가 이 기기에 유지됩니다. 오프라인 다운로드, 폴더 동기화, 여러 항목 선택은 길게 누르기 메뉴에서 관리합니다.",
+          "opdsAudio": "OPDS 오디오는 카탈로그가 직접 오디오 파일을 제공할 때 오디오 탭에서 재생됩니다. 형식은 기기 코덱을 따르며 진행률은 이 기기에 남습니다. 재생목록, 컬렉션 또는 오프라인 메뉴 작업은 없습니다.",
+          "kavita": "TXT는 로컬에서 읽으며 서버 동기화에서 제외됩니다. 컬렉션은 시리즈에서, 읽기 목록은 책이나 시리즈에서 추가합니다. 목록 생성, 이름 바꾸기, 삭제는 각각의 길게 누르기 메뉴에서 할 수 있습니다.",
+          "komga": "TXT는 로컬에서 읽습니다. 컬렉션에는 시리즈를, 읽기 목록에는 책을 담습니다. 목록 생성, 이름 바꾸기, 삭제는 각각의 길게 누르기 메뉴에서 할 수 있습니다.",
+          "calibre": "Calibre Content Server의 서버 목록은 읽기 전용입니다. 컬렉션, 읽기 목록 또는 읽고 싶은 책 작업은 없습니다. Calibre 동기화에서는 PDF를 지원하지 않습니다.",
+          "host": "열기는 Android 메뉴에 표시됩니다(iOS에서는 탭하여 엽니다). 호스트 작업은 BiblioFuse 호스트가 제공하는 기능에 따라 달라집니다. “삭제 옵션 숨기기”가 켜져 있으면 삭제가 숨겨집니다.",
+          "abs": "직접 재생은 기기 코덱을 사용하며, 다른 파일은 ffmpeg가 활성화된 경우 서버의 HLS 트랜스코딩으로 대체됩니다. 시리즈는 읽기 전용이며 이름 바꾸기는 제공되지 않습니다."
+        },
+        "syncActions": {
+          "progress": "읽기 진행률",
+          "bookmark": "책갈피",
+          "annotation": "메모 / 하이라이트",
+          "tags": "책 태그",
+          "rating": "평점",
+          "listeningProgress": "청취 진행률",
+          "audioBookmarks": "책갈피",
+          "listeningStats": "청취 통계",
+          "playlists": "재생목록 & 컬렉션"
+        },
+        "capabilities": {
+          "open": "열기",
+          "offline": "다운로드 / 삭제",
+          "editMetadata": "평점 & 태그",
+          "rename": "이름 바꾸기",
+          "share": "공유",
+          "analyze": "파일 크기 분석",
+          "copyToRemote": "원격으로 복사",
+          "delete": "삭제",
+          "folderSync": "폴더 다운로드 & 동기화",
+          "select": "여러 항목 선택",
+          "markRead": "읽음 / 읽지 않음으로 표시",
+          "collections": "컬렉션",
+          "readingLists": "읽기 목록",
+          "wantToRead": "읽고 싶은 책",
+          "createLists": "목록 생성 / 삭제",
+          "removeFromList": "목록에서 제거",
+          "saveCopy": "사본 저장",
+          "details": "세부 정보",
+          "playFolder": "폴더 재생",
+          "playlists": "재생목록",
+          "markFinished": "완료로 표시"
         }
       },
       "manage": {
@@ -3074,7 +3139,10 @@
             "앱 서재의 BiblioFuse Host에서 NAS 선택 (Pro)",
             "NAS에서 CBZ, CBR, ZIP, RAR, EPUB, PDF, TXT 스트리밍",
             "오프라인 독서용 도서 다운로드",
-            "진도, 북마크, 하이라이트, 메모가 브라우저와 앱 간 동기화"
+            "진도, 북마크, 하이라이트, 메모가 브라우저와 앱 간 동기화",
+            "iOS 및 Android 앱에서 책을 길게 눌러 태그 및 평점 편집, 호스트에서 이름 바꾸기(지원 시), 파일 크기 분석…(지원 시), 오프라인용으로 다운로드 또는 다운로드 삭제, 라이브러리에 저장(iOS) / 기기에 저장(Android), 활성화된 경우 삭제를 선택하세요",
+            "폴더를 길게 눌러 다운로드 및 동기화를 선택하거나, 폴더 동기화 중지로 오프라인 사본을 제거하세요",
+            "길게 누르기 작업은 iOS 및 Android 앱에서 사용할 수 있으며, 웹 리더에는 오른쪽 클릭 메뉴가 없습니다"
           ]
         },
         {
@@ -3235,7 +3303,10 @@
             "앱 서재의 BiblioFuse Host에서 NAS 선택 (Pro)",
             "NAS에서 CBZ, CBR, ZIP, RAR, EPUB, PDF, TXT 스트리밍",
             "오프라인 독서용 도서 다운로드",
-            "진도, 북마크, 하이라이트, 메모가 브라우저와 앱 간 동기화"
+            "진도, 북마크, 하이라이트, 메모가 브라우저와 앱 간 동기화",
+            "iOS 및 Android 앱에서 책을 길게 눌러 태그 및 평점 편집, 호스트에서 이름 바꾸기(지원 시), 파일 크기 분석…(지원 시), 오프라인용으로 다운로드 또는 다운로드 삭제, 라이브러리에 저장(iOS) / 기기에 저장(Android), 활성화된 경우 삭제를 선택하세요",
+            "폴더를 길게 눌러 다운로드 및 동기화를 선택하거나, 폴더 동기화 중지로 오프라인 사본을 제거하세요",
+            "길게 누르기 작업은 iOS 및 Android 앱에서 사용할 수 있으며, 웹 리더에는 오른쪽 클릭 메뉴가 없습니다"
           ]
         },
         {
@@ -4105,7 +4176,7 @@
       },
       "audio-lists": {
         "label": "오디오 재생목록 & 컬렉션",
-        "note": "연결된 오디오 폴더용 소스별 재생목록과 컬렉션, SMB 및 OneDrive용 사이드카 동기화. 로컬 기기 목록은 기기에 남습니다."
+        "note": "로컬, iCloud, SMB, OneDrive 오디오용 소스별 재생목록과 컬렉션, 연결된 폴더용 사이드카 동기화. 로컬 기기 목록은 기기에 남습니다."
       },
       "abs-lists": {
         "label": "Audiobookshelf 재생목록 & 컬렉션",
@@ -4113,7 +4184,7 @@
       },
       "audio-playback-modes": {
         "label": "트랙 종료 재생 모드",
-        "note": "로컬, SMB, OneDrive 오디오 시퀀스에서 자동 다음, 폴더 반복, 트랙 반복, 트랙 후 정지를 선택하세요."
+        "note": "로컬, iCloud, SMB, OneDrive 폴더 및 재생목록 대기열에서 자동 다음, 폴더 반복, 트랙 반복, 트랙 후 정지를 선택하세요."
       },
       "listening-stats": {
         "label": "Audiobookshelf 청취 통계",
@@ -4121,7 +4192,7 @@
       },
       "consumption-stats": {
         "label": "소스별 읽기 & 청취 통계",
-        "note": "소스별 읽기 및 청취 활동: 읽은 시간, 읽은 페이지, 청취 시간, 히트맵, 연속 기록. 연결된 폴더와 호스트에서 사이드카 동기화."
+        "note": "로컬, iCloud(iOS), SMB, OneDrive, BiblioFuse 호스트 전자책 소스별 활동: 읽은 시간, 읽은 페이지, 청취 시간, 히트맵, 연속 기록. 기기 간 동기화됩니다."
       },
       "premium-themes": {
         "label": "Pro 앱 테마",
@@ -4141,7 +4212,35 @@
       },
       "rebuild-thumbnails": {
         "label": "폴더 썸네일 다시 빌드",
-        "note": "캐시된 폴더 썸네일을 지우고 4표지 폴더 모자이크를 포함한 표지를 다시 빌드."
+        "note": "캐시된 폴더 썸네일을 지우고, 재귀적 4표지 폴더 모자이크를 포함한 표지를 다시 빌드합니다."
+      },
+      "audio-playlist-playback": {
+        "label": "재생목록 연속 재생",
+        "note": "로컬, iCloud, SMB, OneDrive 재생목록은 탭한 항목부터 하나의 연속 대기열로 재생됩니다. 폴더 반복은 재생목록 전체를 반복하고, 컬렉션은 선택한 항목만 재생합니다."
+      },
+      "player-waveform": {
+        "label": "애니메이션 플레이어 파형",
+        "note": "플레이어 시간 바 위에 3밴드 파형을 표시하며, 재생 위치에서 잘리고 표준 및 Pro 테마에 맞게 색칠됩니다."
+      },
+      "player-artwork-fallbacks": {
+        "label": "플레이어 아트워크 & 레코드판 대체",
+        "note": "삽입된 또는 같은 폴더의 커버 아트를 플레이어와 시스템 지금 재생 또는 잠금 화면에 표시하고, 커버가 없으면 렌더링된 레코드판 대체 이미지를 표시합니다."
+      },
+      "folder-artwork-fallbacks": {
+        "label": "폴더 커버 모자이크 & 책장 플레이스홀더",
+        "note": "중첩된 책에서 4개의 커버를 사용한 재귀적 폴더 모자이크를 만들고, 실제 커버 아트가 없는 폴더에는 테마에 적응하는 책장 일러스트를 사용합니다."
+      },
+      "abs-list-management": {
+        "label": "Audiobookshelf 목록 관리 & 시리즈 탭",
+        "note": "Audiobookshelf 재생목록과 컬렉션을 만들고 삭제하며, 책을 제거하거나 여러 개 선택하고, 서버 시리즈는 읽기 전용으로 둘러보세요."
+      },
+      "animated-launch-screen": {
+        "label": "애니메이션 실행 화면",
+        "note": "BiblioFuse 마크를 스프링 애니메이션, 맥동하는 오라, 마스크된 빛 스윕, 페이드아웃으로 깔끔하게 보여 주고, 검은 마스크 반사 스플래시를 더합니다."
+      },
+      "icloud-audio-folders": {
+        "label": "위치의 iCloud 오디오 폴더",
+        "note": "위치에는 오디오가 포함된 로컬 및 iCloud 폴더(오디오 전용 폴더 포함)가 표시되며, iCloud의 같은 폴더에 있는 트랙은 필요할 때 로드됩니다."
       }
     },
     "specs": {

@@ -1206,9 +1206,9 @@
         "buttonLabel": "Compatibiliteitstabel voor serversynchronisatie",
         "eyebrow": "Synchronisatiegids voor de reader",
         "title": "Synchronisatiecompatibiliteit van de comicreader per contentbron",
-        "description": "Vergelijk de synchronisatie van BiblioFuse met iCloud, SMB, OneDrive, OPDS, Kavita, Komga, Calibre Content Server en BiblioFuse Host voor TXT, EPUB, PDF, CBZ en CBR.",
-        "intro": "Kies je apparaat en bekijk in de tabellen welke acties en formaten met je bron synchroniseren.",
-        "note": "Een groen vinkje betekent dat de bronintegratie die actie en dat formaat ondersteunt. Een leeg vak betekent dat de integratie dit niet synchroniseert. Ondersteuning kan afhangen van serverfuncties en een controleerbare koppeling van leesposities. Calibre Content Server heeft geen ingebouwde PDF-lezer; daarom is de PDF-kolom leeg.",
+        "description": "Vergelijk de synchronisatie- en beheerondersteuning bij lang indrukken van BiblioFuse voor iCloud, SMB, OneDrive, OPDS, Kavita, Komga, Calibre Content Server, BiblioFuse Host en Audiobookshelf voor e-book-, strip- en audioformaten.",
+        "intro": "Begin met je leesapparaat en open vervolgens het tabblad E-book of Luisterboek van elke bron voor de tabellen met synchronisatieacties en beheer bij lang indrukken.",
+        "note": "Een groen vinkje betekent dat de bron die actie voor het formaat ondersteunt; — betekent dat dit niet wordt ondersteund. Serverfuncties en een controleerbare formaatkoppeling kunnen de ondersteuning beïnvloeden. Calibre Content Server heeft geen ingebouwde PDF-lezer, daarom zijn de PDF-cellen leeg. Beheer bij lang indrukken weerspiegelt de menu's van de iPhone-, iPad- en Android-app; de browserlezer heeft geen rechtsklikmenu.",
         "formatList": "Formaten: TXT, EPUB, PDF, CBZ en CBR.",
         "sourcesHeading": "Synchronisatie per contentbron",
         "imageCaption": "Synchronisatie per leesactie en bestandsformaat.",
@@ -1236,35 +1236,44 @@
           "Kavita",
           "Komga",
           "Calibre Content Server",
-          "BiblioFuse-host"
+          "BiblioFuse-host",
+          "Audiobookshelf"
         ],
         "faqs": [
           {
-            "q": "Synchroniseert BiblioFuse leesvoortgang met elke OPDS-server?",
-            "a": "Nee. Standaard-OPDS definieert geen gemeenschappelijk app-synchronisatiecontract voor leesvoortgang, bladwijzers of annotaties. Native integraties kunnen extra functies bieden; bekijk de tabel per bron en formaat."
+            "q": "Synchroniseert BiblioFuse de leesvoortgang met elke OPDS-server?",
+            "a": "Nee. Standaard-OPDS definieert geen gemeenschappelijk app-synchronisatiecontract voor leesvoortgang, bladwijzers of annotaties. Native integraties kunnen extra synchronisatiefuncties bieden; vergelijk elke bron en elk formaat in de compatibiliteitstabellen."
           },
           {
-            "q": "Welke comic- en ebookformaten staan in de tabel?",
-            "a": "De tabel bevat TXT, EPUB, PDF, CBZ en CBR. Ondersteuning verschilt per bron en hangt af van de betrouwbare koppeling van leesposities of annotaties aan het formaat."
+            "q": "Welke e-book-, strip- en audioformaten staan in de tabellen?",
+            "a": "De tabellen voor e-books en strips bevatten TXT, EPUB, PDF, CBZ en CBR. De audiotabellen bevatten M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF, Opus, OGG, MKA en AMR. Ondersteuning verschilt per bron, platformcodec en of een positie of annotatie veilig aan dat formaat kan worden gekoppeld."
           },
           {
-            "q": "Synchroniseert Calibre Content Server PDF-voortgang?",
-            "a": "De PDF-kolom is leeg omdat Calibre Content Server in deze vergelijking geen ingebouwde PDF-lezer heeft. De andere Calibre-vinkjes gelden alleen voor formaten en posities die BiblioFuse betrouwbaar kan koppelen."
+            "q": "Synchroniseert Calibre Content Server de leesvoortgang van PDF?",
+            "a": "Nee. De PDF-kolom is leeg omdat Calibre Content Server in deze vergelijking geen ingebouwde PDF-lezer heeft. De andere Calibre-vinkjes zijn beperkt tot formaten en posities die BiblioFuse kan koppelen."
+          },
+          {
+            "q": "Welke bronnen ondersteunen audioboeksynchronisatie?",
+            "a": "SMB en OneDrive synchroniseren luistervoortgang, luisterstatistieken en afspeellijsten/collecties op iOS en Android via sidecars. iCloud synchroniseert luisterstatistieken en afspeellijsten/collecties op iOS, terwijl de audiovoortgang op het apparaat blijft. Audiobookshelf synchroniseert voortgang, bladwijzers, luisterstatistieken en afspeellijsten/collecties via de server. OPDS-audio houdt de voortgang op dit apparaat."
+          },
+          {
+            "q": "Wat tonen de tabellen voor beheer bij lang indrukken?",
+            "a": "Ze tonen acties bij lang indrukken in de iPhone-, iPad- en Android-app: offline bewaren, hernoemen, beoordeling & tags, delen, bestandsgrootte analyseren, naar externe locatie kopiëren, verwijderen, als gelezen/ongelezen markeren, collecties, leeslijsten, Wil ik lezen, audio-afspeellijsten en -collecties. De browserlezer heeft geen rechtsklikmenu."
           }
         ],
         "platformHeading": "Synchronisatiebronnen per apparaat",
         "platforms": [
           {
             "devices": "iPhone en iPad",
-            "sources": "iCloud, SMB, OneDrive, Kavita, Komga, Calibre Content Server, BiblioFuse-host"
+            "sources": "iCloud, SMB, OneDrive, Kavita, Komga, Calibre Content Server, BiblioFuse-host en Audiobookshelf."
           },
           {
             "devices": "Apple Vision Pro",
-            "sources": "iCloud, Kavita, Komga, Calibre Content Server, BiblioFuse-host"
+            "sources": "iCloud, SMB, OneDrive, Kavita, Komga, Calibre Content Server en BiblioFuse-host."
           },
           {
             "devices": "Android-telefoons en -tablets",
-            "sources": "Kavita, Komga, Calibre Content Server, BiblioFuse-host"
+            "sources": "SMB, OneDrive, Kavita, Komga, Calibre Content Server, BiblioFuse-host en Audiobookshelf."
           },
           {
             "devices": "Mac en Windows-pc",
@@ -1282,6 +1291,62 @@
           "optional": "Optionele map voor ingesloten afbeeldingen in notities.",
           "api": "Directe API",
           "apiDetail": "Ondersteunde leesgegevens synchroniseren via de server."
+        },
+        "audioFormatList": "Behandelde audioformaten: M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF, Opus, OGG, MKA en AMR. AIFF en CAF zijn alleen op iOS; OGG, MKA en AMR zijn alleen op Android; Opus vereist iOS 18.4 of later.",
+        "tabs": {
+          "ebook": "E-book",
+          "audiobook": "Luisterboek"
+        },
+        "syncHeading": "Synchronisatieacties per formaat",
+        "managementHeading": "Beheer bij lang indrukken per formaat",
+        "managementCaption": "Houd een boek ingedrukt in de iPhone-, iPad- of Android-app. Mapkaarten bieden op ondersteunde bronnen ook Downloaden en synchroniseren; de browserlezer heeft geen rechtsklikmenu.",
+        "formatHeader": "Formaat",
+        "notSupportedEbook": "E-book wordt niet ondersteund voor {{source}}.",
+        "notSupportedAudio": "Luisterboek wordt niet ondersteund voor {{source}}.",
+        "sourceNotes": {
+          "icloudEbook": "Naar externe locatie kopiëren is beschikbaar voor iCloud-boeken; SMB- en OneDrive-boeken staan al op een externe locatie. Hernoemen op OneDrive stelt op iPhone en iPad een lokale weergavetitel in, terwijl iCloud en SMB het bestand hernoemen. Verwijderen is verborgen terwijl “Verwijderopties verbergen” aan staat. Mapkaarten bieden ook Downloaden en synchroniseren.",
+          "icloudAudio": "Luistervoortgang synchroniseert via sidecars voor SMB en OneDrive op iOS en Android. Op iCloud blijft audiovoortgang op dit apparaat; luisterstatistieken en afspeellijsten/collecties synchroniseren op iOS via iCloud. Map als luisterboek afspelen verschijnt op lokale en iCloud-rijen; verbonden mappen gaan automatisch verder met genummerde reeksen.",
+          "opdsEbook": "Standaard-OPDS houdt leesgegevens op dit apparaat. Offline downloads, mapsynchronisatie en meervoudige selectie worden beheerd via het menu bij lang indrukken.",
+          "opdsAudio": "OPDS-audio speelt in de Audiotab wanneer een catalogus een direct audiobestand biedt. Formaten volgen de codecs van het apparaat; voortgang blijft op dit apparaat en er zijn geen menuacties voor afspeellijsten, collecties of offline.",
+          "kavita": "TXT wordt lokaal gelezen en blijft buiten serversynchronisatie. Collecties worden toegevoegd vanaf series; leeslijsten vanaf boeken of series. Maak lijsten aan, hernoem en verwijder ze via hun menu bij lang indrukken.",
+          "komga": "TXT wordt lokaal gelezen. Collecties bevatten series; leeslijsten bevatten boeken. Maak lijsten aan, hernoem en verwijder ze via hun menu bij lang indrukken.",
+          "calibre": "Calibre Content Server is alleen-lezen voor serverlijsten: er zijn geen acties voor collecties, leeslijsten of Wil ik lezen. PDF wordt niet ondersteund voor Calibre-synchronisatie.",
+          "host": "Openen verschijnt in het Android-menu (tikken opent op iOS). Hostacties zijn afhankelijk van de mogelijkheden die je BiblioFuse-host adverteert. Verwijderen is verborgen terwijl “Verwijderopties verbergen” aan staat.",
+          "abs": "Direct afspelen gebruikt de codecs van het apparaat; andere bestanden vallen terug op de HLS-transcodering van de server wanneer ffmpeg is ingeschakeld. Series zijn alleen-lezen en hernoemen wordt niet aangeboden."
+        },
+        "syncActions": {
+          "progress": "Leesvoortgang",
+          "bookmark": "Bladwijzer",
+          "annotation": "Notitie / markering",
+          "tags": "Boektags",
+          "rating": "Beoordeling",
+          "listeningProgress": "Luistervoortgang",
+          "audioBookmarks": "Bladwijzers",
+          "listeningStats": "Luisterstatistieken",
+          "playlists": "Afspeellijsten & collecties"
+        },
+        "capabilities": {
+          "open": "Openen",
+          "offline": "Downloaden / verwijderen",
+          "editMetadata": "Beoordeling & tags",
+          "rename": "Hernoemen",
+          "share": "Delen",
+          "analyze": "Bestandsgrootte analyseren",
+          "copyToRemote": "Naar externe locatie kopiëren",
+          "delete": "Verwijderen",
+          "folderSync": "Map downloaden & synchroniseren",
+          "select": "Meerdere selecteren",
+          "markRead": "Als gelezen / ongelezen markeren",
+          "collections": "Collecties",
+          "readingLists": "Leeslijsten",
+          "wantToRead": "Wil ik lezen",
+          "createLists": "Lijsten aanmaken / verwijderen",
+          "removeFromList": "Verwijderen uit lijst",
+          "saveCopy": "Kopie opslaan",
+          "details": "Details",
+          "playFolder": "Map afspelen",
+          "playlists": "Afspeellijsten",
+          "markFinished": "Als voltooid markeren"
         }
       },
       "manage": {
@@ -3074,7 +3139,10 @@
             "Kies je NAS onder BiblioFuse Host in de app-bibliotheek (Pro)",
             "Stream CBZ, CBR, ZIP, RAR, EPUB, PDF en TXT vanaf je NAS",
             "Download boeken voor offline lezen",
-            "Voortgang, bladwijzers, markeringen en notities synchroniseren tussen browser en app"
+            "Voortgang, bladwijzers, markeringen en notities synchroniseren tussen browser en app",
+            "Houd een boek ingedrukt in de iOS- en Android-apps voor Tags en beoordeling bewerken, Hernoemen op de host (indien ondersteund), Bestandsgrootte analyseren… (indien ondersteund), Downloaden voor offline gebruik of Download verwijderen, Opslaan in bibliotheek (iOS) / Opslaan op apparaat (Android), en Verwijderen wanneer ingeschakeld",
+            "Houd een map ingedrukt voor Downloaden en synchroniseren, of Map niet meer synchroniseren om de offline kopieën te verwijderen",
+            "Acties bij lang indrukken zijn beschikbaar in de iOS- en Android-apps; de browserlezer heeft geen rechtsklikmenu"
           ]
         },
         {
@@ -3235,7 +3303,10 @@
             "Kies je NAS onder BiblioFuse Host in de app-bibliotheek (Pro)",
             "Stream CBZ, CBR, ZIP, RAR, EPUB, PDF en TXT vanaf je NAS",
             "Download boeken voor offline lezen",
-            "Voortgang, bladwijzers, markeringen en notities synchroniseren tussen browser en app"
+            "Voortgang, bladwijzers, markeringen en notities synchroniseren tussen browser en app",
+            "Houd een boek ingedrukt in de iOS- en Android-apps voor Tags en beoordeling bewerken, Hernoemen op de host (indien ondersteund), Bestandsgrootte analyseren… (indien ondersteund), Downloaden voor offline gebruik of Download verwijderen, Opslaan in bibliotheek (iOS) / Opslaan op apparaat (Android), en Verwijderen wanneer ingeschakeld",
+            "Houd een map ingedrukt voor Downloaden en synchroniseren, of Map niet meer synchroniseren om de offline kopieën te verwijderen",
+            "Acties bij lang indrukken zijn beschikbaar in de iOS- en Android-apps; de browserlezer heeft geen rechtsklikmenu"
           ]
         },
         {
@@ -4105,7 +4176,7 @@
       },
       "audio-lists": {
         "label": "Audio-afspeellijsten & -collecties",
-        "note": "Brongebonden afspeellijsten en collecties voor verbonden audiomappen, met sidecar-synchronisatie voor SMB en OneDrive. Lijsten op lokaal apparaat blijven op het apparaat."
+        "note": "Brongebonden afspeellijsten en collecties voor lokale, iCloud-, SMB- en OneDrive-audio, met sidecar-synchronisatie voor verbonden mappen. Lijsten op lokaal apparaat blijven op het apparaat."
       },
       "abs-lists": {
         "label": "Audiobookshelf-afspeellijsten & -collecties",
@@ -4113,7 +4184,7 @@
       },
       "audio-playback-modes": {
         "label": "Afspeelmodi aan het einde van een nummer",
-        "note": "Kies automatisch volgende, map herhalen, nummer herhalen of stoppen na nummer voor lokale, SMB- en OneDrive-audiosequenties."
+        "note": "Kies automatisch volgende, map herhalen, nummer herhalen of stoppen na nummer voor map- en afspeellijstwachtrijen op dit apparaat, iCloud, SMB en OneDrive."
       },
       "listening-stats": {
         "label": "Audiobookshelf-luisterstatistieken",
@@ -4121,7 +4192,7 @@
       },
       "consumption-stats": {
         "label": "Lees- & luisterstatistieken per bron",
-        "note": "Lees- en luisteractiviteit per bron: leestijd, gelezen pagina's, luistertijd, heatmaps en reeksen, met sidecar-synchronisatie voor verbonden mappen en hosts."
+        "note": "Activiteit per bron voor lokale e-bookbronnen en iCloud (iOS), SMB, OneDrive en BiblioFuse-host: leestijd, gelezen pagina's, luistertijd, heatmaps en reeksen, gesynchroniseerd tussen apparaten."
       },
       "premium-themes": {
         "label": "Pro-appthema's",
@@ -4141,7 +4212,35 @@
       },
       "rebuild-thumbnails": {
         "label": "Mapminiaturen opnieuw opbouwen",
-        "note": "Wis gecachede mapminiaturen en bouw covers opnieuw op, inclusief mozaïeken van vier covers per map."
+        "note": "Wis gecachede mapminiaturen en bouw covers opnieuw op, inclusief recursieve mozaïeken van vier covers per map."
+      },
+      "audio-playlist-playback": {
+        "label": "Sequentieel afspelen van afspeellijsten",
+        "note": "Lokale, iCloud-, SMB- en OneDrive-afspeellijsten spelen als één samengevoegde wachtrij vanaf het aangetikte item; map herhalen herhaalt de afspeellijst en collecties spelen alleen het geselecteerde item."
+      },
+      "player-waveform": {
+        "label": "Geanimeerde golfvorm van de speler",
+        "note": "Golfvorm met drie banden boven de tijdbalk van de speler, afgekapt bij de afspeelkop en gekleurd voor de standaard- en Pro-thema's."
+      },
+      "player-artwork-fallbacks": {
+        "label": "Spelercovers & vinyl-fallback",
+        "note": "Ingesloten coverafbeeldingen of covers uit dezelfde map in de speler en op het systeemscherm Now Playing of het vergrendelscherm; een gerenderde vinyl-fallback wanneer er geen cover bestaat."
+      },
+      "folder-artwork-fallbacks": {
+        "label": "Mozaïeken van mapcovers & boekenplankplaceholder",
+        "note": "Recursieve mozaïeken van vier covers uit geneste boeken, en een thema-aangepaste boekenplankillustratie voor mappen zonder echte coverafbeeldingen."
+      },
+      "abs-list-management": {
+        "label": "Beheer van Audiobookshelf-lijsten & Series-tab",
+        "note": "Maak Audiobookshelf-afspeellijsten en -collecties aan en verwijder ze, verwijder of selecteer meerdere boeken en blader alleen-lezen door series op de server."
+      },
+      "animated-launch-screen": {
+        "label": "Geanimeerd startscherm",
+        "note": "Zuivere onthulling van het BiblioFuse-merk met veeranimatie, pulserende aura, gemaskeerde lichtveeg en uitfaden, plus een zwarte splash met gemaskeerde reflectie."
+      },
+      "icloud-audio-folders": {
+        "label": "iCloud-audiomappen in Locaties",
+        "note": "Locaties toont lokale en iCloud-mappen met audio, inclusief alleen-audio-mappen, waarbij bijbehorende iCloud-nummers op aanvraag worden geladen."
       }
     },
     "specs": {

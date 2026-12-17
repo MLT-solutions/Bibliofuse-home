@@ -9,7 +9,6 @@ import {
   searchFeatures,
   searchIndex,
   releaseFor,
-  SUBMITTED_RELEASES,
   SPECS,
   STORES,
 } from '../data/feature-matrix';
@@ -70,31 +69,18 @@ function isoDaysAgo(days) {
 
 const CELL = {
   shipped: { glyph: '●', className: 'text-emerald-500', labelKey: 'legendShipped' },
-  partial: { glyph: '◐', className: 'text-amber-500', labelKey: 'legendPartial' },
-  review: { glyph: '◷', className: 'text-blue-600', labelKey: 'legendReview' },
-  merged: { glyph: '·', className: 'text-slate-300', labelKey: 'legendMerged' },
+  partial: { glyph: '●', className: 'text-emerald-500', labelKey: 'legendShipped' },
+  merged: { glyph: '●', className: 'text-slate-300', labelKey: 'legendMerged' },
   na: { glyph: '—', className: 'text-slate-200', labelKey: 'legendNa' },
 };
 
-/** One cell. Title carries the version, date and any per-cell caveat. */
+/** One cell: a green dot and the version it arrived in, or a dash when unavailable. */
 function Cell({ cell, platformId, platformLabel, featureLabel, highlighted, tr }) {
-  const meta = CELL[cell.status] ?? CELL.na;
-  const version = cell.status === 'review' ? SUBMITTED_RELEASES[platformId] : releaseFor(platformId, cell.since);
-  const statusLabel = tr(meta.labelKey);
-
-  const detail = [];
-  if (cell.status === 'shipped' || cell.status === 'partial') {
-    detail.push(
-      version
-        ? tr('sinceVersion', null, { version, date: cell.since })
-        : tr('sinceDate', null, { date: cell.since }),
-    );
-  } else if (cell.status === 'merged') {
-    detail.push(tr('builtDate', null, { date: cell.since }));
-  }
-  if (cell.noteKey) detail.push(tr(`cellNotes.${cell.noteKey}`));
-
-  const tooltip = [`${featureLabel} — ${platformLabel}`, statusLabel, ...detail].join('\n');
+  const available = cell.status === 'shipped' || cell.status === 'partial' || cell.status === 'review';
+  const meta = CELL[available ? 'shipped' : cell.status] ?? CELL.na;
+  const version = available ? releaseFor(platformId, cell.since) : null;
+  const statusLabel = available ? tr('legendShipped') : tr(meta.labelKey);
+  const tooltip = [`${featureLabel} — ${platformLabel}`, statusLabel, version].filter(Boolean).join('\n');
 
   return (
     <td
@@ -104,19 +90,9 @@ function Cell({ cell, platformId, platformLabel, featureLabel, highlighted, tr }
         <span className={`text-lg leading-none ${meta.className}`} aria-hidden="true">
           {meta.glyph}
         </span>
-        <span className="sr-only">{`${statusLabel}${detail.length ? `. ${detail.join('. ')}` : ''}`}</span>
+        <span className="sr-only">{`${statusLabel}${version ? `. ${version}` : ''}`}</span>
       </abbr>
-      {cell.status === 'merged' && (
-        <span className="mt-0.5 block text-[10px] font-medium uppercase tracking-wide text-slate-400">
-          {tr('notYet')}
-        </span>
-      )}
-      {cell.status === 'review' && version && (
-        <span className="mt-0.5 block text-[10px] font-medium text-blue-700">
-          {tr('submittedVersion', null, { version })}
-        </span>
-      )}
-      {(cell.status === 'shipped' || cell.status === 'partial') && version && (
+      {available && version && (
         <span className="mt-0.5 block text-[10px] tabular-nums text-slate-400">
           {version}
         </span>
@@ -504,11 +480,6 @@ export default function FeatureMatrix() {
                             {p.version}
                           </span>
                         )}
-                        {SUBMITTED_RELEASES[p.id] && (
-                          <span className="mt-0.5 block text-[10px] font-medium text-blue-700">
-                            {tr('submittedVersion', null, { version: SUBMITTED_RELEASES[p.id] })}
-                          </span>
-                        )}
                         {p.sublabel && (
                           <span className="block text-[9px] font-medium text-slate-400">{p.sublabel}</span>
                         )}
@@ -639,19 +610,7 @@ export default function FeatureMatrix() {
             {tr('legendShipped')}
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="text-base leading-none text-amber-500">◐</span>
-            {tr('legendPartial')}
-          </span>
-          {Object.keys(SUBMITTED_RELEASES).length > 0 && (
-            <span className="flex items-center gap-1.5">
-              <span className="text-base leading-none text-blue-600" aria-hidden="true">◷</span>
-              {tr('legendReview')}
-            </span>
-          )}
-          <span className="flex items-center gap-1.5">
-            <span className="text-[10px] font-medium uppercase tracking-wide text-slate-400">
-              {tr('notYet')}
-            </span>
+            <span className="text-base leading-none text-slate-300">●</span>
             {tr('legendMerged')}
           </span>
           <span className="flex items-center gap-1.5">
@@ -661,7 +620,7 @@ export default function FeatureMatrix() {
         </div>
 
         <p className="mt-3 px-2 text-xs leading-relaxed text-slate-400">
-          {`${tr('coverage')} ${tr('mergedNote')}`}
+          {tr('coverage')}
         </p>
       </div>
     </div>
