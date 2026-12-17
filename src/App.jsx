@@ -24,7 +24,7 @@ import ContentCue from './pages/ContentCue';
 import AndroidRequest from './pages/AndroidRequest';
 import NasSetupPage from './pages/NasSetupPage';
 import ServerReaderPage from './pages/ServerReaderPage';
-import { NAS_PAGES, SERVER_PAGES } from './data/server-pages';
+import { CLOUD_PAGES, NAS_PAGES, SERVER_PAGES } from './data/server-pages';
 import Footer from './components/Footer';
 
 // Language redirect component - detects and redirects to proper language
@@ -144,6 +144,9 @@ function AppLayout() {
           ))}
           {SERVER_PAGES.map(({ id, path }) => (
             <Route key={id} path={path.slice(0, -1)} element={<ServerReaderPage key={id} id={id} />} />
+          ))}
+          {CLOUD_PAGES.map(({ id, path }) => (
+            <Route key={id} path={path.slice(0, -1)} element={<ServerReaderPage key={id} id={id} pages={CLOUD_PAGES} variant="cloud" />} />
           ))}
           <Route path="/tools" element={<ToolsHub />} />
           {TOOL_SLUGS.map((slug) => (

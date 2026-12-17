@@ -149,7 +149,7 @@ function Hero({ lang }) {
 
         <div className="relative mx-auto w-full max-w-[min(380px,100%)] lg:justify-self-end">
           <div className="absolute -inset-10 -z-0 rounded-full bg-[radial-gradient(circle,rgba(45,124,246,0.18),transparent_68%)]" />
-          <img src={`/image/home/hero-formats-${heroImageLang(lang)}.jpg`} alt={t('redesign.altTexts.heroImage')} width="720" height="1564" className="relative z-10 block w-full drop-shadow-2xl motion-safe:animate-[float_7s_ease-in-out_infinite]" fetchpriority="high" />
+          <img src={`/image/home/hero-formats-${heroImageLang(lang)}.jpg`} alt={t('redesign.altTexts.heroImage')} width="828" height="1800" className="relative z-10 block w-full drop-shadow-2xl motion-safe:animate-[float_7s_ease-in-out_infinite]" fetchpriority="high" />
           <div className="absolute -left-3 bottom-8 z-20 hidden items-center gap-2.5 rounded-2xl border border-slate-200 bg-white px-3 py-2.5 shadow-xl md:flex lg:-left-6">
             <span className="grid h-9 w-9 place-items-center rounded-lg bg-blue-50 text-blue-600">
               <ProductIcon kind="book" />
@@ -298,6 +298,186 @@ function ThirdHero({ lang }) {
   );
 }
 
+
+function AudioHero({ lang }) {
+  const { t } = useTranslation();
+  const s = t('redesign.home.audioHero', { returnObjects: true });
+  const bullets = Array.isArray(s.bullets) ? s.bullets : [];
+  return (
+    <section className="relative overflow-hidden border-y border-slate-200/70 bg-[#f5f8ff] py-16 sm:py-20">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_86%_18%,rgba(20,194,166,0.14),transparent_34%),radial-gradient(circle_at_10%_80%,rgba(139,92,246,0.10),transparent_36%)]" />
+      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
+        <div>
+          <div className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-teal-600">{s.eyebrow}</div>
+          <h2 className="text-[clamp(1.9rem,3.8vw,2.9rem)] font-black leading-[1.05] tracking-tight text-slate-950">
+            {s.titleA}
+            <br />
+            <span className="bg-gradient-to-r from-[#0e7490] to-[#7c4dff] bg-clip-text text-transparent">{s.titleB}</span>
+          </h2>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600">{s.desc}</p>
+          <ul className="mt-6 space-y-2.5">
+            {bullets.map((b) => (
+              <li key={b} className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-700">
+                <svg className="mt-1 flex-shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0e7490" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 13l4 4L19 7" /></svg>
+                {b}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-7 flex flex-wrap items-center gap-4">
+            <Link
+              to={`/${lang}/audiobookshelf-reader/`}
+              className="inline-flex items-center gap-2 rounded-xl bg-[#0b1220] px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#152033]"
+            >
+              {s.cta} →
+            </Link>
+            <Link
+              to={`/${lang}/features/`}
+              className="text-sm font-semibold text-blue-700 underline-offset-4 hover:underline"
+            >
+              {s.syncCta} →
+            </Link>
+          </div>
+        </div>
+        <div className="relative mx-auto w-full max-w-[300px] lg:justify-self-end">
+          <div className="absolute -inset-10 -z-0 rounded-full bg-[radial-gradient(circle,rgba(20,194,166,0.20),transparent_68%)]" />
+          <img
+            src={`/image/home/hero-audio-${heroImageLang(lang)}.jpg`}
+            alt={t('redesign.altTexts.heroAudio')}
+            width="828"
+            height="1800"
+            loading="lazy"
+            className="relative z-10 block w-full rounded-[1.6rem] shadow-[0_18px_40px_rgba(15,23,42,0.18)]"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const PRO_THEMES = [
+  { id: 'parchment', bg: ['#F5ECD6', '#EADDBE'], card: ['#FDF8EA', '#F2E7CC'], stroke: 'rgba(138,46,31,0.2)', accent: '#8A2E1F', accent2: '#B8872B', text: '#3A2317', muted: '#6E5A44', plank: ['#C48D5C', '#8C5731', '#5E3519'], tab: ['#60402B', '#3A2317'], tabText: '#EBDBB8', tabOn: ['#E8C26B', '#B3802A'], tabOnText: '#2B1D12', swatch: '#8A2E1F' },
+  { id: 'nocturne', bg: ['#1E2A4A', '#101728', '#0A0F1C'], card: ['#1F2A47', '#141B30'], stroke: 'rgba(255,255,255,0.1)', accent: '#F2B25C', accent2: '#7FA8FF', text: '#E7ECF7', muted: '#9AA6C4', plank: ['#43558A', '#1B2440', '#0E1428'], tab: ['#222D4D', '#161E36'], tabText: '#B4BDD0', tabOn: ['#FAD08A', '#E39A33'], tabOnText: '#1C1306', swatch: '#F2B25C' },
+  { id: 'oceanGlass', bg: ['#D9E6F8', '#EDF2FB', '#E4DDF6'], card: ['rgba(255,255,255,0.82)', 'rgba(255,255,255,0.55)'], stroke: 'rgba(255,255,255,0.9)', accent: '#2748C8', accent2: '#7A5AF8', text: '#1E2A4A', muted: '#516085', plank: ['#FFFFFF', '#AFC6F5', '#6991E8'], tab: ['rgba(255,255,255,0.88)', 'rgba(255,255,255,0.62)'], tabText: '#334066', tabOn: ['#5B86FF', '#2549C4'], tabOnText: '#FFFFFF', swatch: '#2748C8' },
+  { id: 'sageClay', bg: ['#E4ECDB', '#D3DFC8'], card: ['#F2F7EC', '#E3EBD9'], stroke: 'rgba(255,255,255,0.7)', accent: '#25683F', accent2: '#C4693C', text: '#213B2B', muted: '#566B59', plank: ['#F5F9F0', '#E1EAD6', '#C6D5B8'], tab: ['#EFF5E8', '#E0E9D5'], tabText: '#2F4A38', tabOn: ['#CBDABF', '#D9E5CE'], tabOnText: '#1D5434', swatch: '#25683F' },
+  { id: 'amberKeys', bg: ['#242424', '#1B1C1D'], card: ['#433E3B', '#34312E'], stroke: 'rgba(0,0,0,0.55)', accent: '#FABD2F', accent2: '#B8BB26', text: '#F1E7CC', muted: '#B7AC92', plank: ['#A6A6A6', '#5C5C5C', '#383838'], tab: ['#1C1D1F', '#141516'], tabText: '#D9CBA3', tabOn: ['#FFD25A', '#F0AC1E'], tabOnText: '#241800', swatch: '#FABD2F' },
+  { id: 'duskNeon', bg: ['#3A2B63', '#1F1A36', '#141126'], card: ['#352D58', '#262046'], stroke: 'rgba(189,147,249,0.28)', accent: '#BD93F9', accent2: '#FF79C6', text: '#F1ECFF', muted: '#B5A9DA', plank: ['#FFE3F3', '#FF9AD5', '#E8509F'], tab: ['#2C2450', '#211B3D'], tabText: '#C9C0EC', tabOn: ['#FF9AD5', '#F062B0'], tabOnText: '#2A0A1E', swatch: '#BD93F9' },
+];
+
+function ThemeShowcase({ lang }) {
+  const { t } = useTranslation();
+  const s = t('redesign.home.themesShowcase', { returnObjects: true });
+  const mock = s.mock;
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return undefined;
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const timer = window.setInterval(() => setActive((i) => (i + 1) % PRO_THEMES.length), 2800);
+    return () => window.clearInterval(timer);
+  }, [paused]);
+
+  const theme = PRO_THEMES[active];
+  const themeKey = { oceanGlass: 'oceanGlass', sageClay: 'sageClay', amberKeys: 'amberKeys', duskNeon: 'duskNeon' }[theme.id] || theme.id;
+  const label = s.themes[themeKey];
+  const covers = [
+    { title: mock.book1, hue: `linear-gradient(145deg, ${theme.accent}, ${theme.accent2})`, progress: '64%' },
+    { title: mock.book2, hue: `linear-gradient(145deg, ${theme.accent2}, ${theme.accent})`, progress: '28%' },
+    { title: mock.book3, hue: 'linear-gradient(145deg, #334155, #0f172a)', progress: '82%' },
+  ];
+
+  return (
+    <section className="bg-white py-16 sm:py-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr]">
+          <div>
+            <div className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-violet-600">{s.eyebrow}</div>
+            <h2 className="text-[clamp(1.9rem,3.8vw,2.9rem)] font-black leading-[1.05] tracking-tight text-slate-950">{s.title}</h2>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600">{s.desc}</p>
+            <div className="mt-7 grid grid-cols-2 gap-2 sm:grid-cols-3" role="group" aria-label={s.previewLabel}>
+              {PRO_THEMES.map((item, index) => {
+                const key = item.id;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setActive(index)}
+                    aria-pressed={active === index}
+                    className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-xs font-semibold transition ${active === index ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'}`}
+                  >
+                    <span className="h-4 w-4 flex-shrink-0 rounded-full ring-1 ring-black/10" style={{ background: item.swatch }} />
+                    <span className="truncate">{s.themes[key]}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <Link
+              to={`/${lang}/features/`}
+              className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#0b1220] px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#152033]"
+            >
+              {s.cta} →
+            </Link>
+          </div>
+
+          <div className="mx-auto w-full max-w-[330px]" aria-label={s.autoLabel} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+            <div
+              className="rounded-[2.2rem] border border-black/10 p-3 shadow-[0_24px_60px_rgba(15,23,42,0.22)] transition-colors duration-700"
+              style={{ background: `linear-gradient(180deg, ${theme.bg[0]}, ${theme.bg[1] || theme.bg[0]})` }}
+            >
+              <div className="rounded-[1.75rem] p-4 transition-colors duration-700" style={{ background: `linear-gradient(180deg, ${theme.bg[0]}, ${theme.bg[theme.bg.length - 1]})` }}>
+                <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.16em]" style={{ color: theme.muted }}>
+                  <span>{mock.appName}</span>
+                  <span className="rounded-full px-2 py-0.5 text-[9px] normal-case tracking-normal" style={{ background: theme.card[0], color: theme.text }}>{label}</span>
+                </div>
+                <div className="mt-4 flex gap-2">
+                  {[mock.shelfBooks, mock.shelfAudio].map((shelf, i) => (
+                    <span key={shelf} className="rounded-lg px-2.5 py-1 text-[11px] font-bold" style={{ background: i === 0 ? theme.accent : theme.card[0], color: i === 0 ? '#fff' : theme.text }}>{shelf}</span>
+                  ))}
+                </div>
+                <div className="mt-4 text-[11px] font-bold" style={{ color: theme.text }}>{mock.section}</div>
+                <div className="mt-2 grid grid-cols-3 gap-2">
+                  {covers.map((book) => (
+                    <div key={book.title} className="rounded-xl p-2" style={{ background: `linear-gradient(160deg, ${theme.card[0]}, ${theme.card[1]})`, border: `1px solid ${theme.stroke}` }}>
+                      <div className="flex h-20 items-end rounded-lg p-1.5 shadow-inner" style={{ background: book.hue }}>
+                        <span className="line-clamp-2 text-[8px] font-black leading-tight text-white/95">{book.title}</span>
+                      </div>
+                      <div className="mt-1.5 h-1 overflow-hidden rounded-full" style={{ background: theme.stroke }}>
+                        <div className="h-full rounded-full transition-all duration-700" style={{ width: book.progress, background: theme.accent }} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-3 rounded-2xl p-3" style={{ background: `linear-gradient(160deg, ${theme.card[0]}, ${theme.card[1]})`, border: `1px solid ${theme.stroke}` }}>
+                  <div className="flex items-center justify-between text-[10px] font-bold" style={{ color: theme.text }}>
+                    <span>{mock.stats}</span>
+                    <span style={{ color: theme.accent }}>{mock.statsValue}</span>
+                  </div>
+                  <div className="mt-2 flex gap-1">
+                    {Array.from({ length: 14 }).map((_, i) => (
+                      <span key={i} className="h-3 flex-1 rounded-[3px] transition-colors duration-700" style={{ background: i % 4 === 0 ? theme.accent2 : theme.accent, opacity: 0.25 + (i % 5) * 0.15 }} />
+                    ))}
+                  </div>
+                </div>
+                <div className="mt-3 rounded-xl" style={{ background: `linear-gradient(90deg, ${theme.plank[0]}, ${theme.plank[1]}, ${theme.plank[2]})`, height: 8 }} />
+                <div className="mt-4 flex items-center justify-between rounded-2xl px-2 py-2" style={{ background: `linear-gradient(90deg, ${theme.tab[0]}, ${theme.tab[1]})` }}>
+                  {mock.tabs.map((tab, i) => (
+                    <span key={tab} className="rounded-lg px-1.5 py-1 text-[8px] font-bold transition-colors duration-500" style={i === 0 ? { background: theme.tabOn[0], color: theme.tabOnText } : { color: theme.tabText }}>{tab}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div className="mt-4 flex items-center justify-center gap-1.5">
+              {PRO_THEMES.map((item, index) => (
+                <span key={item.id} className={`h-1.5 rounded-full transition-all duration-500 ${active === index ? 'w-6 bg-slate-900' : 'w-1.5 bg-slate-300'}`} />
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 // Cards only — deliberately not a live tool. A working tool here would compete with the
 // /tools/<slug>/ pages for the same queries and pull ~13 MB of WASM into every branded visit.
 function ToolsStrip({ lang }) {
@@ -313,7 +493,7 @@ function ToolsStrip({ lang }) {
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-slate-600">{s.desc}</p>
         </div>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {TOOLS.map((tool) => (
             <Link
               key={tool.slug}
@@ -574,6 +754,8 @@ const Home = () => {
       <Hero lang={lang} />
       <SecondHero lang={lang} />
       <ThirdHero lang={lang} />
+      <AudioHero lang={lang} />
+      <ThemeShowcase lang={lang} />
       <ToolsStrip lang={lang} />
       <FaqSection lang={lang} />
       <PrivacyStrip />

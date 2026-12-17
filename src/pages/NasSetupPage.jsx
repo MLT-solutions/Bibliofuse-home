@@ -154,6 +154,26 @@ export default function NasSetupPage({ id }) {
                 </div>
             </section>
 
+            {Array.isArray(p.features) && (
+                <section className="border-t border-slate-100 bg-white py-12">
+                    <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+                        <h2 className="text-lg font-black tracking-tight">{p.featuresTitle}</h2>
+                        <div className="mt-5 grid gap-6 sm:grid-cols-2">
+                            {p.features.map((group) => (
+                                <div key={group.title}>
+                                    <h3 className="text-base font-bold">{group.title}</h3>
+                                    <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-600">
+                                        {group.items.map((item) => (
+                                            <li key={item}>{item}</li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            )}
+
             <section className="border-t border-slate-100 bg-[#f8fafc] py-12">
                 <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
                     <h2 className="text-lg font-black tracking-tight">{p.faqTitle}</h2>

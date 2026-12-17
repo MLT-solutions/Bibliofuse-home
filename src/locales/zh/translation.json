@@ -319,6 +319,54 @@
           "实时漫画翻译，阅读时直接显示在页面上（Pro）",
           "日文竖排、双页跨页与翻页卷曲效果"
         ]
+      },
+      "audioHero": {
+        "eyebrow": "新增 · 有声书与音频标签页",
+        "titleA": "收听你的有声书，",
+        "titleB": "在同一个地方。",
+        "desc": "BiblioFuse 新增了音频标签页，用于有声书和音频文件。浏览书架，点按书籍即可播放，并可在各设备上接着上次的位置继续收听。",
+        "bullets": [
+          "iOS 支持 M4B、MP3、M4A、AAC、FLAC、WAV、AIFF、CAF 和 Opus；Android 另增 OGG、MKA 和 AMR",
+          "来自本设备、iCloud Drive、OneDrive、SMB、OPDS 目录和 Audiobookshelf",
+          "章节、0.5–2.0× 倍速、睡眠定时器、智能回退和悬浮迷你播放器",
+          "Audiobookshelf：流式播放、进度同步、收听统计、播放列表、收藏集和离线下载"
+        ],
+        "cta": "了解 Audiobookshelf 支持",
+        "syncCta": "查看功能可用性",
+        "imageAlt": "iPhone 上的 BiblioFuse 音频标签页，显示有声书、播放控制和收听进度"
+      },
+      "themesShowcase": {
+        "eyebrow": "Pro 主题",
+        "title": "为你的书库提供六种外观。",
+        "desc": "羊皮纸、夜曲、海洋玻璃、鼠尾草陶土、琥珀键帽和暮光霓虹可重新设计标签栏、主页书架、阅读统计和书库卡片。在此观看它们循环切换——阅读页仍保留你自己的阅读器配色。",
+        "cta": "查看功能可用性",
+        "previewLabel": "主题预览",
+        "autoLabel": "六款 Pro 主题自动播放预览",
+        "themes": {
+          "parchment": "羊皮纸",
+          "nocturne": "夜曲",
+          "oceanGlass": "海洋玻璃",
+          "sageClay": "鼠尾草陶土",
+          "amberKeys": "琥珀键帽",
+          "duskNeon": "暮光霓虹"
+        },
+        "mock": {
+          "appName": "BiblioFuse",
+          "shelfBooks": "书籍",
+          "shelfAudio": "音频",
+          "section": "继续阅读",
+          "book1": "灯笼狐",
+          "book2": "纸务员",
+          "book3": "盐与余烬",
+          "stats": "本周",
+          "statsValue": "2 小时 15 分钟",
+          "tabs": [
+            "主页",
+            "书库",
+            "音频",
+            "工具"
+          ]
+        }
       }
     },
     "productFamily": {
@@ -584,7 +632,9 @@
       "googlePlay": "在 Google Play 获取",
       "microsoftStore": "从 Microsoft 获取",
       "heroStreaming": "iPhone 上 BiblioFuse 的“添加 OPDS 服务器”界面，可选 OPDS、Komga API 和 Kavita API 连接类型",
-      "heroTranslation": "iPhone 上 BiblioFuse 的实时翻译设置——通过 BiblioFuse Pro 在设备端翻译漫画"
+      "heroTranslation": "iPhone 上 BiblioFuse 的实时翻译设置——通过 BiblioFuse Pro 在设备端翻译漫画",
+      "heroAudio": "iPhone 上的 BiblioFuse 音频标签页，显示有声书、播放控制和收听进度",
+      "themesPreview": "循环展示六款 BiblioFuse Pro 主题的动画预览"
     },
     "seo": {
       "homeTitle": "BiblioFuse Reader：私密电子书库、5G Mac 串流与文件工具",
@@ -1387,10 +1437,10 @@
       }
     },
     "toolsHub": {
-      "seoTitle": "面向漫画与电子书的免费浏览器工具——CBZ、EPUB、PDF",
-      "seoDesc": "面向漫画和电子书文件的免费工具，完全在浏览器中运行：压缩 CBZ 压缩包、压缩 EPUB、把 PDF 转换为 CBZ 或 JPG。无需上传，无需账号。",
+      "seoTitle": "CBZ、EPUB 和 PDF 工具 — 浏览器与应用转换器",
+      "seoDesc": "免费浏览器工具，可缩小或合并 CBZ 和 EPUB 文件、将 PDF 转换为 CBZ 或 JPG，以及内置于 iOS 和 Android 应用的 CBZ、CBR 和 PDF 转 EPUB 转换器。",
       "h1": "工具",
-      "intro": "为 BiblioFuse 支持的文件格式提供的小工具。每一个都完全在你的浏览器中运行——文件不会离开你的设备，也无需安装或注册任何东西。",
+      "intro": "为 BiblioFuse 可读取的文件格式提供的小工具。浏览器工具完全在你的浏览器内运行——文件绝不会离开你的设备。CBZ、CBR 和 PDF 转 EPUB 转换器内置于适用于 iPhone、iPad 和 Android 的 BiblioFuse。",
       "openCta": "打开",
       "backCta": "所有工具",
       "offline": {
@@ -1476,7 +1526,8 @@
           "processBtn": "处理并下载",
           "error": "处理文件时发生错误。",
           "disclaimer": "图片会被重新编码以缩小体积，这是有损压缩——如有需要请保留原始文件。所有处理都在此浏览器标签页中完成，不会上传任何文件。"
-        }
+        },
+        "notice": "这个浏览器工具是基础版本。它刻意保持简洁——压缩、合并和转换方面的持续改进均在 App Store 和 Google Play 的 BiblioFuse 应用中进行。"
       },
       "epub-reducer": {
         "tag": "EPUB",
@@ -1542,7 +1593,8 @@
           "disclaimer": "图片会被重新编码以缩小体积，这是有损压缩——如有需要请保留原始文件。所有处理都在此浏览器标签页中完成，不会上传任何文件。",
           "initializing": "正在启动图像处理器…",
           "mergeWarning": "书籍已合并。部分图像无法优化，已保留原样。"
-        }
+        },
+        "notice": "这个浏览器工具是基础版本。它刻意保持简洁——EPUB 压缩、合并和转换方面的持续改进均在 App Store 和 Google Play 的 BiblioFuse 应用中进行。"
       },
       "pdf-to-cbz": {
         "tag": "PDF → CBZ",
@@ -1688,6 +1740,76 @@
             "a": "Komga、Kavita 和 Calibre Content Server。"
           }
         ]
+      },
+      "cbz-cbr-pdf-to-epub": {
+        "tag": "CBZ · CBR · PDF → EPUB",
+        "h1": "将 CBZ、CBR 和 PDF 转换为 EPUB",
+        "cardDesc": "使用适用于 iPhone、iPad 和 Android 的 BiblioFuse 应用，将漫画和 PDF 转换为 EPUB 2 或 EPUB 3 书籍。",
+        "seoTitle": "CBZ、CBR 和 PDF 转 EPUB — iOS 和 Android",
+        "seoDesc": "在适用于 iPhone、iPad 和 Android 的 BiblioFuse 中，将 CBZ、CBR、RAR、ZIP 和 PDF 漫画转换为 EPUB 2 或 EPUB 3。设备端处理，每日免费导出，Pro 无限制。",
+        "intro": "BiblioFuse 在其 iPhone、iPad 和 Android 应用的「工具」标签页中提供漫画转 EPUB 转换器。将 CBZ、CBR、RAR、ZIP 和 PDF 文件转换为包含 JPEG 页面的 EPUB 2 或 EPUB 3，适合偏好 EPUB 的阅读器。此处没有浏览器上传——转换器位于应用内。",
+        "panel": {
+          "eyebrow": "内置于应用",
+          "title": "在 iPhone、iPad 和 Android 上转换为 EPUB",
+          "body": "打开 BiblioFuse，进入「工具」，选择「转换」，添加你的 CBZ、CBR、RAR、ZIP 或 PDF 文件，选择 EPUB 2 或 EPUB 3，然后导出。输出文件写入应用的 Exports 文件夹或「下载」目录。",
+          "iosNote": "iPhone 与 iPad",
+          "androidNote": "Android 手机与平板",
+          "footnote": "免费使用有每日导出限额；BiblioFuse Pro 取消限制。转换在你的设备上运行。"
+        },
+        "sections": [
+          {
+            "title": "转换内容",
+            "body": "输入格式：CBZ、CBR、RAR、ZIP 和 PDF。每个文件成为一个 EPUB。页面按阅读顺序渲染或解包，重新编码为 JPEG 并封装在 XHTML 页面中。输出可以是 EPUB 2（XHTML 1.1 加 NCX）或 EPUB 3（预分页固定版式，含 nav.xhtml 和 NCX）。"
+          },
+          {
+            "title": "EPUB 2 还是 EPUB 3？",
+            "body": "为现代阅读器选择 EPUB 3：它声明预分页固定版式并保留页面视口尺寸。为需要 XHTML 1.1 包和 toc.ncx 的旧款电子阅读器选择 EPUB 2。两者保持相同的页面顺序。"
+          },
+          {
+            "title": "如何在 BiblioFuse 中转换",
+            "body": "在 iPhone 和 iPad 上：打开「工具」，选择「转换」，选择 EPUB 2 或 EPUB 3，添加文件并点按「转换」。在 Android 上：打开「工具」，选择「转换」，添加文件并导出；输出保存到「下载」。你也可以将「书库」中选中的书籍直接发送到「工具」。EPUB 和漫画混排的队列会被阻止——转换漫画前请移除 EPUB。"
+          },
+          {
+            "title": "私密且设备端处理",
+            "body": "转换在你的手机或平板上本地运行。文件不会上传到服务器，也不需要账户。适用每日免费导出限额；BiblioFuse Pro 让导出无限制。"
+          }
+        ],
+        "faq": [
+          {
+            "q": "如何将 CBZ 转换为 EPUB？",
+            "a": "在 iPhone、iPad 或 Android 上安装 BiblioFuse，打开「工具」，选择「转换」，添加你的 CBZ 文件，选择 EPUB 2 或 EPUB 3 并导出。每个压缩包成为一个图像书脊的 EPUB。"
+          },
+          {
+            "q": "可以转换 CBR 和 RAR 文件为 EPUB 吗？",
+            "a": "可以。CBR 和 RAR 压缩包会被解包，其页面成为 EPUB 中的 JPEG 页面。它们必须无 DRM 且无密码保护。"
+          },
+          {
+            "q": "可以将 PDF 转换为 EPUB 吗？",
+            "a": "可以。每个 PDF 页面都会栅格化为 JPEG 并放入固定版式的漫画 EPUB。PDF 中的文字会变成页面图像，而非可重排文本。"
+          },
+          {
+            "q": "转换器免费吗？",
+            "a": "BiblioFuse 可免费下载，每天包含三次免费导出。BiblioFuse Pro 取消「工具」导出的每日限制。"
+          },
+          {
+            "q": "EPUB 保存在哪里？",
+            "a": "在 iPhone 和 iPad 上，导出的文件会收集到应用的 Exports 文件夹，可以共享或存储到「文件」。在 Android 上，完成的 EPUB 保存在「下载」文件夹。"
+          },
+          {
+            "q": "为什么我的队列在「转换」中被阻止？",
+            "a": "「转换」只接受 PDF、CBZ、ZIP、CBR 和 RAR 输入。EPUB 文件不能混入「转换」队列——选择「转换」前请移除 EPUB。"
+          },
+          {
+            "q": "可以离线使用吗？",
+            "a": "可以。转换使用设备端代码，因此无需网络连接即可使用。从云端来源添加的文件必须先下载。"
+          },
+          {
+            "q": "此页面上有浏览器转换器吗？",
+            "a": "没有。本页介绍应用转换器；文件绝不会在此上传。如需基于浏览器缩小文件大小或合并，请使用 CBZ Reducer 和 EPUB Reducer 页面。"
+          }
+        ],
+        "appPitch": "在适用于 iPhone、iPad 和 Android 的 BiblioFuse Reader 中将 CBZ、CBR 和 PDF 转换为 EPUB。",
+        "appPitchCta": "查看 BiblioFuse Reader"
       }
     },
     "guidePage": {
@@ -2887,7 +3009,46 @@
       "getApp": "获取 BiblioFuse 应用",
       "getAppNote": "免费下载。从你的服务器串流需要 BiblioFuse Pro。",
       "advanced": "完整技术指南（备份、额外文件夹、故障排除）",
-      "disclaimer": "BiblioFuse 是独立应用。Docker 是 Docker, Inc. 的商标。"
+      "disclaimer": "BiblioFuse 是独立应用。Docker 是 Docker, Inc. 的商标。",
+      "featuresTitle": "你可以做什么",
+      "features": [
+        {
+          "title": "浏览与查找",
+          "items": [
+            "你的共享文件夹成为带有封面、文件夹和系列的书库",
+            "搜索和排序系列与书籍",
+            "在任意网页浏览器中阅读，无需安装任何东西",
+            "评分、标签和阅读进度保存到你的账户"
+          ]
+        },
+        {
+          "title": "在浏览器中阅读",
+          "items": [
+            "浏览器阅读器支持 CBZ、CBR、ZIP、RAR、EPUB、TXT 和 Markdown",
+            "长篇章节和条漫的连续滚动",
+            "书签、高亮和笔记",
+            "阅读位置从你上次停下的地方继续"
+          ]
+        },
+        {
+          "title": "在 BiblioFuse 应用中阅读",
+          "items": [
+            "在应用「书库」的 BiblioFuse Host 下选择你的 NAS（Pro）",
+            "从你的 NAS 流式读取 CBZ、CBR、ZIP、RAR、EPUB、PDF 和 TXT",
+            "下载书籍以供离线阅读",
+            "进度、书签、高亮和笔记在浏览器与应用之间同步"
+          ]
+        },
+        {
+          "title": "一次设置",
+          "items": [
+            "书籍留在其共享文件夹中——无需导入步骤",
+            "服务器和浏览器阅读器免费",
+            "更新保留你的账户、进度和设置",
+            "适用于 Synology DSM 7 以及在 Intel、AMD 或 ARM64 上的 Docker"
+          ]
+        }
+      ]
     },
     "synologyPage": {
       "seoTitle": "Synology 漫画电子书服务器：安装指南",
@@ -3009,7 +3170,46 @@
       "getApp": "获取 BiblioFuse 应用",
       "getAppNote": "应用可免费下载。从 NAS 串流需要 BiblioFuse Pro。",
       "advanced": "GitHub 上的完整技术指南",
-      "disclaimer": "BiblioFuse 与 Synology Inc. 没有关联，也未获其认可。Synology 和 DSM 是 Synology Inc. 的商标。"
+      "disclaimer": "BiblioFuse 与 Synology Inc. 没有关联，也未获其认可。Synology 和 DSM 是 Synology Inc. 的商标。",
+      "featuresTitle": "你可以做什么",
+      "features": [
+        {
+          "title": "浏览与查找",
+          "items": [
+            "你的共享文件夹成为带有封面、文件夹和系列的书库",
+            "搜索和排序系列与书籍",
+            "在任意网页浏览器中阅读，无需安装任何东西",
+            "评分、标签和阅读进度保存到你的账户"
+          ]
+        },
+        {
+          "title": "在浏览器中阅读",
+          "items": [
+            "浏览器阅读器支持 CBZ、CBR、ZIP、RAR、EPUB、TXT 和 Markdown",
+            "长篇章节和条漫的连续滚动",
+            "书签、高亮和笔记",
+            "阅读位置从你上次停下的地方继续"
+          ]
+        },
+        {
+          "title": "在 BiblioFuse 应用中阅读",
+          "items": [
+            "在应用「书库」的 BiblioFuse Host 下选择你的 NAS（Pro）",
+            "从你的 NAS 流式读取 CBZ、CBR、ZIP、RAR、EPUB、PDF 和 TXT",
+            "下载书籍以供离线阅读",
+            "进度、书签、高亮和笔记在浏览器与应用之间同步"
+          ]
+        },
+        {
+          "title": "一次设置",
+          "items": [
+            "书籍留在其共享文件夹中——无需导入步骤",
+            "服务器和浏览器阅读器免费",
+            "更新保留你的账户、进度和设置",
+            "适用于 Synology DSM 7 以及在 Intel、AMD 或 ARM64 上的 Docker"
+          ]
+        }
+      ]
     },
     "serverNav": {
       "servers": "连接你的服务器",
@@ -3021,7 +3221,481 @@
       "opds": "OPDS 阅读器",
       "synology": "Synology 安装",
       "docker": "Docker 安装",
-      "setupAndFeatures": "设置与功能"
+      "setupAndFeatures": "设置与功能",
+      "cloud": "直连云盘",
+      "icloud": "iCloud",
+      "onedrive": "OneDrive",
+      "smb": "直连 SMB",
+      "audiobookshelf": "Audiobookshelf",
+      "otherCloud": "其他直连云端来源"
+    },
+    "icloudPage": {
+      "seoTitle": "适用于 iPhone、iPad 和 Mac 的 iCloud Drive 阅读器",
+      "seoDesc": "在 BiblioFuse 中从 iCloud Drive 阅读 EPUB、PDF、CBZ、CBR 和 TXT，收听 M4B、MP3 和 FLAC。进度和统计在你的 Apple 设备间同步。",
+      "breadcrumb": "iCloud",
+      "h1": "从 iCloud Drive 阅读电子书并收听有声书",
+      "intro": "BiblioFuse 将你 iCloud Drive 中的文件夹变成书架。将 EPUB、PDF、漫画和音频文件放入「文件 › iCloud Drive › BiblioFuse」，它们便会出现在你 iPhone、iPad、Mac 和 Vision Pro 上的应用中——进度和统计通过 iCloud 保持同步。",
+      "pills": [
+        "iPhone、iPad、Mac 和 Vision Pro",
+        "文件夹浏览需要 BiblioFuse Pro",
+        "通过你自己的 iCloud 同步"
+      ],
+      "setupTitle": "添加你的 iCloud Drive 书库",
+      "setup": [
+        {
+          "title": "iPhone 和 iPad",
+          "list": [
+            "打开<strong>书库</strong>，点按<strong>位置</strong>并选择<strong>iCloud Drive</strong>（标记为<strong>需要 BiblioFuse Pro</strong>）。",
+            "在<strong>文件</strong>应用中，打开<strong>iCloud Drive › BiblioFuse</strong>，将你的书籍和音频文件放进去。添加文件夹以整理你的书架。",
+            "文件留在你的 iCloud Drive 中。打开书籍或播放音频时，占位文件按需下载。",
+            "点按书籍或音频文件即可阅读或收听，或将其下载以供离线访问。"
+          ]
+        },
+        {
+          "title": "Mac",
+          "list": [
+            "在你的 Mac 上打开 BiblioFuse，从书库位置中选择<strong>iCloud Drive</strong>并选取你的 BiblioFuse 文件夹。"
+          ]
+        }
+      ],
+      "featuresTitle": "你可以做什么",
+      "features": [
+        {
+          "title": "电子书、漫画和有声书",
+          "items": [
+            "电子书和漫画：EPUB、PDF、CBZ、CBR、ZIP、RAR 和 TXT",
+            "音频：iOS 18.4 或更高版本支持 M4B、MP3、M4A、AAC、FLAC、WAV、AIFF、CAF 和 Opus",
+            "EPUB 和 TXT 支持文本转语音朗读",
+            "高亮、笔记、书签、阅读方向和连续滚动"
+          ]
+        },
+        {
+          "title": "浏览与离线保存",
+          "items": [
+            "文件夹即书库的浏览方式，支持封面、评分、标签和筛选",
+            "下载书籍和音频以供离线访问",
+            "联网时直接从 iCloud 占位文件读取",
+            "将书库中的书籍复制到 BiblioFuse Host、SMB 或 OneDrive"
+          ]
+        },
+        {
+          "title": "在 Apple 设备间同步",
+          "items": [
+            "阅读位置、书签、高亮、笔记和阅读统计通过 iCloud 在 iPhone、iPad、Mac 和 Vision Pro 之间同步",
+            "来自 iCloud 的有声书和音频文件会显示在 iPhone 和 iPad 的“音频”标签页中",
+            "你的书籍和附属数据留在你自己的 iCloud 账户中",
+            "无需 BiblioFuse 账户或上传服务器"
+          ]
+        }
+      ],
+      "limitsTitle": "须知",
+      "limits": [
+        "iCloud Drive 仅限 Apple：Android 上没有 iCloud 书库。",
+        "iCloud Drive 中的文件夹浏览需要 BiblioFuse Pro。如果 Pro 到期，已下载的书籍仍可阅读。",
+        "支持的音频格式取决于设备：iOS 可播放 M4B、MP3、M4A、AAC、FLAC、WAV、AIFF、CAF 和 Opus（iOS 18.4+）。",
+        "iCloud 占位文件必须在阅读或更改文件前下载，且 iCloud 可能会移除已下载的书籍以节省空间。",
+        "来自 iCloud Drive 的有声书和音频文件可在 iPhone 和 iPad 的“音频”标签页中播放；BiblioFuse for Mac 没有“音频”标签页。"
+      ],
+      "faqTitle": "常见问题",
+      "faq": [
+        {
+          "q": "如何从 iCloud Drive 添加书籍和有声书？",
+          "a": "在「文件」应用中打开 iCloud Drive › BiblioFuse，将支持的书籍和音频文件复制进去。在 BiblioFuse 中打开「书库 › 位置 › iCloud Drive」。该文件夹会显示为书架。iCloud 书库需要 BiblioFuse Pro。"
+        },
+        {
+          "q": "进度会在 iPhone、iPad、Mac 和 Vision Pro 之间同步吗？",
+          "a": "是的，适用于您 iCloud 资料库中的电子书。阅读位置、书签、高亮、笔记和阅读统计会通过您的 iCloud 账户，在登录同一 Apple 账户的 Apple 设备之间同步。iCloud 音频可在 iPhone 和 iPad 的“音频”标签页中播放。"
+        },
+        {
+          "q": "它在 Android 上能用吗？",
+          "a": "不能。iCloud Drive 书库仅限 Apple。在 Android 上请改为连接 OneDrive、SMB 共享或 BiblioFuse Host。"
+        },
+        {
+          "q": "iCloud Drive 支持哪些格式？",
+          "a": "电子书：EPUB、PDF、CBZ、CBR、ZIP、RAR 和 TXT。音频：iOS 18.4 或更高版本支持 M4B、MP3、M4A、AAC、FLAC、WAV、AIFF、CAF 和 Opus。"
+        },
+        {
+          "q": "我可以收听存储在 iCloud Drive 中的有声书吗？",
+          "a": "是的，在 iPhone 和 iPad 上可以。在“音频”标签页中轻点音频文件即可播放，支持章节、速度、睡眠定时器和智能回退。音频文件会保留在您的 iCloud Drive 中，并显示在您的其他 Apple 设备上。"
+        },
+        {
+          "q": "需要 BiblioFuse 账户或云存储吗？",
+          "a": "不需要 BiblioFuse 账户，BiblioFuse 也不会上传你的文件。你的书籍存放在你自己的 iCloud Drive 中，并适用 Apple 的 iCloud 存储限制。"
+        },
+        {
+          "q": "为什么我的 iCloud 文件显示为灰色或打开缓慢？",
+          "a": "它是尚未下载的 iCloud 占位文件。点按该书籍或音频文件以请求下载，或在「文件」应用中保持其已下载状态以供离线阅读。"
+        }
+      ],
+      "getApp": "获取 BiblioFuse",
+      "getAppNote": "免费下载。iCloud 文件夹浏览需要 BiblioFuse Pro。",
+      "syncLink": "每种来源同步的内容",
+      "featuresLink": "BiblioFuse 所有功能",
+      "aside": {
+        "title": "iCloud Drive",
+        "subtitle": "BiblioFuse 中的直连云盘书库",
+        "ebooksLabel": "电子书与漫画",
+        "ebooks": "EPUB · PDF · CBZ · CBR · ZIP · RAR · TXT",
+        "audioLabel": "音频",
+        "audio": "M4B · MP3 · M4A · AAC · FLAC · WAV · AIFF · CAF · Opus",
+        "syncLabel": "跨设备同步",
+        "sync": "跨 Apple 设备的阅读进度与统计",
+        "note": "仅限 Apple 设备——Android 上没有 iCloud。"
+      },
+      "disclaimer": "BiblioFuse 是一款独立应用。iCloud 和 iCloud Drive 是 Apple Inc. 的商标。"
+    },
+    "onedrivePage": {
+      "seoTitle": "适用于 iOS 和 Android 的 OneDrive 电子书与有声书阅读器",
+      "seoDesc": "将 OneDrive 连接到 BiblioFuse，阅读 EPUB、PDF、CBZ、CBR 和 TXT，或收听 M4B、MP3 和 FLAC。进度和统计在 iOS 和 Android 之间同步。",
+      "breadcrumb": "OneDrive",
+      "h1": "在 iPhone、iPad 和 Android 上从 OneDrive 阅读和收听",
+      "intro": "登录你的 Microsoft 账户并在 BiblioFuse 中固定一个 OneDrive 文件夹。你的电子书、漫画和有声书留在 OneDrive 中，应用会流式播放它们、将选中的书籍保留为离线，并在你的设备间同步阅读和收听进度及统计。",
+      "pills": [
+        "iPhone、iPad、Vision Pro 和 Android",
+        "OneDrive 需要 BiblioFuse Pro",
+        "进度和统计在 iOS 与 Android 之间同步"
+      ],
+      "setupTitle": "添加你的 OneDrive 书库",
+      "setup": [
+        {
+          "title": "iPhone、iPad 和 Vision Pro",
+          "list": [
+            "打开<strong>书库</strong>（或<strong>音频</strong>）并点按<strong>添加</strong>，然后选择<strong>添加 OneDrive 文件夹</strong>。你也可以使用<strong>设置 › OneDrive</strong>。",
+            "使用你的 Microsoft 账户登录。登录令牌保留在设备钥匙串中。",
+            "选取或创建你想用作书库的文件夹，然后保存。",
+            "从<strong>位置</strong>或主页来源菜单打开 OneDrive 书架。"
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "打开<strong>设置 › 远程书库 › OneDrive</strong>并使用你的 Microsoft 账户登录，或在<strong>书库 › 位置</strong>下选择<strong>添加 OneDrive 文件夹</strong>。",
+            "固定你想浏览的文件夹。它会出现在「书库」和「音频」标签页中。",
+            "点按书籍或曲目即可流式播放，或保留副本以供离线阅读和收听。"
+          ]
+        }
+      ],
+      "featuresTitle": "你可以做什么",
+      "features": [
+        {
+          "title": "电子书、漫画和有声书",
+          "items": [
+            "电子书和漫画：EPUB、PDF、CBZ、CBR、ZIP、RAR 和 TXT",
+            "音频：M4B、MP3、M4A、AAC、FLAC、WAV 和 Opus；iOS 支持 AIFF 和 CAF，Android 支持 OGG、MKA 和 AMR",
+            "EPUB 和 TXT 支持文本转语音朗读",
+            "高亮、笔记、书签、阅读方向和页面控制"
+          ]
+        },
+        {
+          "title": "流式播放或离线保存",
+          "items": [
+            "直接从 OneDrive 流式读取书籍、漫画和音频",
+            "下载书籍、文件夹和音频以供离线使用，然后筛选「下载」",
+            "将设备或 iCloud 书库中的书籍复制到 OneDrive",
+            "文件夹即书库的浏览方式，支持封面、评分、标签和筛选"
+          ]
+        },
+        {
+          "title": "在 iOS 与 Android 之间同步",
+          "items": [
+            "阅读进度、书签、高亮和笔记会在 OneDrive 中与书籍一并同步",
+            "阅读统计通过共享的统计附属文件在 iOS 和 Android 之间同步",
+            "收听进度按曲目和按书籍在 iOS 和 Android 之间同步",
+            "编辑冲突时会提示您选择要保留的版本"
+          ]
+        }
+      ],
+      "limitsTitle": "须知",
+      "limits": [
+        "OneDrive 直连适用于 iPhone、iPad、Vision Pro 和 Android。OneDrive 需要 BiblioFuse Pro。",
+        "同步附属文件需要对已固定的 OneDrive 文件夹有写入权限。只读文件夹仍可阅读，但更改不会同步回去。",
+        "音频格式取决于你设备的解码器：iOS 可播放 AIFF、CAF 和 Opus（iOS 18.4+）；Android 另增 OGG、MKA 和 AMR。",
+        "不支持 Google Drive。请使用 OneDrive、SMB 共享或 BiblioFuse Host。"
+      ],
+      "faqTitle": "常见问题",
+      "faq": [
+        {
+          "q": "如何将 OneDrive 添加到 BiblioFuse？",
+          "a": "在 iPhone、iPad 或 Vision Pro 上打开「书库」或「音频」，点按「添加」并选择「添加 OneDrive 文件夹」（或「设置 › OneDrive」）。在 Android 上打开「设置 › 远程书库 › OneDrive」或「书库 › 位置 › 添加 OneDrive 文件夹」。使用 Microsoft 登录，然后固定一个文件夹。"
+        },
+        {
+          "q": "阅读进度会在 iPhone 和 Android 之间同步吗？",
+          "a": "是的，适用于已连接的 OneDrive 书籍。阅读进度、书签、高亮、笔记、音频进度和阅读统计使用固定的 OneDrive 文件夹中的共享附属文件，在 iOS 和 Android 之间同步。如果两台设备编辑了同一项目，应用会询问要保留哪个版本。"
+        },
+        {
+          "q": "我可以从 OneDrive 收听有声书吗？",
+          "a": "在 iPhone、iPad 和 Android 上可以。点按曲目或编号文件夹即可播放一本书。播放可以从 OneDrive 流式传输、下载并同步以供离线收听，并在各设备间保留你的位置。"
+        },
+        {
+          "q": "OneDrive 支持哪些格式？",
+          "a": "电子书和漫画：EPUB、PDF、CBZ、CBR、ZIP、RAR 和 TXT。音频：两个平台均支持 M4B、MP3、M4A、AAC、FLAC、WAV 和 Opus，另在 iOS 上支持 AIFF 和 CAF，在 Android 上支持 OGG、MKA 和 AMR。"
+        },
+        {
+          "q": "OneDrive 使用我的 Microsoft 存储空间吗？",
+          "a": "是的。你的书籍和音频留在你的 OneDrive 账户中；BiblioFuse 不会将它们上传到自己的服务器。适用 Microsoft 365 或 OneDrive 的存储限制。"
+        },
+        {
+          "q": "我可以离线使用 OneDrive 吗？",
+          "a": "可以。对书籍、文件夹或音频项目使用「下载并同步」，即可在「下载」中保留离线副本。连接恢复后，离线进度和统计会与 OneDrive 副本进行协调。"
+        },
+        {
+          "q": "OneDrive 免费使用吗？",
+          "a": "BiblioFuse 可免费下载。连接 OneDrive 需要 BiblioFuse Pro，按月或按年出售，Apple 设备另有一次买断的终身选项。你的 Microsoft 订阅单独计费。"
+        }
+      ],
+      "getApp": "获取 BiblioFuse",
+      "getAppNote": "免费下载。OneDrive 连接需要 BiblioFuse Pro。",
+      "syncLink": "每种来源同步的内容",
+      "featuresLink": "BiblioFuse 所有功能",
+      "aside": {
+        "title": "OneDrive",
+        "subtitle": "BiblioFuse 中的直连云盘书库",
+        "ebooksLabel": "电子书与漫画",
+        "ebooks": "EPUB · PDF · CBZ · CBR · ZIP · RAR · TXT",
+        "audioLabel": "音频",
+        "audio": "M4B · MP3 · M4A · AAC · FLAC · WAV · Opus",
+        "syncLabel": "跨设备同步",
+        "sync": "跨 iOS 和 Android 的阅读进度、音频进度与统计",
+        "note": "使用 Microsoft 登录——令牌保留在你的设备上。"
+      },
+      "disclaimer": "BiblioFuse 是一款独立应用，与 Microsoft 无关联，也未获其认可。OneDrive 是 Microsoft Corporation 的商标。"
+    },
+    "smbPage": {
+      "seoTitle": "适用于 iPhone、iPad 和 Android 的 SMB 阅读器",
+      "seoDesc": "在 BiblioFuse 中浏览 SMB 网络共享：阅读 EPUB、PDF、CBZ、CBR 和 TXT，播放 M4B、MP3、FLAC。进度和统计在 iOS 与 Android 之间同步。",
+      "breadcrumb": "直连 SMB",
+      "h1": "从你的 SMB 网络共享阅读和收听",
+      "intro": "通过 SMB 连接你 NAS 或文件服务器上的文件夹，并在 iPhone、iPad、Vision Pro 和 Android 上将其作为书架浏览。BiblioFuse 会索引支持的电子书、漫画和音频，从共享流式读取，并在各设备间保持阅读和收听进度及统计同步。",
+      "pills": [
+        "iPhone、iPad、Vision Pro 和 Android",
+        "SMB 需要 BiblioFuse Pro",
+        "进度和统计在 iOS 与 Android 之间同步"
+      ],
+      "setupTitle": "添加你的 SMB 文件夹",
+      "setup": [
+        {
+          "title": "iPhone、iPad 和 Vision Pro",
+          "list": [
+            "首先在<strong>文件</strong>应用中连接 SMB 服务器：<strong>浏览 › ••• › 连接服务器</strong>。",
+            "在 BiblioFuse 中打开<strong>书库</strong>（或<strong>音频</strong>），点按<strong>添加 › 添加 SMB 文件夹</strong>，或前往<strong>设置 › SMB › 添加文件夹</strong>。",
+            "选择已挂载的共享或文件夹。BiblioFuse 会保存安全作用域书签，以便稍后重新连接。",
+            "如果切换网络后访问权限失效，请选择<strong>重新连接</strong>并再次授予同一文件夹的访问权限。"
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "打开<strong>书库 › 位置 › 添加 SMB 文件夹</strong>，或<strong>设置 › 远程书库</strong>。",
+            "输入服务器地址和端口（除非你的共享使用其他端口，否则为 445），然后登录，或为公共共享选择<strong>以访客身份连接</strong>。",
+            "选取共享文件夹。它会出现在「书库」中，音频会出现在「音频」标签页中。"
+          ]
+        }
+      ],
+      "featuresTitle": "你可以做什么",
+      "features": [
+        {
+          "title": "电子书、漫画和有声书",
+          "items": [
+            "电子书和漫画：EPUB、PDF、CBZ、CBR、ZIP、RAR 和 TXT",
+            "音频：M4B、MP3、M4A、AAC、FLAC、WAV 和 Opus；iOS 支持 AIFF 和 CAF，Android 支持 OGG、MKA 和 AMR",
+            "EPUB 和 TXT 支持文本转语音朗读",
+            "高亮、笔记、书签、阅读方向和页面控制"
+          ]
+        },
+        {
+          "title": "浏览、流式播放与离线保存",
+          "items": [
+            "文件夹即书库的浏览方式，支持封面、评分、标签和筛选",
+            "直接从 SMB 共享流式读取书籍、漫画和音频",
+            "下载并同步书籍、文件夹和音频以供离线使用",
+            "将设备中的书籍复制到可写的 SMB 文件夹（Pro）"
+          ]
+        },
+        {
+          "title": "在 iOS 与 Android 之间同步",
+          "items": [
+            "阅读进度、书签、高亮和笔记会在共享中与书籍一并同步",
+            "阅读统计通过共享的统计附属文件在 iOS 和 Android 之间同步",
+            "收听进度按曲目和按书籍在 iOS 和 Android 之间同步",
+            "编辑冲突时会提示您选择要保留的版本"
+          ]
+        }
+      ],
+      "limitsTitle": "须知",
+      "limits": [
+        "SMB 直连适用于 iPhone、iPad、Vision Pro 和 Android。SMB 需要 BiblioFuse Pro。",
+        "进度、标注、音频列表和统计通过共享中的附属文件同步。共享必须可写，更改才能同步回去；只读共享仍可阅读。",
+        "音频格式取决于你设备的解码器：iOS 可播放 AIFF、CAF 和 Opus（iOS 18.4+）；Android 另增 OGG、MKA 和 AMR。",
+        "在 iOS 上，「文件」应用必须能够访问 SMB 服务器。如果共享停止工作，请在「文件」中重新连接，并在 BiblioFuse 中选择「重新连接」。"
+      ],
+      "faqTitle": "常见问题",
+      "faq": [
+        {
+          "q": "如何通过 SMB 连接我的 NAS？",
+          "a": "在 iPhone、iPad 或 Vision Pro 上，在「文件」应用中连接服务器（浏览 › ••• › 连接服务器），然后在 BiblioFuse 中选择「书库」或「音频」›「添加」›「添加 SMB 文件夹」并选取共享。在 Android 上打开「书库 › 位置 › 添加 SMB 文件夹」，输入服务器地址和端口，登录并选取文件夹。"
+        },
+        {
+          "q": "进度会在 iPhone 和 Android 之间同步吗？",
+          "a": "是的，前提是共享可写。阅读进度、书签、高亮、笔记、音频进度和阅读统计会通过您书籍旁的共享附属文件在 iOS 和 Android 之间同步。编辑冲突时会提示您选择要保留的版本。"
+        },
+        {
+          "q": "我可以在不下载的情况下流式读取书籍和有声书吗？",
+          "a": "可以。BiblioFuse 按需从 SMB 共享读取支持的页面并流式播放音频，并预先缓冲下一个编号曲目。「下载并同步」会在你需要离线时在设备上保留副本。"
+        },
+        {
+          "q": "SMB 支持哪些格式？",
+          "a": "电子书和漫画：EPUB、PDF、CBZ、CBR、ZIP、RAR 和 TXT。音频：两个平台均支持 M4B、MP3、M4A、AAC、FLAC、WAV 和 Opus，另在 iOS 上支持 AIFF 和 CAF，在 Android 上支持 OGG、MKA 和 AMR。"
+        },
+        {
+          "q": "我可以通过 SMB 收听有声书吗？",
+          "a": "在 iPhone、iPad 和 Android 上可以。点按文件即可播放，或将编号文件夹作为一个有声书队列播放。倍速、章节、睡眠定时器、智能回退和曲目结束模式均适用于 SMB 流式播放。"
+        },
+        {
+          "q": "有只读选项吗？",
+          "a": "只读共享可以浏览和阅读，但在你授予写入权限之前，进度、标注、音频列表和统计无法写回。已下载的书籍仍可阅读。"
+        },
+        {
+          "q": "SMB 免费使用吗？",
+          "a": "BiblioFuse 可免费下载。连接 SMB 共享需要 BiblioFuse Pro，按月或按年出售，Apple 设备另有一次买断的终身选项。"
+        }
+      ],
+      "getApp": "获取 BiblioFuse",
+      "getAppNote": "免费下载。SMB 连接需要 BiblioFuse Pro。",
+      "syncLink": "每种来源同步的内容",
+      "featuresLink": "BiblioFuse 所有功能",
+      "aside": {
+        "title": "直连 SMB",
+        "subtitle": "BiblioFuse 中的直连云盘书库",
+        "ebooksLabel": "电子书与漫画",
+        "ebooks": "EPUB · PDF · CBZ · CBR · ZIP · RAR · TXT",
+        "audioLabel": "音频",
+        "audio": "M4B · MP3 · M4A · AAC · FLAC · WAV · Opus",
+        "syncLabel": "跨设备同步",
+        "sync": "跨 iOS 和 Android 的阅读进度、音频进度与统计",
+        "note": "共享需可写才能同步回去；只读共享仍可阅读。"
+      },
+      "disclaimer": "BiblioFuse 是一款独立应用。SMB 是网络协议名称，不暗示任何第三方认可。"
+    },
+    "audiobookshelfPage": {
+      "seoTitle": "适用于 iPhone 和 Android 的 Audiobookshelf 应用",
+      "seoDesc": "在 iPhone、iPad 和 Android 上流式收听你的 Audiobookshelf 书库。进度同步、收听统计、播放列表和离线下载。需要 BiblioFuse Pro。",
+      "breadcrumb": "Audiobookshelf",
+      "h1": "适用于 iPhone、iPad 和 Android 的 Audiobookshelf 应用",
+      "intro": "BiblioFuse 直接连接你的 Audiobookshelf 服务器，因此你的有声书可在原生播放器中流式播放，收听进度与登录同一服务器的每台设备保持同步。",
+      "pills": [
+        "免费下载",
+        "Audiobookshelf 连接需要 BiblioFuse Pro",
+        "iPhone、iPad 和 Android"
+      ],
+      "setupTitle": "添加你的 Audiobookshelf 服务器",
+      "setup": [
+        {
+          "title": "iPhone 和 iPad",
+          "list": [
+            "打开<strong>音频</strong>，点按<strong>+</strong>并选择<strong>添加 Audiobookshelf</strong>，或前往<strong>设置 › Audiobookshelf › 添加服务器</strong>。",
+            "输入你的服务器地址，例如 <code>https://audiobookshelf.example.com</code>。应用会自动添加 <code>/api</code>。",
+            "粘贴你的 API 密钥，或选择用户名和密码登录。在你的 Audiobookshelf 服务器上创建用户，并从其设置中复制 API 密钥。",
+            "测试连接，然后保存。服务器会出现在「音频」标签页的「位置」中。"
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "打开「音频」标签页的「位置」面板并选择<strong>添加 Audiobookshelf</strong>，或前往<strong>设置 › 远程书库 › Audiobookshelf</strong>。",
+            "输入服务器 URL、可选名称，然后粘贴 API 令牌或使用用户名和密码登录。",
+            "点按<strong>连接</strong>。你的 Audiobookshelf 书库会出现在「音频」标签页和主页中。"
+          ]
+        }
+      ],
+      "shotAlt": "iPhone 上的 BiblioFuse 音频标签页，显示有声书、收听进度和播放控制",
+      "shotCaption": "iPhone 上的音频标签页",
+      "featuresTitle": "你可以做什么",
+      "features": [
+        {
+          "title": "浏览与播放",
+          "items": [
+            "书库、系列、收藏集、播放列表和个性化书架",
+            "直接从你的服务器流式播放多曲目书籍",
+            "搜索和排序你的 Audiobookshelf 书库",
+            "「全部」、「最近添加」、「探索」、「系列」、「收藏集」和「播放列表」视图（iPhone、iPad、Android）"
+          ]
+        },
+        {
+          "title": "按你的方式收听",
+          "items": [
+            "章节、±15/30 秒快进快退、0.5–2.0× 倍速和睡眠定时器",
+            "智能回退、中断恢复、锁屏控制和悬浮迷你播放器",
+            "服务器书签和章节导航",
+            "支持「正在播放」和后台音频"
+          ]
+        },
+        {
+          "title": "离线收听",
+          "items": [
+            "从服务器下载书籍以供离线收听",
+            "服务器可达时，离线收听会同步回去",
+            "当进度在其他地方发生变化时，冲突提示让你选择「设备」或「服务器」"
+          ]
+        },
+        {
+          "title": "同步、统计和列表",
+          "items": [
+            "收听进度每 15 秒与服务器同步一次，并在暂停或跳转时同步",
+            "收听统计：活动热力图、收听时长、活跃天数、最长连续天数、作者、朗读者和类型",
+            "在 Audiobookshelf 播放列表和收藏集中添加或移除书籍（iPhone、iPad、Android）",
+            "进度在登录同一服务器的每台设备上保持同步"
+          ]
+        }
+      ],
+      "limitsTitle": "它不支持的功能",
+      "limits": [
+        "Audiobookshelf 播放和下载适用于 iPhone、iPad 和 Android。适用于 Mac、Apple TV、Vision Pro 和 Windows 的 BiblioFuse 无法连接 Audiobookshelf。",
+        "系列为只读，来自你的服务器元数据。播放列表和收藏集在服务器上管理。",
+        "播客书库会被隐藏；BiblioFuse 专注于有声书。",
+        "如果文件的编解码器无法在你的设备上解码（例如 iOS 上的 OGG Vorbis），播放取决于服务器是否启用了 HLS 转码。"
+      ],
+      "faqTitle": "常见问题",
+      "faq": [
+        {
+          "q": "BiblioFuse 配合 Audiobookshelf 免费使用吗？",
+          "a": "应用可免费下载。连接 Audiobookshelf 需要 BiblioFuse Pro，按月或按年出售，Apple 设备另有一次买断的终身选项。已下载的书籍仍可播放。"
+        },
+        {
+          "q": "我的 Audiobookshelf 服务器需要什么？",
+          "a": "一个用户账户，以及它的 API 密钥（从服务器设置中复制）或用户名和密码。你的设备必须能够在你的网络上或通过 HTTPS 或 VPN（如 Tailscale）访问该服务器。"
+        },
+        {
+          "q": "它支持哪些音频格式？",
+          "a": "在 iPhone 和 iPad 上：iOS 18.4 或更高版本支持 M4B、MP3、M4A、AAC、FLAC、WAV、AIFF、CAF 和 Opus。在 Android 上：MP3、M4B、M4A、AAC、FLAC、WAV、OGG、Opus、MKA 和 AMR。无法解码的直接文件在可用时会回退到服务器的 HLS 转码。"
+        },
+        {
+          "q": "我的收听进度和统计会同步吗？",
+          "a": "会。收听进度每 15 秒以及在暂停或跳转时与你的 Audiobookshelf 服务器同步，然后在登录同一账户的任何设备上从服务器保存的位置继续。收听统计来自服务器的活动和会话历史。"
+        },
+        {
+          "q": "我可以离线收听吗？",
+          "a": "可以。从书籍详情或长按菜单下载书籍。离线收听会被记录，并在服务器可达时发送给它；如果服务器已有更新，会让你选择「设备」或「服务器」。"
+        },
+        {
+          "q": "我可以管理播放列表和收藏集吗？",
+          "a": "在 iPhone、iPad 和 Android 上可以。在现有播放列表和收藏集中添加或移除书籍。系列保持只读，因为服务器从书籍元数据推导它们。"
+        },
+        {
+          "q": "它在家外能用吗？",
+          "a": "只要你的设备能访问服务器就可以。使用 VPN（如 Tailscale）或公共 HTTPS 地址。像对待密码一样对待你的 API 密钥，切勿将未受保护的服务器暴露到互联网。"
+        },
+        {
+          "q": "为什么我的播客不见了？",
+          "a": "BiblioFuse 显示 Audiobookshelf 书籍书库并隐藏播客书库，以便「音频」标签页专注于有声书。"
+        }
+      ],
+      "getApp": "获取 BiblioFuse",
+      "getAppNote": "免费下载。Audiobookshelf 连接需要 BiblioFuse Pro。",
+      "syncLink": "每种来源同步的内容",
+      "featuresLink": "BiblioFuse 所有功能",
+      "disclaimer": "BiblioFuse 是一款独立应用，与 Audiobookshelf 项目无关联，也未获其认可。",
+      "shotWidth": 600,
+      "shotHeight": 1304
     }
   },
   "featureMatrix": {
@@ -3099,8 +3773,8 @@
         "note": "按书自定义章节名称和识别设置。"
       },
       "smb-onedrive": {
-        "label": "直接连接 SMB 和 OneDrive 书库",
-        "note": "浏览 SMB 和 OneDrive 文件夹，受支持的阅读数据会在书籍旁同步。"
+        "label": "直连 SMB 和 OneDrive 书库",
+        "note": "浏览 SMB 和 OneDrive 文件夹中的电子书、漫画和音频。阅读数据和音频进度通过附属文件同步到文件旁边。"
       },
       "folder-download-sync": {
         "label": "文件夹下载和已下载筛选",
@@ -3108,7 +3782,7 @@
       },
       "library-fast-scroll": {
         "label": "书库快速滚动",
-        "note": "拖动滚动手柄，快速浏览大型书库。"
+        "note": "拖动滚动块在大型书库中跨内容来源快速移动，并带有「回到顶部」按钮。"
       },
       "calibre-qr-password": {
         "label": "通过二维码导入 Calibre 密码",
@@ -3166,8 +3840,8 @@
         "note": "系列详情、标签、徽标，服务端排序与搜索"
       },
       "opds": {
-        "label": "OPDS 1.x 与 OPDS-PSE 串流",
-        "note": "漫画逐页加载。不支持 OPDS 2.0。"
+        "label": "OPDS 1.x + OPDS-PSE 流式传输",
+        "note": "书库和音频标签页中的漫画与音频；目录按标签页划分。不支持 OPDS 2.0。"
       },
       "kavita-sync": {
         "label": "Kavita 位置、书签与批注（高亮/笔记）同步",
@@ -3310,8 +3984,8 @@
         "note": "选择朗读时跳过的内容，例如链接、页码和脚注。"
       },
       "home-dashboard": {
-        "label": "首页面板",
-        "note": "继续阅读、最近修改的书籍、最近的高亮和所选书架的阅读进度。本设备免费；其他书架需要 Pro。"
+        "label": "主页仪表盘",
+        "note": "为你选择的书架显示继续阅读、继续收听、最近修改的书籍、最近高亮和进度。本设备免费；其他书架需要 Pro。"
       },
       "kavita-reading-stats": {
         "label": "首页显示 Kavita 阅读统计",
@@ -3328,6 +4002,66 @@
       "convert-to-epub": {
         "label": "将漫画转换为 EPUB",
         "note": "将 PDF、CBZ、ZIP、CBR 和 RAR 漫画转换为 EPUB 2 或 EPUB 3。"
+      },
+      "audio-tab-player": {
+        "label": "音频标签页与有声书播放器",
+        "note": "专用音频标签页，支持本地、iCloud、SMB、OneDrive、OPDS 和 Audiobookshelf 播放：章节、倍速、睡眠定时器、智能回退、离线副本和悬浮正在播放播放器。"
+      },
+      "format-audio": {
+        "label": "有声书与音频格式",
+        "note": "M4B、MP3、M4A、AAC、FLAC、WAV 和 Opus；iOS 另增 AIFF 和 CAF，Android 另增 OGG、MKA 和 AMR。iOS 不索引 OGG Vorbis。"
+      },
+      "audiobookshelf": {
+        "label": "Audiobookshelf 服务器",
+        "note": "连接 Audiobookshelf 服务器以浏览书库、系列、收藏集和播放列表，以及带进度同步、章节、倍速、睡眠定时器、智能回退和离线下载的流式播放。"
+      },
+      "smb-audio-streaming": {
+        "label": "流式播放 SMB 和 OneDrive 音频",
+        "note": "直接从 Pro SMB 和 OneDrive 文件夹流式播放音频，支持下一曲目缓冲、可跳转的 SMB 读取以及 iOS 与 Android 之间共享的按曲目进度附属文件。"
+      },
+      "opds-audio": {
+        "label": "OPDS 音频",
+        "note": "纯音频 OPDS 出版物在音频标签页中播放，混合出版物会同时出现在两个标签页中。目录按标签页划分；演示目录免费，其他目录需要 Pro。"
+      },
+      "audio-lists": {
+        "label": "音频播放列表与收藏集",
+        "note": "针对已连接音频文件夹的按来源划分的播放列表和收藏集，SMB 和 OneDrive 支持附属文件同步。本地设备的列表保留在设备上。"
+      },
+      "abs-lists": {
+        "label": "Audiobookshelf 播放列表与收藏集",
+        "note": "浏览服务器播放列表和收藏集，并在其中添加或移除书籍。"
+      },
+      "audio-playback-modes": {
+        "label": "曲目结束播放模式",
+        "note": "为本地、SMB 和 OneDrive 音频序列选择自动下一首、重复文件夹、重复曲目或曲目结束后停止。"
+      },
+      "listening-stats": {
+        "label": "Audiobookshelf 收听统计",
+        "note": "收听活动热力图、收听时长、活跃天数、最长连续天数以及按作者、朗读者和类型的兴趣。"
+      },
+      "consumption-stats": {
+        "label": "按来源的阅读与收听统计",
+        "note": "按来源的阅读和收听活动：阅读时长、阅读页数、收听时长、热力图和连续天数，已连接文件夹和主机支持附属文件同步。"
+      },
+      "premium-themes": {
+        "label": "Pro 应用主题",
+        "note": "六款 Pro 主题——羊皮纸、夜曲、海洋玻璃、鼠尾草陶土、琥珀键帽和暮光霓虹——重新设计标签栏、主页书架、封面和统计。标准主题永久免费。"
+      },
+      "reader-look": {
+        "label": "阅读器外观：颜色、字体与布局",
+        "note": "页面颜色（Auto、Light、Sepia、Dark 免费；Pro 预设和自定义槽位）、包括 CJK 在内的字体、页边距、对齐、断字以及随页面配色的阅读器栏。"
+      },
+      "demo-catalog": {
+        "label": "免费演示目录",
+        "note": "官方 BiblioFuse OPDS 演示目录，包含 CBZ、EPUB 和 M4B 示例，无需 Pro 即可从引导、设置和位置中免费使用。"
+      },
+      "themed-covers": {
+        "label": "为无封面书籍生成的封面",
+        "note": "为没有封面图像的书籍和音频文件提供主题封面图。"
+      },
+      "rebuild-thumbnails": {
+        "label": "重建文件夹缩略图",
+        "note": "清除缓存的文件夹缩略图并重建封面，包括四封面文件夹拼贴。"
       }
     },
     "specs": {
@@ -3351,11 +4085,11 @@
       "library-sources": {
         "label": "图书馆来源",
         "values": {
-          "ios": "本地 · iCloud · SMB · OneDrive · BiblioFuse 主机",
+          "ios": "本地 · iCloud · SMB · OneDrive · BiblioFuse 主机 · Audiobookshelf",
           "macos": "本地 · iCloud · SMB / NAS",
           "visionos": "本地 · iCloud · SMB · OneDrive · BiblioFuse 主机",
           "tvos": "仅 BiblioFuse 主机",
-          "android": "本机 · 外部文件夹 · SMB · OneDrive · BiblioFuse 主机",
+          "android": "本地 · 外部文件夹 · SMB · OneDrive · BiblioFuse 主机 · Audiobookshelf",
           "androidtv": "仅 BiblioFuse 主机",
           "windows": "本地 · iCloud · SMB / NAS",
           "nas": "其自身的挂载或网络存储"
@@ -3408,6 +4142,18 @@
         "notes": {
           "android": "增加德语",
           "androidtv": "增加德语"
+        }
+      },
+      "audio-formats": {
+        "label": "音频格式",
+        "note": null,
+        "values": {
+          "ios": "M4B · MP3 · M4A · AAC · FLAC · WAV · AIFF · CAF · Opus",
+          "android": "MP3 · M4B · M4A · AAC · FLAC · WAV · OGG · Opus · MKA · AMR"
+        },
+        "notes": {
+          "ios": "Opus 需要 iOS 18.4 或更高版本",
+          "android": "iPhone、iPad 和 Android 上的音频标签页"
         }
       }
     }

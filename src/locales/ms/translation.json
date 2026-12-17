@@ -319,6 +319,54 @@
           "Terjemahan langsung komik dan manga, pada halaman semasa anda membaca (Pro)",
           "Bahasa Jepun menegak, halaman berkembar dan lipatan halaman semasa membelek"
         ]
+      },
+      "audioHero": {
+        "eyebrow": "Baharu · Tab Buku Audio & Audio",
+        "titleA": "Dengarkan buku audio anda,",
+        "titleB": "di tempat yang sama.",
+        "desc": "BiblioFuse kini mempunyai tab Audio untuk buku audio dan fail audio. Semak imbas rak anda, ketik buku untuk memainkan, dan sambung semula dari tempat anda berhenti merentas peranti.",
+        "bullets": [
+          "M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF dan Opus di iOS; OGG, MKA dan AMR hadir di Android",
+          "Dari peranti ini, iCloud Drive, OneDrive, SMB, katalog OPDS dan Audiobookshelf",
+          "Bab, kelajuan 0.5–2.0×, pemasa tidur, gulung semula pintar dan pemain mini terapung",
+          "Audiobookshelf: penstriman, penyegerakan kemajuan, statistik mendengar, senarai main, koleksi dan muat turun luar talian"
+        ],
+        "cta": "Terokai sokongan Audiobookshelf",
+        "syncCta": "Lihat ketersediaan ciri",
+        "imageAlt": "Tab Audio BiblioFuse pada iPhone menunjukkan buku audio, kawalan main balik dan kemajuan mendengar"
+      },
+      "themesShowcase": {
+        "eyebrow": "Tema Pro",
+        "title": "Enam rupa untuk pustaka anda.",
+        "desc": "Kertas Kulit, Nokturna, Kaca Lautan, Tanah Liat Sage, Kekunci Ambar dan Neon Senja mengubah gaya bar tab, rak Utama, statistik bacaan dan kad pustaka. Tonton peralihannya di sini — halaman bacaan mengekalkan warna pembaca anda sendiri.",
+        "cta": "Lihat ketersediaan ciri",
+        "previewLabel": "Pratonton tema",
+        "autoLabel": "Pratonton auto bagi enam tema Pro",
+        "themes": {
+          "parchment": "Kertas Kulit",
+          "nocturne": "Nokturna",
+          "oceanGlass": "Kaca Lautan",
+          "sageClay": "Tanah Liat Sage",
+          "amberKeys": "Kekunci Ambar",
+          "duskNeon": "Neon Senja"
+        },
+        "mock": {
+          "appName": "BiblioFuse",
+          "shelfBooks": "Buku",
+          "shelfAudio": "Audio",
+          "section": "Sambung membaca",
+          "book1": "Rubah Tanglung",
+          "book2": "Kerani Kertas",
+          "book3": "Garam & Bara",
+          "stats": "Minggu ini",
+          "statsValue": "2 j 15 min",
+          "tabs": [
+            "Utama",
+            "Pustaka",
+            "Audio",
+            "Alat"
+          ]
+        }
       }
     },
     "productFamily": {
@@ -584,7 +632,9 @@
       "googlePlay": "Dapatkan di Google Play",
       "microsoftStore": "Dapatkan dari Microsoft",
       "heroStreaming": "Skrin Tambah Pelayan OPDS dalam BiblioFuse pada iPhone, dengan jenis sambungan OPDS, Komga API dan Kavita API",
-      "heroTranslation": "Tetapan Terjemahan Langsung dalam BiblioFuse pada iPhone — terjemahan komik dan manga pada peranti dengan BiblioFuse Pro"
+      "heroTranslation": "Tetapan Terjemahan Langsung dalam BiblioFuse pada iPhone — terjemahan komik dan manga pada peranti dengan BiblioFuse Pro",
+      "heroAudio": "Tab Audio BiblioFuse pada iPhone menunjukkan buku audio, kawalan main balik dan kemajuan mendengar",
+      "themesPreview": "Pratonton animasi yang menayangkan enam tema Pro BiblioFuse secara bergilir"
     },
     "seo": {
       "homeTitle": "BiblioFuse Reader: pustaka peribadi, penstriman Mac 5G & alat fail",
@@ -1387,10 +1437,10 @@
       }
     },
     "toolsHub": {
-      "seoTitle": "Alat Pelayar Percuma untuk Komik & Ebook — CBZ, EPUB, PDF",
-      "seoDesc": "Alat percuma untuk fail komik dan ebook yang berjalan sepenuhnya dalam pelayar anda: kecilkan arkib CBZ, mampatkan EPUB, tukar PDF kepada CBZ atau JPG. Tiada muat naik, tiada akaun.",
+      "seoTitle": "Alat CBZ, EPUB & PDF — Penukar Pelayar dan Aplikasi",
+      "seoDesc": "Alat pelayar percuma untuk mengecilkan atau menggabungkan fail CBZ dan EPUB, menukar PDF kepada CBZ atau JPG, serta penukar CBZ, CBR dan PDF ke EPUB terbina dalam aplikasi iOS dan Android.",
       "h1": "Alat",
-      "intro": "Alat kecil untuk format fail yang dibaca oleh BiblioFuse. Setiap satu berjalan sepenuhnya dalam pelayar anda — fail tidak pernah meninggalkan peranti anda, dan tiada apa-apa perlu dipasang atau didaftarkan.",
+      "intro": "Alat kecil untuk format fail yang dibaca BiblioFuse. Alat pelayar berjalan sepenuhnya dalam pelayar anda — fail tidak pernah meninggalkan peranti anda. Penukar CBZ, CBR dan PDF ke EPUB terbina dalam BiblioFuse untuk iPhone, iPad dan Android.",
       "openCta": "Buka",
       "backCta": "Semua alat",
       "offline": {
@@ -1476,7 +1526,8 @@
           "processBtn": "Proses & Muat Turun",
           "error": "Ralat berlaku semasa memproses fail anda.",
           "disclaimer": "Imej dikod semula untuk mengecilkannya, yang bersifat lossy — simpan fail asal anda jika diperlukan. Semuanya berjalan dalam tab pelayar ini; tiada fail dimuat naik."
-        }
+        },
+        "notice": "Alat pelayar ini ialah versi asas. Ia sengaja dikekalkan ringkas — penambahbaikan berterusan pada pemampatan, penggabungan dan penukaran dibuat dalam aplikasi BiblioFuse di App Store dan Google Play."
       },
       "epub-reducer": {
         "tag": "EPUB",
@@ -1542,7 +1593,8 @@
           "disclaimer": "Imej dikod semula untuk mengecilkannya, yang bersifat lossy — simpan fail asal anda jika diperlukan. Semuanya berjalan dalam tab pelayar ini; tiada fail dimuat naik.",
           "initializing": "Memulakan pemproses imej…",
           "mergeWarning": "Buku telah digabungkan. Sesetengah imej tidak dapat dioptimumkan dan dikekalkan tanpa perubahan."
-        }
+        },
+        "notice": "Alat pelayar ini ialah versi asas. Ia sengaja dikekalkan ringkas — penambahbaikan berterusan pada pemampatan EPUB, penggabungan dan penukaran dibuat dalam aplikasi BiblioFuse di App Store dan Google Play."
       },
       "pdf-to-cbz": {
         "tag": "PDF → CBZ",
@@ -1688,6 +1740,76 @@
             "a": "Komga, Kavita dan Calibre Content Server."
           }
         ]
+      },
+      "cbz-cbr-pdf-to-epub": {
+        "tag": "CBZ · CBR · PDF → EPUB",
+        "h1": "Tukar CBZ, CBR dan PDF kepada EPUB",
+        "cardDesc": "Jadikan komik dan PDF sebagai buku EPUB 2 atau EPUB 3 dengan aplikasi BiblioFuse untuk iPhone, iPad dan Android.",
+        "seoTitle": "Penukar CBZ, CBR & PDF ke EPUB — iOS & Android",
+        "seoDesc": "Tukar komik CBZ, CBR, RAR, ZIP dan PDF kepada EPUB 2 atau EPUB 3 dalam BiblioFuse untuk iPhone, iPad dan Android. Atas peranti, eksport percuma harian, Pro tanpa had.",
+        "intro": "BiblioFuse menyertakan penukar komik ke EPUB dalam tab Alat aplikasinya untuk iPhone, iPad dan Android. Tukarkan fail CBZ, CBR, RAR, ZIP dan PDF kepada EPUB 2 atau EPUB 3 dengan halaman JPEG, sedia untuk pembaca yang memilih EPUB. Tiada muat naik pelayar di sini — penukar berada dalam aplikasi.",
+        "panel": {
+          "eyebrow": "Dibina dalam aplikasi",
+          "title": "Tukar ke EPUB di iPhone, iPad dan Android",
+          "body": "Buka BiblioFuse, pergi ke Alat, pilih Tukar, tambah fail CBZ, CBR, RAR, ZIP atau PDF anda, pilih EPUB 2 atau EPUB 3, kemudian eksport. Output ditulis ke folder Exports aplikasi atau Downloads.",
+          "iosNote": "iPhone & iPad",
+          "androidNote": "Telefon & tablet Android",
+          "footnote": "Percuma dengan had eksport harian; BiblioFuse Pro membuang had tersebut. Penukaran berjalan pada peranti anda."
+        },
+        "sections": [
+          {
+            "title": "Apa yang ditukar",
+            "body": "Format input: CBZ, CBR, RAR, ZIP dan PDF. Setiap fail menjadi satu EPUB. Halaman dipaparkan atau dibongkar mengikut susunan bacaan, dikodkan semula sebagai JPEG dan dibungkus dalam halaman XHTML. Output boleh menjadi EPUB 2 (XHTML 1.1 dengan NCX) atau EPUB 3 (susun atur tetap pra-paginasi dengan nav.xhtml dan NCX)."
+          },
+          {
+            "title": "EPUB 2 atau EPUB 3?",
+            "body": "Pilih EPUB 3 untuk pembaca moden: ia mengisytiharkan susun atur tetap pra-paginasi dan mengekalkan dimensi viewport halaman. Pilih EPUB 2 untuk e-pembaca lama yang menjangkakan pakej XHTML 1.1 dan toc.ncx. Kedua-duanya mengekalkan susunan halaman yang sama."
+          },
+          {
+            "title": "Cara menukar dalam BiblioFuse",
+            "body": "Di iPhone dan iPad: buka Alat, pilih Tukar, pilih EPUB 2 atau EPUB 3, tambah fail anda dan ketik Tukar. Di Android: buka Alat, pilih Tukar, tambah fail dan eksport; output disimpan ke Downloads. Anda juga boleh menghantar buku terpilih dari Pustaka terus ke Alat. Baris gilir campuran EPUB dan komik disekat — buang EPUB sebelum menukar komik."
+          },
+          {
+            "title": "Peribadi dan atas peranti",
+            "body": "Penukaran berjalan secara setempat pada telefon atau tablet anda. Fail tidak dimuat naik ke pelayan dan tiada akaun diperlukan. Had eksport percuma harian dikenakan; BiblioFuse Pro menjadikan eksport tanpa had."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Bagaimana saya menukar CBZ kepada EPUB?",
+            "a": "Pasang BiblioFuse di iPhone, iPad atau Android, buka Alat, pilih Tukar, tambah fail CBZ anda, pilih EPUB 2 atau EPUB 3 dan eksport. Setiap arkib menjadi satu EPUB tulang belakang imej."
+          },
+          {
+            "q": "Bolehkah saya menukar fail CBR dan RAR kepada EPUB?",
+            "a": "Ya. Arkib CBR dan RAR dibongkar dan halamannya menjadi halaman JPEG dalam EPUB. Fail mesti bebas DRM dan tidak dilindungi kata laluan."
+          },
+          {
+            "q": "Bolehkah saya menukar PDF kepada EPUB?",
+            "a": "Ya. Setiap halaman PDF dirasterkan sebagai JPEG dan diletakkan dalam EPUB komik susun atur tetap. Teks dalam PDF menjadi imej halaman dan bukan teks boleh lalai."
+          },
+          {
+            "q": "Adakah penukar ini percuma?",
+            "a": "BiblioFuse percuma untuk dimuat turun dan menyertakan tiga eksport percuma sehari. BiblioFuse Pro membuang had harian pada eksport Alat."
+          },
+          {
+            "q": "Di mana EPUB disimpan?",
+            "a": "Di iPhone dan iPad, fail yang dieksport dikumpulkan dalam folder Exports aplikasi dan boleh dikongsi atau disimpan ke Files. Di Android, EPUB yang siap disimpan ke folder Downloads anda."
+          },
+          {
+            "q": "Mengapa baris gilir saya disekat dalam Tukar?",
+            "a": "Tukar hanya menerima input PDF, CBZ, ZIP, CBR dan RAR. Fail EPUB tidak boleh dicampurkan ke baris gilir Tukar — buang EPUB sebelum memilih Tukar."
+          },
+          {
+            "q": "Adakah ia berfungsi luar talian?",
+            "a": "Ya. Penukaran menggunakan kod atas peranti, jadi ia berfungsi tanpa sambungan internet. Fail yang ditambah daripada sumber awan mesti dimuat turun terlebih dahulu."
+          },
+          {
+            "q": "Adakah penukar pelayar di halaman ini?",
+            "a": "Tidak. Halaman ini memperkenalkan penukar aplikasi; fail tidak pernah dimuat naik di sini. Untuk pengecilan saiz atau penggabungan berasaskan pelayar, gunakan halaman CBZ Reducer dan EPUB Reducer."
+          }
+        ],
+        "appPitch": "Tukar CBZ, CBR dan PDF kepada EPUB dalam BiblioFuse Reader untuk iPhone, iPad dan Android.",
+        "appPitchCta": "Lihat BiblioFuse Reader"
       }
     },
     "guidePage": {
@@ -2887,7 +3009,46 @@
       "getApp": "Dapatkan aplikasi BiblioFuse",
       "getAppNote": "Percuma dimuat turun. Penstriman daripada pelayan anda memerlukan BiblioFuse Pro.",
       "advanced": "Panduan teknikal penuh (sandaran, folder tambahan, penyelesaian masalah)",
-      "disclaimer": "BiblioFuse ialah aplikasi bebas. Docker ialah tanda dagangan Docker, Inc."
+      "disclaimer": "BiblioFuse ialah aplikasi bebas. Docker ialah tanda dagangan Docker, Inc.",
+      "featuresTitle": "Apa yang anda boleh lakukan",
+      "features": [
+        {
+          "title": "Semak imbas dan cari",
+          "items": [
+            "Folder dikongsi anda menjadi pustaka dengan kulit buku, folder dan siri",
+            "Cari dan susun siri dan buku",
+            "Baca dalam mana-mana pelayar web tanpa perlu memasang apa-apa",
+            "Penilaian, tag dan kemajuan bacaan disimpan dalam akaun anda"
+          ]
+        },
+        {
+          "title": "Baca dalam pelayar",
+          "items": [
+            "CBZ, CBR, ZIP, RAR, EPUB, TXT dan Markdown dalam pembaca pelayar",
+            "Tatal berterusan untuk bab panjang dan webtoon",
+            "Penanda buku, sorotan dan nota",
+            "Kedudukan bacaan bersambung di tempat anda berhenti"
+          ]
+        },
+        {
+          "title": "Baca dalam aplikasi BiblioFuse",
+          "items": [
+            "Pilih NAS anda di bawah BiblioFuse Host dalam Pustaka aplikasi (Pro)",
+            "Strim CBZ, CBR, ZIP, RAR, EPUB, PDF dan TXT dari NAS anda",
+            "Muat turun buku untuk bacaan luar talian",
+            "Kemajuan, penanda buku, sorotan dan nota disegerakkan antara pelayar dan aplikasi"
+          ]
+        },
+        {
+          "title": "Tetapkan sekali sahaja",
+          "items": [
+            "Buku kekal dalam folder dikongsi — tiada langkah import",
+            "Pelayan dan pembaca pelayar adalah percuma",
+            "Kemas kini mengekalkan akaun, kemajuan dan tetapan anda",
+            "Berfungsi pada Synology DSM 7 dan Docker pada Intel, AMD atau ARM64"
+          ]
+        }
+      ]
     },
     "synologyPage": {
       "seoTitle": "Pelayan komik & e-buku di Synology: panduan",
@@ -3009,7 +3170,46 @@
       "getApp": "Dapatkan aplikasi BiblioFuse",
       "getAppNote": "Aplikasi percuma dimuat turun. Penstriman daripada NAS memerlukan BiblioFuse Pro.",
       "advanced": "Panduan teknikal penuh di GitHub",
-      "disclaimer": "BiblioFuse tidak bergabung dengan atau disokong oleh Synology Inc. Synology dan DSM ialah tanda dagangan Synology Inc."
+      "disclaimer": "BiblioFuse tidak bergabung dengan atau disokong oleh Synology Inc. Synology dan DSM ialah tanda dagangan Synology Inc.",
+      "featuresTitle": "Apa yang anda boleh lakukan",
+      "features": [
+        {
+          "title": "Semak imbas dan cari",
+          "items": [
+            "Folder dikongsi anda menjadi pustaka dengan kulit buku, folder dan siri",
+            "Cari dan susun siri dan buku",
+            "Baca dalam mana-mana pelayar web tanpa perlu memasang apa-apa",
+            "Penilaian, tag dan kemajuan bacaan disimpan dalam akaun anda"
+          ]
+        },
+        {
+          "title": "Baca dalam pelayar",
+          "items": [
+            "CBZ, CBR, ZIP, RAR, EPUB, TXT dan Markdown dalam pembaca pelayar",
+            "Tatal berterusan untuk bab panjang dan webtoon",
+            "Penanda buku, sorotan dan nota",
+            "Kedudukan bacaan bersambung di tempat anda berhenti"
+          ]
+        },
+        {
+          "title": "Baca dalam aplikasi BiblioFuse",
+          "items": [
+            "Pilih NAS anda di bawah BiblioFuse Host dalam Pustaka aplikasi (Pro)",
+            "Strim CBZ, CBR, ZIP, RAR, EPUB, PDF dan TXT dari NAS anda",
+            "Muat turun buku untuk bacaan luar talian",
+            "Kemajuan, penanda buku, sorotan dan nota disegerakkan antara pelayar dan aplikasi"
+          ]
+        },
+        {
+          "title": "Tetapkan sekali sahaja",
+          "items": [
+            "Buku kekal dalam folder dikongsi — tiada langkah import",
+            "Pelayan dan pembaca pelayar adalah percuma",
+            "Kemas kini mengekalkan akaun, kemajuan dan tetapan anda",
+            "Berfungsi pada Synology DSM 7 dan Docker pada Intel, AMD atau ARM64"
+          ]
+        }
+      ]
     },
     "serverNav": {
       "servers": "Sambungkan pelayan anda",
@@ -3021,7 +3221,481 @@
       "opds": "Pembaca OPDS",
       "synology": "Pemasangan Synology",
       "docker": "Pemasangan Docker",
-      "setupAndFeatures": "tetapan dan ciri"
+      "setupAndFeatures": "tetapan dan ciri",
+      "cloud": "Awan Langsung",
+      "icloud": "iCloud",
+      "onedrive": "OneDrive",
+      "smb": "SMB Langsung",
+      "audiobookshelf": "Audiobookshelf",
+      "otherCloud": "Sumber awan langsung lain"
+    },
+    "icloudPage": {
+      "seoTitle": "Pembaca iCloud Drive untuk iPhone, iPad & Mac",
+      "seoDesc": "Baca EPUB, PDF, CBZ, CBR dan TXT serta dengar M4B, MP3 dan FLAC dari iCloud Drive dalam BiblioFuse. Kemajuan dan statistik disegerakkan merentas peranti Apple anda.",
+      "breadcrumb": "iCloud",
+      "h1": "Baca e-buku dan dengar buku audio dari iCloud Drive",
+      "intro": "BiblioFuse menjadikan folder dalam iCloud Drive anda sebagai rak buku. Letakkan fail EPUB, PDF, komik dan audio dalam Files › iCloud Drive › BiblioFuse dan fail itu muncul dalam aplikasi pada iPhone, iPad, Mac dan Vision Pro anda — dengan kemajuan serta statistik yang kekal selari melalui iCloud.",
+      "pills": [
+        "iPhone, iPad, Mac dan Vision Pro",
+        "Semakan folder memerlukan BiblioFuse Pro",
+        "Disegerakkan melalui iCloud anda sendiri"
+      ],
+      "setupTitle": "Tambah pustaka iCloud Drive anda",
+      "setup": [
+        {
+          "title": "iPhone dan iPad",
+          "list": [
+            "Buka <strong>Pustaka</strong>, ketik <strong>Lokasi</strong> dan pilih <strong>iCloud Drive</strong> (ditandakan <strong>Memerlukan BiblioFuse Pro</strong>).",
+            "Dalam aplikasi <strong>Files</strong>, buka <strong>iCloud Drive › BiblioFuse</strong> dan letakkan buku serta fail audio anda di sana. Tambah folder untuk menyusun rak anda.",
+            "Fail kekal dalam iCloud Drive anda. Placeholder dimuat turun atas permintaan apabila anda membuka buku atau memainkan audio.",
+            "Ketik buku atau fail audio untuk membaca atau mendengar, atau muat turun untuk akses luar talian."
+          ]
+        },
+        {
+          "title": "Mac",
+          "list": [
+            "Buka BiblioFuse pada Mac anda, pilih <strong>iCloud Drive</strong> daripada lokasi pustaka dan pilih folder BiblioFuse anda."
+          ]
+        }
+      ],
+      "featuresTitle": "Apa yang anda boleh lakukan",
+      "features": [
+        {
+          "title": "e-buku, komik dan buku audio",
+          "items": [
+            "e-buku dan komik: EPUB, PDF, CBZ, CBR, ZIP, RAR dan TXT",
+            "Audio: M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF dan Opus pada iOS 18.4 atau lebih baharu",
+            "Baca Lantang dengan teks-ke-ucapan untuk EPUB dan TXT",
+            "Sorotan, nota, penanda buku, arah bacaan dan tatal berterusan"
+          ]
+        },
+        {
+          "title": "Semak imbas dan simpan luar talian",
+          "items": [
+            "Semakan folder sebagai pustaka dengan kulit buku, penilaian, tag dan penapis",
+            "Muat turun buku dan audio untuk akses luar talian",
+            "Baca terus daripada placeholder iCloud apabila dalam talian",
+            "Salin buku daripada pustaka anda ke hos BiblioFuse, SMB atau OneDrive"
+          ]
+        },
+        {
+          "title": "Segerakkan merentas peranti Apple",
+          "items": [
+            "Kedudukan bacaan, penanda buku, sorotan, nota dan statistik bacaan disegerakkan melalui iCloud antara iPhone, iPad, Mac dan Vision Pro",
+            "Buku audio dan fail audio daripada iCloud muncul dalam tab Audio pada iPhone dan iPad",
+            "Buku dan data sidecar anda kekal dalam akaun iCloud anda sendiri",
+            "Tiada akaun BiblioFuse atau pelayan muat naik"
+          ]
+        }
+      ],
+      "limitsTitle": "Perlu diketahui",
+      "limits": [
+        "iCloud Drive hanya untuk Apple: tiada pustaka iCloud di Android.",
+        "Semakan folder dalam iCloud Drive memerlukan BiblioFuse Pro. Buku yang sudah dimuat turun kekal boleh dibaca jika Pro tamat.",
+        "Format audio yang disokong bergantung pada peranti: iOS memainkan M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF dan Opus (iOS 18.4+).",
+        "Placeholder iCloud mesti dimuat turun sebelum membaca atau mengubah fail, dan iCloud boleh mengeluarkan buku yang dimuat turun untuk menjimatkan ruang.",
+        "Buku audio dan fail audio daripada iCloud Drive dimainkan dalam tab Audio pada iPhone dan iPad; BiblioFuse untuk Mac tiada tab Audio."
+      ],
+      "faqTitle": "Soalan lazim",
+      "faq": [
+        {
+          "q": "Bagaimana saya menambah buku dan buku audio daripada iCloud Drive?",
+          "a": "Dalam aplikasi Files, buka iCloud Drive › BiblioFuse dan salin buku serta fail audio yang disokong ke dalamnya. Dalam BiblioFuse, buka Pustaka › Lokasi › iCloud Drive. Folder itu muncul sebagai rak buku. Pustaka iCloud memerlukan BiblioFuse Pro."
+        },
+        {
+          "q": "Adakah kemajuan disegerakkan antara iPhone, iPad, Mac dan Vision Pro?",
+          "a": "Ya untuk ebook dalam pustaka iCloud anda. Kedudukan bacaan, penanda buku, sorotan, nota dan statistik bacaan disegerakkan melalui akaun iCloud anda merentas peranti Apple yang log masuk ke Akaun Apple yang sama. Audio iCloud dimainkan dalam tab Audio pada iPhone dan iPad."
+        },
+        {
+          "q": "Adakah ia berfungsi di Android?",
+          "a": "Tidak. Pustaka iCloud Drive hanya untuk Apple. Di Android, sambungkan OneDrive, kongsi SMB atau hos BiblioFuse sebaliknya."
+        },
+        {
+          "q": "Format apa yang disokong daripada iCloud Drive?",
+          "a": "e-buku: EPUB, PDF, CBZ, CBR, ZIP, RAR dan TXT. Audio: M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF dan Opus pada iOS 18.4 atau lebih baharu."
+        },
+        {
+          "q": "Bolehkah saya mendengar buku audio yang disimpan dalam iCloud Drive?",
+          "a": "Ya pada iPhone dan iPad. Ketik fail audio dalam tab Audio untuk memainkannya, dengan bab, kelajuan, pemasa tidur dan putar semula pintar. Fail audio kekal dalam iCloud Drive anda dan muncul pada peranti Apple anda yang lain."
+        },
+        {
+          "q": "Adakah akaun BiblioFuse atau storan awan diperlukan?",
+          "a": "Tiada akaun BiblioFuse diperlukan dan BiblioFuse tidak memuat naik fail anda. Buku anda disimpan dalam iCloud Drive anda sendiri dan had storan iCloud daripada Apple terpakai."
+        },
+        {
+          "q": "Mengapa fail iCloud saya berwarna kelabu atau lambat dibuka?",
+          "a": "Itu ialah placeholder iCloud yang belum dimuat turun. Ketik buku atau fail audio untuk meminta muat turun, atau kekalkan ia dimuat turun dalam aplikasi Files untuk bacaan luar talian."
+        }
+      ],
+      "getApp": "Dapatkan BiblioFuse",
+      "getAppNote": "Percuma untuk dimuat turun. Semakan folder iCloud memerlukan BiblioFuse Pro.",
+      "syncLink": "Apa yang disegerakkan dengan setiap jenis sumber",
+      "featuresLink": "Semua ciri BiblioFuse",
+      "aside": {
+        "title": "iCloud Drive",
+        "subtitle": "Pustaka awan langsung dalam BiblioFuse",
+        "ebooksLabel": "e-buku & komik",
+        "ebooks": "EPUB · PDF · CBZ · CBR · ZIP · RAR · TXT",
+        "audioLabel": "Audio",
+        "audio": "M4B · MP3 · M4A · AAC · FLAC · WAV · AIFF · CAF · Opus",
+        "syncLabel": "Penyegerakan merentas peranti",
+        "sync": "Kemajuan bacaan & statistik merentas peranti Apple",
+        "note": "Peranti Apple sahaja — tiada iCloud di Android."
+      },
+      "disclaimer": "BiblioFuse ialah aplikasi bebas. iCloud dan iCloud Drive ialah tanda dagangan Apple Inc."
+    },
+    "onedrivePage": {
+      "seoTitle": "Pembaca e-buku & audio OneDrive untuk iOS & Android",
+      "seoDesc": "Sambungkan OneDrive ke BiblioFuse dan baca EPUB, PDF, CBZ, CBR dan TXT atau dengar M4B, MP3 dan FLAC. Kemajuan dan statistik disegerakkan merentas iOS dan Android.",
+      "breadcrumb": "OneDrive",
+      "h1": "Baca dan dengar dari OneDrive pada iPhone, iPad dan Android",
+      "intro": "Log masuk ke akaun Microsoft anda dan sematkan folder OneDrive dalam BiblioFuse. e-buku, komik dan buku audio anda kekal dalam OneDrive sementara aplikasi menstrimnya, menyimpan tajuk pilihan secara luar talian dan menyegerakkan kemajuan serta statistik bacaan dan mendengar antara peranti anda.",
+      "pills": [
+        "iPhone, iPad, Vision Pro dan Android",
+        "OneDrive memerlukan BiblioFuse Pro",
+        "Kemajuan dan statistik disegerakkan merentas iOS dan Android"
+      ],
+      "setupTitle": "Tambah pustaka OneDrive anda",
+      "setup": [
+        {
+          "title": "iPhone, iPad dan Vision Pro",
+          "list": [
+            "Buka <strong>Pustaka</strong> (atau <strong>Audio</strong>) dan ketik <strong>Tambah</strong>, kemudian pilih <strong>Tambah Folder OneDrive</strong>. Anda juga boleh menggunakan <strong>Tetapan › OneDrive</strong>.",
+            "Log masuk dengan akaun Microsoft anda. Token log masuk kekal dalam Keychain peranti.",
+            "Pilih atau cipta folder yang anda mahu gunakan sebagai pustaka, kemudian simpan.",
+            "Buka rak OneDrive daripada <strong>Lokasi</strong> atau menu sumber di Utama."
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "Buka <strong>Tetapan › Pustaka Jauh › OneDrive</strong> dan log masuk dengan akaun Microsoft anda, atau pilih <strong>Tambah Folder OneDrive</strong> di bawah <strong>Pustaka › Lokasi</strong>.",
+            "Sematkan folder yang anda mahu semak imbas. Ia muncul dalam Pustaka dan dalam tab Audio.",
+            "Ketik buku atau trek untuk menstrimnya, atau simpan salinan untuk bacaan dan pendengaran luar talian."
+          ]
+        }
+      ],
+      "featuresTitle": "Apa yang anda boleh lakukan",
+      "features": [
+        {
+          "title": "e-buku, komik dan buku audio",
+          "items": [
+            "e-buku dan komik: EPUB, PDF, CBZ, CBR, ZIP, RAR dan TXT",
+            "Audio: M4B, MP3, M4A, AAC, FLAC, WAV dan Opus; AIFF dan CAF di iOS, OGG, MKA dan AMR di Android",
+            "Baca Lantang dengan teks-ke-ucapan untuk EPUB dan TXT",
+            "Sorotan, nota, penanda buku, arah bacaan dan kawalan halaman"
+          ]
+        },
+        {
+          "title": "Strim atau simpan luar talian",
+          "items": [
+            "Strim buku, komik dan audio terus dari OneDrive",
+            "Muat turun buku, folder dan audio untuk kegunaan luar talian, kemudian tapis Downloads",
+            "Salin buku daripada peranti anda atau pustaka iCloud ke OneDrive",
+            "Semakan folder sebagai pustaka dengan kulit buku, penilaian, tag dan penapis"
+          ]
+        },
+        {
+          "title": "Segerakkan merentas iOS dan Android",
+          "items": [
+            "Kemajuan bacaan, penanda buku, sorotan dan nota disegerakkan di sebelah buku dalam OneDrive",
+            "Statistik bacaan disegerakkan melalui sidecar statistik kongsi merentas iOS dan Android",
+            "Kemajuan mendengar disegerakkan setiap trek dan setiap buku merentas iOS dan Android",
+            "Suntingan bercanggah menggesa anda memilih versi yang hendak disimpan"
+          ]
+        }
+      ],
+      "limitsTitle": "Perlu diketahui",
+      "limits": [
+        "Sambungan OneDrive langsung tersedia pada iPhone, iPad, Vision Pro dan Android. OneDrive memerlukan BiblioFuse Pro.",
+        "Sidecar penyegerakan memerlukan akses tulis ke folder OneDrive yang disematkan. Folder baca sahaja kekal boleh dibaca tetapi perubahan tidak disegerakkan semula.",
+        "Format audio bergantung pada penyahkod peranti anda: iOS memainkan AIFF, CAF dan Opus (iOS 18.4+); Android menambah OGG, MKA dan AMR.",
+        "Google Drive tidak disokong. Gunakan OneDrive, kongsi SMB atau hos BiblioFuse."
+      ],
+      "faqTitle": "Soalan lazim",
+      "faq": [
+        {
+          "q": "Bagaimana saya menambah OneDrive ke BiblioFuse?",
+          "a": "Pada iPhone, iPad atau Vision Pro, buka Pustaka atau Audio, ketik Tambah dan pilih Tambah Folder OneDrive (atau Tetapan › OneDrive). Di Android, buka Tetapan › Pustaka Jauh › OneDrive, atau Pustaka › Lokasi › Tambah Folder OneDrive. Log masuk dengan Microsoft, kemudian sematkan folder."
+        },
+        {
+          "q": "Adakah kemajuan bacaan disegerakkan antara iPhone dan Android?",
+          "a": "Ya untuk buku OneDrive yang disambungkan. Kemajuan bacaan, penanda buku, sorotan, nota, kemajuan audio dan statistik bacaan menggunakan fail sidecar kongsi di folder OneDrive yang disematkan merentas iOS dan Android. Jika dua peranti menyunting item yang sama, aplikasi akan bertanya versi mana yang hendak disimpan."
+        },
+        {
+          "q": "Bolehkah saya mendengar buku audio dari OneDrive?",
+          "a": "Ya pada iPhone, iPad dan Android. Ketik trek atau folder bernombor untuk memainkan buku. Main balik boleh menstrim dari OneDrive, memuat turun dan menyegerak untuk pendengaran luar talian, serta mengekalkan kedudukan anda merentas peranti."
+        },
+        {
+          "q": "Format apa yang berfungsi dari OneDrive?",
+          "a": "e-buku dan komik: EPUB, PDF, CBZ, CBR, ZIP, RAR dan TXT. Audio: M4B, MP3, M4A, AAC, FLAC, WAV dan Opus pada kedua-dua platform, ditambah AIFF dan CAF di iOS serta OGG, MKA dan AMR di Android."
+        },
+        {
+          "q": "Adakah OneDrive menggunakan storan Microsoft saya?",
+          "a": "Ya. Buku dan audio anda kekal dalam akaun OneDrive anda; BiblioFuse tidak memuat naiknya ke pelayannya sendiri. Had storan Microsoft 365 atau OneDrive terpakai."
+        },
+        {
+          "q": "Bolehkah saya menggunakan OneDrive secara luar talian?",
+          "a": "Ya. Gunakan Muat Turun & segerak pada buku, folder atau item audio untuk menyimpan salinan luar talian di bawah Downloads. Kemajuan dan statistik luar talian diadun semula dengan salinan OneDrive apabila sambungan kembali."
+        },
+        {
+          "q": "Adakah OneDrive percuma digunakan?",
+          "a": "BiblioFuse percuma untuk dimuat turun. Menyambungkan OneDrive memerlukan BiblioFuse Pro, dijual bulanan atau tahunan dengan pilihan seumur hidup sekali bayar pada peranti Apple. Langganan Microsoft anda adalah berasingan."
+        }
+      ],
+      "getApp": "Dapatkan BiblioFuse",
+      "getAppNote": "Percuma untuk dimuat turun. Sambungan OneDrive memerlukan BiblioFuse Pro.",
+      "syncLink": "Apa yang disegerakkan dengan setiap jenis sumber",
+      "featuresLink": "Semua ciri BiblioFuse",
+      "aside": {
+        "title": "OneDrive",
+        "subtitle": "Pustaka awan langsung dalam BiblioFuse",
+        "ebooksLabel": "e-buku & komik",
+        "ebooks": "EPUB · PDF · CBZ · CBR · ZIP · RAR · TXT",
+        "audioLabel": "Audio",
+        "audio": "M4B · MP3 · M4A · AAC · FLAC · WAV · Opus",
+        "syncLabel": "Penyegerakan merentas peranti",
+        "sync": "Kemajuan bacaan, kemajuan audio & statistik merentas iOS dan Android",
+        "note": "Log masuk dengan Microsoft — token kekal pada peranti anda."
+      },
+      "disclaimer": "BiblioFuse ialah aplikasi bebas, tidak bergabung dengan atau disokong oleh Microsoft. OneDrive ialah tanda dagangan Microsoft Corporation."
+    },
+    "smbPage": {
+      "seoTitle": "Pembaca SMB untuk iPhone, iPad dan Android",
+      "seoDesc": "Semak imbas kongsi rangkaian SMB dalam BiblioFuse: baca EPUB, PDF, CBZ, CBR dan TXT serta main M4B, MP3, FLAC. Kemajuan dan statistik disegerakkan merentas iOS dan Android.",
+      "breadcrumb": "SMB Langsung",
+      "h1": "Baca dan dengar dari kongsi rangkaian SMB anda",
+      "intro": "Sambungkan folder pada NAS atau pelayan fail anda melalui SMB dan semak imbasnya sebagai rak buku pada iPhone, iPad, Vision Pro dan Android. BiblioFuse mengindeks e-buku, komik dan audio yang disokong, menstrimnya dari kongsi dan mengekalkan kemajuan serta statistik bacaan dan mendengar disegerakkan merentas peranti.",
+      "pills": [
+        "iPhone, iPad, Vision Pro dan Android",
+        "SMB memerlukan BiblioFuse Pro",
+        "Kemajuan dan statistik disegerakkan merentas iOS dan Android"
+      ],
+      "setupTitle": "Tambah folder SMB anda",
+      "setup": [
+        {
+          "title": "iPhone, iPad dan Vision Pro",
+          "list": [
+            "Mula-mula sambung ke pelayan SMB dalam aplikasi <strong>Files</strong>: <strong>Semak Imbas › ••• › Sambung ke Pelayan</strong>.",
+            "Dalam BiblioFuse, buka <strong>Pustaka</strong> (atau <strong>Audio</strong>), ketik <strong>Tambah › Tambah Folder SMB</strong>, atau pergi ke <strong>Tetapan › SMB › Tambah Folder</strong>.",
+            "Pilih kongsi atau folder yang dipasang. BiblioFuse menyimpan penanda buku skop keselamatan supaya ia boleh menyambung semula kemudian.",
+            "Jika akses tamat tempoh selepas menukar rangkaian, pilih <strong>Sambung semula</strong> dan berikan folder yang sama sekali lagi."
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "Buka <strong>Pustaka › Lokasi › Tambah Folder SMB</strong>, atau <strong>Tetapan › Pustaka Jauh</strong>.",
+            "Masukkan alamat pelayan dan port (445 melainkan kongsi anda menggunakan port lain), kemudian log masuk atau pilih <strong>Sambung sebagai Tetamu</strong> untuk kongsi awam.",
+            "Pilih folder kongsi. Ia muncul dalam Pustaka, dan audio muncul dalam tab Audio."
+          ]
+        }
+      ],
+      "featuresTitle": "Apa yang anda boleh lakukan",
+      "features": [
+        {
+          "title": "e-buku, komik dan buku audio",
+          "items": [
+            "e-buku dan komik: EPUB, PDF, CBZ, CBR, ZIP, RAR dan TXT",
+            "Audio: M4B, MP3, M4A, AAC, FLAC, WAV dan Opus; AIFF dan CAF di iOS, OGG, MKA dan AMR di Android",
+            "Baca Lantang dengan teks-ke-ucapan untuk EPUB dan TXT",
+            "Sorotan, nota, penanda buku, arah bacaan dan kawalan halaman"
+          ]
+        },
+        {
+          "title": "Semak imbas, strim dan simpan luar talian",
+          "items": [
+            "Semakan folder sebagai pustaka dengan kulit buku, penilaian, tag dan penapis",
+            "Strim buku, komik dan audio terus dari kongsi SMB",
+            "Muat Turun & segerak buku, folder dan audio untuk kegunaan luar talian",
+            "Salin buku daripada peranti anda ke folder SMB yang boleh ditulis (Pro)"
+          ]
+        },
+        {
+          "title": "Segerakkan merentas iOS dan Android",
+          "items": [
+            "Kemajuan bacaan, penanda buku, sorotan dan nota disegerakkan di sebelah buku dalam kongsi",
+            "Statistik bacaan disegerakkan melalui sidecar statistik kongsi merentas iOS dan Android",
+            "Kemajuan mendengar disegerakkan setiap trek dan setiap buku merentas iOS dan Android",
+            "Suntingan bercanggah menggesa anda memilih versi yang hendak disimpan"
+          ]
+        }
+      ],
+      "limitsTitle": "Perlu diketahui",
+      "limits": [
+        "Sambungan SMB langsung tersedia pada iPhone, iPad, Vision Pro dan Android. SMB memerlukan BiblioFuse Pro.",
+        "Kemajuan, anotasi, senarai audio dan statistik disegerakkan melalui fail sidecar dalam kongsi. Kongsi mesti boleh ditulis untuk perubahan disegerakkan semula; kongsi baca sahaja kekal boleh dibaca.",
+        "Format audio bergantung pada penyahkod peranti anda: iOS memainkan AIFF, CAF dan Opus (iOS 18.4+); Android menambah OGG, MKA dan AMR.",
+        "Di iOS, aplikasi Files mesti dapat mencapai pelayan SMB. Jika kongsi berhenti berfungsi, sambung semula dalam Files dan pilih Sambung semula dalam BiblioFuse."
+      ],
+      "faqTitle": "Soalan lazim",
+      "faq": [
+        {
+          "q": "Bagaimana saya menyambung NAS saya melalui SMB?",
+          "a": "Pada iPhone, iPad atau Vision Pro, sambung ke pelayan dalam aplikasi Files (Semak Imbas › ••• › Sambung ke Pelayan), kemudian dalam BiblioFuse pilih Pustaka atau Audio › Tambah › Tambah Folder SMB dan pilih kongsi. Di Android, buka Pustaka › Lokasi › Tambah Folder SMB, masukkan alamat dan port pelayan, log masuk dan pilih folder."
+        },
+        {
+          "q": "Adakah kemajuan disegerakkan antara iPhone dan Android?",
+          "a": "Ya apabila perkongsian boleh ditulis. Kemajuan bacaan, penanda buku, sorotan, nota, kemajuan audio dan statistik bacaan disegerakkan melalui fail sidecar kongsi di sebelah buku anda merentas iOS dan Android. Suntingan bercanggah menggesa anda memilih versi yang hendak disimpan."
+        },
+        {
+          "q": "Bolehkah saya menstrim buku dan buku audio tanpa memuat turun?",
+          "a": "Ya. BiblioFuse membaca halaman yang disokong dan menstrim audio dari kongsi SMB atas permintaan, dengan trek bernombor seterusnya di-buffer terlebih dahulu. Muat Turun & segerak menyimpan salinan pada peranti apabila anda mahu luar talian."
+        },
+        {
+          "q": "Format apa yang berfungsi melalui SMB?",
+          "a": "e-buku dan komik: EPUB, PDF, CBZ, CBR, ZIP, RAR dan TXT. Audio: M4B, MP3, M4A, AAC, FLAC, WAV dan Opus pada kedua-dua platform, ditambah AIFF dan CAF di iOS serta OGG, MKA dan AMR di Android."
+        },
+        {
+          "q": "Bolehkah saya mendengar buku audio melalui SMB?",
+          "a": "Ya pada iPhone, iPad dan Android. Ketik fail untuk bermain, atau mainkan folder bernombor sebagai satu baris gilir buku audio. Kelajuan, bab, pemasa tidur, gulung semula pintar dan mod penghujung trek berfungsi dengan penstriman SMB."
+        },
+        {
+          "q": "Adakah pilihan baca sahaja?",
+          "a": "Kongsi baca sahaja boleh disemak imbas dan dibaca, tetapi kemajuan, anotasi, senarai audio dan statistik tidak boleh ditulis semula sehingga anda memberikan akses tulis. Buku yang sudah dimuat turun kekal boleh dibaca."
+        },
+        {
+          "q": "Adakah SMB percuma digunakan?",
+          "a": "BiblioFuse percuma untuk dimuat turun. Menyambungkan kongsi SMB memerlukan BiblioFuse Pro, dijual bulanan atau tahunan dengan pilihan seumur hidup sekali bayar pada peranti Apple."
+        }
+      ],
+      "getApp": "Dapatkan BiblioFuse",
+      "getAppNote": "Percuma untuk dimuat turun. Sambungan SMB memerlukan BiblioFuse Pro.",
+      "syncLink": "Apa yang disegerakkan dengan setiap jenis sumber",
+      "featuresLink": "Semua ciri BiblioFuse",
+      "aside": {
+        "title": "SMB Langsung",
+        "subtitle": "Pustaka awan langsung dalam BiblioFuse",
+        "ebooksLabel": "e-buku & komik",
+        "ebooks": "EPUB · PDF · CBZ · CBR · ZIP · RAR · TXT",
+        "audioLabel": "Audio",
+        "audio": "M4B · MP3 · M4A · AAC · FLAC · WAV · Opus",
+        "syncLabel": "Penyegerakan merentas peranti",
+        "sync": "Kemajuan bacaan, kemajuan audio & statistik merentas iOS dan Android",
+        "note": "Kongsi boleh ditulis untuk segerak semula; kongsi baca sahaja kekal boleh dibaca."
+      },
+      "disclaimer": "BiblioFuse ialah aplikasi bebas. SMB ialah nama protokol rangkaian; tiada sokongan pihak ketiga tersirat."
+    },
+    "audiobookshelfPage": {
+      "seoTitle": "Aplikasi Audiobookshelf untuk iPhone & Android",
+      "seoDesc": "Strim pustaka Audiobookshelf anda pada iPhone, iPad dan Android. Penyegerakan kemajuan, statistik mendengar, senarai main dan muat turun luar talian. Memerlukan BiblioFuse Pro.",
+      "breadcrumb": "Audiobookshelf",
+      "h1": "Aplikasi Audiobookshelf untuk iPhone, iPad dan Android",
+      "intro": "BiblioFuse bersambung terus ke pelayan Audiobookshelf anda, jadi buku audio anda distrim dalam pemain asli dan kemajuan mendengar anda kekal selari dengan setiap peranti yang log masuk ke pelayan yang sama.",
+      "pills": [
+        "Percuma untuk dimuat turun",
+        "Sambungan Audiobookshelf memerlukan BiblioFuse Pro",
+        "iPhone, iPad dan Android"
+      ],
+      "setupTitle": "Tambah pelayan Audiobookshelf anda",
+      "setup": [
+        {
+          "title": "iPhone dan iPad",
+          "list": [
+            "Buka <strong>Audio</strong>, ketik <strong>+</strong> dan pilih <strong>Tambah Audiobookshelf</strong>, atau pergi ke <strong>Tetapan › Audiobookshelf › Tambah Pelayan</strong>.",
+            "Masukkan alamat pelayan anda, contohnya <code>https://audiobookshelf.example.com</code>. Aplikasi menambah <code>/api</code> sendiri.",
+            "Tampal kunci API anda, atau pilih log masuk nama pengguna dan kata laluan. Cipta pengguna pada pelayan Audiobookshelf anda dan salin kunci API daripada Tetapannya.",
+            "Uji sambungan, kemudian simpan. Pelayan muncul dalam Lokasi tab Audio."
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "Buka helaian Lokasi dalam tab Audio dan pilih <strong>Tambah Audiobookshelf</strong>, atau pergi ke <strong>Tetapan › Pustaka Jauh › Audiobookshelf</strong>.",
+            "Masukkan URL pelayan, nama pilihan, kemudian tampal token API atau log masuk dengan nama pengguna dan kata laluan.",
+            "Ketik <strong>Sambung</strong>. Pustaka Audiobookshelf anda muncul dalam tab Audio dan di Utama."
+          ]
+        }
+      ],
+      "shotAlt": "Tab Audio BiblioFuse pada iPhone menunjukkan buku audio, kemajuan mendengar dan kawalan main balik",
+      "shotCaption": "Tab Audio pada iPhone",
+      "featuresTitle": "Apa yang anda boleh lakukan",
+      "features": [
+        {
+          "title": "Semak imbas dan main",
+          "items": [
+            "Pustaka, siri, koleksi, senarai main dan rak diperibadikan",
+            "Strim buku berbilang trek terus dari pelayan anda",
+            "Cari dan susun pustaka Audiobookshelf anda",
+            "Paparan Semua, Baru ditambah, Terokai, Siri, Koleksi dan Senarai Main (iPhone, iPad, Android)"
+          ]
+        },
+        {
+          "title": "Dengar ikut cara anda",
+          "items": [
+            "Bab, langkau ±15/30 saat, kelajuan 0.5–2.0× dan pemasa tidur",
+            "Gulung semula pintar, pemulihan gangguan, kawalan skrin kunci dan pemain mini terapung",
+            "Penanda buku pelayan dan navigasi bab",
+            "Sokongan Now Playing dan audio latar belakang"
+          ]
+        },
+        {
+          "title": "Pendengaran luar talian",
+          "items": [
+            "Muat turun buku dari pelayan untuk pendengaran luar talian",
+            "Pendengaran luar talian disegerakkan semula apabila pelayan boleh dicapai",
+            "Gesaan konflik membolehkan anda memilih Peranti atau Pelayan apabila kemajuan bergerak di tempat lain"
+          ]
+        },
+        {
+          "title": "Segerak, statistik dan senarai",
+          "items": [
+            "Kemajuan mendengar disegerakkan dengan pelayan Audiobookshelf setiap 15 saat dan semasa jeda atau mencari",
+            "Statistik mendengar: peta haba aktiviti, masa mendengar, hari aktif, rentetan terpanjang, pengarang, jurucerita dan genre",
+            "Tambah dan buang buku dalam senarai main dan koleksi Audiobookshelf (iPhone, iPad, Android)",
+            "Kemajuan kekal selari merentas setiap peranti yang log masuk ke pelayan yang sama"
+          ]
+        }
+      ],
+      "limitsTitle": "Apa yang tidak dilakukannya",
+      "limits": [
+        "Main balik dan muat turun Audiobookshelf ada pada iPhone, iPad dan Android. BiblioFuse untuk Mac, Apple TV, Vision Pro dan Windows tidak boleh bersambung ke Audiobookshelf.",
+        "Siri adalah baca sahaja dan datang daripada metadata pelayan anda. Senarai main dan koleksi diuruskan pada pelayan.",
+        "Pustaka podcast disembunyikan; BiblioFuse memberi tumpuan kepada buku audio.",
+        "Jika codec fail tidak dapat dinyahkod pada peranti anda (contohnya OGG Vorbis di iOS), main balik bergantung pada transkod HLS pelayan diaktifkan."
+      ],
+      "faqTitle": "Soalan lazim",
+      "faq": [
+        {
+          "q": "Adakah BiblioFuse percuma digunakan dengan Audiobookshelf?",
+          "a": "Aplikasi percuma untuk dimuat turun. Menyambung ke Audiobookshelf memerlukan BiblioFuse Pro, dijual bulanan atau tahunan, dengan pilihan seumur hidup sekali bayar pada peranti Apple. Buku yang sudah dimuat turun kekal boleh dimainkan."
+        },
+        {
+          "q": "Apa yang saya perlukan pada pelayan Audiobookshelf saya?",
+          "a": "Akaun pengguna dan sama ada kunci API-nya (disalin daripada Tetapan pelayan) atau nama pengguna dan kata laluan. Peranti anda mesti dapat mencapai pelayan pada rangkaian anda atau melalui HTTPS atau VPN seperti Tailscale."
+        },
+        {
+          "q": "Format audio apa yang disokong?",
+          "a": "Pada iPhone dan iPad: M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF dan Opus pada iOS 18.4 atau lebih baharu. Pada Android: MP3, M4B, M4A, AAC, FLAC, WAV, OGG, Opus, MKA dan AMR. Fail langsung yang tidak dapat dinyahkod kembali ke transkod HLS pelayan apabila tersedia."
+        },
+        {
+          "q": "Adakah kemajuan dan statistik mendengar saya disegerakkan?",
+          "a": "Ya. Kemajuan disegerakkan dengan pelayan Audiobookshelf anda setiap 15 saat mendengar dan semasa jeda atau mencari, kemudian bersambung pada kedudukan tersimpan pelayan pada mana-mana peranti yang log masuk ke akaun yang sama. Statistik mendengar datang daripada aktiviti dan sejarah sesi pelayan."
+        },
+        {
+          "q": "Bolehkah saya mendengar secara luar talian?",
+          "a": "Ya. Muat turun buku daripada butirannya atau menu tekan lama. Pendengaran luar talian direkodkan dan dihantar ke pelayan apabila ia boleh dicapai, dengan pilihan Peranti atau Pelayan jika pelayan telah berubah."
+        },
+        {
+          "q": "Bolehkah saya mengurus senarai main dan koleksi?",
+          "a": "Ya pada iPhone, iPad dan Android. Tambah atau buang buku dalam senarai main dan koleksi sedia ada. Siri kekal baca sahaja kerana pelayan memperolehnya daripada metadata buku."
+        },
+        {
+          "q": "Adakah ia berfungsi di luar rumah?",
+          "a": "Ya jika peranti anda dapat mencapai pelayan. Gunakan VPN seperti Tailscale atau alamat HTTPS awam. Anggap kunci API anda seperti kata laluan dan jangan sekali-kali mendedahkan pelayan tanpa perlindungan ke internet."
+        },
+        {
+          "q": "Mengapa podcast saya hilang?",
+          "a": "BiblioFuse memaparkan pustaka buku Audiobookshelf dan menyembunyikan pustaka podcast supaya tab Audio memberi tumpuan kepada buku audio."
+        }
+      ],
+      "getApp": "Dapatkan BiblioFuse",
+      "getAppNote": "Percuma untuk dimuat turun. Sambungan Audiobookshelf memerlukan BiblioFuse Pro.",
+      "syncLink": "Apa yang disegerakkan dengan setiap jenis sumber",
+      "featuresLink": "Semua ciri BiblioFuse",
+      "disclaimer": "BiblioFuse ialah aplikasi bebas, tidak bergabung dengan atau disokong oleh projek Audiobookshelf.",
+      "shotWidth": 600,
+      "shotHeight": 1304
     }
   },
   "featureMatrix": {
@@ -3099,16 +3773,16 @@
         "note": "Sesuaikan tajuk dan pengesanan bab bagi setiap buku."
       },
       "smb-onedrive": {
-        "label": "Pustaka SMB dan OneDrive secara langsung",
-        "note": "Layari folder SMB dan OneDrive. Data yang disokong disegerakkan di sisi buku."
+        "label": "Pustaka SMB & OneDrive langsung",
+        "note": "Semak imbas folder SMB dan OneDrive untuk e-buku, komik dan audio. Data bacaan dan kemajuan audio disegerakkan di sebelah fail melalui sidecar."
       },
       "folder-download-sync": {
         "label": "Muat turun folder dan penapis Dimuat turun",
         "note": "Muat turun dan segerakkan folder, serta tapis salinan luar talian."
       },
       "library-fast-scroll": {
-        "label": "Tatal pustaka pantas",
-        "note": "Seret pemegang tatal untuk melayari pustaka besar."
+        "label": "Tatal pantas pustaka",
+        "note": "Seret pemegang tatal untuk bergerak melalui pustaka besar merentas sumber kandungan, dengan butang Pergi ke Atas."
       },
       "calibre-qr-password": {
         "label": "Import kata laluan Calibre melalui QR",
@@ -3166,8 +3840,8 @@
         "note": "Butiran siri, tag, lencana, susun & cari di sisi pelayan"
       },
       "opds": {
-        "label": "OPDS 1.x + penstriman OPDS-PSE",
-        "note": "Komik satu halaman pada satu masa. OPDS 2.0 tidak disokong."
+        "label": "Penstriman OPDS 1.x + OPDS-PSE",
+        "note": "Komik dan audio dalam tab Pustaka dan Audio; katalog dipecahkan mengikut tab. OPDS 2.0 tidak disokong."
       },
       "kavita-sync": {
         "label": "Penyelarasan kedudukan, penanda buku & anotasi (serlahan/nota) Kavita",
@@ -3310,8 +3984,8 @@
         "note": "Pilih apa yang dilangkau suara, seperti pautan, nombor halaman dan nota kaki."
       },
       "home-dashboard": {
-        "label": "Dasbor Laman Utama",
-        "note": "Sambung membaca, buku yang baru diubah, serlahan terkini dan kemajuan bacaan untuk rak yang anda pilih. Peranti ini percuma; rak lain memerlukan Pro."
+        "label": "Papan pemuka Utama",
+        "note": "Sambung membaca, sambung mendengar, buku baru diubah suai, sorotan terkini dan kemajuan untuk rak yang anda pilih. Peranti ini percuma; rak lain memerlukan Pro."
       },
       "kavita-reading-stats": {
         "label": "Statistik bacaan Kavita pada Laman Utama",
@@ -3328,6 +4002,66 @@
       "convert-to-epub": {
         "label": "Tukar komik kepada EPUB",
         "note": "Tukar komik PDF, CBZ, ZIP, CBR dan RAR kepada EPUB 2 atau EPUB 3."
+      },
+      "audio-tab-player": {
+        "label": "Tab Audio & pemain buku audio",
+        "note": "Tab Audio khusus dengan main balik setempat, iCloud, SMB, OneDrive, OPDS dan Audiobookshelf: bab, kelajuan, pemasa tidur, gulung semula pintar, salinan luar talian dan pemain sekarang dimainkan terapung."
+      },
+      "format-audio": {
+        "label": "Format buku audio & audio",
+        "note": "M4B, MP3, M4A, AAC, FLAC, WAV dan Opus; iOS menambah AIFF dan CAF, Android menambah OGG, MKA dan AMR. OGG Vorbis tidak diindeks pada iOS."
+      },
+      "audiobookshelf": {
+        "label": "Pelayan Audiobookshelf",
+        "note": "Sambungkan pelayan Audiobookshelf untuk menyemak imbas pustaka, siri, koleksi dan senarai main, menstrim dengan penyegerakan kemajuan, bab, kelajuan, pemasa tidur, gulung semula pintar dan muat turun luar talian."
+      },
+      "smb-audio-streaming": {
+        "label": "Strim audio SMB & OneDrive",
+        "note": "Strim audio terus dari folder SMB dan OneDrive Pro, dengan buffering trek seterusnya, bacaan SMB boleh cari dan sidecar kemajuan setiap trek yang dikongsi antara iOS dan Android."
+      },
+      "opds-audio": {
+        "label": "Audio OPDS",
+        "note": "Penerbitan OPDS khusus audio dimainkan dalam tab Audio manakala penerbitan campuran muncul dalam kedua-dua tab. Katalog dipecahkan mengikut tab; katalog demo percuma, katalog lain memerlukan Pro."
+      },
+      "audio-lists": {
+        "label": "Senarai main & koleksi audio",
+        "note": "Senarai main dan koleksi mengikut sumber untuk folder audio yang disambungkan, dengan penyegerakan sidecar untuk SMB dan OneDrive. Senarai peranti setempat kekal pada peranti."
+      },
+      "abs-lists": {
+        "label": "Senarai main & koleksi Audiobookshelf",
+        "note": "Semak imbas senarai main dan koleksi pelayan, serta tambah atau buang buku daripadanya."
+      },
+      "audio-playback-modes": {
+        "label": "Mod main balik penghujung trek",
+        "note": "Pilih auto seterusnya, ulang folder, ulang trek atau berhenti selepas trek untuk urutan audio setempat, SMB dan OneDrive."
+      },
+      "listening-stats": {
+        "label": "Statistik mendengar Audiobookshelf",
+        "note": "Peta haba aktiviti mendengar, masa mendengar, hari aktif, rentetan terpanjang dan minat mengikut pengarang, jurucerita dan genre."
+      },
+      "consumption-stats": {
+        "label": "Statistik bacaan & mendengar setiap sumber",
+        "note": "Aktiviti bacaan dan mendengar setiap sumber: masa membaca, halaman dibaca, masa mendengar, peta haba dan rentetan, dengan penyegerakan sidecar untuk folder dan hos yang disambungkan."
+      },
+      "premium-themes": {
+        "label": "Tema aplikasi Pro",
+        "note": "Enam tema Pro — Kertas Kulit, Nokturna, Kaca Lautan, Tanah Liat Sage, Kekunci Ambar dan Neon Senja — mengubah gaya bar tab, rak Utama, kulit buku dan statistik. Standard kekal percuma."
+      },
+      "reader-look": {
+        "label": "Rupa Pembaca: warna, fon & susun atur",
+        "note": "Warna halaman (Auto, Cerah, Sepia, Gelap percuma; pratetap Pro dan slot tersuai), fon termasuk muka CJK, jidar, penjajaran, pemenggalan kata dan bar pembaca berwarna halaman."
+      },
+      "demo-catalog": {
+        "label": "Katalog demo percuma",
+        "note": "Katalog demo OPDS rasmi BiblioFuse dengan sampel CBZ, EPUB dan M4B, percuma tanpa Pro daripada onboarding, Tetapan dan Lokasi."
+      },
+      "themed-covers": {
+        "label": "Kulit buku dijana untuk buku tanpa kulit",
+        "note": "Karya kulit bertema untuk buku dan fail audio tanpa imej kulit."
+      },
+      "rebuild-thumbnails": {
+        "label": "Bina semula thumbnail folder",
+        "note": "Kosongkan thumbnail folder yang di-cache dan bina semula kulit, termasuk mozek empat kulit folder."
       }
     },
     "specs": {
@@ -3351,11 +4085,11 @@
       "library-sources": {
         "label": "Sumber perpustakaan",
         "values": {
-          "ios": "Setempat · iCloud · SMB · OneDrive · hos BiblioFuse",
+          "ios": "Setempat · iCloud · SMB · OneDrive · hos BiblioFuse · Audiobookshelf",
           "macos": "Setempat · iCloud · SMB / NAS",
           "visionos": "Setempat · iCloud · SMB · OneDrive · hos BiblioFuse",
           "tvos": "Hanya hos BiblioFuse",
-          "android": "Tempatan · folder luaran · SMB · OneDrive · hos BiblioFuse",
+          "android": "Setempat · folder luaran · SMB · OneDrive · hos BiblioFuse · Audiobookshelf",
           "androidtv": "Hanya hos BiblioFuse",
           "windows": "Setempat · iCloud · SMB / NAS",
           "nas": "Storan terpasang atau rangkaiannya sendiri"
@@ -3408,6 +4142,18 @@
         "notes": {
           "android": "Menambah bahasa Jerman",
           "androidtv": "Menambah bahasa Jerman"
+        }
+      },
+      "audio-formats": {
+        "label": "Format audio",
+        "note": null,
+        "values": {
+          "ios": "M4B · MP3 · M4A · AAC · FLAC · WAV · AIFF · CAF · Opus",
+          "android": "MP3 · M4B · M4A · AAC · FLAC · WAV · OGG · Opus · MKA · AMR"
+        },
+        "notes": {
+          "ios": "Opus memerlukan iOS 18.4 atau lebih baharu",
+          "android": "Tab Audio pada iPhone, iPad dan Android"
         }
       }
     }

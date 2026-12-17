@@ -23,7 +23,7 @@ function CheckIcon() {
     );
 }
 
-export default function ToolPageLayout({ slug, children }) {
+export default function ToolPageLayout({ slug, children, localized = false }) {
     const { t } = useTranslation();
     const { lang = 'en' } = useParams();
     const page = t(`redesign.toolsPages.${slug}`, { returnObjects: true });
@@ -77,8 +77,8 @@ export default function ToolPageLayout({ slug, children }) {
                 description={page.seoDesc}
                 canonical={`/tools/${slug}/`}
                 // English-only until redesign.toolsPages.* is genuinely translated;
-                // see NOINDEX_NON_EN_ROUTES in the build scripts and docs/features/tools.md
-                hreflangLocales={['en']}
+                // a localized tool is indexed in INDEXED_LANGUAGES instead.
+                hreflangLocales={localized ? undefined : ['en']}
                 // Not 'suite' (the SEO default): these are browser utilities, not the
                 // BiblioFuse app, and declaring each one as SoftwareApplication would
                 // claim five copies of the product. 'website' yields a WebPage schema.
@@ -114,7 +114,12 @@ export default function ToolPageLayout({ slug, children }) {
                         </li>
                     ))}
                 </ul>
-                <StoreBadges className="mt-4" />
+                {page.notice && (
+                    <div className="mt-4 max-w-2xl rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-950">
+                        {page.notice}
+                    </div>
+                )}
+                <StoreBadges className={page.notice ? 'mt-3' : 'mt-4'} />
             </section>
 
             <section className="mx-auto max-w-4xl px-4 pb-12 sm:px-6 lg:px-8">
@@ -166,7 +171,7 @@ export default function ToolPageLayout({ slug, children }) {
                         to={`/${lang}/comicreader/`}
                         className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#0b1220] px-5 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#152033]"
                     >
-                        {t('redesign.toolsPages.appPitchCta')}
+                        {page.appPitchCta || t('redesign.toolsPages.appPitchCta')}
                     </Link>
                     <p className="mt-6 text-xs text-slate-400">
                         <Link to={`/${lang}/tools/`} className="underline underline-offset-2 hover:text-slate-600">

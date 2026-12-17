@@ -1,7 +1,8 @@
 # Browser tools (`/tools/`)
 
-Five utilities that run entirely in the visitor's browser, at
-`/{lang}/tools/` and `/{lang}/tools/<slug>/`.
+Five browser utilities that run entirely in the visitor's browser, plus one app-only
+converter landing page (`cbz-cbr-pdf-to-epub`), at `/{lang}/tools/` and
+`/{lang}/tools/<slug>/`.
 
 ## Why this section exists
 
@@ -29,6 +30,14 @@ page, because the ordering is the point:
 5. **The app pitch, last**, with the badges repeated, aimed at someone who already got what
    they came for
 
+`cbz-cbr-pdf-to-epub` has no browser/WASM tool: its tool slot renders `ConvertEpubPanel`
+in `ToolRoutePage.jsx`, which introduces the converter built into BiblioFuse for iPhone,
+iPad and Android and carries explicit App Store and Google Play buttons. It sets
+`localized: true` in the registry so `ToolPageLayout` emits the normal
+`INDEXED_LANGUAGES` hreflang set instead of English-only. `cbz-reducer` and `epub-reducer`
+also render a `page.notice` callout above the tool explaining that the browser version is
+basic and that ongoing improvements ship in the App Store and Google Play apps.
+
 Do not add a working tool to the homepage. It would compete with these pages for the same
 queries and pull ~13 MB of WASM into every branded visit. A cards-only strip is fine.
 
@@ -46,6 +55,7 @@ The three build scripts still hold their own hardcoded route lists — see
 | `pdf-to-cbz` | pdf.js + wasm-vips + @zip.js |
 | `pdf-to-jpg` | pdf.js + jszip |
 | `qr-generator` | qrcode-generator |
+| `cbz-cbr-pdf-to-epub` | app-only landing (`ConvertEpubPanel`, no WASM) |
 
 The EPUB Reducer shows the current live iOS app release (`Tool v2.1.23`) below the title.
 Keep `EPUB_TOOL_VERSION` in `src/tools/EPUBReducer.jsx` aligned with the latest iOS App
@@ -135,10 +145,13 @@ canvas grows past its 260px default for long payloads, because a clipped code wi
 
 ## Indexing
 
-English only at launch. The non-English locale files carry English fallback text (from
-`sync-keys.cjs`), so every `/tools/*` route is in `NOINDEX_NON_EN_ROUTES` in both
-`generate-sitemap.js` and `generate-static-routes.js`. This follows the rollout rules in
-CLAUDE.md — do not publish a locale URL until its translations are real.
+English only at launch for the browser tools. The non-English locale files carry English
+fallback text (from `sync-keys.cjs`), so `/tools/` and the browser tool routes are in
+`NOINDEX_NON_EN_ROUTES` in both `generate-sitemap.js` and `generate-static-routes.js`.
+The exception is `cbz-cbr-pdf-to-epub`: its copy is genuinely translated in all 11
+locales (the only tool with `localized: true`) and it is indexed in `en`, `es`, `fr` and
+`ja` like a normal marketing page. Its route is in all three build-script route lists and
+deliberately absent from both noindex sets.
 
 **To turn on `es`/`fr`/`ja`:** translate `redesign.toolsPages.*` and `redesign.toolsHub.*`,
 confirm with `scripts/scan-untranslated.cjs`, then remove the `/tools/*` entries from both

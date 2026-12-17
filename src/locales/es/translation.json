@@ -319,6 +319,54 @@
           "Traducción en directo de cómics y manga, sobre la página mientras lees (Pro)",
           "Japonés vertical, páginas dobles y giro de página con efecto curvado"
         ]
+      },
+      "audioHero": {
+        "eyebrow": "Nuevo · Pestaña de audiolibros y audio",
+        "titleA": "Escucha tus audiolibros,",
+        "titleB": "en el mismo lugar.",
+        "desc": "BiblioFuse ya tiene una pestaña de Audio para audiolibros y archivos de audio. Explora tus estanterías, toca un libro para reproducirlo y retoma donde lo dejaste en cualquier dispositivo.",
+        "bullets": [
+          "M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF y Opus en iOS; OGG, MKA y AMR se suman en Android",
+          "Desde este dispositivo, iCloud Drive, OneDrive, SMB, catálogos OPDS y Audiobookshelf",
+          "Capítulos, velocidad de 0.5–2.0×, temporizador de sueño, rebobinado inteligente y un mini reproductor flotante",
+          "Audiobookshelf: streaming, sincronización de progreso, estadísticas de escucha, listas de reproducción, colecciones y descargas sin conexión"
+        ],
+        "cta": "Explora la compatibilidad con Audiobookshelf",
+        "syncCta": "Ver disponibilidad de funciones",
+        "imageAlt": "Pestaña de Audio de BiblioFuse en iPhone con audiolibros, controles de reproducción y progreso de escucha"
+      },
+      "themesShowcase": {
+        "eyebrow": "Temas Pro",
+        "title": "Seis estilos para tu biblioteca.",
+        "desc": "Pergamino, Nocturno, Cristal Océano, Arcilla Salvia, Teclas Ámbar y Neón Crepuscular cambian el aspecto de la barra de pestañas, la estantería de Inicio, las estadísticas de lectura y las tarjetas de la biblioteca. Míralos alternar aquí: la página de lectura conserva los colores de tu propio lector.",
+        "cta": "Ver disponibilidad de funciones",
+        "previewLabel": "Vista previa del tema",
+        "autoLabel": "Vista previa automática de los seis temas Pro",
+        "themes": {
+          "parchment": "Pergamino",
+          "nocturne": "Nocturno",
+          "oceanGlass": "Cristal Océano",
+          "sageClay": "Arcilla Salvia",
+          "amberKeys": "Teclas Ámbar",
+          "duskNeon": "Neón Crepuscular"
+        },
+        "mock": {
+          "appName": "BiblioFuse",
+          "shelfBooks": "Libros",
+          "shelfAudio": "Audio",
+          "section": "Seguir leyendo",
+          "book1": "El zorro linterna",
+          "book2": "Oficinista de papel",
+          "book3": "Sal y brasas",
+          "stats": "Esta semana",
+          "statsValue": "2 h 15 min",
+          "tabs": [
+            "Inicio",
+            "Biblioteca",
+            "Audio",
+            "Herramientas"
+          ]
+        }
       }
     },
     "productFamily": {
@@ -584,7 +632,9 @@
       "googlePlay": "Descargar en Google Play",
       "microsoftStore": "Descargar de Microsoft",
       "heroStreaming": "Pantalla Añadir servidor OPDS de BiblioFuse en iPhone, con los tipos de conexión OPDS, API de Komga y API de Kavita",
-      "heroTranslation": "Ajustes de Traducción en vivo de BiblioFuse en iPhone: traducción de cómics y manga en el dispositivo con BiblioFuse Pro"
+      "heroTranslation": "Ajustes de Traducción en vivo de BiblioFuse en iPhone: traducción de cómics y manga en el dispositivo con BiblioFuse Pro",
+      "heroAudio": "Pestaña de Audio de BiblioFuse en iPhone con audiolibros, controles de reproducción y progreso de escucha",
+      "themesPreview": "Vista previa animada que alterna los seis temas Pro de BiblioFuse"
     },
     "seo": {
       "homeTitle": "BiblioFuse Reader: biblioteca privada, streaming 5G desde Mac y herramientas",
@@ -1387,10 +1437,10 @@
       }
     },
     "toolsHub": {
-      "seoTitle": "Herramientas Gratuitas en el Navegador para Cómics y Ebooks — CBZ, EPUB, PDF",
-      "seoDesc": "Herramientas gratuitas para archivos de cómics y ebooks que se ejecutan enteramente en tu navegador: reduce archivos CBZ, comprime EPUB, convierte PDF a CBZ o JPG. Sin subidas, sin cuenta.",
+      "seoTitle": "Herramientas CBZ, EPUB y PDF — Convertidores en navegador y app",
+      "seoDesc": "Herramientas gratuitas en el navegador para reducir o unir archivos CBZ y EPUB, convertir PDF a CBZ o JPG y un convertidor de CBZ, CBR y PDF a EPUB integrado en las apps para iOS y Android.",
       "h1": "Herramientas",
-      "intro": "Pequeñas herramientas para los formatos de archivo que lee BiblioFuse. Cada una se ejecuta enteramente dentro de tu navegador: el archivo nunca sale de tu dispositivo, y no hay nada que instalar ni ningún registro que hacer.",
+      "intro": "Pequeñas herramientas para los formatos de archivo que lee BiblioFuse. Las herramientas del navegador se ejecutan íntegramente en tu navegador: los archivos nunca salen de tu dispositivo. El convertidor de CBZ, CBR y PDF a EPUB está integrado en BiblioFuse para iPhone, iPad y Android.",
       "openCta": "Abrir",
       "backCta": "Todas las herramientas",
       "offline": {
@@ -1476,7 +1526,8 @@
           "processBtn": "Procesar y descargar",
           "error": "Se produjo un error al procesar tus archivos.",
           "disclaimer": "Las imágenes se recodifican para reducirlas, lo cual implica pérdida de calidad; conserva el original si lo necesitas. Todo se ejecuta en esta pestaña del navegador; no se sube ningún archivo."
-        }
+        },
+        "notice": "Esta herramienta del navegador es una versión básica. Se mantiene sencilla a propósito: las mejoras continuas en compresión, unión y conversión se realizan en las aplicaciones de BiblioFuse en App Store y Google Play."
       },
       "epub-reducer": {
         "tag": "EPUB",
@@ -1542,7 +1593,8 @@
           "disclaimer": "Las imágenes se recodifican para reducirlas, lo cual implica pérdida de calidad; conserva el original si lo necesitas. Todo se ejecuta en esta pestaña del navegador; no se sube ningún archivo.",
           "initializing": "Iniciando el procesador de imágenes…",
           "mergeWarning": "Los libros se combinaron. Algunas imágenes no se pudieron optimizar y se conservaron sin cambios."
-        }
+        },
+        "notice": "Esta herramienta del navegador es una versión básica. Se mantiene sencilla a propósito: las mejoras continuas en la compresión, unión y conversión de EPUB se realizan en las aplicaciones de BiblioFuse en App Store y Google Play."
       },
       "pdf-to-cbz": {
         "tag": "PDF → CBZ",
@@ -1688,6 +1740,76 @@
             "a": "Komga, Kavita y Calibre Content Server."
           }
         ]
+      },
+      "cbz-cbr-pdf-to-epub": {
+        "tag": "CBZ · CBR · PDF → EPUB",
+        "h1": "Convierte CBZ, CBR y PDF a EPUB",
+        "cardDesc": "Convierte cómics y PDF en libros EPUB 2 o EPUB 3 con la app BiblioFuse para iPhone, iPad y Android.",
+        "seoTitle": "Convertidor de CBZ, CBR y PDF a EPUB — iOS y Android",
+        "seoDesc": "Convierte cómics CBZ, CBR, RAR, ZIP y PDF a EPUB 2 o EPUB 3 en BiblioFuse para iPhone, iPad y Android. En tu dispositivo, exportaciones diarias gratis, Pro ilimitado.",
+        "intro": "BiblioFuse incluye un convertidor de cómics a EPUB en la pestaña Herramientas de sus apps para iPhone, iPad y Android. Convierte archivos CBZ, CBR, RAR, ZIP y PDF en EPUB 2 o EPUB 3 con páginas JPEG, listos para lectores que prefieren EPUB. Aquí no hay carga en el navegador: el convertidor vive en la app.",
+        "panel": {
+          "eyebrow": "Integrado en la app",
+          "title": "Convierte a EPUB en iPhone, iPad y Android",
+          "body": "Abre BiblioFuse, ve a Herramientas, elige Convertir, añade tus archivos CBZ, CBR, RAR, ZIP o PDF, elige EPUB 2 o EPUB 3 y exporta. Los resultados se guardan en la carpeta Exports de la app o en Descargas.",
+          "iosNote": "iPhone y iPad",
+          "androidNote": "Teléfonos y tablets Android",
+          "footnote": "Gratis con un límite diario de exportaciones; BiblioFuse Pro elimina el límite. La conversión se realiza en tu dispositivo."
+        },
+        "sections": [
+          {
+            "title": "Qué se convierte",
+            "body": "Formatos de entrada: CBZ, CBR, RAR, ZIP y PDF. Cada archivo se convierte en un EPUB. Las páginas se renderizan o descomprimen en orden de lectura, se recodifican como JPEG y se envuelven en una página XHTML. La salida puede ser EPUB 2 (XHTML 1.1 con NCX) o EPUB 3 (diseño fijo pre-paginado con nav.xhtml y NCX)."
+          },
+          {
+            "title": "¿EPUB 2 o EPUB 3?",
+            "body": "Elige EPUB 3 para lectores modernos: declara un diseño fijo pre-paginado y conserva las dimensiones del viewport de página. Elige EPUB 2 para lectores electrónicos antiguos que esperan un paquete XHTML 1.1 y toc.ncx. Ambos conservan el mismo orden de páginas."
+          },
+          {
+            "title": "Cómo convertir en BiblioFuse",
+            "body": "En iPhone y iPad: abre Herramientas, selecciona Convertir, elige EPUB 2 o EPUB 3, añade tus archivos y toca Convertir. En Android: abre Herramientas, elige Convertir, añade archivos y exporta; los resultados se guardan en Descargas. También puedes enviar libros seleccionados de tu Biblioteca directamente a Herramientas. Una cola mixta de EPUB y cómics se bloquea: quita los EPUB antes de convertir cómics."
+          },
+          {
+            "title": "Privado y en tu dispositivo",
+            "body": "La conversión se ejecuta localmente en tu teléfono o tablet. Los archivos no se suben a un servidor y no se requiere cuenta. Se aplica un límite diario gratuito de exportaciones; BiblioFuse Pro hace que las exportaciones sean ilimitadas."
+          }
+        ],
+        "faq": [
+          {
+            "q": "¿Cómo convierto CBZ a EPUB?",
+            "a": "Instala BiblioFuse en iPhone, iPad o Android, abre Herramientas, elige Convertir, añade tu archivo CBZ, selecciona EPUB 2 o EPUB 3 y exporta. Cada archivo comprimido se convierte en un EPUB con lomo de imágenes."
+          },
+          {
+            "q": "¿Puedo convertir archivos CBR y RAR a EPUB?",
+            "a": "Sí. Los archivos CBR y RAR se descomprimen y sus páginas se convierten en páginas JPEG dentro del EPUB. Deben estar libres de DRM y no estar protegidos con contraseña."
+          },
+          {
+            "q": "¿Puedo convertir un PDF a EPUB?",
+            "a": "Sí. Cada página del PDF se rasteriza como JPEG y se coloca en un cómic EPUB de diseño fijo. El texto del PDF se convierte en imágenes de página en lugar de texto refluible."
+          },
+          {
+            "q": "¿El convertidor es gratis?",
+            "a": "BiblioFuse se descarga gratis e incluye tres exportaciones gratuitas al día. BiblioFuse Pro elimina el límite diario de exportaciones de Herramientas."
+          },
+          {
+            "q": "¿Dónde se guarda el EPUB?",
+            "a": "En iPhone y iPad, los archivos exportados se recopilan en la carpeta Exports de la app y se pueden compartir o guardar en Archivos. En Android, los EPUB terminados se guardan en tu carpeta Descargas."
+          },
+          {
+            "q": "¿Por qué se bloquea mi cola en Convertir?",
+            "a": "Convertir solo acepta entradas PDF, CBZ, ZIP, CBR y RAR. Los archivos EPUB no se pueden mezclar en una cola de Convertir: quita los EPUB antes de elegir Convertir."
+          },
+          {
+            "q": "¿Funciona sin conexión?",
+            "a": "Sí. La conversión usa código en el dispositivo, así que funciona sin conexión a internet. Los archivos añadidos desde fuentes en la nube deben descargarse primero."
+          },
+          {
+            "q": "¿Hay un convertidor en el navegador en esta página?",
+            "a": "No. Esta página presenta el convertidor de la app; los archivos nunca se suben aquí. Para reducir tamaño o unir archivos en el navegador, usa las páginas de Reductor CBZ y Reductor EPUB."
+          }
+        ],
+        "appPitch": "Convierte CBZ, CBR y PDF a EPUB en BiblioFuse Reader para iPhone, iPad y Android.",
+        "appPitchCta": "Ver BiblioFuse Reader"
       }
     },
     "guidePage": {
@@ -2887,7 +3009,46 @@
       "getApp": "Consigue la app BiblioFuse",
       "getAppNote": "Descarga gratuita. Leer desde tu servidor requiere BiblioFuse Pro.",
       "advanced": "Guía técnica completa (copias de seguridad, carpetas adicionales, solución de problemas)",
-      "disclaimer": "BiblioFuse es una app independiente. Docker es una marca de Docker, Inc."
+      "disclaimer": "BiblioFuse es una app independiente. Docker es una marca de Docker, Inc.",
+      "featuresTitle": "Qué puedes hacer",
+      "features": [
+        {
+          "title": "Explorar y encontrar",
+          "items": [
+            "Tus carpetas compartidas se convierten en una biblioteca con portadas, carpetas y series",
+            "Busca y ordena series y libros",
+            "Lee en cualquier navegador web sin instalar nada",
+            "Valoraciones, etiquetas y progreso de lectura guardados en tu cuenta"
+          ]
+        },
+        {
+          "title": "Leer en el navegador",
+          "items": [
+            "CBZ, CBR, ZIP, RAR, EPUB, TXT y Markdown en el lector del navegador",
+            "Desplazamiento continuo para capítulos largos y webtoons",
+            "Marcadores, resaltados y notas",
+            "La posición de lectura se reanuda donde la dejaste"
+          ]
+        },
+        {
+          "title": "Leer en la app BiblioFuse",
+          "items": [
+            "Elige tu NAS en BiblioFuse Host dentro de la Biblioteca de la app (Pro)",
+            "Transmite CBZ, CBR, ZIP, RAR, EPUB, PDF y TXT desde tu NAS",
+            "Descarga libros para leer sin conexión",
+            "El progreso, los marcadores, los resaltados y las notas se sincronizan entre el navegador y la app"
+          ]
+        },
+        {
+          "title": "Configura una sola vez",
+          "items": [
+            "Los libros permanecen en su carpeta compartida: sin paso de importación",
+            "El servidor y el lector del navegador son gratis",
+            "Las actualizaciones conservan tu cuenta, progreso y ajustes",
+            "Funciona en Synology DSM 7 y Docker en Intel, AMD o ARM64"
+          ]
+        }
+      ]
     },
     "synologyPage": {
       "seoTitle": "Servidor de cómics y libros en Synology: guía",
@@ -3009,7 +3170,46 @@
       "getApp": "Consigue la app BiblioFuse",
       "getAppNote": "La app se descarga gratis. Leer desde tu NAS requiere BiblioFuse Pro.",
       "advanced": "Guía técnica completa en GitHub",
-      "disclaimer": "BiblioFuse no está afiliado ni respaldado por Synology Inc. Synology y DSM son marcas de Synology Inc."
+      "disclaimer": "BiblioFuse no está afiliado ni respaldado por Synology Inc. Synology y DSM son marcas de Synology Inc.",
+      "featuresTitle": "Qué puedes hacer",
+      "features": [
+        {
+          "title": "Explorar y encontrar",
+          "items": [
+            "Tus carpetas compartidas se convierten en una biblioteca con portadas, carpetas y series",
+            "Busca y ordena series y libros",
+            "Lee en cualquier navegador web sin instalar nada",
+            "Valoraciones, etiquetas y progreso de lectura guardados en tu cuenta"
+          ]
+        },
+        {
+          "title": "Leer en el navegador",
+          "items": [
+            "CBZ, CBR, ZIP, RAR, EPUB, TXT y Markdown en el lector del navegador",
+            "Desplazamiento continuo para capítulos largos y webtoons",
+            "Marcadores, resaltados y notas",
+            "La posición de lectura se reanuda donde la dejaste"
+          ]
+        },
+        {
+          "title": "Leer en la app BiblioFuse",
+          "items": [
+            "Elige tu NAS en BiblioFuse Host dentro de la Biblioteca de la app (Pro)",
+            "Transmite CBZ, CBR, ZIP, RAR, EPUB, PDF y TXT desde tu NAS",
+            "Descarga libros para leer sin conexión",
+            "El progreso, los marcadores, los resaltados y las notas se sincronizan entre el navegador y la app"
+          ]
+        },
+        {
+          "title": "Configura una sola vez",
+          "items": [
+            "Los libros permanecen en su carpeta compartida: sin paso de importación",
+            "El servidor y el lector del navegador son gratis",
+            "Las actualizaciones conservan tu cuenta, progreso y ajustes",
+            "Funciona en Synology DSM 7 y Docker en Intel, AMD o ARM64"
+          ]
+        }
+      ]
     },
     "serverNav": {
       "servers": "Conecta tu servidor",
@@ -3021,7 +3221,481 @@
       "opds": "Lector OPDS",
       "synology": "Instalación en Synology",
       "docker": "Instalación con Docker",
-      "setupAndFeatures": "instalación y funciones"
+      "setupAndFeatures": "instalación y funciones",
+      "cloud": "Nube directa",
+      "icloud": "iCloud",
+      "onedrive": "OneDrive",
+      "smb": "SMB directo",
+      "audiobookshelf": "Audiobookshelf",
+      "otherCloud": "Otras fuentes de nube directa"
+    },
+    "icloudPage": {
+      "seoTitle": "Lector de iCloud Drive para iPhone, iPad y Mac",
+      "seoDesc": "Lee EPUB, PDF, CBZ, CBR y TXT y escucha M4B, MP3 y FLAC desde iCloud Drive en BiblioFuse. Progreso y estadísticas se sincronizan entre tus dispositivos Apple.",
+      "breadcrumb": "iCloud",
+      "h1": "Lee ebooks y escucha audiolibros desde iCloud Drive",
+      "intro": "BiblioFuse convierte una carpeta de tu iCloud Drive en una estantería. Coloca EPUB, PDF, cómics y archivos de audio en Archivos › iCloud Drive › BiblioFuse y aparecerán en la app en tu iPhone, iPad, Mac y Vision Pro, con el progreso y las estadísticas sincronizados mediante iCloud.",
+      "pills": [
+        "iPhone, iPad, Mac y Vision Pro",
+        "Explorar carpetas requiere BiblioFuse Pro",
+        "Se sincroniza mediante tu propio iCloud"
+      ],
+      "setupTitle": "Añade tu biblioteca de iCloud Drive",
+      "setup": [
+        {
+          "title": "iPhone y iPad",
+          "list": [
+            "Abre <strong>Biblioteca</strong>, toca <strong>Ubicaciones</strong> y elige <strong>iCloud Drive</strong> (marcado como <strong>Requiere BiblioFuse Pro</strong>).",
+            "En la app <strong>Archivos</strong>, abre <strong>iCloud Drive › BiblioFuse</strong> y coloca tus libros y archivos de audio allí. Añade carpetas para organizar tus estanterías.",
+            "Los archivos permanecen en tu iCloud Drive. Los marcadores de posición se descargan a demanda al abrir un libro o reproducir audio.",
+            "Toca un libro o archivo de audio para leerlo o escucharlo, o descárgalo para acceso sin conexión."
+          ]
+        },
+        {
+          "title": "Mac",
+          "list": [
+            "Abre BiblioFuse en tu Mac, elige <strong>iCloud Drive</strong> en las ubicaciones de la biblioteca y selecciona tu carpeta BiblioFuse."
+          ]
+        }
+      ],
+      "featuresTitle": "Qué puedes hacer",
+      "features": [
+        {
+          "title": "Ebooks, cómics y audiolibros",
+          "items": [
+            "Ebooks y cómics: EPUB, PDF, CBZ, CBR, ZIP, RAR y TXT",
+            "Audio: M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF y Opus en iOS 18.4 o posterior",
+            "Lectura en voz alta con texto a voz para EPUB y TXT",
+            "Resaltados, notas, marcadores, dirección de lectura y desplazamiento continuo"
+          ]
+        },
+        {
+          "title": "Explorar y mantener sin conexión",
+          "items": [
+            "Exploración de carpetas como biblioteca con portadas, valoraciones, etiquetas y filtros",
+            "Descarga libros y audio para acceso sin conexión",
+            "Lee directamente desde marcadores de posición de iCloud cuando estés en línea",
+            "Copia libros de tu biblioteca a un host BiblioFuse, SMB o OneDrive"
+          ]
+        },
+        {
+          "title": "Sincronización entre dispositivos Apple",
+          "items": [
+            "La posición de lectura, los marcadores, los subrayados, las notas y las estadísticas de lectura se sincronizan mediante iCloud entre iPhone, iPad, Mac y Vision Pro",
+            "Los audiolibros y archivos de audio de iCloud aparecen en la pestaña Audio en iPhone y iPad",
+            "Tus libros y datos auxiliares permanecen en tu propia cuenta de iCloud",
+            "Sin cuenta de BiblioFuse ni servidor de carga"
+          ]
+        }
+      ],
+      "limitsTitle": "Conviene saber",
+      "limits": [
+        "iCloud Drive es solo para Apple: no hay biblioteca de iCloud en Android.",
+        "Explorar carpetas en iCloud Drive requiere BiblioFuse Pro. Los libros ya descargados siguen siendo legibles si Pro vence.",
+        "Los formatos de audio compatibles dependen del dispositivo: iOS reproduce M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF y Opus (iOS 18.4+).",
+        "Los marcadores de posición de iCloud deben descargarse antes de leer o modificar un archivo, y iCloud puede eliminar libros descargados para ahorrar espacio.",
+        "Los audiolibros y archivos de audio de iCloud Drive se reproducen en la pestaña Audio en iPhone y iPad; BiblioFuse para Mac no tiene pestaña Audio."
+      ],
+      "faqTitle": "Preguntas frecuentes",
+      "faq": [
+        {
+          "q": "¿Cómo añado libros y audiolibros desde iCloud Drive?",
+          "a": "En la app Archivos, abre iCloud Drive › BiblioFuse y copia allí libros y archivos de audio compatibles. En BiblioFuse, abre Biblioteca › Ubicaciones › iCloud Drive. La carpeta aparece como una estantería. La biblioteca de iCloud requiere BiblioFuse Pro."
+        },
+        {
+          "q": "¿El progreso se sincroniza entre iPhone, iPad, Mac y Vision Pro?",
+          "a": "Sí, para los ebooks de tu biblioteca de iCloud. Las posiciones de lectura, los marcadores, los subrayados, las notas y las estadísticas de lectura se sincronizan mediante tu cuenta de iCloud entre los dispositivos Apple que usan la misma cuenta de Apple. El audio de iCloud se reproduce en la pestaña Audio en iPhone y iPad."
+        },
+        {
+          "q": "¿Funciona en Android?",
+          "a": "No. La biblioteca de iCloud Drive es solo para Apple. En Android, conecta OneDrive, un recurso compartido SMB o un host BiblioFuse."
+        },
+        {
+          "q": "¿Qué formatos se admiten desde iCloud Drive?",
+          "a": "Ebooks: EPUB, PDF, CBZ, CBR, ZIP, RAR y TXT. Audio: M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF y Opus en iOS 18.4 o posterior."
+        },
+        {
+          "q": "¿Puedo escuchar audiolibros almacenados en iCloud Drive?",
+          "a": "Sí, en iPhone y iPad. Toca un archivo de audio en la pestaña Audio para reproducirlo, con capítulos, velocidad, temporizador para dormir y retroceso inteligente. Los archivos de audio se quedan en tu iCloud Drive y aparecen en tus otros dispositivos Apple."
+        },
+        {
+          "q": "¿Se requiere una cuenta de BiblioFuse o almacenamiento en la nube?",
+          "a": "No se requiere cuenta de BiblioFuse y BiblioFuse no sube tus archivos. Tus libros viven en tu propio iCloud Drive y se aplican los límites de almacenamiento de iCloud de Apple."
+        },
+        {
+          "q": "¿Por qué mi archivo de iCloud aparece atenuado o tarda en abrirse?",
+          "a": "Es un marcador de posición de iCloud que aún no se ha descargado. Toca el libro o archivo de audio para solicitar la descarga, o mantenlo descargado en la app Archivos para leerlo sin conexión."
+        }
+      ],
+      "getApp": "Obtén BiblioFuse",
+      "getAppNote": "Descarga gratuita. Explorar carpetas de iCloud requiere BiblioFuse Pro.",
+      "syncLink": "Qué se sincroniza con cada tipo de fuente",
+      "featuresLink": "Todas las funciones de BiblioFuse",
+      "aside": {
+        "title": "iCloud Drive",
+        "subtitle": "Biblioteca directa en la nube en BiblioFuse",
+        "ebooksLabel": "Ebooks y cómics",
+        "ebooks": "EPUB · PDF · CBZ · CBR · ZIP · RAR · TXT",
+        "audioLabel": "Audio",
+        "audio": "M4B · MP3 · M4A · AAC · FLAC · WAV · AIFF · CAF · Opus",
+        "syncLabel": "Sincronización entre dispositivos",
+        "sync": "Progreso y estadísticas de lectura en tus dispositivos Apple",
+        "note": "Solo dispositivos Apple: no hay iCloud en Android."
+      },
+      "disclaimer": "BiblioFuse es una app independiente. iCloud e iCloud Drive son marcas registradas de Apple Inc."
+    },
+    "onedrivePage": {
+      "seoTitle": "OneDrive: lector de ebooks y audiolibros",
+      "seoDesc": "Conecta OneDrive a BiblioFuse y lee EPUB, PDF, CBZ, CBR y TXT o escucha M4B, MP3 y FLAC. Progreso y estadísticas se sincronizan entre iOS y Android.",
+      "breadcrumb": "OneDrive",
+      "h1": "Lee y escucha desde OneDrive en iPhone, iPad y Android",
+      "intro": "Inicia sesión en tu cuenta de Microsoft y fija una carpeta de OneDrive en BiblioFuse. Tus ebooks, cómics y audiolibros permanecen en OneDrive mientras la app los transmite, mantiene títulos seleccionados sin conexión y sincroniza el progreso y las estadísticas de lectura y escucha entre tus dispositivos.",
+      "pills": [
+        "iPhone, iPad, Vision Pro y Android",
+        "OneDrive requiere BiblioFuse Pro",
+        "Progreso y estadísticas se sincronizan entre iOS y Android"
+      ],
+      "setupTitle": "Añade tu biblioteca de OneDrive",
+      "setup": [
+        {
+          "title": "iPhone, iPad y Vision Pro",
+          "list": [
+            "Abre <strong>Biblioteca</strong> (o <strong>Audio</strong>) y toca <strong>Añadir</strong>, y luego elige <strong>Añadir carpeta de OneDrive</strong>. También puedes usar <strong>Ajustes › OneDrive</strong>.",
+            "Inicia sesión con tu cuenta de Microsoft. Los tokens de inicio de sesión permanecen en el Keychain del dispositivo.",
+            "Elige o crea la carpeta que quieras usar como biblioteca y guárdala.",
+            "Abre la estantería de OneDrive desde <strong>Ubicaciones</strong> o el menú de fuentes de Inicio."
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "Abre <strong>Ajustes › Biblioteca remota › OneDrive</strong> e inicia sesión con tu cuenta de Microsoft, o elige <strong>Añadir carpeta de OneDrive</strong> en <strong>Biblioteca › Ubicaciones</strong>.",
+            "Fija la carpeta que quieras explorar. Aparece en Biblioteca y en la pestaña Audio.",
+            "Toca un libro o pista para transmitirlo, o conserva una copia para leerlo y escucharlo sin conexión."
+          ]
+        }
+      ],
+      "featuresTitle": "Qué puedes hacer",
+      "features": [
+        {
+          "title": "Ebooks, cómics y audiolibros",
+          "items": [
+            "Ebooks y cómics: EPUB, PDF, CBZ, CBR, ZIP, RAR y TXT",
+            "Audio: M4B, MP3, M4A, AAC, FLAC, WAV y Opus; AIFF y CAF en iOS, OGG, MKA y AMR en Android",
+            "Lectura en voz alta con texto a voz para EPUB y TXT",
+            "Resaltados, notas, marcadores, dirección de lectura y controles de página"
+          ]
+        },
+        {
+          "title": "Transmite o mantén sin conexión",
+          "items": [
+            "Transmite libros, cómics y audio directamente desde OneDrive",
+            "Descarga libros, carpetas y audio para uso sin conexión, y luego filtra Descargas",
+            "Copia libros desde tu dispositivo o biblioteca de iCloud a OneDrive",
+            "Exploración de carpetas como biblioteca con portadas, valoraciones, etiquetas y filtros"
+          ]
+        },
+        {
+          "title": "Sincronización entre iOS y Android",
+          "items": [
+            "El progreso de lectura, los marcadores, los subrayados y las notas se sincronizan junto al libro en OneDrive",
+            "Las estadísticas de lectura se sincronizan mediante el archivo auxiliar de estadísticas compartido entre iOS y Android",
+            "El progreso de escucha se sincroniza por pista y por libro entre iOS y Android",
+            "Si hay ediciones en conflicto, la app te pide que elijas qué versión conservar"
+          ]
+        }
+      ],
+      "limitsTitle": "Conviene saber",
+      "limits": [
+        "Las conexiones directas a OneDrive están disponibles en iPhone, iPad, Vision Pro y Android. OneDrive requiere BiblioFuse Pro.",
+        "La sincronización mediante archivos auxiliares requiere permiso de escritura en la carpeta fijada de OneDrive. Una carpeta de solo lectura sigue siendo legible, pero los cambios no se sincronizan de vuelta.",
+        "Los formatos de audio dependen del decodificador del dispositivo: iOS reproduce AIFF, CAF y Opus (iOS 18.4+); Android añade OGG, MKA y AMR.",
+        "Google Drive no es compatible. Usa OneDrive, un recurso compartido SMB o un host BiblioFuse."
+      ],
+      "faqTitle": "Preguntas frecuentes",
+      "faq": [
+        {
+          "q": "¿Cómo añado OneDrive a BiblioFuse?",
+          "a": "En iPhone, iPad o Vision Pro, abre Biblioteca o Audio, toca Añadir y elige Añadir carpeta de OneDrive (o Ajustes › OneDrive). En Android, abre Ajustes › Biblioteca remota › OneDrive o Biblioteca › Ubicaciones › Añadir carpeta de OneDrive. Inicia sesión con Microsoft y luego fija una carpeta."
+        },
+        {
+          "q": "¿El progreso de lectura se sincroniza entre iPhone y Android?",
+          "a": "Sí, para los libros de OneDrive conectados. El progreso de lectura, los marcadores, los subrayados, las notas, el progreso de audio y las estadísticas de lectura usan archivos auxiliares compartidos en la carpeta fijada de OneDrive entre iOS y Android. Si dos dispositivos editan el mismo elemento, la app te pregunta qué versión conservar."
+        },
+        {
+          "q": "¿Puedo escuchar audiolibros desde OneDrive?",
+          "a": "Sí, en iPhone, iPad y Android. Toca una pista o una carpeta numerada para reproducir un libro. La reproducción puede transmitir desde OneDrive, descargar y sincronizar para escucha sin conexión y conservar tu posición entre dispositivos."
+        },
+        {
+          "q": "¿Qué formatos funcionan desde OneDrive?",
+          "a": "Ebooks y cómics: EPUB, PDF, CBZ, CBR, ZIP, RAR y TXT. Audio: M4B, MP3, M4A, AAC, FLAC, WAV y Opus en ambas plataformas, además de AIFF y CAF en iOS y OGG, MKA y AMR en Android."
+        },
+        {
+          "q": "¿OneDrive usa mi almacenamiento de Microsoft?",
+          "a": "Sí. Tus libros y audio permanecen en tu cuenta de OneDrive; BiblioFuse no los sube a su propio servidor. Se aplican los límites de almacenamiento de Microsoft 365 o OneDrive."
+        },
+        {
+          "q": "¿Puedo usar OneDrive sin conexión?",
+          "a": "Sí. Usa Descargar y sincronizar en un libro, carpeta o elemento de audio para conservar una copia sin conexión en Descargas. El progreso y las estadísticas sin conexión se reconcilian con la copia de OneDrive al volver la conexión."
+        },
+        {
+          "q": "¿OneDrive es gratis de usar?",
+          "a": "BiblioFuse se descarga gratis. Conectar OneDrive requiere BiblioFuse Pro, disponible mensual o anual con una opción de pago único de por vida en dispositivos Apple. Tu suscripción de Microsoft es independiente."
+        }
+      ],
+      "getApp": "Obtén BiblioFuse",
+      "getAppNote": "Descarga gratuita. Las conexiones a OneDrive requieren BiblioFuse Pro.",
+      "syncLink": "Qué se sincroniza con cada tipo de fuente",
+      "featuresLink": "Todas las funciones de BiblioFuse",
+      "aside": {
+        "title": "OneDrive",
+        "subtitle": "Biblioteca directa en la nube en BiblioFuse",
+        "ebooksLabel": "Ebooks y cómics",
+        "ebooks": "EPUB · PDF · CBZ · CBR · ZIP · RAR · TXT",
+        "audioLabel": "Audio",
+        "audio": "M4B · MP3 · M4A · AAC · FLAC · WAV · Opus",
+        "syncLabel": "Sincronización entre dispositivos",
+        "sync": "Progreso de lectura, progreso de audio y estadísticas entre iOS y Android",
+        "note": "Inicia sesión con Microsoft: los tokens permanecen en tu dispositivo."
+      },
+      "disclaimer": "BiblioFuse es una app independiente, no afiliada ni respaldada por Microsoft. OneDrive es una marca registrada de Microsoft Corporation."
+    },
+    "smbPage": {
+      "seoTitle": "Lector SMB para iPhone, iPad y Android",
+      "seoDesc": "Explora recursos compartidos de red SMB en BiblioFuse: lee EPUB, PDF, CBZ, CBR y TXT y reproduce M4B, MP3 y FLAC. Progreso y estadísticas se sincronizan entre iOS y Android.",
+      "breadcrumb": "SMB directo",
+      "h1": "Lee y escucha desde tu recurso compartido de red SMB",
+      "intro": "Conecta una carpeta de tu NAS o servidor de archivos mediante SMB y explórala como una estantería en iPhone, iPad, Vision Pro y Android. BiblioFuse indexa ebooks, cómics y audio compatibles, los transmite desde el recurso compartido y mantiene sincronizados entre dispositivos el progreso y las estadísticas de lectura y escucha.",
+      "pills": [
+        "iPhone, iPad, Vision Pro y Android",
+        "SMB requiere BiblioFuse Pro",
+        "Progreso y estadísticas se sincronizan entre iOS y Android"
+      ],
+      "setupTitle": "Añade tu carpeta SMB",
+      "setup": [
+        {
+          "title": "iPhone, iPad y Vision Pro",
+          "list": [
+            "Primero conéctate al servidor SMB en la app <strong>Archivos</strong>: <strong>Explorar › ••• › Conectar al servidor</strong>.",
+            "En BiblioFuse, abre <strong>Biblioteca</strong> (o <strong>Audio</strong>), toca <strong>Añadir › Añadir carpeta SMB</strong>, o ve a <strong>Ajustes › SMB › Añadir carpeta</strong>.",
+            "Elige el recurso compartido o carpeta montado. BiblioFuse conserva un marcador con ámbito de seguridad para poder reconectarse más tarde.",
+            "Si el acceso caduca tras cambiar de red, elige <strong>Reconectar</strong> y vuelve a conceder la misma carpeta."
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "Abre <strong>Biblioteca › Ubicaciones › Añadir carpeta SMB</strong>, o <strong>Ajustes › Biblioteca remota</strong>.",
+            "Introduce la dirección y el puerto del servidor (445 salvo que tu recurso use otro puerto), luego inicia sesión o elige <strong>Conectar como invitado</strong> para un recurso público.",
+            "Elige la carpeta compartida. Aparece en Biblioteca y el audio aparece en la pestaña Audio."
+          ]
+        }
+      ],
+      "featuresTitle": "Qué puedes hacer",
+      "features": [
+        {
+          "title": "Ebooks, cómics y audiolibros",
+          "items": [
+            "Ebooks y cómics: EPUB, PDF, CBZ, CBR, ZIP, RAR y TXT",
+            "Audio: M4B, MP3, M4A, AAC, FLAC, WAV y Opus; AIFF y CAF en iOS, OGG, MKA y AMR en Android",
+            "Lectura en voz alta con texto a voz para EPUB y TXT",
+            "Resaltados, notas, marcadores, dirección de lectura y controles de página"
+          ]
+        },
+        {
+          "title": "Explorar, transmitir y mantener sin conexión",
+          "items": [
+            "Exploración de carpetas como biblioteca con portadas, valoraciones, etiquetas y filtros",
+            "Transmite libros, cómics y audio directamente desde el recurso compartido SMB",
+            "Descarga y sincroniza libros, carpetas y audio para uso sin conexión",
+            "Copia libros de tu dispositivo a una carpeta SMB con permisos de escritura (Pro)"
+          ]
+        },
+        {
+          "title": "Sincronización entre iOS y Android",
+          "items": [
+            "El progreso de lectura, los marcadores, los subrayados y las notas se sincronizan junto al libro en el recurso compartido",
+            "Las estadísticas de lectura se sincronizan mediante el archivo auxiliar de estadísticas compartido entre iOS y Android",
+            "El progreso de escucha se sincroniza por pista y por libro entre iOS y Android",
+            "Si hay ediciones en conflicto, la app te pide que elijas qué versión conservar"
+          ]
+        }
+      ],
+      "limitsTitle": "Conviene saber",
+      "limits": [
+        "Las conexiones directas SMB están disponibles en iPhone, iPad, Vision Pro y Android. SMB requiere BiblioFuse Pro.",
+        "El progreso, las anotaciones, las listas de audio y las estadísticas se sincronizan mediante archivos auxiliares en el recurso compartido. El recurso debe tener permisos de escritura para que los cambios se sincronicen de vuelta; los recursos de solo lectura siguen siendo legibles.",
+        "Los formatos de audio dependen del decodificador del dispositivo: iOS reproduce AIFF, CAF y Opus (iOS 18.4+); Android añade OGG, MKA y AMR.",
+        "En iOS, la app Archivos debe poder llegar al servidor SMB. Si un recurso deja de funcionar, vuelve a conectarlo en Archivos y elige Reconectar en BiblioFuse."
+      ],
+      "faqTitle": "Preguntas frecuentes",
+      "faq": [
+        {
+          "q": "¿Cómo conecto mi NAS mediante SMB?",
+          "a": "En iPhone, iPad o Vision Pro, conéctate al servidor en la app Archivos (Explorar › ••• › Conectar al servidor) y luego, en BiblioFuse, elige Biblioteca o Audio › Añadir › Añadir carpeta SMB y selecciona el recurso. En Android, abre Biblioteca › Ubicaciones › Añadir carpeta SMB, introduce la dirección y el puerto del servidor, inicia sesión y elige la carpeta."
+        },
+        {
+          "q": "¿El progreso se sincroniza entre iPhone y Android?",
+          "a": "Sí, cuando el recurso compartido permite escritura. El progreso de lectura, los marcadores, los subrayados, las notas, el progreso de audio y las estadísticas de lectura se sincronizan mediante archivos auxiliares compartidos junto a tus libros entre iOS y Android. Si hay ediciones en conflicto, la app te pide que elijas qué versión conservar."
+        },
+        {
+          "q": "¿Puedo transmitir libros y audiolibros sin descargarlos?",
+          "a": "Sí. BiblioFuse lee las páginas compatibles y transmite audio desde el recurso compartido SMB a demanda, con la siguiente pista numerada almacenada en búfer. Descargar y sincronizar conserva una copia en el dispositivo cuando quieres estar sin conexión."
+        },
+        {
+          "q": "¿Qué formatos funcionan mediante SMB?",
+          "a": "Ebooks y cómics: EPUB, PDF, CBZ, CBR, ZIP, RAR y TXT. Audio: M4B, MP3, M4A, AAC, FLAC, WAV y Opus en ambas plataformas, además de AIFF y CAF en iOS y OGG, MKA y AMR en Android."
+        },
+        {
+          "q": "¿Puedo escuchar audiolibros mediante SMB?",
+          "a": "Sí, en iPhone, iPad y Android. Toca un archivo para reproducirlo o reproduce una carpeta numerada como una cola de audiolibro. Velocidad, capítulos, temporizador de sueño, rebobinado inteligente y modos de fin de pista funcionan con la transmisión SMB."
+        },
+        {
+          "q": "¿Hay una opción de solo lectura?",
+          "a": "Un recurso compartido de solo lectura se puede explorar y leer, pero el progreso, las anotaciones, las listas de audio y las estadísticas no se pueden escribir de vuelta hasta que concedas permiso de escritura. Los libros ya descargados siguen siendo legibles."
+        },
+        {
+          "q": "¿SMB es gratis de usar?",
+          "a": "BiblioFuse se descarga gratis. Conectar un recurso compartido SMB requiere BiblioFuse Pro, disponible mensual o anual con una opción de pago único de por vida en dispositivos Apple."
+        }
+      ],
+      "getApp": "Obtén BiblioFuse",
+      "getAppNote": "Descarga gratuita. Las conexiones SMB requieren BiblioFuse Pro.",
+      "syncLink": "Qué se sincroniza con cada tipo de fuente",
+      "featuresLink": "Todas las funciones de BiblioFuse",
+      "aside": {
+        "title": "SMB directo",
+        "subtitle": "Biblioteca directa en la nube en BiblioFuse",
+        "ebooksLabel": "Ebooks y cómics",
+        "ebooks": "EPUB · PDF · CBZ · CBR · ZIP · RAR · TXT",
+        "audioLabel": "Audio",
+        "audio": "M4B · MP3 · M4A · AAC · FLAC · WAV · Opus",
+        "syncLabel": "Sincronización entre dispositivos",
+        "sync": "Progreso de lectura, progreso de audio y estadísticas entre iOS y Android",
+        "note": "Recurso con escritura para sincronizar de vuelta; los recursos de solo lectura siguen siendo legibles."
+      },
+      "disclaimer": "BiblioFuse es una app independiente. SMB es el nombre de un protocolo de red; no se implica ningún respaldo de terceros."
+    },
+    "audiobookshelfPage": {
+      "seoTitle": "App de Audiobookshelf para iPhone y Android",
+      "seoDesc": "Transmite tu biblioteca de Audiobookshelf en iPhone, iPad y Android. Sincronización de progreso, estadísticas de escucha, listas y descargas sin conexión. Requiere BiblioFuse Pro.",
+      "breadcrumb": "Audiobookshelf",
+      "h1": "Una app de Audiobookshelf para iPhone, iPad y Android",
+      "intro": "BiblioFuse se conecta directamente a tu servidor Audiobookshelf, así tus audiolibros se transmiten en un reproductor nativo y tu progreso de escucha se mantiene al día con todos los dispositivos conectados al mismo servidor.",
+      "pills": [
+        "Descarga gratuita",
+        "La conexión a Audiobookshelf requiere BiblioFuse Pro",
+        "iPhone, iPad y Android"
+      ],
+      "setupTitle": "Añade tu servidor Audiobookshelf",
+      "setup": [
+        {
+          "title": "iPhone y iPad",
+          "list": [
+            "Abre <strong>Audio</strong>, toca <strong>+</strong> y elige <strong>Añadir Audiobookshelf</strong>, o ve a <strong>Ajustes › Audiobookshelf › Añadir servidor</strong>.",
+            "Introduce la dirección de tu servidor, por ejemplo <code>https://audiobookshelf.example.com</code>. La app añade <code>/api</code> por sí sola.",
+            "Pega tu clave API o elige iniciar sesión con nombre de usuario y contraseña. Crea un usuario en tu servidor Audiobookshelf y copia la clave API desde sus Ajustes.",
+            "Prueba la conexión y guárdala. El servidor aparece en Ubicaciones de la pestaña Audio."
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "Abre la hoja Ubicaciones de la pestaña Audio y elige <strong>Añadir Audiobookshelf</strong>, o ve a <strong>Ajustes › Biblioteca remota › Audiobookshelf</strong>.",
+            "Introduce la URL del servidor, un nombre opcional y luego pega un token API o inicia sesión con nombre de usuario y contraseña.",
+            "Toca <strong>Conectar</strong>. Tus bibliotecas de Audiobookshelf aparecen en la pestaña Audio y en Inicio."
+          ]
+        }
+      ],
+      "shotAlt": "Pestaña de Audio de BiblioFuse en iPhone con audiolibros, progreso de escucha y controles de reproducción",
+      "shotCaption": "La pestaña Audio en iPhone",
+      "featuresTitle": "Qué puedes hacer",
+      "features": [
+        {
+          "title": "Explorar y reproducir",
+          "items": [
+            "Bibliotecas, series, colecciones, listas de reproducción y estanterías personalizadas",
+            "Transmite libros de varias pistas directamente desde tu servidor",
+            "Busca y ordena tu biblioteca de Audiobookshelf",
+            "Vistas Todos, Añadidos recientemente, Explorar, Series, Colecciones y Listas de reproducción (iPhone, iPad, Android)"
+          ]
+        },
+        {
+          "title": "Escucha a tu manera",
+          "items": [
+            "Capítulos, saltar ±15/30 segundos, velocidad de 0.5–2.0× y temporizador de sueño",
+            "Rebobinado inteligente, recuperación tras interrupciones, controles en pantalla de bloqueo y un mini reproductor flotante",
+            "Marcadores del servidor y navegación por capítulos",
+            "Compatibilidad con Now Playing y audio en segundo plano"
+          ]
+        },
+        {
+          "title": "Escucha sin conexión",
+          "items": [
+            "Descarga libros del servidor para escuchar sin conexión",
+            "La escucha sin conexión se sincroniza de vuelta cuando el servidor está disponible",
+            "Un aviso de conflicto te permite elegir Dispositivo o Servidor cuando el progreso avanzó en otro lugar"
+          ]
+        },
+        {
+          "title": "Sincronización, estadísticas y listas",
+          "items": [
+            "El progreso de escucha se sincroniza con el servidor Audiobookshelf cada 15 segundos y al pausar o buscar",
+            "Estadísticas de escucha: mapa de calor de actividad, tiempo escuchado, días activos, racha más larga, autores, narradores y géneros",
+            "Añade y quita libros en listas de reproducción y colecciones de Audiobookshelf (iPhone, iPad, Android)",
+            "El progreso se mantiene alineado en todos los dispositivos conectados al mismo servidor"
+          ]
+        }
+      ],
+      "limitsTitle": "Qué no hace",
+      "limits": [
+        "La reproducción y las descargas de Audiobookshelf están disponibles en iPhone, iPad y Android. BiblioFuse para Mac, Apple TV, Vision Pro y Windows no puede conectarse a Audiobookshelf.",
+        "Las series son de solo lectura y provienen de los metadatos de tu servidor. Las listas de reproducción y colecciones se gestionan en el servidor.",
+        "Las bibliotecas de pódcasts se ocultan; BiblioFuse se centra en audiolibros.",
+        "Si el códec de un archivo no se puede decodificar en tu dispositivo (por ejemplo, OGG Vorbis en iOS), la reproducción depende de que la transcodificación HLS del servidor esté habilitada."
+      ],
+      "faqTitle": "Preguntas frecuentes",
+      "faq": [
+        {
+          "q": "¿BiblioFuse es gratis de usar con Audiobookshelf?",
+          "a": "La app se descarga gratis. Conectarse a Audiobookshelf requiere BiblioFuse Pro, disponible mensual o anual, con una opción de pago único de por vida en dispositivos Apple. Los libros ya descargados siguen siendo reproducibles."
+        },
+        {
+          "q": "¿Qué necesito en mi servidor Audiobookshelf?",
+          "a": "Una cuenta de usuario y su clave API (copiada desde los Ajustes del servidor) o un nombre de usuario y contraseña. Tu dispositivo debe poder llegar al servidor en tu red o mediante HTTPS o una VPN como Tailscale."
+        },
+        {
+          "q": "¿Qué formatos de audio admite?",
+          "a": "En iPhone y iPad: M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF y Opus en iOS 18.4 o posterior. En Android: MP3, M4B, M4A, AAC, FLAC, WAV, OGG, Opus, MKA y AMR. Los archivos directos que no se pueden decodificar recurren a la transcodificación HLS del servidor cuando está disponible."
+        },
+        {
+          "q": "¿Se sincronizan mi progreso de escucha y mis estadísticas?",
+          "a": "Sí. El progreso se sincroniza con tu servidor Audiobookshelf cada 15 segundos de escucha y al pausar o buscar, y luego se reanuda en la posición guardada del servidor en cualquier dispositivo conectado a la misma cuenta. Las estadísticas de escucha provienen de la actividad y el historial de sesiones del servidor."
+        },
+        {
+          "q": "¿Puedo escuchar sin conexión?",
+          "a": "Sí. Descarga un libro desde su pantalla de detalles o el menú de pulsación larga. La escucha sin conexión se registra y se envía al servidor cuando vuelve a estar disponible, con una elección entre Dispositivo o Servidor si el servidor avanzó."
+        },
+        {
+          "q": "¿Puedo gestionar listas de reproducción y colecciones?",
+          "a": "Sí, en iPhone, iPad y Android. Añade o quita libros en listas de reproducción y colecciones existentes. Las series siguen siendo de solo lectura porque el servidor las deriva de los metadatos de los libros."
+        },
+        {
+          "q": "¿Funciona fuera de casa?",
+          "a": "Sí, si tu dispositivo puede llegar al servidor. Usa una VPN como Tailscale o una dirección HTTPS pública. Trata tu clave API como una contraseña y nunca expongas un servidor sin protección a internet."
+        },
+        {
+          "q": "¿Por qué faltan mis pódcasts?",
+          "a": "BiblioFuse muestra las bibliotecas de libros de Audiobookshelf y oculta las bibliotecas de pódcasts para que la pestaña Audio se centre en los audiolibros."
+        }
+      ],
+      "getApp": "Obtén BiblioFuse",
+      "getAppNote": "Descarga gratuita. La conexión a Audiobookshelf requiere BiblioFuse Pro.",
+      "syncLink": "Qué se sincroniza con cada tipo de fuente",
+      "featuresLink": "Todas las funciones de BiblioFuse",
+      "disclaimer": "BiblioFuse es una app independiente, no afiliada ni respaldada por el proyecto Audiobookshelf.",
+      "shotWidth": 600,
+      "shotHeight": 1304
     }
   },
   "featureMatrix": {
@@ -3099,16 +3773,16 @@
         "note": "Personaliza los títulos y la detección de capítulos por libro."
       },
       "smb-onedrive": {
-        "label": "Bibliotecas directas de SMB y OneDrive",
-        "note": "Explora carpetas SMB y OneDrive. Los datos compatibles se sincronizan junto al libro."
+        "label": "Bibliotecas directas SMB y OneDrive",
+        "note": "Explora carpetas SMB y OneDrive para ebooks, cómics y audio. Los datos de lectura y el progreso de audio se sincronizan junto a los archivos mediante archivos auxiliares."
       },
       "folder-download-sync": {
         "label": "Descarga de carpetas y filtro Descargado",
         "note": "Descarga y sincroniza carpetas y filtra las copias sin conexión."
       },
       "library-fast-scroll": {
-        "label": "Desplazamiento rápido de la biblioteca",
-        "note": "Arrastra el control de desplazamiento para recorrer bibliotecas grandes."
+        "label": "Desplazamiento rápido de biblioteca",
+        "note": "Arrastra el control de desplazamiento para moverte por bibliotecas grandes entre fuentes de contenido, con un botón Ir arriba."
       },
       "calibre-qr-password": {
         "label": "Importar contraseña de Calibre por QR",
@@ -3166,8 +3840,8 @@
         "note": "Detalle de serie, etiquetas, distintivos, orden y búsqueda en el servidor"
       },
       "opds": {
-        "label": "OPDS 1.x y streaming OPDS-PSE",
-        "note": "Cómics página a página. OPDS 2.0 no es compatible."
+        "label": "OPDS 1.x + transmisión OPDS-PSE",
+        "note": "Cómics y audio en las pestañas Biblioteca y Audio; los catálogos se dividen por pestaña. OPDS 2.0 no es compatible."
       },
       "kavita-sync": {
         "label": "Sincronización de posición, marcadores y anotaciones (subrayados/notas) con Kavita",
@@ -3311,7 +3985,7 @@
       },
       "home-dashboard": {
         "label": "Panel de Inicio",
-        "note": "Sigue leyendo, libros modificados recientemente, subrayados recientes y progreso de lectura de la estantería que elijas. Este dispositivo es gratis; las demás estanterías requieren Pro."
+        "note": "Seguir leyendo, seguir escuchando, libros modificados recientemente, resaltados recientes y progreso de la estantería que elijas. Este dispositivo es gratis; otras estanterías requieren Pro."
       },
       "kavita-reading-stats": {
         "label": "Estadísticas de lectura de Kavita en Inicio",
@@ -3328,6 +4002,66 @@
       "convert-to-epub": {
         "label": "Convertir cómics a EPUB",
         "note": "Convierte cómics PDF, CBZ, ZIP, CBR y RAR a EPUB 2 o EPUB 3."
+      },
+      "audio-tab-player": {
+        "label": "Pestaña Audio y reproductor de audiolibros",
+        "note": "Pestaña Audio dedicada con reproducción local, iCloud, SMB, OneDrive, OPDS y Audiobookshelf: capítulos, velocidad, temporizador de sueño, rebobinado inteligente, copias sin conexión y un reproductor flotante de reproducción actual."
+      },
+      "format-audio": {
+        "label": "Formatos de audiolibros y audio",
+        "note": "M4B, MP3, M4A, AAC, FLAC, WAV y Opus; iOS añade AIFF y CAF, Android añade OGG, MKA y AMR. OGG Vorbis no se indexa en iOS."
+      },
+      "audiobookshelf": {
+        "label": "Servidor Audiobookshelf",
+        "note": "Conecta un servidor Audiobookshelf para explorar bibliotecas, series, colecciones y listas de reproducción, transmitir con sincronización de progreso, capítulos, velocidad, temporizador de sueño, rebobinado inteligente y descargas sin conexión."
+      },
+      "smb-audio-streaming": {
+        "label": "Transmisión de audio SMB y OneDrive",
+        "note": "Transmite audio directamente desde carpetas SMB y OneDrive Pro, con búfer de la siguiente pista, lecturas SMB con búsqueda y archivos auxiliares de progreso por pista compartidos entre iOS y Android."
+      },
+      "opds-audio": {
+        "label": "Audio OPDS",
+        "note": "Las publicaciones OPDS solo de audio se reproducen en la pestaña Audio, mientras que las publicaciones mixtas aparecen en ambas pestañas. Los catálogos se dividen por pestaña; el catálogo de demostración es gratis, los demás requieren Pro."
+      },
+      "audio-lists": {
+        "label": "Listas de reproducción y colecciones de audio",
+        "note": "Listas de reproducción y colecciones limitadas a la fuente para carpetas de audio conectadas, con sincronización mediante archivos auxiliares para SMB y OneDrive. Las listas locales permanecen en el dispositivo."
+      },
+      "abs-lists": {
+        "label": "Listas de reproducción y colecciones de Audiobookshelf",
+        "note": "Explora listas de reproducción y colecciones del servidor, y añade o quita libros de ellas."
+      },
+      "audio-playback-modes": {
+        "label": "Modos de reproducción al final de pista",
+        "note": "Elige siguiente automático, repetir carpeta, repetir pista o detener tras la pista para secuencias de audio locales, SMB y OneDrive."
+      },
+      "listening-stats": {
+        "label": "Estadísticas de escucha de Audiobookshelf",
+        "note": "Mapa de calor de actividad de escucha, tiempo escuchado, días activos, racha más larga e intereses por autor, narrador y género."
+      },
+      "consumption-stats": {
+        "label": "Estadísticas de lectura y escucha por fuente",
+        "note": "Actividad de lectura y escucha por fuente: tiempo leído, páginas leídas, tiempo de escucha, mapas de calor y rachas, con sincronización mediante archivos auxiliares para carpetas y hosts conectados."
+      },
+      "premium-themes": {
+        "label": "Temas Pro de la app",
+        "note": "Seis temas Pro — Pergamino, Nocturno, Cristal Océano, Arcilla Salvia, Teclas Ámbar y Neón Crepuscular — cambian la barra de pestañas, la estantería de Inicio, las portadas y las estadísticas. Estándar sigue siendo gratis."
+      },
+      "reader-look": {
+        "label": "Aspecto del lector: colores, fuentes y diseño",
+        "note": "Colores de página (Automático, Claro, Sepia, Oscuro gratis; preajustes y ranuras personalizadas Pro), fuentes incluidas las caras CJK, márgenes, alineación, guionado y barras del lector del color de la página."
+      },
+      "demo-catalog": {
+        "label": "Catálogo de demostración gratuito",
+        "note": "Catálogo de demostración OPDS oficial de BiblioFuse con muestras CBZ, EPUB y M4B, gratis sin Pro desde la introducción, Ajustes y Ubicaciones."
+      },
+      "themed-covers": {
+        "label": "Portadas generadas para libros sin portada",
+        "note": "Arte de portada temático para libros y archivos de audio sin imagen de portada."
+      },
+      "rebuild-thumbnails": {
+        "label": "Reconstruir miniaturas de carpetas",
+        "note": "Borra las miniaturas de carpetas en caché y reconstruye portadas, incluidos mosaicos de cuatro portadas."
       }
     },
     "specs": {
@@ -3351,11 +4085,11 @@
       "library-sources": {
         "label": "Orígenes de la biblioteca",
         "values": {
-          "ios": "Local · iCloud · SMB · OneDrive · un host BiblioFuse",
+          "ios": "Local · iCloud · SMB · OneDrive · un host BiblioFuse · Audiobookshelf",
           "macos": "Local · iCloud · SMB / NAS",
           "visionos": "Local · iCloud · SMB · OneDrive · un host BiblioFuse",
           "tvos": "Solo un host BiblioFuse",
-          "android": "Local · carpetas externas · SMB · OneDrive · un host BiblioFuse",
+          "android": "Local · carpetas externas · SMB · OneDrive · un host BiblioFuse · Audiobookshelf",
           "androidtv": "Solo un host BiblioFuse",
           "windows": "Local · iCloud · SMB / NAS",
           "nas": "Su propio almacenamiento conectado o en red"
@@ -3408,6 +4142,18 @@
         "notes": {
           "android": "Añade alemán",
           "androidtv": "Añade alemán"
+        }
+      },
+      "audio-formats": {
+        "label": "Formatos de audio",
+        "note": null,
+        "values": {
+          "ios": "M4B · MP3 · M4A · AAC · FLAC · WAV · AIFF · CAF · Opus",
+          "android": "MP3 · M4B · M4A · AAC · FLAC · WAV · OGG · Opus · MKA · AMR"
+        },
+        "notes": {
+          "ios": "Opus requiere iOS 18.4 o posterior",
+          "android": "Pestaña Audio en iPhone, iPad y Android"
         }
       }
     }

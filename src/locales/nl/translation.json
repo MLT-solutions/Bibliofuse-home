@@ -319,6 +319,54 @@
           "Live strip- en mangavertaling, op de pagina terwijl je leest (Pro)",
           "Verticaal Japans, dubbele pagina’s en omslaan met paginakrul"
         ]
+      },
+      "audioHero": {
+        "eyebrow": "Nieuw · Audioboeken & Audiotab",
+        "titleA": "Luister naar je audioboeken,",
+        "titleB": "op dezelfde plek.",
+        "desc": "BiblioFuse heeft nu een Audiotab voor audioboeken en audiobestanden. Blader door je planken, tik op een boek om af te spelen en ga verder waar je gebleven was op al je apparaten.",
+        "bullets": [
+          "M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF en Opus op iOS; OGG, MKA en AMR ook op Android",
+          "Vanaf dit apparaat, iCloud Drive, OneDrive, SMB, OPDS-catalogi en Audiobookshelf",
+          "Hoofdstukken, 0.5–2.0× snelheid, slaaptimer, slim terugspoelen en een zwevende mini-player",
+          "Audiobookshelf: streamen, voortgangssynchronisatie, luisterstatistieken, afspeellijsten, collecties en offline downloads"
+        ],
+        "cta": "Ontdek Audiobookshelf-ondersteuning",
+        "syncCta": "Bekijk functiebeschikbaarheid",
+        "imageAlt": "BiblioFuse Audiotab op iPhone met audioboeken, afspeelknoppen en luistervoortgang"
+      },
+      "themesShowcase": {
+        "eyebrow": "Pro-thema's",
+        "title": "Zes looks voor je bibliotheek.",
+        "desc": "Perkament, Nocturne, Oceaanglas, Saliegroene klei, Amberkleurige toetsen en Schemerneon geven de tabbalk, Startplank, leesstatistieken en bibliotheekkaarten een nieuwe stijl. Bekijk ze hier wisselen — de leespagina houdt je eigen lezerkleuren.",
+        "cta": "Bekijk functiebeschikbaarheid",
+        "previewLabel": "Themavoorbeeld",
+        "autoLabel": "Automatisch afspelend voorbeeld van de zes Pro-thema's",
+        "themes": {
+          "parchment": "Perkament",
+          "nocturne": "Nocturne",
+          "oceanGlass": "Oceaanglas",
+          "sageClay": "Saliegroene klei",
+          "amberKeys": "Amberkleurige toetsen",
+          "duskNeon": "Schemerneon"
+        },
+        "mock": {
+          "appName": "BiblioFuse",
+          "shelfBooks": "Boeken",
+          "shelfAudio": "Audio",
+          "section": "Verder lezen",
+          "book1": "De Lantaarnvos",
+          "book2": "Papierklerk",
+          "book3": "Zout & Gloed",
+          "stats": "Deze week",
+          "statsValue": "2 u 15 min",
+          "tabs": [
+            "Start",
+            "Bibliotheek",
+            "Audio",
+            "Tools"
+          ]
+        }
       }
     },
     "productFamily": {
@@ -584,7 +632,9 @@
       "googlePlay": "Download op Google Play",
       "microsoftStore": "Download bij Microsoft",
       "heroStreaming": "Scherm OPDS-server toevoegen in BiblioFuse op iPhone, met de verbindingstypen OPDS, Komga-API en Kavita-API",
-      "heroTranslation": "Instellingen voor Live vertaling in BiblioFuse op iPhone — strips en manga op het apparaat vertalen met BiblioFuse Pro"
+      "heroTranslation": "Instellingen voor Live vertaling in BiblioFuse op iPhone — strips en manga op het apparaat vertalen met BiblioFuse Pro",
+      "heroAudio": "BiblioFuse Audiotab op iPhone met audioboeken, afspeelknoppen en luistervoortgang",
+      "themesPreview": "Geanimeerd voorbeeld dat door de zes BiblioFuse Pro-thema's wisselt"
     },
     "seo": {
       "homeTitle": "BiblioFuse Reader: privé e-bookbeheer, 5G Mac-streaming en tools",
@@ -1387,10 +1437,10 @@
       }
     },
     "toolsHub": {
-      "seoTitle": "Gratis Browsertools voor Strips en Ebooks — CBZ, EPUB, PDF",
-      "seoDesc": "Gratis tools voor strip- en ebookbestanden die volledig in je browser draaien: verklein CBZ-archieven, comprimeer EPUB's, converteer PDF naar CBZ of JPG. Geen upload, geen account.",
+      "seoTitle": "CBZ-, EPUB- & PDF-tools — browser en apps",
+      "seoDesc": "Gratis browsertools voor CBZ en EPUB: verkleinen, samenvoegen en PDF naar CBZ of JPG. CBZ-, CBR- en PDF-naar-EPUB zit in de iOS- en Android-apps.",
       "h1": "Tools",
-      "intro": "Kleine tools voor de bestandsformaten die BiblioFuse leest. Elke tool draait volledig in je browser — het bestand verlaat nooit je apparaat, en er is niets te installeren of om je voor aan te melden.",
+      "intro": "Kleine tools voor de bestandsformaten die BiblioFuse leest. Browsertools draaien volledig in je browser — bestanden verlaten je apparaat nooit. De CBZ-, CBR- en PDF-naar-EPUB-converter is ingebouwd in BiblioFuse voor iPhone, iPad en Android.",
       "openCta": "Openen",
       "backCta": "Alle tools",
       "offline": {
@@ -1476,7 +1526,8 @@
           "processBtn": "Verwerken en downloaden",
           "error": "Er is een fout opgetreden bij het verwerken van je bestanden.",
           "disclaimer": "Afbeeldingen worden opnieuw gecodeerd om ze te verkleinen, wat kwaliteitsverlies met zich meebrengt — bewaar je origineel als je dat nodig hebt. Alles draait in dit browsertabblad; er wordt geen bestand geüpload."
-        }
+        },
+        "notice": "Deze browsertool is een basisversie. Hij blijft bewust eenvoudig — doorlopende verbeteringen aan compressie, samenvoegen en conversie vind je in de BiblioFuse-apps op de App Store en Google Play."
       },
       "epub-reducer": {
         "tag": "EPUB",
@@ -1542,7 +1593,8 @@
           "disclaimer": "Afbeeldingen worden opnieuw gecodeerd om ze te verkleinen, wat kwaliteitsverlies met zich meebrengt — bewaar je origineel als je dat nodig hebt. Alles draait in dit browsertabblad; er wordt geen bestand geüpload.",
           "initializing": "Afbeeldingsprocessor starten…",
           "mergeWarning": "De boeken zijn samengevoegd. Sommige afbeeldingen konden niet worden geoptimaliseerd en zijn ongewijzigd gebleven."
-        }
+        },
+        "notice": "Deze browsertool is een basisversie. Hij blijft bewust eenvoudig — doorlopende verbeteringen aan EPUB-compressie, samenvoegen en conversie vind je in de BiblioFuse-apps op de App Store en Google Play."
       },
       "pdf-to-cbz": {
         "tag": "PDF → CBZ",
@@ -1688,6 +1740,76 @@
             "a": "Komga, Kavita en Calibre Content Server."
           }
         ]
+      },
+      "cbz-cbr-pdf-to-epub": {
+        "tag": "CBZ · CBR · PDF → EPUB",
+        "h1": "Converteer CBZ, CBR en PDF naar EPUB",
+        "cardDesc": "Zet strips en PDF's om in EPUB 2- of EPUB 3-boeken met de BiblioFuse-app voor iPhone, iPad en Android.",
+        "seoTitle": "CBZ, CBR & PDF naar EPUB — iOS & Android",
+        "seoDesc": "Converteer CBZ, CBR, RAR, ZIP en PDF naar EPUB 2 of 3 in BiblioFuse voor iPhone, iPad en Android. Op je apparaat, gratis dagelijkse exports, Pro onbeperkt.",
+        "intro": "BiblioFuse bevat een strip-naar-EPUB-converter in het tabblad Tools van de iPhone-, iPad- en Android-apps. Zet CBZ-, CBR-, RAR-, ZIP- en PDF-bestanden om in EPUB 2 of EPUB 3 met JPEG-pagina's, klaar voor lezers die de voorkeur geven aan EPUB. Hier is geen browserupload — de converter zit in de app.",
+        "panel": {
+          "eyebrow": "Ingebouwd in de app",
+          "title": "Converteer naar EPUB op iPhone, iPad en Android",
+          "body": "Open BiblioFuse, ga naar Tools, kies Converteren, voeg je CBZ-, CBR-, RAR-, ZIP- of PDF-bestanden toe, kies EPUB 2 of EPUB 3 en exporteer. De uitvoer wordt opgeslagen in de map Exports van de app of in Downloads.",
+          "iosNote": "iPhone & iPad",
+          "androidNote": "Android-telefoons & -tablets",
+          "footnote": "Gratis met een dagelijkse exportlimiet; BiblioFuse Pro heft de limiet op. Conversie gebeurt op je apparaat."
+        },
+        "sections": [
+          {
+            "title": "Wat wordt geconverteerd",
+            "body": "Invoerformaten: CBZ, CBR, RAR, ZIP en PDF. Elk bestand wordt één EPUB. Pagina's worden in leesvolgorde gerenderd of uitgepakt, opnieuw gecodeerd als JPEG en in een XHTML-pagina gewrapt. Uitvoer kan EPUB 2 zijn (XHTML 1.1 met NCX) of EPUB 3 (voorgepagineerde vaste lay-out met nav.xhtml en NCX)."
+          },
+          {
+            "title": "EPUB 2 of EPUB 3?",
+            "body": "Kies EPUB 3 voor moderne lezers: het declareert een voorgepagineerde vaste lay-out en behoudt de afmetingen van de pagina-viewport. Kies EPUB 2 voor oudere e-readers die een XHTML 1.1-package en toc.ncx verwachten. Beide behouden dezelfde paginavolgorde."
+          },
+          {
+            "title": "Hoe converteer je in BiblioFuse",
+            "body": "Op iPhone en iPad: open Tools, selecteer Converteren, kies EPUB 2 of EPUB 3, voeg je bestanden toe en tik op Converteren. Op Android: open Tools, kies Converteren, voeg bestanden toe en exporteer; de uitvoer wordt opgeslagen in Downloads. Je kunt ook geselecteerde boeken vanuit je Bibliotheek rechtstreeks naar Tools sturen. Een gemengde wachtrij van EPUB's en strips wordt geblokkeerd — verwijder EPUB's voordat je strips converteert."
+          },
+          {
+            "title": "Privé en op je apparaat",
+            "body": "Conversie draait lokaal op je telefoon of tablet. Bestanden worden niet naar een server geüpload en er is geen account nodig. Er geldt een gratis dagelijkse exportlimiet; BiblioFuse Pro maakt exports onbeperkt."
+          }
+        ],
+        "faq": [
+          {
+            "q": "Hoe converteer ik CBZ naar EPUB?",
+            "a": "Installeer BiblioFuse op iPhone, iPad of Android, open Tools, kies Converteren, voeg je CBZ-bestand toe, selecteer EPUB 2 of EPUB 3 en exporteer. Elk archief wordt één EPUB met afbeeldingsspine."
+          },
+          {
+            "q": "Kan ik CBR- en RAR-bestanden naar EPUB converteren?",
+            "a": "Ja. CBR- en RAR-archieven worden uitgepakt en hun pagina's worden JPEG-pagina's in de EPUB. Ze moeten DRM-vrij en niet met een wachtwoord beveiligd zijn."
+          },
+          {
+            "q": "Kan ik een PDF naar EPUB converteren?",
+            "a": "Ja. Elke PDF-pagina wordt als JPEG gerasterd en in een vaste-lay-out strip-EPUB geplaatst. Tekst in de PDF wordt pagina-afbeeldingen in plaats van herschikbare tekst."
+          },
+          {
+            "q": "Is de converter gratis?",
+            "a": "BiblioFuse is gratis te downloaden en bevat drie gratis exports per dag. BiblioFuse Pro heft de dagelijkse limiet voor Tools-exports op."
+          },
+          {
+            "q": "Waar wordt de EPUB opgeslagen?",
+            "a": "Op iPhone en iPad worden geëxporteerde bestanden verzameld in de map Exports van de app en kunnen ze worden gedeeld of opgeslagen in Files. Op Android worden voltooide EPUB's opgeslagen in je map Downloads."
+          },
+          {
+            "q": "Waarom is mijn wachtrij geblokkeerd in Converteren?",
+            "a": "Converteren accepteert alleen PDF-, CBZ-, ZIP-, CBR- en RAR-invoer. EPUB-bestanden kunnen niet in een converteerwachtrij worden gemengd — verwijder EPUB's voordat je Converteren kiest."
+          },
+          {
+            "q": "Werkt het offline?",
+            "a": "Ja. Conversie gebruikt code op het apparaat, dus het werkt zonder internetverbinding. Bestanden die je uit cloudbronnen toevoegt, moeten eerst worden gedownload."
+          },
+          {
+            "q": "Is er een browserconverter op deze pagina?",
+            "a": "Nee. Deze pagina stelt de app-converter voor; bestanden worden hier nooit geüpload. Voor verkleinen of samenvoegen in de browser gebruik je de pagina's CBZ Reducer en EPUB Reducer."
+          }
+        ],
+        "appPitch": "Converteer CBZ, CBR en PDF naar EPUB in BiblioFuse Reader voor iPhone, iPad en Android.",
+        "appPitchCta": "Bekijk BiblioFuse Reader"
       }
     },
     "guidePage": {
@@ -2887,7 +3009,46 @@
       "getApp": "Download de BiblioFuse-app",
       "getAppNote": "Gratis te downloaden. Streamen vanaf je server vereist BiblioFuse Pro.",
       "advanced": "Volledige technische gids (back-ups, extra mappen, problemen oplossen)",
-      "disclaimer": "BiblioFuse is een onafhankelijke app. Docker is een handelsmerk van Docker, Inc."
+      "disclaimer": "BiblioFuse is een onafhankelijke app. Docker is een handelsmerk van Docker, Inc.",
+      "featuresTitle": "Wat je kunt doen",
+      "features": [
+        {
+          "title": "Bladeren en vinden",
+          "items": [
+            "Je gedeelde mappen worden een bibliotheek met covers, mappen en series",
+            "Zoek en sorteer series en boeken",
+            "Lees in elke webbrowser zonder iets te installeren",
+            "Beoordelingen, tags en leesvoortgang worden opgeslagen in je account"
+          ]
+        },
+        {
+          "title": "Lezen in de browser",
+          "items": [
+            "CBZ, CBR, ZIP, RAR, EPUB, TXT en Markdown in de browserlezer",
+            "Doorlopend scrollen voor lange hoofdstukken en webtoons",
+            "Bladwijzers, markeringen en notities",
+            "De leespositie gaat verder waar je gebleven was"
+          ]
+        },
+        {
+          "title": "Lezen in de BiblioFuse-app",
+          "items": [
+            "Kies je NAS onder BiblioFuse Host in de app-bibliotheek (Pro)",
+            "Stream CBZ, CBR, ZIP, RAR, EPUB, PDF en TXT vanaf je NAS",
+            "Download boeken voor offline lezen",
+            "Voortgang, bladwijzers, markeringen en notities synchroniseren tussen browser en app"
+          ]
+        },
+        {
+          "title": "Eén keer instellen",
+          "items": [
+            "Boeken blijven in hun gedeelde map — geen importstap",
+            "De server en browserlezer zijn gratis",
+            "Updates behouden je account, voortgang en instellingen",
+            "Werkt op Synology DSM 7 en Docker op Intel, AMD of ARM64"
+          ]
+        }
+      ]
     },
     "synologyPage": {
       "seoTitle": "Strip- en e-bookserver op Synology: gids",
@@ -3009,7 +3170,46 @@
       "getApp": "Download de BiblioFuse-app",
       "getAppNote": "De app is gratis te downloaden. Streamen vanaf je NAS vereist BiblioFuse Pro.",
       "advanced": "Volledige technische gids op GitHub",
-      "disclaimer": "BiblioFuse is niet verbonden aan of goedgekeurd door Synology Inc. Synology en DSM zijn handelsmerken van Synology Inc."
+      "disclaimer": "BiblioFuse is niet verbonden aan of goedgekeurd door Synology Inc. Synology en DSM zijn handelsmerken van Synology Inc.",
+      "featuresTitle": "Wat je kunt doen",
+      "features": [
+        {
+          "title": "Bladeren en vinden",
+          "items": [
+            "Je gedeelde mappen worden een bibliotheek met covers, mappen en series",
+            "Zoek en sorteer series en boeken",
+            "Lees in elke webbrowser zonder iets te installeren",
+            "Beoordelingen, tags en leesvoortgang worden opgeslagen in je account"
+          ]
+        },
+        {
+          "title": "Lezen in de browser",
+          "items": [
+            "CBZ, CBR, ZIP, RAR, EPUB, TXT en Markdown in de browserlezer",
+            "Doorlopend scrollen voor lange hoofdstukken en webtoons",
+            "Bladwijzers, markeringen en notities",
+            "De leespositie gaat verder waar je gebleven was"
+          ]
+        },
+        {
+          "title": "Lezen in de BiblioFuse-app",
+          "items": [
+            "Kies je NAS onder BiblioFuse Host in de app-bibliotheek (Pro)",
+            "Stream CBZ, CBR, ZIP, RAR, EPUB, PDF en TXT vanaf je NAS",
+            "Download boeken voor offline lezen",
+            "Voortgang, bladwijzers, markeringen en notities synchroniseren tussen browser en app"
+          ]
+        },
+        {
+          "title": "Eén keer instellen",
+          "items": [
+            "Boeken blijven in hun gedeelde map — geen importstap",
+            "De server en browserlezer zijn gratis",
+            "Updates behouden je account, voortgang en instellingen",
+            "Werkt op Synology DSM 7 en Docker op Intel, AMD of ARM64"
+          ]
+        }
+      ]
     },
     "serverNav": {
       "servers": "Verbind je server",
@@ -3021,7 +3221,481 @@
       "opds": "OPDS-reader",
       "synology": "Synology-installatie",
       "docker": "Docker-installatie",
-      "setupAndFeatures": "installatie en functies"
+      "setupAndFeatures": "installatie en functies",
+      "cloud": "Directe cloud",
+      "icloud": "iCloud",
+      "onedrive": "OneDrive",
+      "smb": "Directe SMB",
+      "audiobookshelf": "Audiobookshelf",
+      "otherCloud": "Andere directe cloudbronnen"
+    },
+    "icloudPage": {
+      "seoTitle": "iCloud Drive-lezer voor iPhone, iPad en Mac",
+      "seoDesc": "Lees EPUB, PDF, CBZ en CBR en luister naar M4B, MP3 en FLAC uit iCloud Drive in BiblioFuse. Voortgang en statistieken synchroniseren op Apple-apparaten.",
+      "breadcrumb": "iCloud",
+      "h1": "Lees ebooks en luister naar audioboeken vanuit iCloud Drive",
+      "intro": "BiblioFuse verandert een map in je iCloud Drive in een boekenplank. Zet EPUB-, PDF-, strip- en audiobestanden in Files › iCloud Drive › BiblioFuse en ze verschijnen in de app op je iPhone, iPad, Mac en Vision Pro — met voortgang en statistieken die via iCloud synchroon blijven.",
+      "pills": [
+        "iPhone, iPad, Mac en Vision Pro",
+        "Mappen browsen vereist BiblioFuse Pro",
+        "Synchroniseert via je eigen iCloud"
+      ],
+      "setupTitle": "Voeg je iCloud Drive-bibliotheek toe",
+      "setup": [
+        {
+          "title": "iPhone en iPad",
+          "list": [
+            "Open <strong>Bibliotheek</strong>, tik op <strong>Locaties</strong> en kies <strong>iCloud Drive</strong> (gemarkeerd met <strong>Vereist BiblioFuse Pro</strong>).",
+            "Open in de <strong>Files</strong>-app <strong>iCloud Drive › BiblioFuse</strong> en zet je boeken en audiobestanden daar neer. Voeg mappen toe om je planken te organiseren.",
+            "Bestanden blijven in je iCloud Drive. Placeholders worden op verzoek gedownload wanneer je een boek opent of audio afspeelt.",
+            "Tik op een boek of audiobestand om te lezen of luisteren, of download het voor offline toegang."
+          ]
+        },
+        {
+          "title": "Mac",
+          "list": [
+            "Open BiblioFuse op je Mac, kies <strong>iCloud Drive</strong> uit de bibliotheeklocaties en selecteer je BiblioFuse-map."
+          ]
+        }
+      ],
+      "featuresTitle": "Wat je kunt doen",
+      "features": [
+        {
+          "title": "Ebooks, strips en audioboeken",
+          "items": [
+            "Ebooks en strips: EPUB, PDF, CBZ, CBR, ZIP, RAR en TXT",
+            "Audio: M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF en Opus op iOS 18.4 of later",
+            "Voorlezen met tekst-naar-spraak voor EPUB en TXT",
+            "Markeringen, notities, bladwijzers, leesrichting en doorlopend scrollen"
+          ]
+        },
+        {
+          "title": "Bladeren en offline bewaren",
+          "items": [
+            "Mappen als bibliotheek met covers, beoordelingen, tags en filters",
+            "Download boeken en audio voor offline toegang",
+            "Lees rechtstreeks vanuit iCloud-placeholders wanneer je online bent",
+            "Kopieer boeken van je bibliotheek naar een BiblioFuse-host, SMB of OneDrive"
+          ]
+        },
+        {
+          "title": "Synchroniseren tussen Apple-apparaten",
+          "items": [
+            "Leespositie, bladwijzers, markeringen, notities en leesstatistieken worden via iCloud gesynchroniseerd tussen iPhone, iPad, Mac en Vision Pro",
+            "Audioboeken en audiobestanden uit iCloud verschijnen in het tabblad Audio op iPhone en iPad",
+            "Je boeken en sidecar-gegevens blijven in je eigen iCloud-account",
+            "Geen BiblioFuse-account of uploadserver"
+          ]
+        }
+      ],
+      "limitsTitle": "Goed om te weten",
+      "limits": [
+        "iCloud Drive is alleen voor Apple: er is geen iCloud-bibliotheek op Android.",
+        "Mappen browsen in iCloud Drive vereist BiblioFuse Pro. Boeken die al zijn gedownload blijven leesbaar als Pro afloopt.",
+        "Ondersteunde audioformaten zijn afhankelijk van het apparaat: iOS speelt M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF en Opus (iOS 18.4+).",
+        "iCloud-placeholders moeten worden gedownload voordat je een bestand leest of wijzigt, en iCloud kan gedownloade boeken verwijderen om ruimte te besparen.",
+        "Audioboeken en audiobestanden uit iCloud Drive worden afgespeeld in het tabblad Audio op iPhone en iPad; BiblioFuse voor Mac heeft geen tabblad Audio."
+      ],
+      "faqTitle": "Veelgestelde vragen",
+      "faq": [
+        {
+          "q": "Hoe voeg ik boeken en audioboeken uit iCloud Drive toe?",
+          "a": "Open in de Files-app iCloud Drive › BiblioFuse en kopieer ondersteunde boeken en audiobestanden erin. Open in BiblioFuse Bibliotheek › Locaties › iCloud Drive. De map verschijnt als boekenplank. De iCloud-bibliotheek vereist BiblioFuse Pro."
+        },
+        {
+          "q": "Synchroniseert voortgang tussen iPhone, iPad, Mac en Vision Pro?",
+          "a": "Ja, voor ebooks in je iCloud-bibliotheek. Leesposities, bladwijzers, markeringen, notities en leesstatistieken worden via je iCloud-account gesynchroniseerd tussen Apple-apparaten die zijn aangemeld bij hetzelfde Apple Account. iCloud-audio wordt afgespeeld in het tabblad Audio op iPhone en iPad."
+        },
+        {
+          "q": "Werkt het op Android?",
+          "a": "Nee. De iCloud Drive-bibliotheek is alleen voor Apple. Verbind op Android in plaats daarvan OneDrive, een SMB-share of een BiblioFuse-host."
+        },
+        {
+          "q": "Welke formaten worden ondersteund vanuit iCloud Drive?",
+          "a": "Ebooks: EPUB, PDF, CBZ, CBR, ZIP, RAR en TXT. Audio: M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF en Opus op iOS 18.4 of later."
+        },
+        {
+          "q": "Kan ik luisteren naar audioboeken die in iCloud Drive staan?",
+          "a": "Ja, op iPhone en iPad. Tik op een audiobestand in het tabblad Audio om het af te spelen, met hoofdstukken, snelheid, sleeptimer en slim terugspoelen. Audiobestanden blijven in je iCloud Drive staan en verschijnen op je andere Apple-apparaten."
+        },
+        {
+          "q": "Is een BiblioFuse-account of cloudopslag vereist?",
+          "a": "Er is geen BiblioFuse-account nodig en BiblioFuse uploadt je bestanden niet. Je boeken staan in je eigen iCloud Drive en de opslaglimieten van Apple voor iCloud gelden."
+        },
+        {
+          "q": "Waarom is mijn iCloud-bestand grijs of langzaam bij het openen?",
+          "a": "Het is een iCloud-placeholder die nog niet is gedownload. Tik op het boek of audiobestand om de download aan te vragen, of houd het gedownload in de Files-app voor offline lezen."
+        }
+      ],
+      "getApp": "Download BiblioFuse",
+      "getAppNote": "Gratis te downloaden. Mappen browsen in iCloud vereist BiblioFuse Pro.",
+      "syncLink": "Wat synchroniseert per brontype",
+      "featuresLink": "Alle functies van BiblioFuse",
+      "aside": {
+        "title": "iCloud Drive",
+        "subtitle": "Directe cloudbibliotheek in BiblioFuse",
+        "ebooksLabel": "Ebooks & strips",
+        "ebooks": "EPUB · PDF · CBZ · CBR · ZIP · RAR · TXT",
+        "audioLabel": "Audio",
+        "audio": "M4B · MP3 · M4A · AAC · FLAC · WAV · AIFF · CAF · Opus",
+        "syncLabel": "Synchronisatie tussen apparaten",
+        "sync": "Leesvoortgang en statistieken op alle Apple-apparaten",
+        "note": "Alleen Apple-apparaten — geen iCloud op Android."
+      },
+      "disclaimer": "BiblioFuse is een onafhankelijke app. iCloud en iCloud Drive zijn handelsmerken van Apple Inc."
+    },
+    "onedrivePage": {
+      "seoTitle": "OneDrive-lezer voor ebooks — iOS & Android",
+      "seoDesc": "Lees EPUB, PDF, CBZ, CBR en TXT en luister naar M4B, MP3 en FLAC via OneDrive in BiblioFuse. Voortgang en statistieken synchroniseren op iOS en Android.",
+      "breadcrumb": "OneDrive",
+      "h1": "Lees en luister vanuit OneDrive op iPhone, iPad en Android",
+      "intro": "Meld je aan met je Microsoft-account en pin een OneDrive-map in BiblioFuse. Je ebooks, strips en audioboeken blijven in OneDrive terwijl de app ze streamt, gekozen titels offline houdt en lees- en luistervoortgang en statistieken tussen je apparaten synchroniseert.",
+      "pills": [
+        "iPhone, iPad, Vision Pro en Android",
+        "OneDrive vereist BiblioFuse Pro",
+        "Voortgang en statistieken synchroniseren tussen iOS en Android"
+      ],
+      "setupTitle": "Voeg je OneDrive-bibliotheek toe",
+      "setup": [
+        {
+          "title": "iPhone, iPad en Vision Pro",
+          "list": [
+            "Open <strong>Bibliotheek</strong> (of <strong>Audio</strong>) en tik op <strong>Toevoegen</strong>, kies dan <strong>OneDrive-map toevoegen</strong>. Je kunt ook <strong>Instellingen › OneDrive</strong> gebruiken.",
+            "Meld je aan met je Microsoft-account. Aanmeldtokens blijven in de Keychain van het apparaat.",
+            "Kies of maak de map die je als bibliotheek wilt gebruiken en sla deze op.",
+            "Open de OneDrive-plank via <strong>Locaties</strong> of het bronmenu op Start."
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "Open <strong>Instellingen › Externe bibliotheek › OneDrive</strong> en meld je aan met je Microsoft-account, of kies <strong>OneDrive-map toevoegen</strong> onder <strong>Bibliotheek › Locaties</strong>.",
+            "Pin de map die je wilt doorbladeren. Deze verschijnt in Bibliotheek en in de Audiotab.",
+            "Tik op een boek of nummer om te streamen, of bewaar een kopie voor offline lezen en luisteren."
+          ]
+        }
+      ],
+      "featuresTitle": "Wat je kunt doen",
+      "features": [
+        {
+          "title": "Ebooks, strips en audioboeken",
+          "items": [
+            "Ebooks en strips: EPUB, PDF, CBZ, CBR, ZIP, RAR en TXT",
+            "Audio: M4B, MP3, M4A, AAC, FLAC, WAV en Opus; AIFF en CAF op iOS, OGG, MKA en AMR op Android",
+            "Voorlezen met tekst-naar-spraak voor EPUB en TXT",
+            "Markeringen, notities, bladwijzers, leesrichting en paginaknoppen"
+          ]
+        },
+        {
+          "title": "Streamen of offline bewaren",
+          "items": [
+            "Stream boeken, strips en audio rechtstreeks vanuit OneDrive",
+            "Download boeken, mappen en audio voor offline gebruik en filter daarna op Downloads",
+            "Kopieer boeken van je apparaat of iCloud-bibliotheek naar OneDrive",
+            "Mappen als bibliotheek met covers, beoordelingen, tags en filters"
+          ]
+        },
+        {
+          "title": "Synchroniseren tussen iOS en Android",
+          "items": [
+            "Leesvoortgang, bladwijzers, markeringen en notities worden naast het boek in OneDrive gesynchroniseerd",
+            "Leesstatistieken worden gesynchroniseerd via de gedeelde sidecar voor statistieken tussen iOS en Android",
+            "Luistervoortgang wordt per nummer en per boek gesynchroniseerd tussen iOS en Android",
+            "Bij conflicterende bewerkingen vraagt de app je te kiezen welke versie je wilt behouden"
+          ]
+        }
+      ],
+      "limitsTitle": "Goed om te weten",
+      "limits": [
+        "Directe OneDrive-verbindingen zijn er op iPhone, iPad, Vision Pro en Android. OneDrive vereist BiblioFuse Pro.",
+        "Sync-sidecars hebben schrijftoegang tot de gepinde OneDrive-map nodig. Een alleen-lezen map blijft leesbaar, maar wijzigingen synchroniseren niet terug.",
+        "Audioformaten zijn afhankelijk van de decoder van je apparaat: iOS speelt AIFF, CAF en Opus (iOS 18.4+); Android voegt OGG, MKA en AMR toe.",
+        "Google Drive wordt niet ondersteund. Gebruik OneDrive, een SMB-share of een BiblioFuse-host."
+      ],
+      "faqTitle": "Veelgestelde vragen",
+      "faq": [
+        {
+          "q": "Hoe voeg ik OneDrive toe aan BiblioFuse?",
+          "a": "Open op iPhone, iPad of Vision Pro Bibliotheek of Audio, tik op Toevoegen en kies OneDrive-map toevoegen (of Instellingen › OneDrive). Open op Android Instellingen › Externe bibliotheek › OneDrive, of Bibliotheek › Locaties › OneDrive-map toevoegen. Meld je aan met Microsoft en pin daarna een map."
+        },
+        {
+          "q": "Synchroniseert leesvoortgang tussen iPhone en Android?",
+          "a": "Ja, voor gekoppelde OneDrive-boeken. Leesvoortgang, bladwijzers, markeringen, notities, audiovoortgang en leesstatistieken gebruiken gedeelde sidecar-bestanden in de vastgezette OneDrive-map tussen iOS en Android. Als twee apparaten hetzelfde item bewerken, vraagt de app welke versie je wilt behouden."
+        },
+        {
+          "q": "Kan ik audioboeken vanuit OneDrive luisteren?",
+          "a": "Ja op iPhone, iPad en Android. Tik op een nummer of een genummerde map om een boek af te spelen. Afspelen kan streamen vanuit OneDrive, downloaden en synchroniseren voor offline luisteren en je positie tussen apparaten behouden."
+        },
+        {
+          "q": "Welke formaten werken vanuit OneDrive?",
+          "a": "Ebooks en strips: EPUB, PDF, CBZ, CBR, ZIP, RAR en TXT. Audio: M4B, MP3, M4A, AAC, FLAC, WAV en Opus op beide platforms, plus AIFF en CAF op iOS en OGG, MKA en AMR op Android."
+        },
+        {
+          "q": "Gebruikt OneDrive mijn Microsoft-opslag?",
+          "a": "Ja. Je boeken en audio blijven in je OneDrive-account; BiblioFuse uploadt ze niet naar een eigen server. De opslaglimieten van Microsoft 365 of OneDrive gelden."
+        },
+        {
+          "q": "Kan ik OneDrive offline gebruiken?",
+          "a": "Ja. Gebruik Downloaden & synchroniseren op een boek, map of audio-item om een offline kopie onder Downloads te bewaren. Offline voortgang en statistieken worden samengevoegd met de OneDrive-kopie zodra de verbinding terugkeert."
+        },
+        {
+          "q": "Is OneDrive gratis te gebruiken?",
+          "a": "BiblioFuse is gratis te downloaden. OneDrive verbinden vereist BiblioFuse Pro, maandelijks of jaarlijks verkrijgbaar met een eenmalige levenslange optie op Apple-apparaten. Je Microsoft-abonnement staat daar los van."
+        }
+      ],
+      "getApp": "Download BiblioFuse",
+      "getAppNote": "Gratis te downloaden. OneDrive-verbindingen vereisen BiblioFuse Pro.",
+      "syncLink": "Wat synchroniseert per brontype",
+      "featuresLink": "Alle functies van BiblioFuse",
+      "aside": {
+        "title": "OneDrive",
+        "subtitle": "Directe cloudbibliotheek in BiblioFuse",
+        "ebooksLabel": "Ebooks & strips",
+        "ebooks": "EPUB · PDF · CBZ · CBR · ZIP · RAR · TXT",
+        "audioLabel": "Audio",
+        "audio": "M4B · MP3 · M4A · AAC · FLAC · WAV · Opus",
+        "syncLabel": "Synchronisatie tussen apparaten",
+        "sync": "Leesvoortgang, audiovoortgang en statistieken tussen iOS en Android",
+        "note": "Meld je aan met Microsoft — tokens blijven op je apparaat."
+      },
+      "disclaimer": "BiblioFuse is een onafhankelijke app en is niet gelieerd aan of goedgekeurd door Microsoft. OneDrive is een handelsmerk van Microsoft Corporation."
+    },
+    "smbPage": {
+      "seoTitle": "SMB-lezer voor iPhone, iPad en Android",
+      "seoDesc": "Blader door SMB-shares in BiblioFuse: lees EPUB, PDF, CBZ en CBR en speel M4B, MP3 en FLAC af. Voortgang en statistieken synchroniseren op iOS en Android.",
+      "breadcrumb": "Directe SMB",
+      "h1": "Lees en luister vanuit je SMB-netwerkshare",
+      "intro": "Verbind een map op je NAS of fileserver via SMB en doorblader deze als boekenplank op iPhone, iPad, Vision Pro en Android. BiblioFuse indexeert ondersteunde ebooks, strips en audio, streamt ze vanaf de share en houdt lees- en luistervoortgang en statistieken tussen apparaten synchroon.",
+      "pills": [
+        "iPhone, iPad, Vision Pro en Android",
+        "SMB vereist BiblioFuse Pro",
+        "Voortgang en statistieken synchroniseren tussen iOS en Android"
+      ],
+      "setupTitle": "Voeg je SMB-map toe",
+      "setup": [
+        {
+          "title": "iPhone, iPad en Vision Pro",
+          "list": [
+            "Verbind eerst met de SMB-server in de <strong>Files</strong>-app: <strong>Bladeren › ••• › Verbinden met server</strong>.",
+            "Open in BiblioFuse <strong>Bibliotheek</strong> (of <strong>Audio</strong>), tik op <strong>Toevoegen › SMB-map toevoegen</strong>, of ga naar <strong>Instellingen › SMB › Map toevoegen</strong>.",
+            "Kies de gekoppelde share of map. BiblioFuse bewaart een beveiligingsgebonden bladwijzer zodat het later opnieuw kan verbinden.",
+            "Als de toegang na een netwerkwissel verloopt, kies dan <strong>Opnieuw verbinden</strong> en verleen dezelfde map opnieuw."
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "Open <strong>Bibliotheek › Locaties › SMB-map toevoegen</strong>, of <strong>Instellingen › Externe bibliotheek</strong>.",
+            "Voer het serveradres en de poort in (445 tenzij je share een andere poort gebruikt), en meld je aan of kies <strong>Verbinden als gast</strong> voor een openbare share.",
+            "Kies de gedeelde map. Deze verschijnt in Bibliotheek en audio verschijnt in de Audiotab."
+          ]
+        }
+      ],
+      "featuresTitle": "Wat je kunt doen",
+      "features": [
+        {
+          "title": "Ebooks, strips en audioboeken",
+          "items": [
+            "Ebooks en strips: EPUB, PDF, CBZ, CBR, ZIP, RAR en TXT",
+            "Audio: M4B, MP3, M4A, AAC, FLAC, WAV en Opus; AIFF en CAF op iOS, OGG, MKA en AMR op Android",
+            "Voorlezen met tekst-naar-spraak voor EPUB en TXT",
+            "Markeringen, notities, bladwijzers, leesrichting en paginaknoppen"
+          ]
+        },
+        {
+          "title": "Bladeren, streamen en offline bewaren",
+          "items": [
+            "Mappen als bibliotheek met covers, beoordelingen, tags en filters",
+            "Stream boeken, strips en audio rechtstreeks vanaf de SMB-share",
+            "Download & synchroniseer boeken, mappen en audio voor offline gebruik",
+            "Kopieer boeken van je apparaat naar een beschrijfbare SMB-map (Pro)"
+          ]
+        },
+        {
+          "title": "Synchroniseren tussen iOS en Android",
+          "items": [
+            "Leesvoortgang, bladwijzers, markeringen en notities worden naast het boek in de netwerkshare gesynchroniseerd",
+            "Leesstatistieken worden gesynchroniseerd via de gedeelde sidecar voor statistieken tussen iOS en Android",
+            "Luistervoortgang wordt per nummer en per boek gesynchroniseerd tussen iOS en Android",
+            "Bij conflicterende bewerkingen vraagt de app je te kiezen welke versie je wilt behouden"
+          ]
+        }
+      ],
+      "limitsTitle": "Goed om te weten",
+      "limits": [
+        "Directe SMB-verbindingen zijn er op iPhone, iPad, Vision Pro en Android. SMB vereist BiblioFuse Pro.",
+        "Voortgang, annotaties, audiolijsten en statistieken synchroniseren via sidecar-bestanden in de share. De share moet beschrijfbaar zijn om wijzigingen terug te synchroniseren; alleen-lezen shares blijven leesbaar.",
+        "Audioformaten zijn afhankelijk van de decoder van je apparaat: iOS speelt AIFF, CAF en Opus (iOS 18.4+); Android voegt OGG, MKA en AMR toe.",
+        "Op iOS moet de Files-app de SMB-server kunnen bereiken. Als een share niet meer werkt, verbind deze opnieuw in Files en kies Opnieuw verbinden in BiblioFuse."
+      ],
+      "faqTitle": "Veelgestelde vragen",
+      "faq": [
+        {
+          "q": "Hoe verbind ik mijn NAS via SMB?",
+          "a": "Verbind op iPhone, iPad of Vision Pro in de Files-app met de server (Bladeren › ••• › Verbinden met server) en kies daarna in BiblioFuse Bibliotheek of Audio › Toevoegen › SMB-map toevoegen en selecteer de share. Open op Android Bibliotheek › Locaties › SMB-map toevoegen, voer het serveradres en de poort in, meld je aan en kies de map."
+        },
+        {
+          "q": "Synchroniseert voortgang tussen iPhone en Android?",
+          "a": "Ja, wanneer de share schrijfbaar is. Leesvoortgang, bladwijzers, markeringen, notities, audiovoortgang en leesstatistieken worden gesynchroniseerd via gedeelde sidecar-bestanden naast je boeken tussen iOS en Android. Bij conflicterende bewerkingen vraagt de app je te kiezen welke versie je wilt behouden."
+        },
+        {
+          "q": "Kan ik boeken en audioboeken streamen zonder te downloaden?",
+          "a": "Ja. BiblioFuse leest ondersteunde pagina's en streamt audio op verzoek vanaf de SMB-share, waarbij het volgende genummerde nummer vooruit wordt gebufferd. Download & synchroniseren bewaart een kopie op het apparaat wanneer je offline wilt zijn."
+        },
+        {
+          "q": "Welke formaten werken via SMB?",
+          "a": "Ebooks en strips: EPUB, PDF, CBZ, CBR, ZIP, RAR en TXT. Audio: M4B, MP3, M4A, AAC, FLAC, WAV en Opus op beide platforms, plus AIFF en CAF op iOS en OGG, MKA en AMR op Android."
+        },
+        {
+          "q": "Kan ik audioboeken via SMB luisteren?",
+          "a": "Ja op iPhone, iPad en Android. Tik op een bestand om af te spelen, of speel een genummerde map af als één audioboekwachtrij. Snelheid, hoofdstukken, slaaptimer, slim terugspoelen en modi aan het einde van een nummer werken met SMB-streaming."
+        },
+        {
+          "q": "Is er een alleen-lezen-optie?",
+          "a": "Een alleen-lezen share kan worden doorbladerd en gelezen, maar voortgang, annotaties, audiolijsten en statistieken kunnen niet worden teruggeschreven tot je schrijftoegang verleent. Boeken die al zijn gedownload blijven leesbaar."
+        },
+        {
+          "q": "Is SMB gratis te gebruiken?",
+          "a": "BiblioFuse is gratis te downloaden. Een SMB-share verbinden vereist BiblioFuse Pro, maandelijks of jaarlijks verkrijgbaar met een eenmalige levenslange optie op Apple-apparaten."
+        }
+      ],
+      "getApp": "Download BiblioFuse",
+      "getAppNote": "Gratis te downloaden. SMB-verbindingen vereisen BiblioFuse Pro.",
+      "syncLink": "Wat synchroniseert per brontype",
+      "featuresLink": "Alle functies van BiblioFuse",
+      "aside": {
+        "title": "Directe SMB",
+        "subtitle": "Directe cloudbibliotheek in BiblioFuse",
+        "ebooksLabel": "Ebooks & strips",
+        "ebooks": "EPUB · PDF · CBZ · CBR · ZIP · RAR · TXT",
+        "audioLabel": "Audio",
+        "audio": "M4B · MP3 · M4A · AAC · FLAC · WAV · Opus",
+        "syncLabel": "Synchronisatie tussen apparaten",
+        "sync": "Leesvoortgang, audiovoortgang en statistieken tussen iOS en Android",
+        "note": "Beschrijfbare share voor terugsynchronisatie; alleen-lezen shares blijven leesbaar."
+      },
+      "disclaimer": "BiblioFuse is een onafhankelijke app. SMB is een naam van een netwerkprotocol; er wordt geen goedkeuring door derden geïmpliceerd."
+    },
+    "audiobookshelfPage": {
+      "seoTitle": "Audiobookshelf-app voor iPhone & Android",
+      "seoDesc": "Stream je Audiobookshelf-bibliotheek op iPhone, iPad en Android. Voortgangssync, luisterstatistieken, playlists en offline downloads. Vereist Pro.",
+      "breadcrumb": "Audiobookshelf",
+      "h1": "Een Audiobookshelf-app voor iPhone, iPad en Android",
+      "intro": "BiblioFuse verbindt rechtstreeks met je Audiobookshelf-server, zodat je audioboeken streamen in een native speler en je luistervoortgang synchroon blijft met elk apparaat dat bij dezelfde server is aangemeld.",
+      "pills": [
+        "Gratis te downloaden",
+        "Audiobookshelf-verbinding vereist BiblioFuse Pro",
+        "iPhone, iPad en Android"
+      ],
+      "setupTitle": "Voeg je Audiobookshelf-server toe",
+      "setup": [
+        {
+          "title": "iPhone en iPad",
+          "list": [
+            "Open <strong>Audio</strong>, tik op <strong>+</strong> en kies <strong>Audiobookshelf toevoegen</strong>, of ga naar <strong>Instellingen › Audiobookshelf › Server toevoegen</strong>.",
+            "Voer je serveradres in, bijvoorbeeld <code>https://audiobookshelf.example.com</code>. De app voegt zelf <code>/api</code> toe.",
+            "Plak je API-sleutel, of kies aanmelden met gebruikersnaam en wachtwoord. Maak een gebruiker aan op je Audiobookshelf-server en kopieer de API-sleutel uit de instellingen ervan.",
+            "Test de verbinding en sla op. De server verschijnt in Locaties in de Audiotab."
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "Open het Locaties-paneel van de Audiotab en kies <strong>Audiobookshelf toevoegen</strong>, of ga naar <strong>Instellingen › Externe bibliotheek › Audiobookshelf</strong>.",
+            "Voer de server-URL en een optionele naam in, plak daarna een API-token of meld je aan met gebruikersnaam en wachtwoord.",
+            "Tik op <strong>Verbinden</strong>. Je Audiobookshelf-bibliotheken verschijnen in de Audiotab en op Start."
+          ]
+        }
+      ],
+      "shotAlt": "BiblioFuse Audiotab op iPhone met audioboeken, luistervoortgang en afspeelknoppen",
+      "shotCaption": "De Audiotab op iPhone",
+      "featuresTitle": "Wat je kunt doen",
+      "features": [
+        {
+          "title": "Bladeren en afspelen",
+          "items": [
+            "Bibliotheken, series, collecties, afspeellijsten en gepersonaliseerde planken",
+            "Stream boeken met meerdere nummers rechtstreeks vanaf je server",
+            "Zoek en sorteer je Audiobookshelf-bibliotheek",
+            "Weergaven Alle, Onlangs toegevoegd, Ontdekken, Series, Collecties en Afspeellijsten (iPhone, iPad, Android)"
+          ]
+        },
+        {
+          "title": "Luister op jouw manier",
+          "items": [
+            "Hoofdstukken, overslaan ±15/30 seconden, 0.5–2.0× snelheid en een slaaptimer",
+            "Slim terugspoelen, herstel na onderbreking, vergrendelschermknoppen en een zwevende mini-player",
+            "Bladwijzers en hoofdstuknavigatie op de server",
+            "Ondersteuning voor Now Playing en achtergrondaudio"
+          ]
+        },
+        {
+          "title": "Offline luisteren",
+          "items": [
+            "Download boeken van de server voor offline luisteren",
+            "Offline luisteren synchroniseert terug wanneer de server bereikbaar is",
+            "Een conflictmelding laat je Apparaat of Server kiezen wanneer de voortgang elders is gewijzigd"
+          ]
+        },
+        {
+          "title": "Sync, statistieken en lijsten",
+          "items": [
+            "Luistervoortgang synchroniseert elke 15 seconden met de Audiobookshelf-server en bij pauzeren of zoeken",
+            "Luisterstatistieken: activiteitsheatmap, luistertijd, actieve dagen, langste reeks, auteurs, vertellers en genres",
+            "Boeken toevoegen aan en verwijderen uit Audiobookshelf-afspeellijsten en -collecties (iPhone, iPad, Android)",
+            "Voortgang blijft afgestemd op elk apparaat dat bij dezelfde server is aangemeld"
+          ]
+        }
+      ],
+      "limitsTitle": "Wat het niet doet",
+      "limits": [
+        "Audiobookshelf-afspelen en -downloads zijn er op iPhone, iPad en Android. BiblioFuse voor Mac, Apple TV, Vision Pro en Windows kan niet verbinden met Audiobookshelf.",
+        "Series zijn alleen-lezen en komen uit je servermetadata. Afspeellijsten en collecties worden op de server beheerd.",
+        "Podcastbibliotheken zijn verborgen; BiblioFuse richt zich op audioboeken.",
+        "Als de codec van een bestand niet op je apparaat kan worden gedecodeerd (bijvoorbeeld OGG Vorbis op iOS), hangt afspelen af van of HLS-transcodering op de server is ingeschakeld."
+      ],
+      "faqTitle": "Veelgestelde vragen",
+      "faq": [
+        {
+          "q": "Is BiblioFuse gratis te gebruiken met Audiobookshelf?",
+          "a": "De app is gratis te downloaden. Verbinden met Audiobookshelf vereist BiblioFuse Pro, maandelijks of jaarlijks verkrijgbaar, met een eenmalige levenslange optie op Apple-apparaten. Boeken die je al hebt gedownload blijven afspeelbaar."
+        },
+        {
+          "q": "Wat heb ik nodig op mijn Audiobookshelf-server?",
+          "a": "Een gebruikersaccount en ofwel de API-sleutel (gekopieerd uit de instellingen van de server) of een gebruikersnaam en wachtwoord. Je apparaat moet de server op je netwerk of via HTTPS of een VPN zoals Tailscale kunnen bereiken."
+        },
+        {
+          "q": "Welke audioformaten worden ondersteund?",
+          "a": "Op iPhone en iPad: M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF en Opus op iOS 18.4 of later. Op Android: MP3, M4B, M4A, AAC, FLAC, WAV, OGG, Opus, MKA en AMR. Directe bestanden die niet kunnen worden gedecodeerd vallen terug op HLS-transcodering van de server wanneer beschikbaar."
+        },
+        {
+          "q": "Worden mijn luistervoortgang en statistieken gesynchroniseerd?",
+          "a": "Ja. Voortgang synchroniseert elke 15 seconden luisteren met je Audiobookshelf-server en bij pauzeren of zoeken, en gaat vervolgens verder op de opgeslagen positie van de server op elk apparaat dat bij hetzelfde account is aangemeld. Luisterstatistieken komen uit de activiteit en sessiegeschiedenis van de server."
+        },
+        {
+          "q": "Kan ik offline luisteren?",
+          "a": "Ja. Download een boek via de details of het menu bij lang indrukken. Offline luisteren wordt gelogd en naar de server verzonden zodra deze bereikbaar is, met een keuze tussen Apparaat of Server als de server verder is gegaan."
+        },
+        {
+          "q": "Kan ik afspeellijsten en collecties beheren?",
+          "a": "Ja op iPhone, iPad en Android. Voeg boeken toe aan of verwijder ze uit bestaande afspeellijsten en collecties. Series blijven alleen-lezen omdat de server ze afleidt van boekmetadata."
+        },
+        {
+          "q": "Werkt het buitenshuis?",
+          "a": "Ja, als je apparaat de server kan bereiken. Gebruik een VPN zoals Tailscale of een openbaar HTTPS-adres. Behandel je API-sleutel als een wachtwoord en stel nooit een onbeveiligde server bloot aan het internet."
+        },
+        {
+          "q": "Waarom ontbreken mijn podcasts?",
+          "a": "BiblioFuse toont boekbibliotheken van Audiobookshelf en verbergt podcastbibliotheken zodat de Audiotab zich richt op audioboeken."
+        }
+      ],
+      "getApp": "Download BiblioFuse",
+      "getAppNote": "Gratis te downloaden. Audiobookshelf-verbinding vereist BiblioFuse Pro.",
+      "syncLink": "Wat synchroniseert per brontype",
+      "featuresLink": "Alle functies van BiblioFuse",
+      "disclaimer": "BiblioFuse is een onafhankelijke app en is niet gelieerd aan of goedgekeurd door het Audiobookshelf-project.",
+      "shotWidth": 600,
+      "shotHeight": 1304
     }
   },
   "featureMatrix": {
@@ -3099,16 +3773,16 @@
         "note": "Pas hoofdstuktitels en -detectie per boek aan."
       },
       "smb-onedrive": {
-        "label": "Directe SMB- en OneDrive-bibliotheken",
-        "note": "Blader door SMB- en OneDrive-mappen. Ondersteunde leesgegevens worden naast het boek gesynchroniseerd."
+        "label": "Directe SMB- & OneDrive-bibliotheken",
+        "note": "Blader door SMB- en OneDrive-mappen voor ebooks, strips en audio. Leesgegevens en audiovoortgang synchroniseren naast de bestanden via sidecars."
       },
       "folder-download-sync": {
         "label": "Mapdownloads en filter Gedownload",
         "note": "Download en synchroniseer mappen en filter op offline kopieën."
       },
       "library-fast-scroll": {
-        "label": "Snel scrollen in de bibliotheek",
-        "note": "Sleep de schuifgreep om door grote bibliotheken te bladeren."
+        "label": "Snel scrollen in Bibliotheek",
+        "note": "Sleep de scrollgreep om door grote bibliotheken over inhoudsbronnen heen te bewegen, met een knop Naar boven."
       },
       "calibre-qr-password": {
         "label": "Calibre-wachtwoord importeren via QR",
@@ -3166,8 +3840,8 @@
         "note": "Seriedetails, tags, badges, sorteren en zoeken op de server"
       },
       "opds": {
-        "label": "OPDS 1.x en OPDS-PSE-streaming",
-        "note": "Strips pagina voor pagina. OPDS 2.0 wordt niet ondersteund."
+        "label": "OPDS 1.x + OPDS-PSE-streaming",
+        "note": "Strips en audio in de tabbladen Bibliotheek en Audio; catalogi worden per tabblad gesplitst. OPDS 2.0 wordt niet ondersteund."
       },
       "kavita-sync": {
         "label": "Kavita-synchronisatie van positie, bladwijzers en annotaties (markeringen/notities)",
@@ -3310,8 +3984,8 @@
         "note": "Kies wat de stem overslaat, zoals links, paginanummers en voetnoten."
       },
       "home-dashboard": {
-        "label": "Startscherm-dashboard",
-        "note": "Verder lezen, onlangs gewijzigde boeken, recente markeringen en leesvoortgang voor de boekenkast die je kiest. Dit apparaat is gratis; andere boekenkasten vragen Pro."
+        "label": "Startdashboard",
+        "note": "Verder lezen, verder luisteren, onlangs gewijzigde boeken, recente markeringen en voortgang voor de gekozen boekenplank. Dit apparaat is gratis; andere boekenplanken vereisen Pro."
       },
       "kavita-reading-stats": {
         "label": "Kavita-leesstatistieken op Start",
@@ -3328,6 +4002,66 @@
       "convert-to-epub": {
         "label": "Strips omzetten naar EPUB",
         "note": "Zet PDF-, CBZ-, ZIP-, CBR- en RAR-strips om naar EPUB 2 of EPUB 3."
+      },
+      "audio-tab-player": {
+        "label": "Audiotab & audioboekspeler",
+        "note": "Speciale Audiotab met lokaal, iCloud-, SMB-, OneDrive-, OPDS- en Audiobookshelf-afspelen: hoofdstukken, snelheid, slaaptimer, slim terugspoelen, offline kopieën en een zwevende now-playing-speler."
+      },
+      "format-audio": {
+        "label": "Audioboek- en audioformaten",
+        "note": "M4B, MP3, M4A, AAC, FLAC, WAV en Opus; iOS voegt AIFF en CAF toe, Android voegt OGG, MKA en AMR toe. OGG Vorbis wordt niet geïndexeerd op iOS."
+      },
+      "audiobookshelf": {
+        "label": "Audiobookshelf-server",
+        "note": "Verbind een Audiobookshelf-server om bibliotheken, series, collecties en afspeellijsten te doorbladeren, te streamen met voortgangssynchronisatie, hoofdstukken, snelheid, slaaptimer, slim terugspoelen en offline downloads."
+      },
+      "smb-audio-streaming": {
+        "label": "SMB- & OneDrive-audio streamen",
+        "note": "Stream audio rechtstreeks vanuit Pro SMB- en OneDrive-mappen, met buffering van het volgende nummer, doorzoekbare SMB-reads en sidecars voor voortgang per nummer die tussen iOS en Android worden gedeeld."
+      },
+      "opds-audio": {
+        "label": "OPDS-audio",
+        "note": "Alleen-audio-OPDS-publicaties spelen in de Audiotab, terwijl gemengde publicaties in beide tabbladen verschijnen. Catalogi worden per tabblad gesplitst; de democatalogus is gratis, andere catalogi vereisen Pro."
+      },
+      "audio-lists": {
+        "label": "Audio-afspeellijsten & -collecties",
+        "note": "Brongebonden afspeellijsten en collecties voor verbonden audiomappen, met sidecar-synchronisatie voor SMB en OneDrive. Lijsten op lokaal apparaat blijven op het apparaat."
+      },
+      "abs-lists": {
+        "label": "Audiobookshelf-afspeellijsten & -collecties",
+        "note": "Blader door server-afspeellijsten en -collecties en voeg boeken toe of verwijder ze."
+      },
+      "audio-playback-modes": {
+        "label": "Afspeelmodi aan het einde van een nummer",
+        "note": "Kies automatisch volgende, map herhalen, nummer herhalen of stoppen na nummer voor lokale, SMB- en OneDrive-audiosequenties."
+      },
+      "listening-stats": {
+        "label": "Audiobookshelf-luisterstatistieken",
+        "note": "Heatmap van luisteractiviteit, luistertijd, actieve dagen, langste reeks en interesses per auteur, verteller en genre."
+      },
+      "consumption-stats": {
+        "label": "Lees- & luisterstatistieken per bron",
+        "note": "Lees- en luisteractiviteit per bron: leestijd, gelezen pagina's, luistertijd, heatmaps en reeksen, met sidecar-synchronisatie voor verbonden mappen en hosts."
+      },
+      "premium-themes": {
+        "label": "Pro-appthema's",
+        "note": "Zes Pro-thema's — Perkament, Nocturne, Oceaanglas, Saliegroene klei, Amberkleurige toetsen en Schemerneon — geven de tabbalk, Startplank, covers en statistieken een nieuwe stijl. Standaard blijft gratis."
+      },
+      "reader-look": {
+        "label": "Lezerweergave: kleuren, lettertypen & lay-out",
+        "note": "Pagina kleuren (Auto, Licht, Sepia en Donker gratis; Pro-voorinstellingen en aangepaste slots), lettertypen inclusief CJK-fonts, marges, uitlijning, woordafbreking en lezerbalken in paginakleur."
+      },
+      "demo-catalog": {
+        "label": "Gratis democatalogus",
+        "note": "Officiële BiblioFuse OPDS-democratatalogus met CBZ-, EPUB- en M4B-voorbeelden, gratis zonder Pro vanuit onboarding, Instellingen en Locaties."
+      },
+      "themed-covers": {
+        "label": "Gegenereerde covers voor boeken zonder cover",
+        "note": "Gethematiseerde covertekeningen voor boeken en audiobestanden zonder coverafbeeldingen."
+      },
+      "rebuild-thumbnails": {
+        "label": "Mapminiaturen opnieuw opbouwen",
+        "note": "Wis gecachede mapminiaturen en bouw covers opnieuw op, inclusief mozaïeken van vier covers per map."
       }
     },
     "specs": {
@@ -3351,11 +4085,11 @@
       "library-sources": {
         "label": "Bibliotheekbronnen",
         "values": {
-          "ios": "Lokaal · iCloud · SMB · OneDrive · een BiblioFuse-host",
+          "ios": "Lokaal · iCloud · SMB · OneDrive · een BiblioFuse-host · Audiobookshelf",
           "macos": "Lokaal · iCloud · SMB / NAS",
           "visionos": "Lokaal · iCloud · SMB · OneDrive · een BiblioFuse-host",
           "tvos": "Alleen een BiblioFuse-host",
-          "android": "Lokaal · externe mappen · SMB · OneDrive · een BiblioFuse-host",
+          "android": "Lokaal · externe mappen · SMB · OneDrive · een BiblioFuse-host · Audiobookshelf",
           "androidtv": "Alleen een BiblioFuse-host",
           "windows": "Lokaal · iCloud · SMB / NAS",
           "nas": "Eigen aangesloten of netwerkopslag"
@@ -3408,6 +4142,18 @@
         "notes": {
           "android": "Plus Duits",
           "androidtv": "Plus Duits"
+        }
+      },
+      "audio-formats": {
+        "label": "Audioformaten",
+        "note": null,
+        "values": {
+          "ios": "M4B · MP3 · M4A · AAC · FLAC · WAV · AIFF · CAF · Opus",
+          "android": "MP3 · M4B · M4A · AAC · FLAC · WAV · OGG · Opus · MKA · AMR"
+        },
+        "notes": {
+          "ios": "Opus vereist iOS 18.4 of later",
+          "android": "Audiotab op iPhone, iPad en Android"
         }
       }
     }

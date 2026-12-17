@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TOOLS } from '../data/tools';
-import { NAS_PAGES, SERVER_PAGES } from '../data/server-pages';
+import { CLOUD_PAGES, NAS_PAGES, SERVER_PAGES } from '../data/server-pages';
 
 // Mirrors the card accents in src/pages/tools/ToolsHub.jsx
 const TOOL_BADGE = {
@@ -66,7 +66,7 @@ const Navigation = () => {
         { id: 'about', label: t('nav.about'), path: '/about/' },
     ];
     // Extra groups under Others.
-    const otherGroups = [['servers', SERVER_PAGES], ['hosts', NAS_PAGES]].map(([key, pages]) => ({
+    const otherGroups = [['servers', SERVER_PAGES], ['cloud', CLOUD_PAGES], ['hosts', NAS_PAGES]].map(([key, pages]) => ({
         key,
         title: t(`redesign.serverNav.${key}`),
         links: pages.map((page) => ({ ...page, label: t(`redesign.serverNav.${page.id}`) })),

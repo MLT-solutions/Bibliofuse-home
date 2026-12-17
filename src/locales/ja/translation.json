@@ -319,6 +319,54 @@
           "コミック・マンガのライブ翻訳を、読みながらページ上に表示（Pro）",
           "日本語の縦書き、見開き表示、ページカールのめくり"
         ]
+      },
+      "audioHero": {
+        "eyebrow": "新着 · オーディオブック＆オーディオタブ",
+        "titleA": "オーディオブックを聴くなら、",
+        "titleB": "いつもの場所で。",
+        "desc": "BiblioFuse にオーディオブックとオーディオファイルのためのオーディオタブが登場しました。本棚を見て、本をタップして再生し、デバイスをまたいで続きから楽しめます。",
+        "bullets": [
+          "iOS では M4B、MP3、M4A、AAC、FLAC、WAV、AIFF、CAF、Opus に対応。Android では OGG、MKA、AMR も利用可能",
+          "このデバイス、iCloud Drive、OneDrive、SMB、OPDS カタログ、Audiobookshelf から",
+          "チャプター、0.5–2.0× 再生速度、スリープタイマー、スマート巻き戻し、フローティングミニプレーヤー",
+          "Audiobookshelf：ストリーミング、進捗同期、視聴統計、プレイリスト、コレクション、オフラインダウンロード"
+        ],
+        "cta": "Audiobookshelf 対応を見る",
+        "syncCta": "機能の対応状況を見る",
+        "imageAlt": "iPhone の BiblioFuse オーディオタブ（オーディオブック、再生コントロール、聴取進捗を表示）"
+      },
+      "themesShowcase": {
+        "eyebrow": "Pro テーマ",
+        "title": "あなたのライブラリに 6 つの装い。",
+        "desc": "パーチメント、ノクターン、オーシャングラス、セージクレイ、アンバーキー、ダスクネオンが、タブバー、ホーム本棚、読書統計、ライブラリカードのスタイルを変えます。ここで切り替わる様子をご覧ください — 読書ページはお好みのリーダーカラーを保ちます。",
+        "cta": "機能の対応状況を見る",
+        "previewLabel": "テーマプレビュー",
+        "autoLabel": "6 つの Pro テーマの自動再生プレビュー",
+        "themes": {
+          "parchment": "パーチメント",
+          "nocturne": "ノクターン",
+          "oceanGlass": "オーシャングラス",
+          "sageClay": "セージクレイ",
+          "amberKeys": "アンバーキー",
+          "duskNeon": "ダスクネオン"
+        },
+        "mock": {
+          "appName": "BiblioFuse",
+          "shelfBooks": "本",
+          "shelfAudio": "オーディオ",
+          "section": "続きを読む",
+          "book1": "ランタンの狐",
+          "book2": "ペーパークラーク",
+          "book3": "塩と残り火",
+          "stats": "今週",
+          "statsValue": "2 時間 15 分",
+          "tabs": [
+            "ホーム",
+            "ライブラリ",
+            "オーディオ",
+            "ツール"
+          ]
+        }
       }
     },
     "productFamily": {
@@ -584,7 +632,9 @@
       "googlePlay": "Google Play で入手",
       "microsoftStore": "Microsoft から入手",
       "heroStreaming": "iPhoneのBiblioFuseの「OPDSサーバーを追加」画面。接続タイプとしてOPDS、Komga API、Kavita APIを選択可能",
-      "heroTranslation": "iPhoneのBiblioFuseのライブ翻訳設定 — BiblioFuse Proによるコミックとマンガの端末上での翻訳"
+      "heroTranslation": "iPhoneのBiblioFuseのライブ翻訳設定 — BiblioFuse Proによるコミックとマンガの端末上での翻訳",
+      "heroAudio": "iPhone の BiblioFuse オーディオタブ（オーディオブック、再生コントロール、聴取進捗を表示）",
+      "themesPreview": "6 つの BiblioFuse Pro テーマを循環するアニメーションプレビュー"
     },
     "seo": {
       "homeTitle": "BiblioFuse Reader：プライベート電子書籍ライブラリ、5G Macストリーミングとファイルツール",
@@ -1387,10 +1437,10 @@
       }
     },
     "toolsHub": {
-      "seoTitle": "コミック・電子書籍向け無料ブラウザツール — CBZ、EPUB、PDF",
-      "seoDesc": "コミックや電子書籍ファイル向けの無料ツールで、すべてブラウザ内で完結します：CBZアーカイブの縮小、EPUBの圧縮、PDFのCBZまたはJPGへの変換。アップロード不要、アカウント不要。",
+      "seoTitle": "CBZ、EPUB、PDF ツール — ブラウザ＆アプリ変換機能",
+      "seoDesc": "CBZ と EPUB ファイルを削減・結合し、PDF を CBZ や JPG に変換する無料ブラウザツール。さらに iOS、Android アプリに搭載された CBZ、CBR、PDF から EPUB への変換機能。",
       "h1": "ツール",
-      "intro": "BiblioFuseが対応するファイル形式向けの小さなツール群です。それぞれがブラウザ内だけで完結し、ファイルが端末の外に出ることはなく、インストールや登録も一切必要ありません。",
+      "intro": "BiblioFuse が扱うファイル形式のための小さなツール集。ブラウザツールはすべてブラウザ内で動作し、ファイルがデバイスから出ることはありません。CBZ、CBR、PDF から EPUB への変換機能は、iPhone、iPad、Android 向け BiblioFuse に搭載されています。",
       "openCta": "開く",
       "backCta": "すべてのツール",
       "offline": {
@@ -1476,7 +1526,8 @@
           "processBtn": "処理してダウンロード",
           "error": "ファイルの処理中にエラーが発生しました。",
           "disclaimer": "画像は再エンコードによって縮小されます。これは不可逆な処理のため、必要であれば元のファイルを保管しておいてください。すべての処理はこのブラウザタブ内で行われ、アップロードは行われません。"
-        }
+        },
+        "notice": "このブラウザツールは基本版です。シンプルな作りを意図しています — 圧縮、結合、変換の継続的な改善は、App Store と Google Play の BiblioFuse アプリで行われます。"
       },
       "epub-reducer": {
         "tag": "EPUB",
@@ -1542,7 +1593,8 @@
           "disclaimer": "画像は再エンコードによって縮小されます。これは不可逆な処理のため、必要であれば元のファイルを保管しておいてください。すべての処理はこのブラウザタブ内で行われ、アップロードは行われません。",
           "initializing": "画像処理を開始しています…",
           "mergeWarning": "本を結合しました。最適化できなかった画像はそのまま残しました。"
-        }
+        },
+        "notice": "このブラウザツールは基本版です。シンプルな作りを意図しています — EPUB の圧縮、結合、変換の継続的な改善は、App Store と Google Play の BiblioFuse アプリで行われます。"
       },
       "pdf-to-cbz": {
         "tag": "PDF → CBZ",
@@ -1688,6 +1740,76 @@
             "a": "Komga、Kavita、Calibre Content Server。"
           }
         ]
+      },
+      "cbz-cbr-pdf-to-epub": {
+        "tag": "CBZ · CBR · PDF → EPUB",
+        "h1": "CBZ、CBR、PDF を EPUB に変換",
+        "cardDesc": "コミックや PDF を、iPhone、iPad、Android 向け BiblioFuse アプリで EPUB 2 または EPUB 3 の電子書籍に変換。",
+        "seoTitle": "CBZ・CBR・PDF を EPUB に変換 — iOS＆Android",
+        "seoDesc": "BiblioFuse で CBZ、CBR、RAR、ZIP、PDF のコミックを iPhone、iPad、Android 向けに EPUB 2／EPUB 3 に変換。オンデバイス、毎日の無料書き出し、Pro は無制限。",
+        "intro": "BiblioFuse の iPhone、iPad、Android アプリのツールタブには、コミックを EPUB に変換する機能があります。CBZ、CBR、RAR、ZIP、PDF ファイルを JPEG ページ付きの EPUB 2 または EPUB 3 に変換し、EPUB を好むリーダーで読めるようにします。ここにはブラウザアップロードはありません — 変換はアプリ内で行われます。",
+        "panel": {
+          "eyebrow": "アプリに搭載",
+          "title": "iPhone、iPad、Android で EPUB に変換",
+          "body": "BiblioFuse を開き、ツールへ進み、変換を選び、CBZ、CBR、RAR、ZIP、PDF ファイルを追加し、EPUB 2 または EPUB 3 を選んで書き出します。出力はアプリの書き出しフォルダまたはダウンロードに保存されます。",
+          "iosNote": "iPhone＆iPad",
+          "androidNote": "Android スマートフォン＆タブレット",
+          "footnote": "毎日の書き出し上限付きで無料。BiblioFuse Pro で上限がなくなります。変換はデバイス上で実行されます。"
+        },
+        "sections": [
+          {
+            "title": "変換されるもの",
+            "body": "入力形式：CBZ、CBR、RAR、ZIP、PDF。各ファイルは 1 つの EPUB になります。ページは読む順に描画または展開され、JPEG として再エンコードされ、XHTML ページに包まれます。出力は EPUB 2（NCX 付き XHTML 1.1）または EPUB 3（nav.xhtml と NCX 付きの固定レイアウト事前ページ割り）にできます。"
+          },
+          {
+            "title": "EPUB 2 と EPUB 3、どちらを選ぶ？",
+            "body": "最新のリーダーには EPUB 3 を：固定レイアウトの事前ページ割りを宣言し、ページのビューポート寸法を保持します。古い電子書籍リーダーには EPUB 2 を：XHTML 1.1 パッケージと toc.ncx を期待するデバイス向けです。どちらもページ順は同じです。"
+          },
+          {
+            "title": "BiblioFuse での変換方法",
+            "body": "iPhone＆iPad：ツールを開き、変換を選択し、EPUB 2 または EPUB 3 を選び、ファイルを追加して変換をタップ。Android：ツールを開き、変換を選び、ファイルを追加して書き出し。出力はダウンロードに保存されます。ライブラリの選択した本をツールへ直接送ることもできます。EPUB とコミックの混在キューはブロックされます — コミックを変換する前に EPUB を削除してください。"
+          },
+          {
+            "title": "プライベートでオンデバイス",
+            "body": "変換はスマートフォンやタブレット上でローカルに実行されます。ファイルはサーバーにアップロードされず、アカウントも不要です。無料の 1 日の書き出し上限が適用されますが、BiblioFuse Pro で書き出しが無制限になります。"
+          }
+        ],
+        "faq": [
+          {
+            "q": "CBZ を EPUB に変換するには？",
+            "a": "iPhone、iPad、Android に BiblioFuse をインストールし、ツールを開き、変換を選び、CBZ ファイルを追加し、EPUB 2 または EPUB 3 を選んで書き出します。各アーカイブは画像スパインの EPUB 1 冊になります。"
+          },
+          {
+            "q": "CBR や RAR ファイルも EPUB に変換できますか？",
+            "a": "はい。CBR と RAR アーカイブは展開され、ページは EPUB 内の JPEG ページになります。DRM なし、パスワード保護なしである必要があります。"
+          },
+          {
+            "q": "PDF を EPUB に変換できますか？",
+            "a": "はい。各 PDF ページは JPEG としてラスタライズされ、固定レイアウトのコミック EPUB に配置されます。PDF 内のテキストはリフロー可能なテキストではなくページ画像になります。"
+          },
+          {
+            "q": "変換機能は無料ですか？",
+            "a": "BiblioFuse は無料でダウンロードでき、毎日 3 回の無料書き出しが含まれます。BiblioFuse Pro でツール書き出しの 1 日上限がなくなります。"
+          },
+          {
+            "q": "EPUB はどこに保存されますか？",
+            "a": "iPhone＆iPad では、書き出したファイルはアプリの書き出しフォルダにまとめられ、共有したり Files に保存したりできます。Android では、完成した EPUB はダウンロードフォルダに保存されます。"
+          },
+          {
+            "q": "変換でキューがブロックされるのはなぜ？",
+            "a": "変換で受け付けられる入力は PDF、CBZ、ZIP、CBR、RAR のみです。EPUB ファイルを変換キューに混在させることはできません — 変換を選ぶ前に EPUB を削除してください。"
+          },
+          {
+            "q": "オフラインで動作しますか？",
+            "a": "はい。変換はデバイス上のコードで行われるため、インターネット接続なしで動作します。クラウドソースから追加したファイルは先にダウンロードする必要があります。"
+          },
+          {
+            "q": "このページにはブラウザ変換機能がありますか？",
+            "a": "いいえ。このページはアプリの変換機能を紹介するもので、ここでファイルがアップロードされることはありません。ブラウザでのサイズ削減や結合には、CBZ Reducer と EPUB Reducer のページをご利用ください。"
+          }
+        ],
+        "appPitch": "iPhone、iPad、Android 向け BiblioFuse Reader で CBZ、CBR、PDF を EPUB に変換。",
+        "appPitchCta": "BiblioFuse Reader を見る"
       }
     },
     "guidePage": {
@@ -2887,7 +3009,46 @@
       "getApp": "BiblioFuseアプリを入手",
       "getAppNote": "ダウンロード無料。サーバーから読むにはBiblioFuse Proが必要です。",
       "advanced": "詳しい技術ガイド（バックアップ、フォルダの追加、トラブル対応）",
-      "disclaimer": "BiblioFuseは独立したアプリです。DockerはDocker, Inc.の商標です。"
+      "disclaimer": "BiblioFuseは独立したアプリです。DockerはDocker, Inc.の商標です。",
+      "featuresTitle": "できること",
+      "features": [
+        {
+          "title": "閲覧と検索",
+          "items": [
+            "共有フォルダが、表紙・フォルダ・シリーズ付きのライブラリになります",
+            "シリーズや本を検索・並べ替え",
+            "インストール不要で、どのウェブブラウザからでも読めます",
+            "評価、タグ、読書進捗はアカウントに保存"
+          ]
+        },
+        {
+          "title": "ブラウザで読む",
+          "items": [
+            "ブラウザリーダーで CBZ、CBR、ZIP、RAR、EPUB、TXT、Markdown に対応",
+            "長いチャプターやウェブトゥーン向けの連続スクロール",
+            "ブックマーク、ハイライト、ノート",
+            "読書位置は続きから再開"
+          ]
+        },
+        {
+          "title": "BiblioFuse アプリで読む",
+          "items": [
+            "アプリのライブラリで BiblioFuse Host から NAS を選択（Pro）",
+            "NAS から CBZ、CBR、ZIP、RAR、EPUB、PDF、TXT をストリーミング",
+            "オフライン読書用に本をダウンロード",
+            "進捗、ブックマーク、ハイライト、ノートがブラウザとアプリ間で同期"
+          ]
+        },
+        {
+          "title": "一度だけ設定",
+          "items": [
+            "本は共有フォルダに置いたまま — インポート不要",
+            "サーバーとブラウザリーダーは無料",
+            "更新してもアカウント、進捗、設定は保持",
+            "Synology DSM 7 と Docker（Intel、AMD、ARM64）で動作"
+          ]
+        }
+      ]
     },
     "synologyPage": {
       "seoTitle": "Synologyのコミック・電子書籍サーバー導入ガイド",
@@ -3009,7 +3170,46 @@
       "getApp": "BiblioFuseアプリを入手",
       "getAppNote": "アプリのダウンロードは無料です。NASから読むにはBiblioFuse Proが必要です。",
       "advanced": "GitHubの詳しい技術ガイド",
-      "disclaimer": "BiblioFuseはSynology Inc.との提携や公認はありません。SynologyとDSMはSynology Inc.の商標です。"
+      "disclaimer": "BiblioFuseはSynology Inc.との提携や公認はありません。SynologyとDSMはSynology Inc.の商標です。",
+      "featuresTitle": "できること",
+      "features": [
+        {
+          "title": "閲覧と検索",
+          "items": [
+            "共有フォルダが、表紙・フォルダ・シリーズ付きのライブラリになります",
+            "シリーズや本を検索・並べ替え",
+            "インストール不要で、どのウェブブラウザからでも読めます",
+            "評価、タグ、読書進捗はアカウントに保存"
+          ]
+        },
+        {
+          "title": "ブラウザで読む",
+          "items": [
+            "ブラウザリーダーで CBZ、CBR、ZIP、RAR、EPUB、TXT、Markdown に対応",
+            "長いチャプターやウェブトゥーン向けの連続スクロール",
+            "ブックマーク、ハイライト、ノート",
+            "読書位置は続きから再開"
+          ]
+        },
+        {
+          "title": "BiblioFuse アプリで読む",
+          "items": [
+            "アプリのライブラリで BiblioFuse Host から NAS を選択（Pro）",
+            "NAS から CBZ、CBR、ZIP、RAR、EPUB、PDF、TXT をストリーミング",
+            "オフライン読書用に本をダウンロード",
+            "進捗、ブックマーク、ハイライト、ノートがブラウザとアプリ間で同期"
+          ]
+        },
+        {
+          "title": "一度だけ設定",
+          "items": [
+            "本は共有フォルダに置いたまま — インポート不要",
+            "サーバーとブラウザリーダーは無料",
+            "更新してもアカウント、進捗、設定は保持",
+            "Synology DSM 7 と Docker（Intel、AMD、ARM64）で動作"
+          ]
+        }
+      ]
     },
     "serverNav": {
       "servers": "サーバーに接続",
@@ -3021,7 +3221,481 @@
       "opds": "OPDSリーダー",
       "synology": "Synologyのセットアップ",
       "docker": "Dockerのセットアップ",
-      "setupAndFeatures": "セットアップと機能"
+      "setupAndFeatures": "セットアップと機能",
+      "cloud": "ダイレクトクラウド",
+      "icloud": "iCloud",
+      "onedrive": "OneDrive",
+      "smb": "ダイレクト SMB",
+      "audiobookshelf": "Audiobookshelf",
+      "otherCloud": "その他のダイレクトクラウドソース"
+    },
+    "icloudPage": {
+      "seoTitle": "iPhone、iPad、Mac 向け iCloud Drive リーダー",
+      "seoDesc": "BiblioFuse で iCloud Drive から EPUB、PDF、CBZ、CBR、TXT を読み、M4B、MP3、FLAC を聴く。進捗と統計は Apple デバイス間で同期。",
+      "breadcrumb": "iCloud",
+      "h1": "iCloud Drive から電子書籍を読み、オーディオブックを聴く",
+      "intro": "BiblioFuse は iCloud Drive 内のフォルダを本棚に変えます。EPUB、PDF、コミック、オーディオファイルを Files › iCloud Drive › BiblioFuse に置くと、iPhone、iPad、Mac、Vision Pro のアプリに表示され、進捗と統計は iCloud を通じて同期されます。",
+      "pills": [
+        "iPhone、iPad、Mac、Vision Pro",
+        "フォルダ閲覧には BiblioFuse Pro が必要",
+        "ご自身の iCloud で同期"
+      ],
+      "setupTitle": "iCloud Drive ライブラリを追加",
+      "setup": [
+        {
+          "title": "iPhone と iPad",
+          "list": [
+            "<strong>ライブラリ</strong>を開き、<strong>場所</strong>をタップして<strong>iCloud Drive</strong>を選択します（<strong>BiblioFuse Pro が必要</strong>と表示）。",
+            "<strong>Files</strong> アプリで <strong>iCloud Drive › BiblioFuse</strong> を開き、本やオーディオファイルを置きます。フォルダを追加して本棚を整理できます。",
+            "ファイルは iCloud Drive に残ります。プレースホルダは本を開いたりオーディオを再生したりするときにオンデマンドでダウンロードされます。",
+            "本やオーディオファイルをタップして読む・聴く、またはオフライン用にダウンロードします。"
+          ]
+        },
+        {
+          "title": "Mac",
+          "list": [
+            "Mac で BiblioFuse を開き、ライブラリの場所から<strong>iCloud Drive</strong>を選び、BiblioFuse フォルダを選択します。"
+          ]
+        }
+      ],
+      "featuresTitle": "できること",
+      "features": [
+        {
+          "title": "電子書籍、コミック、オーディオブック",
+          "items": [
+            "電子書籍とコミック：EPUB、PDF、CBZ、CBR、ZIP、RAR、TXT",
+            "オーディオ：iOS 18.4 以降で M4B、MP3、M4A、AAC、FLAC、WAV、AIFF、CAF、Opus",
+            "EPUB と TXT の読み上げ（テキスト読み上げ）",
+            "ハイライト、ノート、ブックマーク、読書方向、連続スクロール"
+          ]
+        },
+        {
+          "title": "閲覧とオフライン保存",
+          "items": [
+            "表紙・評価・タグ・フィルター付きのフォルダ本棚閲覧",
+            "オフラインアクセス用に本とオーディオをダウンロード",
+            "オンライン時は iCloud プレースホルダから直接読む",
+            "ライブラリの本を BiblioFuse ホスト、SMB、OneDrive にコピー"
+          ]
+        },
+        {
+          "title": "Apple デバイス間で同期",
+          "items": [
+            "読書位置、ブックマーク、ハイライト、メモ、読書統計がiPhone、iPad、Mac、Vision Pro間でiCloudを通じて同期されます",
+            "iCloudのオーディオブックとオーディオファイルが、iPhoneとiPadのオーディオタブに表示されます",
+            "本とサイドカーデータはご自身の iCloud アカウントに残ります",
+            "BiblioFuse アカウントやアップロードサーバーは不要"
+          ]
+        }
+      ],
+      "limitsTitle": "留意点",
+      "limits": [
+        "iCloud Drive は Apple 専用です。Android に iCloud ライブラリはありません。",
+        "iCloud Drive のフォルダ閲覧には BiblioFuse Pro が必要です。Pro が切れてもダウンロード済みの本は読めます。",
+        "対応オーディオ形式はデバイスにより異なります：iOS は M4B、MP3、M4A、AAC、FLAC、WAV、AIFF、CAF、Opus（iOS 18.4+）を再生します。",
+        "iCloud プレースホルダは読み込む・ファイルを変更する前にダウンロードが必要で、iCloud は容量節約のためダウンロード済みの本を削除することがあります。",
+        "iCloud Driveのオーディオブックとオーディオファイルは、iPhoneとiPadのオーディオタブで再生できます。Mac版BiblioFuseにはオーディオタブはありません。"
+      ],
+      "faqTitle": "よくある質問",
+      "faq": [
+        {
+          "q": "iCloud Drive から本やオーディオブックを追加するには？",
+          "a": "Files アプリで iCloud Drive › BiblioFuse を開き、対応する本やオーディオファイルをコピーします。BiblioFuse でライブラリ › 場所 › iCloud Drive を開きます。フォルダは本棚として表示されます。iCloud ライブラリには BiblioFuse Pro が必要です。"
+        },
+        {
+          "q": "iPhone、iPad、Mac、Vision Pro 間で進捗は同期しますか？",
+          "a": "はい、iCloudライブラリの電子書籍については可能です。読書位置、ブックマーク、ハイライト、メモ、読書統計は、同じApple AccountにサインインしているAppleデバイス間で、iCloudアカウントを通じて同期されます。iCloudのオーディオはiPhoneとiPadのオーディオタブで再生されます。"
+        },
+        {
+          "q": "Android でも動作しますか？",
+          "a": "いいえ。iCloud Drive ライブラリは Apple 専用です。Android では代わりに OneDrive、SMB 共有、BiblioFuse ホストに接続してください。"
+        },
+        {
+          "q": "iCloud Drive から対応する形式は？",
+          "a": "電子書籍：EPUB、PDF、CBZ、CBR、ZIP、RAR、TXT。オーディオ：iOS 18.4 以降で M4B、MP3、M4A、AAC、FLAC、WAV、AIFF、CAF、Opus。"
+        },
+        {
+          "q": "iCloud Drive に保存したオーディオブックを聴けますか？",
+          "a": "はい、iPhoneとiPadで可能です。オーディオタブでオーディオファイルをタップして再生できます。チャプター、速度、スリープタイマー、スマートリワインドに対応しています。オーディオファイルはiCloud Driveに保存され、他のAppleデバイスにも表示されます。"
+        },
+        {
+          "q": "BiblioFuse アカウントやクラウドストレージは必要ですか？",
+          "a": "BiblioFuse アカウントは不要で、BiblioFuse がファイルをアップロードすることもありません。本はご自身の iCloud Drive にあり、Apple の iCloud ストレージ上限が適用されます。"
+        },
+        {
+          "q": "iCloud ファイルがグレー表示になる、開くのが遅いのはなぜ？",
+          "a": "まだダウンロードされていない iCloud プレースホルダです。本やオーディオファイルをタップしてダウンロードを要求するか、Files アプリでダウンロード済みにしておくとオフラインで読めます。"
+        }
+      ],
+      "getApp": "BiblioFuse を入手",
+      "getAppNote": "無料でダウンロード。iCloud フォルダ閲覧には BiblioFuse Pro が必要です。",
+      "syncLink": "ソースの種類ごとに同期されるもの",
+      "featuresLink": "BiblioFuse の全機能",
+      "aside": {
+        "title": "iCloud Drive",
+        "subtitle": "BiblioFuse のダイレクトクラウドライブラリ",
+        "ebooksLabel": "電子書籍＆コミック",
+        "ebooks": "EPUB · PDF · CBZ · CBR · ZIP · RAR · TXT",
+        "audioLabel": "オーディオ",
+        "audio": "M4B · MP3 · M4A · AAC · FLAC · WAV · AIFF · CAF · Opus",
+        "syncLabel": "デバイス間同期",
+        "sync": "Appleデバイス間で読書進捗と統計を同期",
+        "note": "Apple デバイス専用 — Android に iCloud はありません。"
+      },
+      "disclaimer": "BiblioFuse は独立したアプリです。iCloud および iCloud Drive は Apple Inc. の商標です。"
+    },
+    "onedrivePage": {
+      "seoTitle": "iOS＆Android 向け OneDrive 電子書籍・オーディオブックリーダー",
+      "seoDesc": "OneDrive を BiblioFuse に接続し、EPUB、PDF、CBZ、CBR、TXT を読んだり M4B、MP3、FLAC を聴いたり。進捗と統計は iOS と Android 間で同期。",
+      "breadcrumb": "OneDrive",
+      "h1": "iPhone、iPad、Android で OneDrive から読む・聴く",
+      "intro": "Microsoft アカウントにサインインし、BiblioFuse で OneDrive フォルダを固定します。電子書籍、コミック、オーディオブックは OneDrive に残り、アプリがストリーミングし、選んだタイトルをオフライン保存し、読書・聴取の進捗と統計をデバイス間で同期します。",
+      "pills": [
+        "iPhone、iPad、Vision Pro、Android",
+        "OneDrive には BiblioFuse Pro が必要",
+        "進捗と統計は iOS と Android 間で同期"
+      ],
+      "setupTitle": "OneDrive ライブラリを追加",
+      "setup": [
+        {
+          "title": "iPhone、iPad、Vision Pro",
+          "list": [
+            "<strong>ライブラリ</strong>（または<strong>オーディオ</strong>）を開き、<strong>追加</strong>をタップして<strong>OneDrive フォルダを追加</strong>を選択します。<strong>設定 › OneDrive</strong>からも追加できます。",
+            "Microsoft アカウントでサインインします。サインイントークンはデバイスのキーチェーンに保存されます。",
+            "ライブラリとして使うフォルダを選択または作成し、保存します。",
+            "<strong>場所</strong>またはホームのソースメニューから OneDrive の本棚を開きます。"
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "<strong>設定 › リモートライブラリ › OneDrive</strong> を開き Microsoft アカウントでサインインするか、<strong>ライブラリ › 場所</strong>で<strong>OneDrive フォルダを追加</strong>を選択します。",
+            "閲覧したいフォルダを固定します。ライブラリとオーディオタブに表示されます。",
+            "本やトラックをタップしてストリーミングするか、オフラインで読む・聴くためにコピーを保持します。"
+          ]
+        }
+      ],
+      "featuresTitle": "できること",
+      "features": [
+        {
+          "title": "電子書籍、コミック、オーディオブック",
+          "items": [
+            "電子書籍とコミック：EPUB、PDF、CBZ、CBR、ZIP、RAR、TXT",
+            "オーディオ：M4B、MP3、M4A、AAC、FLAC、WAV、Opus、iOS では AIFF と CAF、Android では OGG、MKA、AMR",
+            "EPUB と TXT の読み上げ（テキスト読み上げ）",
+            "ハイライト、ノート、ブックマーク、読書方向、ページコントロール"
+          ]
+        },
+        {
+          "title": "ストリーミングまたはオフライン保存",
+          "items": [
+            "OneDrive から本、コミック、オーディオを直接ストリーミング",
+            "オフライン用に本、フォルダ、オーディオをダウンロードし、ダウンロードをフィルター",
+            "デバイスや iCloud ライブラリから OneDrive に本をコピー",
+            "表紙・評価・タグ・フィルター付きのフォルダ本棚閲覧"
+          ]
+        },
+        {
+          "title": "iOS と Android 間で同期",
+          "items": [
+            "読書進捗、ブックマーク、ハイライト、メモがOneDriveの書籍のそばで同期されます",
+            "読書統計が共有統計サイドカーファイルを通じてiOSとAndroid間で同期されます",
+            "再生進捗がトラックごと、書籍ごとにiOSとAndroid間で同期されます",
+            "編集中に競合が発生すると、どちらのバージョンを保持するか選択を求められます"
+          ]
+        }
+      ],
+      "limitsTitle": "留意点",
+      "limits": [
+        "OneDrive の直接接続は iPhone、iPad、Vision Pro、Android で利用できます。OneDrive には BiblioFuse Pro が必要です。",
+        "同期サイドカーには固定した OneDrive フォルダへの書き込み権限が必要です。読み取り専用フォルダは閲覧できますが、変更は同期されません。",
+        "オーディオ形式はデバイスのデコーダーにより異なります：iOS は AIFF、CAF、Opus（iOS 18.4+）を再生し、Android は OGG、MKA、AMR を追加します。",
+        "Google Drive には対応していません。OneDrive、SMB 共有、BiblioFuse ホストをご利用ください。"
+      ],
+      "faqTitle": "よくある質問",
+      "faq": [
+        {
+          "q": "OneDrive を BiblioFuse に追加するには？",
+          "a": "iPhone、iPad、Vision Pro ではライブラリまたはオーディオを開き、追加をタップして OneDrive フォルダを追加を選択します（設定 › OneDrive でも可）。Android では設定 › リモートライブラリ › OneDrive、またはライブラリ › 場所 › OneDrive フォルダを追加を開きます。Microsoft でサインインし、フォルダを固定します。"
+        },
+        {
+          "q": "iPhone と Android 間で読書進捗は同期しますか？",
+          "a": "はい、接続済みのOneDriveの書籍については可能です。読書進捗、ブックマーク、ハイライト、メモ、オーディオ進捗、読書統計は、指定したOneDriveフォルダ内の共有サイドカーファイルを使用してiOSとAndroid間で同期されます。2台のデバイスが同じ項目を編集した場合、アプリがどちらのバージョンを保持するか確認します。"
+        },
+        {
+          "q": "OneDrive からオーディオブックを聴けますか？",
+          "a": "iPhone、iPad、Android で可能です。トラックまたは番号付きフォルダをタップして本を再生します。再生は OneDrive からストリーミングでき、オフライン聴取用にダウンロード・同期し、デバイス間で位置を保持します。"
+        },
+        {
+          "q": "OneDrive から使える形式は？",
+          "a": "電子書籍とコミック：EPUB、PDF、CBZ、CBR、ZIP、RAR、TXT。オーディオ：両プラットフォームで M4B、MP3、M4A、AAC、FLAC、WAV、Opus、さらに iOS では AIFF と CAF、Android では OGG、MKA、AMR。"
+        },
+        {
+          "q": "OneDrive は自分の Microsoft ストレージを使いますか？",
+          "a": "はい。本とオーディオはご自身の OneDrive アカウントに残り、BiblioFuse が独自サーバーにアップロードすることはありません。Microsoft 365 または OneDrive のストレージ上限が適用されます。"
+        },
+        {
+          "q": "OneDrive をオフラインで使えますか？",
+          "a": "はい。本、フォルダ、オーディオ項目でダウンロード＆同期を使うと、ダウンロードにオフラインコピーを保持できます。オフラインでの進捗と統計は、接続が戻ったときに OneDrive のコピーと照合されます。"
+        },
+        {
+          "q": "OneDrive は無料で使えますか？",
+          "a": "BiblioFuse は無料でダウンロードできます。OneDrive の接続には BiblioFuse Pro が必要で、月額または年額、Apple デバイスでは買い切りのライフタイムも選べます。Microsoft のサブスクリプションは別途です。"
+        }
+      ],
+      "getApp": "BiblioFuse を入手",
+      "getAppNote": "無料でダウンロード。OneDrive の接続には BiblioFuse Pro が必要です。",
+      "syncLink": "ソースの種類ごとに同期されるもの",
+      "featuresLink": "BiblioFuse の全機能",
+      "aside": {
+        "title": "OneDrive",
+        "subtitle": "BiblioFuse のダイレクトクラウドライブラリ",
+        "ebooksLabel": "電子書籍＆コミック",
+        "ebooks": "EPUB · PDF · CBZ · CBR · ZIP · RAR · TXT",
+        "audioLabel": "オーディオ",
+        "audio": "M4B · MP3 · M4A · AAC · FLAC · WAV · Opus",
+        "syncLabel": "デバイス間同期",
+        "sync": "iOSとAndroid間で読書進捗、オーディオ進捗、統計を同期",
+        "note": "Microsoft でサインイン — トークンはデバイスに保存。"
+      },
+      "disclaimer": "BiblioFuse は独立したアプリであり、Microsoft とは提携も承認も受けていません。OneDrive は Microsoft Corporation の商標です。"
+    },
+    "smbPage": {
+      "seoTitle": "iPhone、iPad、Android 向け SMB リーダー",
+      "seoDesc": "BiblioFuse で SMB ネットワーク共有を閲覧：EPUB、PDF、CBZ、CBR、TXT を読み、M4B、MP3、FLAC を再生。進捗と統計は iOS と Android 間で同期。",
+      "breadcrumb": "ダイレクト SMB",
+      "h1": "SMB ネットワーク共有から読む・聴く",
+      "intro": "NAS やファイルサーバーのフォルダを SMB で接続し、iPhone、iPad、Vision Pro、Android で本棚として閲覧します。BiblioFuse は対応する電子書籍、コミック、オーディオをインデックスし、共有からストリーミングし、読書・聴取の進捗と統計をデバイス間で同期します。",
+      "pills": [
+        "iPhone、iPad、Vision Pro、Android",
+        "SMB には BiblioFuse Pro が必要",
+        "進捗と統計は iOS と Android 間で同期"
+      ],
+      "setupTitle": "SMB フォルダを追加",
+      "setup": [
+        {
+          "title": "iPhone、iPad、Vision Pro",
+          "list": [
+            "先に <strong>Files</strong> アプリで SMB サーバーに接続します：<strong>ブラウズ › ••• › サーバーに接続</strong>。",
+            "BiblioFuse で<strong>ライブラリ</strong>（または<strong>オーディオ</strong>）を開き、<strong>追加 › SMB フォルダを追加</strong>をタップするか、<strong>設定 › SMB › フォルダを追加</strong>へ進みます。",
+            "マウントされた共有またはフォルダを選択します。BiblioFuse は後で再接続できるようセキュリティスコープ付きブックマークを保持します。",
+            "ネットワーク変更後にアクセスが切れた場合は、<strong>再接続</strong>を選び、同じフォルダを再度許可します。"
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "<strong>ライブラリ › 場所 › SMB フォルダを追加</strong>、または<strong>設定 › リモートライブラリ</strong>を開きます。",
+            "サーバーアドレスとポートを入力し（共有が別のポートを使っていなければ 445）、サインインするか、公開共有の場合は<strong>ゲストとして接続</strong>を選びます。",
+            "共有フォルダを選択します。ライブラリに表示され、オーディオはオーディオタブに表示されます。"
+          ]
+        }
+      ],
+      "featuresTitle": "できること",
+      "features": [
+        {
+          "title": "電子書籍、コミック、オーディオブック",
+          "items": [
+            "電子書籍とコミック：EPUB、PDF、CBZ、CBR、ZIP、RAR、TXT",
+            "オーディオ：M4B、MP3、M4A、AAC、FLAC、WAV、Opus、iOS では AIFF と CAF、Android では OGG、MKA、AMR",
+            "EPUB と TXT の読み上げ（テキスト読み上げ）",
+            "ハイライト、ノート、ブックマーク、読書方向、ページコントロール"
+          ]
+        },
+        {
+          "title": "閲覧、ストリーミング、オフライン保存",
+          "items": [
+            "表紙・評価・タグ・フィルター付きのフォルダ本棚閲覧",
+            "SMB 共有から本、コミック、オーディオを直接ストリーミング",
+            "オフライン用に本、フォルダ、オーディオをダウンロード＆同期",
+            "デバイスから書き込み可能な SMB フォルダに本をコピー（Pro）"
+          ]
+        },
+        {
+          "title": "iOS と Android 間で同期",
+          "items": [
+            "読書進捗、ブックマーク、ハイライト、メモが共有フォルダ内の書籍のそばで同期されます",
+            "読書統計が共有統計サイドカーファイルを通じてiOSとAndroid間で同期されます",
+            "再生進捗がトラックごと、書籍ごとにiOSとAndroid間で同期されます",
+            "編集中に競合が発生すると、どちらのバージョンを保持するか選択を求められます"
+          ]
+        }
+      ],
+      "limitsTitle": "留意点",
+      "limits": [
+        "SMB の直接接続は iPhone、iPad、Vision Pro、Android で利用できます。SMB には BiblioFuse Pro が必要です。",
+        "進捗、注釈、オーディオリスト、統計は共有内のサイドカーファイルを通じて同期します。変更を同期するには共有が書き込み可能である必要があり、読み取り専用の共有は閲覧のみ可能です。",
+        "オーディオ形式はデバイスのデコーダーにより異なります：iOS は AIFF、CAF、Opus（iOS 18.4+）を再生し、Android は OGG、MKA、AMR を追加します。",
+        "iOS では Files アプリが SMB サーバーに到達できる必要があります。共有が動作しなくなった場合は、Files で再接続し、BiblioFuse で再接続を選択してください。"
+      ],
+      "faqTitle": "よくある質問",
+      "faq": [
+        {
+          "q": "NAS を SMB で接続するには？",
+          "a": "iPhone、iPad、Vision Pro では Files アプリでサーバーに接続し（ブラウズ › ••• › サーバーに接続）、BiblioFuse でライブラリまたはオーディオ › 追加 › SMB フォルダを追加を選んで共有を選択します。Android ではライブラリ › 場所 › SMB フォルダを追加を開き、サーバーアドレスとポートを入力し、サインインしてフォルダを選択します。"
+        },
+        {
+          "q": "iPhone と Android 間で進捗は同期しますか？",
+          "a": "はい、共有フォルダに書き込みが可能な場合は同期されます。読書進捗、ブックマーク、ハイライト、メモ、オーディオ進捗、読書統計は、書籍のそばにある共有サイドカーファイルを通じてiOSとAndroid間で同期されます。編集中に競合が発生した場合は、どちらのバージョンを保持するか選択を求められます。"
+        },
+        {
+          "q": "ダウンロードせずに本やオーディオブックをストリーミングできますか？",
+          "a": "はい。BiblioFuse は対応ページを読み込み、SMB 共有からオンデマンドでオーディオをストリーミングし、次の番号のトラックを先読みバッファリングします。オフラインにしたいときはダウンロード＆同期でデバイスにコピーを保持できます。"
+        },
+        {
+          "q": "SMB で使える形式は？",
+          "a": "電子書籍とコミック：EPUB、PDF、CBZ、CBR、ZIP、RAR、TXT。オーディオ：両プラットフォームで M4B、MP3、M4A、AAC、FLAC、WAV、Opus、さらに iOS では AIFF と CAF、Android では OGG、MKA、AMR。"
+        },
+        {
+          "q": "SMB でオーディオブックを聴けますか？",
+          "a": "iPhone、iPad、Android で可能です。ファイルをタップして再生するか、番号付きフォルダを 1 つのオーディオブックキューとして再生します。速度、チャプター、スリープタイマー、スマート巻き戻し、トラック終了モードは SMB ストリーミングでも動作します。"
+        },
+        {
+          "q": "読み取り専用のオプションはありますか？",
+          "a": "読み取り専用の共有は閲覧・閲覧できますが、書き込みアクセスを許可するまで進捗、注釈、オーディオリスト、統計を書き戻すことはできません。ダウンロード済みの本は読めます。"
+        },
+        {
+          "q": "SMB は無料で使えますか？",
+          "a": "BiblioFuse は無料でダウンロードできます。SMB 共有の接続には BiblioFuse Pro が必要で、月額または年額、Apple デバイスでは買い切りのライフタイムも選べます。"
+        }
+      ],
+      "getApp": "BiblioFuse を入手",
+      "getAppNote": "無料でダウンロード。SMB の接続には BiblioFuse Pro が必要です。",
+      "syncLink": "ソースの種類ごとに同期されるもの",
+      "featuresLink": "BiblioFuse の全機能",
+      "aside": {
+        "title": "ダイレクト SMB",
+        "subtitle": "BiblioFuse のダイレクトクラウドライブラリ",
+        "ebooksLabel": "電子書籍＆コミック",
+        "ebooks": "EPUB · PDF · CBZ · CBR · ZIP · RAR · TXT",
+        "audioLabel": "オーディオ",
+        "audio": "M4B · MP3 · M4A · AAC · FLAC · WAV · Opus",
+        "syncLabel": "デバイス間同期",
+        "sync": "iOSとAndroid間で読書進捗、オーディオ進捗、統計を同期",
+        "note": "書き戻し同期には書き込み可能な共有が必要。読み取り専用共有は閲覧のみ可能。"
+      },
+      "disclaimer": "BiblioFuse は独立したアプリです。SMB はネットワークプロトコルの名称であり、第三者による承認を意味するものではありません。"
+    },
+    "audiobookshelfPage": {
+      "seoTitle": "iPhone＆Android 向け Audiobookshelf アプリ",
+      "seoDesc": "iPhone、iPad、Android で Audiobookshelf ライブラリをストリーミング。進捗同期、視聴統計、プレイリスト、オフラインダウンロード。BiblioFuse Pro が必要。",
+      "breadcrumb": "Audiobookshelf",
+      "h1": "iPhone、iPad、Android 向け Audiobookshelf アプリ",
+      "intro": "BiblioFuse は Audiobookshelf サーバーに直接接続するので、オーディオブックをネイティブプレーヤーでストリーミングでき、聴取進捗は同じサーバーにサインインしたすべてのデバイスと同期します。",
+      "pills": [
+        "無料でダウンロード",
+        "Audiobookshelf 接続には BiblioFuse Pro が必要",
+        "iPhone、iPad、Android"
+      ],
+      "setupTitle": "Audiobookshelf サーバーを追加",
+      "setup": [
+        {
+          "title": "iPhone と iPad",
+          "list": [
+            "<strong>オーディオ</strong>を開き、<strong>+</strong> をタップして<strong>Audiobookshelf を追加</strong>を選ぶか、<strong>設定 › Audiobookshelf › サーバーを追加</strong>へ進みます。",
+            "サーバーアドレスを入力します（例：<code>https://audiobookshelf.example.com</code>）。アプリが自動で <code>/api</code> を追加します。",
+            "API キーを貼り付けるか、ユーザー名とパスワードでサインインします。Audiobookshelf サーバーでユーザーを作成し、設定から API キーをコピーします。",
+            "接続をテストして保存します。サーバーはオーディオタブの場所に表示されます。"
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "オーディオタブの場所シートを開き<strong>Audiobookshelf を追加</strong>を選ぶか、<strong>設定 › リモートライブラリ › Audiobookshelf</strong>へ進みます。",
+            "サーバー URL、任意の名前を入力し、API トークンを貼り付けるかユーザー名とパスワードでサインインします。",
+            "<strong>接続</strong>をタップします。Audiobookshelf ライブラリがオーディオタブとホームに表示されます。"
+          ]
+        }
+      ],
+      "shotAlt": "iPhone の BiblioFuse オーディオタブ（オーディオブック、聴取進捗、再生コントロールを表示）",
+      "shotCaption": "iPhone のオーディオタブ",
+      "featuresTitle": "できること",
+      "features": [
+        {
+          "title": "閲覧と再生",
+          "items": [
+            "ライブラリ、シリーズ、コレクション、プレイリスト、パーソナライズされた本棚",
+            "サーバーからマルチトラックの本を直接ストリーミング",
+            "Audiobookshelf ライブラリを検索・並べ替え",
+            "すべて、最近追加、探索、シリーズ、コレクション、プレイリストのビュー（iPhone、iPad、Android）"
+          ]
+        },
+        {
+          "title": "自分好みに聴く",
+          "items": [
+            "チャプター、±15/30 秒スキップ、0.5–2.0× 速度、スリープタイマー",
+            "スマート巻き戻し、中断復帰、ロック画面コントロール、フローティングミニプレーヤー",
+            "サーバーのブックマークとチャプターナビゲーション",
+            "再生中サポートとバックグラウンドオーディオ"
+          ]
+        },
+        {
+          "title": "オフライン聴取",
+          "items": [
+            "オフライン聴取用にサーバーから本をダウンロード",
+            "サーバーに到達できるようになるとオフライン聴取が同期",
+            "進捗が別の場所で進んだ場合は、端末かサーバーを選ぶ競合プロンプト表示"
+          ]
+        },
+        {
+          "title": "同期、統計、リスト",
+          "items": [
+            "聴取進捗は 15 秒ごと、および一時停止やシーク時に Audiobookshelf サーバーと同期",
+            "視聴統計：アクティビティヒートマップ、視聴時間、アクティブ日数、最長連続日数、著者、ナレーター、ジャンル",
+            "Audiobookshelf のプレイリストとコレクションで本を追加・削除（iPhone、iPad、Android）",
+            "進捗は同じサーバーにサインインしたすべてのデバイスで揃います"
+          ]
+        }
+      ],
+      "limitsTitle": "できないこと",
+      "limits": [
+        "Audiobookshelf の再生とダウンロードは iPhone、iPad、Android で利用できます。Mac、Apple TV、Vision Pro、Windows 向け BiblioFuse は Audiobookshelf に接続できません。",
+        "シリーズは読み取り専用で、サーバーのメタデータに基づきます。プレイリストとコレクションはサーバーで管理されます。",
+        "ポッドキャストライブラリは非表示です。BiblioFuse はオーディオブックに注力しています。",
+        "ファイルのコーデックがデバイスでデコードできない場合（例：iOS の OGG Vorbis）、再生はサーバーの HLS トランスコードが有効かどうかによります。"
+      ],
+      "faqTitle": "よくある質問",
+      "faq": [
+        {
+          "q": "BiblioFuse は Audiobookshelf で無料で使えますか？",
+          "a": "アプリは無料でダウンロードできます。Audiobookshelf への接続には BiblioFuse Pro が必要で、月額または年額、Apple デバイスでは買い切りのライフタイムも選べます。ダウンロード済みの本は引き続き再生できます。"
+        },
+        {
+          "q": "Audiobookshelf サーバーに何が必要ですか？",
+          "a": "ユーザーアカウントと、その API キー（サーバーの設定からコピー）またはユーザー名とパスワード。デバイスはネットワーク内、または HTTPS や Tailscale などの VPN 経由でサーバーに到達できる必要があります。"
+        },
+        {
+          "q": "対応するオーディオ形式は？",
+          "a": "iPhone と iPad：iOS 18.4 以降で M4B、MP3、M4A、AAC、FLAC、WAV、AIFF、CAF、Opus。Android：MP3、M4B、M4A、AAC、FLAC、WAV、OGG、Opus、MKA、AMR。デコードできない直接ファイルは、利用可能な場合サーバーの HLS トランスコードにフォールバックします。"
+        },
+        {
+          "q": "聴取進捗と統計は同期しますか？",
+          "a": "はい。進捗は 15 秒の聴取ごと、および一時停止やシーク時に Audiobookshelf サーバーと同期し、同じアカウントにサインインしたどのデバイスでもサーバーに保存された位置から再開します。視聴統計はサーバーのアクティビティとセッション履歴から得られます。"
+        },
+        {
+          "q": "オフラインで聴けますか？",
+          "a": "はい。詳細または長押しメニューから本をダウンロードします。オフライン聴取は記録され、サーバーに到達できるようになったときに送信されます。サーバー側が進んでいた場合は端末かサーバーを選択できます。"
+        },
+        {
+          "q": "プレイリストとコレクションを管理できますか？",
+          "a": "iPhone、iPad、Android で可能です。既存のプレイリストとコレクションで本を追加・削除できます。シリーズはサーバーが本のメタデータから生成するため読み取り専用です。"
+        },
+        {
+          "q": "自宅外で動作しますか？",
+          "a": "デバイスがサーバーに到達できる場合は動作します。Tailscale などの VPN や公開 HTTPS アドレスをご利用ください。API キーはパスワードのように扱い、保護されていないサーバーをインターネットに公開しないでください。"
+        },
+        {
+          "q": "ポッドキャストが表示されないのはなぜ？",
+          "a": "BiblioFuse は Audiobookshelf の本ライブラリを表示し、ポッドキャストライブラリを非表示にするため、オーディオタブはオーディオブックに集中します。"
+        }
+      ],
+      "getApp": "BiblioFuse を入手",
+      "getAppNote": "無料でダウンロード。Audiobookshelf 接続には BiblioFuse Pro が必要です。",
+      "syncLink": "ソースの種類ごとに同期されるもの",
+      "featuresLink": "BiblioFuse の全機能",
+      "disclaimer": "BiblioFuse は独立したアプリであり、Audiobookshelf プロジェクトとは提携も承認も受けていません。",
+      "shotWidth": 600,
+      "shotHeight": 1304
     }
   },
   "featureMatrix": {
@@ -3099,16 +3773,16 @@
         "note": "章タイトルと章の検出方法を書籍ごとに設定できます。"
       },
       "smb-onedrive": {
-        "label": "SMB・OneDriveライブラリに直接接続",
-        "note": "SMBとOneDriveのフォルダを閲覧し、対応する読書データを書籍と同じ場所に同期します。"
+        "label": "ダイレクト SMB＆OneDrive ライブラリ",
+        "note": "電子書籍、コミック、オーディオ用の SMB と OneDrive フォルダを閲覧。読書データとオーディオ進捗はサイドカーを通じてファイルの隣で同期。"
       },
       "folder-download-sync": {
         "label": "フォルダのダウンロードとダウンロード済みフィルター",
         "note": "フォルダをダウンロードして同期し、オフラインの本に絞り込めます。"
       },
       "library-fast-scroll": {
-        "label": "ライブラリの高速スクロール",
-        "note": "スクロールハンドルをドラッグして大きなライブラリを移動できます。"
+        "label": "ライブラリ高速スクロール",
+        "note": "スクロールハンドルをドラッグして、コンテンツソースをまたいで大きなライブラリを移動。トップへボタン付き。"
       },
       "calibre-qr-password": {
         "label": "QRでCalibreのパスワードを読み込み",
@@ -3166,8 +3840,8 @@
         "note": "シリーズ詳細、タグ、バッジ、サーバー側の並べ替えと検索"
       },
       "opds": {
-        "label": "OPDS 1.x と OPDS-PSE ストリーミング",
-        "note": "マンガを 1 ページずつ取得。OPDS 2.0 は非対応。"
+        "label": "OPDS 1.x + OPDS-PSE ストリーミング",
+        "note": "ライブラリとオーディオタブでコミックとオーディオを表示。カタログはタブごとに分割。OPDS 2.0 には対応していません。"
       },
       "kavita-sync": {
         "label": "Kavitaの位置・ブックマーク・注釈（ハイライト/メモ）同期",
@@ -3311,7 +3985,7 @@
       },
       "home-dashboard": {
         "label": "ホームダッシュボード",
-        "note": "続きから読む、最近更新した本、最近のハイライト、選んだ本棚の読書進捗。この端末は無料、ほかの本棚はProが必要です。"
+        "note": "選んだ本棚の続きを読む、続きを聴く、最近更新された本、最近のハイライト、進捗。このデバイスは無料、その他の本棚には Pro が必要です。"
       },
       "kavita-reading-stats": {
         "label": "ホームにKavitaの読書統計",
@@ -3328,6 +4002,66 @@
       "convert-to-epub": {
         "label": "コミックをEPUBに変換",
         "note": "PDF・CBZ・ZIP・CBR・RARのコミックをEPUB 2またはEPUB 3に変換。"
+      },
+      "audio-tab-player": {
+        "label": "オーディオタブ＆オーディオブックプレーヤー",
+        "note": "ローカル、iCloud、SMB、OneDrive、OPDS、Audiobookshelf の再生に対応した専用オーディオタブ：チャプター、速度、スリープタイマー、スマート巻き戻し、オフラインコピー、フローティング再生プレーヤー。"
+      },
+      "format-audio": {
+        "label": "オーディオブック＆オーディオ形式",
+        "note": "M4B、MP3、M4A、AAC、FLAC、WAV、Opus。iOS は AIFF と CAF、Android は OGG、MKA、AMR を追加。iOS では OGG Vorbis はインデックスされません。"
+      },
+      "audiobookshelf": {
+        "label": "Audiobookshelf サーバー",
+        "note": "Audiobookshelf サーバーに接続して、ライブラリ、シリーズ、コレクション、プレイリストを閲覧し、進捗同期、チャプター、速度、スリープタイマー、スマート巻き戻し、オフラインダウンロード付きでストリーミングします。"
+      },
+      "smb-audio-streaming": {
+        "label": "SMB＆OneDrive オーディオをストリーミング",
+        "note": "Pro の SMB と OneDrive フォルダから直接オーディオをストリーミング。次トラックのバッファリング、シーク可能な SMB 読み取り、iOS と Android 間で共有されるトラックごとの進捗サイドカー。"
+      },
+      "opds-audio": {
+        "label": "OPDS オーディオ",
+        "note": "オーディオ専用の OPDS 出版物はオーディオタブで再生され、混在出版物は両方のタブに表示されます。カタログはタブごとに分割。デモカタログは無料、その他のカタログには Pro が必要です。"
+      },
+      "audio-lists": {
+        "label": "オーディオプレイリスト＆コレクション",
+        "note": "接続したオーディオフォルダ向けのソース別プレイリストとコレクション。SMB と OneDrive ではサイドカー同期。ローカルデバイスのリストはデバイスに残ります。"
+      },
+      "abs-lists": {
+        "label": "Audiobookshelf プレイリスト＆コレクション",
+        "note": "サーバーのプレイリストとコレクションを閲覧し、本を追加・削除できます。"
+      },
+      "audio-playback-modes": {
+        "label": "トラック終了時の再生モード",
+        "note": "ローカル、SMB、OneDrive のオーディオシーケンスで、自動次へ、フォルダリピート、トラックリピート、トラック後に停止を選択。"
+      },
+      "listening-stats": {
+        "label": "Audiobookshelf 視聴統計",
+        "note": "視聴アクティビティのヒートマップ、視聴時間、アクティブ日数、最長連続日数、著者・ナレーター・ジャンル別の興味。"
+      },
+      "consumption-stats": {
+        "label": "ソース別読書＆視聴統計",
+        "note": "ソース別の読書・視聴アクティビティ：読書時間、読書ページ数、視聴時間、ヒートマップ、連続記録。接続フォルダとホストではサイドカー同期。"
+      },
+      "premium-themes": {
+        "label": "Pro アプリテーマ",
+        "note": "6 つの Pro テーマ — パーチメント、ノクターン、オーシャングラス、セージクレイ、アンバーキー、ダスクネオン — がタブバー、ホーム本棚、表紙、統計のスタイルを変えます。スタンダードは無料のまま。"
+      },
+      "reader-look": {
+        "label": "リーダーの外観：色、フォント、レイアウト",
+        "note": "ページの色（自動、ライト、セピア、ダークは無料；Pro プリセットとカスタムスロット）、CJK フォントを含むフォント、余白、配置、ハイフネーション、ページ色に合わせたリーダーバー。"
+      },
+      "demo-catalog": {
+        "label": "無料デモカタログ",
+        "note": "CBZ、EPUB、M4B のサンプルを含む公式 BiblioFuse OPDS デモカタログ。オンボーディング、設定、場所から Pro なしで無料。"
+      },
+      "themed-covers": {
+        "label": "表紙のない本向けの生成表紙",
+        "note": "表紙画像のない本やオーディオファイル向けのテーマ付き表紙アート。"
+      },
+      "rebuild-thumbnails": {
+        "label": "フォルダサムネイルを再構築",
+        "note": "キャッシュされたフォルダサムネイルを消去し、4 枚表紙のフォルダモザイクを含む表紙を再構築。"
       }
     },
     "specs": {
@@ -3351,11 +4085,11 @@
       "library-sources": {
         "label": "ライブラリのソース",
         "values": {
-          "ios": "ローカル · iCloud · SMB · OneDrive · BiblioFuse ホスト",
+          "ios": "ローカル · iCloud · SMB · OneDrive · BiblioFuse ホスト · Audiobookshelf",
           "macos": "ローカル · iCloud · SMB / NAS",
           "visionos": "ローカル · iCloud · SMB · OneDrive · BiblioFuse ホスト",
           "tvos": "BiblioFuse ホストのみ",
-          "android": "端末内 · 外部フォルダ · SMB · OneDrive · BiblioFuseホスト",
+          "android": "ローカル · 外部フォルダ · SMB · OneDrive · BiblioFuse ホスト · Audiobookshelf",
           "androidtv": "BiblioFuse ホストのみ",
           "windows": "ローカル · iCloud · SMB / NAS",
           "nas": "自身の接続ストレージまたはネットワークストレージ"
@@ -3408,6 +4142,18 @@
         "notes": {
           "android": "ドイツ語を追加",
           "androidtv": "ドイツ語を追加"
+        }
+      },
+      "audio-formats": {
+        "label": "オーディオ形式",
+        "note": null,
+        "values": {
+          "ios": "M4B · MP3 · M4A · AAC · FLAC · WAV · AIFF · CAF · Opus",
+          "android": "MP3 · M4B · M4A · AAC · FLAC · WAV · OGG · Opus · MKA · AMR"
+        },
+        "notes": {
+          "ios": "Opus は iOS 18.4 以降が必要",
+          "android": "iPhone、iPad、Android のオーディオタブ"
         }
       }
     }

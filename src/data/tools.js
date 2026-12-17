@@ -15,6 +15,7 @@ export const TOOLS = [
     { slug: 'pdf-to-cbz', wasm: true, accent: 'orange', badge: 'CBZ' },
     { slug: 'pdf-to-jpg', wasm: false, accent: 'teal', badge: 'JPG' },
     { slug: 'qr-generator', wasm: false, accent: 'emerald', badge: 'QR' },
+    { slug: 'cbz-cbr-pdf-to-epub', wasm: false, accent: 'blue', badge: 'EPUB', localized: true },
 ];
 
 export const TOOL_SLUGS = TOOLS.map((t) => t.slug);

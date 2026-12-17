@@ -121,14 +121,27 @@ stay ≤ 47 columns and descriptions ≤ 155 (CJK counts double) so Google shows
 ` | BiblioFuse` suffix is added by `SEO.jsx`.
 
 ## Server reader pages
-`src/pages/ServerReaderPage.jsx` renders `/:lang/{komga,kavita,calibre,opds}-reader/` from
-`redesign.<id>Page`. `src/data/server-pages.js` lists them and drives the routes, the
-**Others** header menu, the "different server?" links and the per-source links on
-`/comicreader/sync/`. Another server needs a strings block, `public/image/<id>/`
-(`add-server-ios.jpg`, 600×1109, and `og.jpg`, plus `.<lang>` copies of both), an entry in that file and the three build
-script route lists. Menu paths, field names and limits must match the iOS and Android apps;
-sync claims must match the matrix in `ReaderSyncCompatibility.jsx`. Pricing wording:
-lifetime Pro exists on Apple devices only.
+`src/pages/ServerReaderPage.jsx` renders `/:lang/{komga,kavita,calibre,opds,audiobookshelf}-reader/`
+from `redesign.<id>Page`, and the direct-cloud pages `/direct-cloud/{icloud,onedrive,smb}/`
+from the same component with `variant="cloud"` and the cloud entry's `pages` list.
+`src/data/server-pages.js` lists `SERVER_PAGES`, `CLOUD_PAGES` and `NAS_PAGES`; they drive
+the routes, the **Others** header menu (groups: Connect your server / Direct Cloud / Host
+your library), the "different server?" cross-links and the per-source links on
+`/comicreader/sync/`. Another source needs a strings block, `public/image/<id>/`
+(`add-server-ios.jpg`, 600×1109, and `og.jpg`, plus `.<lang>` copies of both), an entry in
+that file and the three build-script route lists. Menu paths, field names and limits must
+match the iOS and Android apps; sync claims must match the matrix in
+`ReaderSyncCompatibility.jsx`. Pricing wording: lifetime Pro exists on Apple devices only.
+
+The direct-cloud pages render a generated side card (`p.aside`: source name, ebook/audio
+format lists, cross-device sync note) instead of a screenshot. They document iCloud Drive
+(Apple devices only), OneDrive and direct SMB, and state that progress and stats sync
+across iOS and Android through shared sidecars for SMB/OneDrive while iCloud stays on
+Apple devices. The Audiobookshelf page uses the localized ASC 05-audio screenshot
+(`add-server-ios*.jpg`, 600×1304) and `shotWidth`/`shotHeight` on `audiobookshelfPage`.
+`ServerReaderPage` also emits `HowTo` JSON-LD built from `p.setup` alongside the FAQ
+schema. NAS setup guides (`NasSetupPage.jsx`) now render a "What you can do"
+`featuresTitle`/`features` grid between the screenshots and FAQ, mirroring Kavita.
 
 Translated in all 11 locales, like the NAS setup pages. A translated setup step must use the
 app's own labels (iOS `Localizable.xcstrings`, Android `values-<lang>`), which differ between
@@ -555,7 +568,7 @@ before adding a page that draws on a different audience than this hub's.
 
 ## Homepage structure, updated 2026-09-10
 
-`Hero -> SecondHero -> ThirdHero -> ToolsStrip -> FaqSection -> PrivacyStrip -> BlogPreview -> StickyDownloadBar`.
+`Hero -> SecondHero -> ThirdHero -> AudioHero -> ThemeShowcase -> ToolsStrip -> FaqSection -> PrivacyStrip -> BlogPreview -> StickyDownloadBar`.
 
 Removed: `ProductFamily` ("The BiblioFuse family"), `AndroidInterestSection`,
 `StandaloneToolsSection`, `FinalCTA` ("Start here"), and the hand-maintained
@@ -581,6 +594,13 @@ other's pitch.
   Panels gates OPDS behind a $9.99/yr tier, Komic does native Komga/Kavita, YACReader
   needs its own desktop server, and none advertise in-place translation. Copy is the
   previous `secondHero` block, moved to `redesign.home.thirdHero.*`.
+- `AudioHero` (added 2026-12-17) — **audiobooks & the Audio tab**, light blue band, artwork
+  right, `redesign.home.audioHero.*`, localized `hero-audio-<lang>.jpg` (ASC 05-audio) and
+  alt `redesign.altTexts.heroAudio`. CTAs to `/audiobookshelf-reader/` and `/features/`.
+- `ThemeShowcase` (added 2026-12-17) — auto-cycling phone mock of the six Pro themes with
+  palettes copied from `AppTheme.swift`; pauses on hover/focus and skips autoplay for
+  `prefers-reduced-motion`. Copy under `redesign.home.themesShowcase.*`; theme names reuse
+  the app's localized theme labels. Its CTA points at `/features/`.
 
 The light/dark alternation and the mirrored artwork side are deliberate — two dark bands
 in a row read as one long block. Feature claims and dates come from
@@ -593,8 +613,15 @@ pattern in the 2026-06-24 incident writeup. `redesign.home.thirdHero.*` is now t
 in all 11. Run `node scripts/scan-untranslated.cjs` after adding any homepage section;
 the build does not catch this.
 
-**Hero artwork, replaced 2026-09-10.** The three phone shots are App Store screenshots
-in `public/image/home/`: `hero-formats-<lang>.jpg` (Hero, since 2026-12-12 the localized new-Home render, 720x1564 optimized progressive JPEG at ~130 KB, same `heroImageLang()` mapping; `hero-formats.jpg` is a copy of the English one so the old URL stays valid; sources `exports/2026-12-11-home-v1/ios/<locale>/01-home.png` on the NAS, rendered by `bibliofuse_iosv2/docs/marketing/asc-home-2026-12-11`; `redesign.altTexts.heroImage` describes the Home screen). The other two were originally resized to 416x900 JPEG:
+**Hero artwork, replaced 2026-09-10; refreshed 2026-12-17.** The phone shots are App
+Store screenshots in `public/image/home/`: `hero-formats-<lang>.jpg` (Hero, replaced
+2026-12-17 with the localized "Manage ebooks, comics & audiobooks" Home render — 828×1800
+JPEG, same `heroImageLang()` mapping; `hero-formats.jpg` is a copy of English; sources
+`exports/2026-12-16-home-audio-v2/ios/<locale>/01-home.png` on the NAS; rendered as
+`<lang>.jpg` via sips from the 1320×2868 PNG). `hero-audio-<lang>.jpg` (AudioHero, same
+828×1800 export from `05-audio.png`, English copy `hero-audio.jpg`). `hero-streaming` and
+`hero-translation` are the localized ASC exports described below. `redesign.altTexts.heroImage`
+describes the Home screen and `redesign.altTexts.heroAudio` the Audio tab. The other two were originally resized to 416x900 JPEG:
 `hero-streaming-<lang>.jpg` (SecondHero, the Add OPDS Server screen with its OPDS / Komga /
 Kavita connection types), `hero-translation-<lang>.jpg` (ThirdHero, the Live Translation
 settings screen). Since 2026-10-14 these two are the localized App Store artwork, one
@@ -614,13 +641,30 @@ Only `mac/1.png` survives under that path — it is the streaming feature row's 
 
 `ToolsStrip` is **cards only, by design**. A working tool on the homepage would compete
 with the `/tools/<slug>/` pages for the same queries and pull ~13 MB of WASM into every
-branded visit.
+branded visit. The card grid now has six entries (`lg:grid-cols-3`, two rows) because the
+app-only CBZ/CBR/PDF to EPUB converter joined the registry on 2026-12-17.
 
 The homepage FAQ is down to **four** top-level questions. The rest moved to `/guide/`, and
 "Does one purchase cover all platforms?" moved *up* here from `/comicreader/` on
 2026-09-10 (see below) — it is a buying question, and it was the last item left on the
 reader page's own FAQ. The four that remain keep the FAQPage schema on the site's
 strongest page.
+
+### Feature matrix refresh (2026-12-17)
+`PLATFORMS` now lists iOS 2.1.25, Android/Android TV 2.0.25 and NAS 0.1.20. `RELEASES`
+adds iOS 2.1.25 (2026-12-16), Android/Android TV 2.0.24 (2026-12-15) and 2.0.25
+(2026-12-16), and NAS 0.1.19 (2026-12-12) and 0.1.20 (2026-12-15). New `FEATURES` rows
+cover the Audio tab and audiobook player, audio formats, Audiobookshelf, SMB/OneDrive
+audio streaming, OPDS audio, audio playlists/collections (Android merged only), ABS
+playlists/collections, track-end playback modes, ABS listening stats, per-source
+consumption stats (Android/Windows/NAS merged), Pro app themes, Reader Look, the free demo
+catalog, generated covers and thumbnail rebuild. `SPECS` gains an `audio-formats` row and
+adds Audiobookshelf to `library-sources` for iOS/Android. Existing rows updated:
+`smb-onedrive`, `library-fast-scroll`, `opds` and `home-dashboard` notes/aliases;
+`copy-to-remote` and `host-rename` NAS cells are shipped (0.1.19). All English locale
+keys (`featureMatrix.features.*` and `specs.*`) are mirrored across the 11 locales.
+Do not mark iOS audio playlists, iOS consumption stats, or iOS ABS create/delete as
+shipped from main until `research-consumption-stats-tracking` merges.
 
 ## `/comicreader/` edition chooser replaced the compare table
 

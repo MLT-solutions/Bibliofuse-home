@@ -389,6 +389,54 @@
           "Live comic & manga translation, in place as you read (Pro)",
           "Vertical Japanese, dual-page spreads and page-curl turns"
         ]
+      },
+      "audioHero": {
+        "eyebrow": "New · Audiobooks & Audio tab",
+        "titleA": "Listen to your audiobooks,",
+        "titleB": "in the same place.",
+        "desc": "BiblioFuse now has an Audio tab for audiobooks and audio files. Browse your shelves, tap a book to play, and pick up where you left off across devices.",
+        "bullets": [
+          "M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF and Opus on iOS; OGG, MKA and AMR join on Android",
+          "From this device, iCloud Drive, OneDrive, SMB, OPDS catalogs and Audiobookshelf",
+          "Chapters, 0.5–2.0× speed, sleep timer, smart rewind and a floating mini player",
+          "Audiobookshelf: streaming, progress sync, listening stats, playlists, collections and offline downloads"
+        ],
+        "cta": "Explore Audiobookshelf support",
+        "syncCta": "See feature availability",
+        "imageAlt": "BiblioFuse Audio tab on iPhone showing audiobooks, playback controls and listening progress"
+      },
+      "themesShowcase": {
+        "eyebrow": "Pro themes",
+        "title": "Six looks for your library.",
+        "desc": "Parchment, Nocturne, Ocean Glass, Sage Clay, Amber Keys and Dusk Neon restyle the tab bar, Home shelf, reading stats and library cards. Watch them cycle here — the reading page keeps your own reader colours.",
+        "cta": "See feature availability",
+        "previewLabel": "Theme preview",
+        "autoLabel": "Auto-playing preview of the six Pro themes",
+        "themes": {
+          "parchment": "Parchment",
+          "nocturne": "Nocturne",
+          "oceanGlass": "Ocean Glass",
+          "sageClay": "Sage Clay",
+          "amberKeys": "Amber Keys",
+          "duskNeon": "Dusk Neon"
+        },
+        "mock": {
+          "appName": "BiblioFuse",
+          "shelfBooks": "Books",
+          "shelfAudio": "Audio",
+          "section": "Continue reading",
+          "book1": "The Lantern Fox",
+          "book2": "Paperclerk",
+          "book3": "Salt & Ember",
+          "stats": "This week",
+          "statsValue": "2 h 15 min",
+          "tabs": [
+            "Home",
+            "Library",
+            "Audio",
+            "Tools"
+          ]
+        }
       }
     },
     "productFamily": {
@@ -720,7 +768,9 @@
       "googlePlay": "Get it on Google Play",
       "microsoftStore": "Get it from Microsoft",
       "heroStreaming": "Add OPDS Server screen in BiblioFuse on iPhone, with OPDS, Komga API and Kavita API connection types",
-      "heroTranslation": "Live Translation settings in BiblioFuse on iPhone — on-device comic and manga translation with BiblioFuse Pro"
+      "heroTranslation": "Live Translation settings in BiblioFuse on iPhone — on-device comic and manga translation with BiblioFuse Pro",
+      "heroAudio": "BiblioFuse Audio tab on iPhone showing audiobooks, playback controls and listening progress",
+      "themesPreview": "Animated preview cycling through the six BiblioFuse Pro themes"
     },
     "changelog": {
       "eyebrow": "Development Log",
@@ -1378,10 +1428,10 @@
       "unknown": "Unknown"
     },
     "toolsHub": {
-      "seoTitle": "Free Browser Tools for Comics & Ebooks — CBZ, EPUB, PDF",
-      "seoDesc": "Free tools for comic and ebook files that run entirely in your browser: shrink CBZ archives, compress EPUBs, convert PDF to CBZ or JPG. No upload, no account.",
+      "seoTitle": "CBZ, EPUB & PDF Tools — Browser and App Converters",
+      "seoDesc": "Free browser tools to reduce or merge CBZ and EPUB files, convert PDF to CBZ or JPG, and a CBZ, CBR and PDF to EPUB converter built into the iOS and Android apps.",
       "h1": "Tools",
-      "intro": "Small tools for the file formats BiblioFuse reads. Each one runs entirely inside your browser — the file never leaves your device, and there is nothing to install or sign up for.",
+      "intro": "Small tools for the file formats BiblioFuse reads. Browser tools run entirely inside your browser — files never leave your device. The CBZ, CBR and PDF to EPUB converter is built into BiblioFuse for iPhone, iPad and Android.",
       "openCta": "Open",
       "backCta": "All tools",
       "offline": {
@@ -1467,7 +1517,8 @@
           "processBtn": "Process & Download",
           "error": "An error occurred while processing your files.",
           "disclaimer": "Images are re-encoded to shrink them, which is lossy — keep your original if you need it. Everything runs in this browser tab; no file is uploaded."
-        }
+        },
+        "notice": "This browser tool is a basic version. It stays simple on purpose — ongoing improvements to compression, merging and conversion are made in the BiblioFuse apps on the App Store and Google Play."
       },
       "epub-reducer": {
         "tag": "EPUB",
@@ -1534,7 +1585,8 @@
           "disclaimer": "Images are re-encoded to shrink them, which is lossy — keep your original if you need it. Everything runs in this browser tab; no file is uploaded.",
           "initializing": "Starting image processor…",
           "mergeWarning": "The books were merged. Some images could not be optimized and were kept unchanged."
-        }
+        },
+        "notice": "This browser tool is a basic version. It stays simple on purpose — ongoing improvements to EPUB compression, merging and conversion are made in the BiblioFuse apps on the App Store and Google Play."
       },
       "pdf-to-cbz": {
         "tag": "PDF → CBZ",
@@ -1680,6 +1732,76 @@
             "a": "Kavita, Komga, and Calibre Content Server."
           }
         ]
+      },
+      "cbz-cbr-pdf-to-epub": {
+        "tag": "CBZ · CBR · PDF → EPUB",
+        "h1": "Convert CBZ, CBR and PDF to EPUB",
+        "cardDesc": "Turn comics and PDFs into EPUB 2 or EPUB 3 books with the BiblioFuse app for iPhone, iPad and Android.",
+        "seoTitle": "CBZ, CBR & PDF to EPUB Converter — iOS & Android",
+        "seoDesc": "Convert CBZ, CBR, RAR, ZIP and PDF comics to EPUB 2 or EPUB 3 in BiblioFuse for iPhone, iPad and Android. On-device, free daily exports, Pro unlimited.",
+        "intro": "BiblioFuse includes a comic-to-EPUB converter in the Tools tab of its iPhone, iPad and Android apps. Turn CBZ, CBR, RAR, ZIP and PDF files into EPUB 2 or EPUB 3 with JPEG pages, ready for readers that prefer EPUB. There is no browser upload here — the converter lives in the app.",
+        "panel": {
+          "eyebrow": "Built into the app",
+          "title": "Convert to EPUB on iPhone, iPad and Android",
+          "body": "Open BiblioFuse, go to Tools, choose Convert, add your CBZ, CBR, RAR, ZIP or PDF files, pick EPUB 2 or EPUB 3, then export. Outputs are written to the app's Exports folder or Downloads.",
+          "iosNote": "iPhone & iPad",
+          "androidNote": "Android phones & tablets",
+          "footnote": "Free with a daily export limit; BiblioFuse Pro removes the limit. Conversion runs on your device."
+        },
+        "sections": [
+          {
+            "title": "What gets converted",
+            "body": "Input formats: CBZ, CBR, RAR, ZIP and PDF. Each file becomes one EPUB. Pages are rendered or unpacked in reading order, re-encoded as JPEG and wrapped in an XHTML page. Output can be EPUB 2 (XHTML 1.1 with NCX) or EPUB 3 (pre-paginated fixed layout with nav.xhtml and NCX)."
+          },
+          {
+            "title": "EPUB 2 or EPUB 3?",
+            "body": "Choose EPUB 3 for modern readers: it declares a pre-paginated fixed layout and keeps page viewport dimensions. Choose EPUB 2 for older e-readers that expect an XHTML 1.1 package and toc.ncx. Both keep the same page order."
+          },
+          {
+            "title": "How to convert in BiblioFuse",
+            "body": "On iPhone and iPad: open Tools, select Convert, choose EPUB 2 or EPUB 3, add your files and tap Convert. On Android: open Tools, pick Convert, add files and export; outputs are saved to Downloads. You can also send selected books from your Library straight to Tools. A mixed queue of EPUBs and comics is blocked — remove EPUBs before converting comics."
+          },
+          {
+            "title": "Private and on-device",
+            "body": "Conversion runs locally on your phone or tablet. Files are not uploaded to a server and no account is required. A free daily export limit applies; BiblioFuse Pro makes exports unlimited."
+          }
+        ],
+        "faq": [
+          {
+            "q": "How do I convert CBZ to EPUB?",
+            "a": "Install BiblioFuse on iPhone, iPad or Android, open Tools, choose Convert, add your CBZ file, select EPUB 2 or EPUB 3 and export. Each archive becomes one image-spine EPUB."
+          },
+          {
+            "q": "Can I convert CBR and RAR files to EPUB?",
+            "a": "Yes. CBR and RAR archives are unpacked and their pages become JPEG pages in the EPUB. They must be DRM-free and not password-protected."
+          },
+          {
+            "q": "Can I convert a PDF to EPUB?",
+            "a": "Yes. Each PDF page is rasterized as a JPEG and placed in a fixed-layout comic EPUB. Text in the PDF becomes page images rather than reflowable text."
+          },
+          {
+            "q": "Is the converter free?",
+            "a": "BiblioFuse is free to download and includes three free exports per day. BiblioFuse Pro removes the daily limit on Tools exports."
+          },
+          {
+            "q": "Where is the EPUB saved?",
+            "a": "On iPhone and iPad, exported files are collected in the app's Exports folder and can be shared or saved to Files. On Android, finished EPUBs are saved to your Downloads folder."
+          },
+          {
+            "q": "Why is my queue blocked in Convert?",
+            "a": "Convert accepts only PDF, CBZ, ZIP, CBR and RAR inputs. EPUB files cannot be mixed into a Convert queue — remove EPUBs before choosing Convert."
+          },
+          {
+            "q": "Does it work offline?",
+            "a": "Yes. Conversion uses on-device code, so it works without an internet connection. Files added from cloud sources must be downloaded first."
+          },
+          {
+            "q": "Is there a browser converter on this page?",
+            "a": "No. This page introduces the app converter; files are never uploaded here. For browser-based size reduction or merging, use the CBZ Reducer and EPUB Reducer pages."
+          }
+        ],
+        "appPitch": "Convert CBZ, CBR and PDF to EPUB in BiblioFuse Reader for iPhone, iPad and Android.",
+        "appPitchCta": "See BiblioFuse Reader"
       }
     },
     "synologyPage": {
@@ -1802,7 +1924,46 @@
       "getApp": "Get the BiblioFuse app",
       "getAppNote": "The app is free to download. Streaming from your NAS needs BiblioFuse Pro.",
       "advanced": "Full technical guide on GitHub",
-      "disclaimer": "BiblioFuse is not affiliated with or endorsed by Synology Inc. Synology and DSM are trademarks of Synology Inc."
+      "disclaimer": "BiblioFuse is not affiliated with or endorsed by Synology Inc. Synology and DSM are trademarks of Synology Inc.",
+      "featuresTitle": "What you can do",
+      "features": [
+        {
+          "title": "Browse and find",
+          "items": [
+            "Your shared folders become a library with covers, folders and series",
+            "Search and sort series and books",
+            "Read in any web browser with nothing to install",
+            "Ratings, tags and reading progress saved to your account"
+          ]
+        },
+        {
+          "title": "Read in the browser",
+          "items": [
+            "CBZ, CBR, ZIP, RAR, EPUB, TXT and Markdown in the browser reader",
+            "Continuous scroll for long chapters and webtoons",
+            "Bookmarks, highlights and notes",
+            "Reading position resumes where you left off"
+          ]
+        },
+        {
+          "title": "Read in the BiblioFuse app",
+          "items": [
+            "Choose your NAS under BiblioFuse Host in the app Library (Pro)",
+            "Stream CBZ, CBR, ZIP, RAR, EPUB, PDF and TXT from your NAS",
+            "Download books for offline reading",
+            "Progress, bookmarks, highlights and notes sync between the browser and the app"
+          ]
+        },
+        {
+          "title": "Set up once",
+          "items": [
+            "Books stay in their shared folder — no import step",
+            "The server and browser reader are free",
+            "Updates keep your account, progress and settings",
+            "Works on Synology DSM 7 and Docker on Intel, AMD or ARM64"
+          ]
+        }
+      ]
     },
     "komgaPage": {
       "seoTitle": "Komga reader for iPhone, iPad and Android",
@@ -2364,7 +2525,46 @@
       "getApp": "Get the BiblioFuse app",
       "getAppNote": "Free to download. Streaming from your server needs BiblioFuse Pro.",
       "advanced": "Full technical guide (backups, extra folders, troubleshooting)",
-      "disclaimer": "BiblioFuse is an independent app. Docker is a trademark of Docker, Inc."
+      "disclaimer": "BiblioFuse is an independent app. Docker is a trademark of Docker, Inc.",
+      "featuresTitle": "What you can do",
+      "features": [
+        {
+          "title": "Browse and find",
+          "items": [
+            "Your shared folders become a library with covers, folders and series",
+            "Search and sort series and books",
+            "Read in any web browser with nothing to install",
+            "Ratings, tags and reading progress saved to your account"
+          ]
+        },
+        {
+          "title": "Read in the browser",
+          "items": [
+            "CBZ, CBR, ZIP, RAR, EPUB, TXT and Markdown in the browser reader",
+            "Continuous scroll for long chapters and webtoons",
+            "Bookmarks, highlights and notes",
+            "Reading position resumes where you left off"
+          ]
+        },
+        {
+          "title": "Read in the BiblioFuse app",
+          "items": [
+            "Choose your NAS under BiblioFuse Host in the app Library (Pro)",
+            "Stream CBZ, CBR, ZIP, RAR, EPUB, PDF and TXT from your NAS",
+            "Download books for offline reading",
+            "Progress, bookmarks, highlights and notes sync between the browser and the app"
+          ]
+        },
+        {
+          "title": "Set up once",
+          "items": [
+            "Books stay in their shared folder — no import step",
+            "The server and browser reader are free",
+            "Updates keep your account, progress and settings",
+            "Works on Synology DSM 7 and Docker on Intel, AMD or ARM64"
+          ]
+        }
+      ]
     },
     "serverNav": {
       "servers": "Connect your server",
@@ -2376,7 +2576,13 @@
       "opds": "OPDS reader",
       "synology": "Synology setup",
       "docker": "Docker setup",
-      "setupAndFeatures": "setup and features"
+      "setupAndFeatures": "setup and features",
+      "cloud": "Direct Cloud",
+      "icloud": "iCloud",
+      "onedrive": "OneDrive",
+      "smb": "Direct SMB",
+      "audiobookshelf": "Audiobookshelf",
+      "otherCloud": "Other direct cloud sources"
     },
     "guidePage": {
       "seoTitle": "BiblioFuse Guide - Setup, Streaming, Libraries & Troubleshooting",
@@ -3014,6 +3220,474 @@
         "cappedByHost": "Note: {{hostLabel}} doesn’t support away-from-home streaming yet, so this pairing is Local Wi-Fi only for now, even though you asked for both.",
         "cappedByClient": "Note: {{clientLabel}} is Local Wi-Fi only by design — no iCloud or Tailscale support on this device — so this pairing works at home only, even though you asked for both."
       }
+    },
+    "icloudPage": {
+      "seoTitle": "iCloud Drive reader for iPhone, iPad and Mac",
+      "seoDesc": "Read EPUB, PDF, CBZ, CBR and TXT and listen to M4B, MP3 and FLAC from iCloud Drive in BiblioFuse. Progress and stats sync across your Apple devices.",
+      "breadcrumb": "iCloud",
+      "h1": "Read ebooks and listen to audiobooks from iCloud Drive",
+      "intro": "BiblioFuse turns a folder in your iCloud Drive into a bookshelf. Put EPUB, PDF, comics and audio files in Files › iCloud Drive › BiblioFuse and they appear in the app on your iPhone, iPad, Mac and Vision Pro — with progress and stats kept in step through iCloud.",
+      "pills": [
+        "iPhone, iPad, Mac and Vision Pro",
+        "Folder browsing needs BiblioFuse Pro",
+        "Syncs through your own iCloud"
+      ],
+      "setupTitle": "Add your iCloud Drive library",
+      "setup": [
+        {
+          "title": "iPhone and iPad",
+          "list": [
+            "Open <strong>Library</strong>, tap <strong>Locations</strong> and choose <strong>iCloud Drive</strong> (marked <strong>Requires BiblioFuse Pro</strong>).",
+            "In the <strong>Files</strong> app, open <strong>iCloud Drive › BiblioFuse</strong> and put your books and audio files there. Add folders to organise your shelves.",
+            "Files stay in your iCloud Drive. Placeholders download on demand when you open a book or play audio.",
+            "Tap a book or audio file to read or listen, or download it for offline access."
+          ]
+        },
+        {
+          "title": "Mac",
+          "list": [
+            "Open BiblioFuse on your Mac, choose <strong>iCloud Drive</strong> from the library locations and pick your BiblioFuse folder."
+          ]
+        }
+      ],
+      "featuresTitle": "What you can do",
+      "features": [
+        {
+          "title": "Ebooks, comics and audiobooks",
+          "items": [
+            "Ebooks and comics: EPUB, PDF, CBZ, CBR, ZIP, RAR and TXT",
+            "Audio: M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF and Opus on iOS 18.4 or later",
+            "Read Aloud with text-to-speech for EPUB and TXT",
+            "Highlights, notes, bookmarks, reading direction and continuous scroll"
+          ]
+        },
+        {
+          "title": "Browse and keep offline",
+          "items": [
+            "Folder-as-library browsing with covers, ratings, tags and filters",
+            "Download books and audio for offline access",
+            "Read directly from iCloud placeholders when online",
+            "Copy books from your library to a BiblioFuse host, SMB or OneDrive"
+          ]
+        },
+        {
+          "title": "Sync across Apple devices",
+          "items": [
+            "Reading position, bookmarks, highlights, notes and reading stats sync through iCloud between iPhone, iPad, Mac and Vision Pro",
+            "Audiobooks and audio files from iCloud appear in the Audio tab on iPhone and iPad",
+            "Your books and sidecar data stay in your own iCloud account",
+            "No BiblioFuse account or upload server"
+          ]
+        }
+      ],
+      "limitsTitle": "Good to know",
+      "limits": [
+        "iCloud Drive is Apple-only: there is no iCloud library on Android.",
+        "Folder browsing in iCloud Drive requires BiblioFuse Pro. Books already downloaded stay readable if Pro lapses.",
+        "Supported audio formats depend on the device: iOS plays M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF and Opus (iOS 18.4+).",
+        "iCloud placeholders must download before reading or changing a file, and iCloud can evict downloaded books to save space.",
+        "Audiobooks and audio files from iCloud Drive play in the Audio tab on iPhone and iPad; BiblioFuse for Mac has no Audio tab."
+      ],
+      "faqTitle": "Common questions",
+      "faq": [
+        {
+          "q": "How do I add books and audiobooks from iCloud Drive?",
+          "a": "In the Files app open iCloud Drive › BiblioFuse and copy supported books and audio files into it. In BiblioFuse open Library › Locations › iCloud Drive. The folder appears as a bookshelf. The iCloud library requires BiblioFuse Pro."
+        },
+        {
+          "q": "Does progress sync between iPhone, iPad, Mac and Vision Pro?",
+          "a": "Yes for ebooks in your iCloud library. Reading positions, bookmarks, highlights, notes and reading stats sync through your iCloud account across Apple devices signed in to the same Apple Account. iCloud audio plays in the Audio tab on iPhone and iPad."
+        },
+        {
+          "q": "Does it work on Android?",
+          "a": "No. The iCloud Drive library is Apple-only. On Android connect OneDrive, an SMB share or a BiblioFuse host instead."
+        },
+        {
+          "q": "Which formats are supported from iCloud Drive?",
+          "a": "Ebooks: EPUB, PDF, CBZ, CBR, ZIP, RAR and TXT. Audio: M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF and Opus on iOS 18.4 or later."
+        },
+        {
+          "q": "Can I listen to audiobooks stored in iCloud Drive?",
+          "a": "Yes on iPhone and iPad. Tap an audio file in the Audio tab to play it, with chapters, speed, sleep timer and smart rewind. Audio files stay in your iCloud Drive and appear on your other Apple devices."
+        },
+        {
+          "q": "Is a BiblioFuse account or cloud storage required?",
+          "a": "No BiblioFuse account is required and BiblioFuse does not upload your files. Your books live in your own iCloud Drive and iCloud storage limits from Apple apply."
+        },
+        {
+          "q": "Why is my iCloud file greyed out or slow to open?",
+          "a": "It is an iCloud placeholder that has not downloaded yet. Tap the book or audio file to request the download, or keep it downloaded in the Files app for offline reading."
+        }
+      ],
+      "getApp": "Get BiblioFuse",
+      "getAppNote": "Free to download. iCloud folder browsing needs BiblioFuse Pro.",
+      "syncLink": "What syncs with each kind of source",
+      "featuresLink": "All BiblioFuse features",
+      "aside": {
+        "title": "iCloud Drive",
+        "subtitle": "Direct cloud library in BiblioFuse",
+        "ebooksLabel": "Ebooks & comics",
+        "ebooks": "EPUB · PDF · CBZ · CBR · ZIP · RAR · TXT",
+        "audioLabel": "Audio",
+        "audio": "M4B · MP3 · M4A · AAC · FLAC · WAV · AIFF · CAF · Opus",
+        "syncLabel": "Cross-device sync",
+        "sync": "Reading progress & stats across Apple devices",
+        "note": "Apple devices only — no iCloud on Android."
+      },
+      "disclaimer": "BiblioFuse is an independent app. iCloud and iCloud Drive are trademarks of Apple Inc."
+    },
+    "onedrivePage": {
+      "seoTitle": "OneDrive ebook & audiobook reader for iOS & Android",
+      "seoDesc": "Connect OneDrive to BiblioFuse and read EPUB, PDF, CBZ, CBR and TXT or listen to M4B, MP3 and FLAC. Progress and stats sync across iOS and Android.",
+      "breadcrumb": "OneDrive",
+      "h1": "Read and listen from OneDrive on iPhone, iPad and Android",
+      "intro": "Sign in to your Microsoft account and pin a OneDrive folder in BiblioFuse. Your ebooks, comics and audiobooks stay in OneDrive while the app streams them, keeps chosen titles offline and syncs reading and listening progress and stats between your devices.",
+      "pills": [
+        "iPhone, iPad, Vision Pro and Android",
+        "OneDrive needs BiblioFuse Pro",
+        "Progress and stats sync across iOS and Android"
+      ],
+      "setupTitle": "Add your OneDrive library",
+      "setup": [
+        {
+          "title": "iPhone, iPad and Vision Pro",
+          "list": [
+            "Open <strong>Library</strong> (or <strong>Audio</strong>) and tap <strong>Add</strong>, then choose <strong>Add OneDrive Folder</strong>. You can also use <strong>Settings › OneDrive</strong>.",
+            "Sign in with your Microsoft account. Sign-in tokens stay in the device Keychain.",
+            "Pick or create the folder you want to use as a library, then save it.",
+            "Open the OneDrive shelf from <strong>Locations</strong> or the Home source menu."
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "Open <strong>Settings › Remote Library › OneDrive</strong> and sign in with your Microsoft account, or choose <strong>Add OneDrive Folder</strong> under <strong>Library › Locations</strong>.",
+            "Pin the folder you want to browse. It appears in Library and in the Audio tab.",
+            "Tap a book or track to stream it, or keep a copy for offline reading and listening."
+          ]
+        }
+      ],
+      "featuresTitle": "What you can do",
+      "features": [
+        {
+          "title": "Ebooks, comics and audiobooks",
+          "items": [
+            "Ebooks and comics: EPUB, PDF, CBZ, CBR, ZIP, RAR and TXT",
+            "Audio: M4B, MP3, M4A, AAC, FLAC, WAV and Opus; AIFF and CAF on iOS, OGG, MKA and AMR on Android",
+            "Read Aloud with text-to-speech for EPUB and TXT",
+            "Highlights, notes, bookmarks, reading direction and page controls"
+          ]
+        },
+        {
+          "title": "Stream or keep offline",
+          "items": [
+            "Stream books, comics and audio straight from OneDrive",
+            "Download books, folders and audio for offline use, then filter Downloads",
+            "Copy books from your device or iCloud library to OneDrive",
+            "Folder-as-library browsing with covers, ratings, tags and filters"
+          ]
+        },
+        {
+          "title": "Sync across iOS and Android",
+          "items": [
+            "Reading progress, bookmarks, highlights and notes sync beside the book in OneDrive",
+            "Reading stats sync through the shared statistics sidecar across iOS and Android",
+            "Listening progress syncs per track and per book across iOS and Android",
+            "Conflicting edits prompt you to choose which version to keep"
+          ]
+        }
+      ],
+      "limitsTitle": "Good to know",
+      "limits": [
+        "Direct OneDrive connections are on iPhone, iPad, Vision Pro and Android. OneDrive needs BiblioFuse Pro.",
+        "Sync sidecars need write access to the pinned OneDrive folder. A read-only folder stays readable but changes do not sync back.",
+        "Audio formats depend on your device's decoder: iOS plays AIFF, CAF and Opus (iOS 18.4+); Android adds OGG, MKA and AMR.",
+        "Google Drive is not supported. Use OneDrive, an SMB share or a BiblioFuse host."
+      ],
+      "faqTitle": "Common questions",
+      "faq": [
+        {
+          "q": "How do I add OneDrive to BiblioFuse?",
+          "a": "On iPhone, iPad or Vision Pro open Library or Audio, tap Add and choose Add OneDrive Folder (or Settings › OneDrive). On Android open Settings › Remote Library › OneDrive, or Library › Locations › Add OneDrive Folder. Sign in with Microsoft, then pin a folder."
+        },
+        {
+          "q": "Does reading progress sync between iPhone and Android?",
+          "a": "Yes for connected OneDrive books. Reading progress, bookmarks, highlights, notes, audio progress and reading stats use shared sidecar files at the pinned OneDrive folder across iOS and Android. If two devices edit the same item, the app asks which version to keep."
+        },
+        {
+          "q": "Can I listen to audiobooks from OneDrive?",
+          "a": "Yes on iPhone, iPad and Android. Tap a track or a numbered folder to play a book. Playback can stream from OneDrive, download and sync for offline listening, and keep your position across devices."
+        },
+        {
+          "q": "Which formats work from OneDrive?",
+          "a": "Ebooks and comics: EPUB, PDF, CBZ, CBR, ZIP, RAR and TXT. Audio: M4B, MP3, M4A, AAC, FLAC, WAV and Opus on both platforms, plus AIFF and CAF on iOS and OGG, MKA and AMR on Android."
+        },
+        {
+          "q": "Does OneDrive use my Microsoft storage?",
+          "a": "Yes. Your books and audio stay in your OneDrive account; BiblioFuse does not upload them to its own server. Microsoft 365 or OneDrive storage limits apply."
+        },
+        {
+          "q": "Can I use OneDrive offline?",
+          "a": "Yes. Use Download & sync on a book, folder or audio item to keep an offline copy under Downloads. Offline progress and stats are reconciled with the OneDrive copy when the connection returns."
+        },
+        {
+          "q": "Is OneDrive free to use?",
+          "a": "BiblioFuse is free to download. Connecting OneDrive needs BiblioFuse Pro, sold monthly or yearly with a one-time lifetime option on Apple devices. Your Microsoft subscription is separate."
+        }
+      ],
+      "getApp": "Get BiblioFuse",
+      "getAppNote": "Free to download. OneDrive connections need BiblioFuse Pro.",
+      "syncLink": "What syncs with each kind of source",
+      "featuresLink": "All BiblioFuse features",
+      "aside": {
+        "title": "OneDrive",
+        "subtitle": "Direct cloud library in BiblioFuse",
+        "ebooksLabel": "Ebooks & comics",
+        "ebooks": "EPUB · PDF · CBZ · CBR · ZIP · RAR · TXT",
+        "audioLabel": "Audio",
+        "audio": "M4B · MP3 · M4A · AAC · FLAC · WAV · Opus",
+        "syncLabel": "Cross-device sync",
+        "sync": "Reading progress, audio progress & stats across iOS and Android",
+        "note": "Sign in with Microsoft — tokens stay on your device."
+      },
+      "disclaimer": "BiblioFuse is an independent app, not affiliated with or endorsed by Microsoft. OneDrive is a trademark of Microsoft Corporation."
+    },
+    "smbPage": {
+      "seoTitle": "SMB reader for iPhone, iPad and Android",
+      "seoDesc": "Browse SMB network shares in BiblioFuse: read EPUB, PDF, CBZ, CBR and TXT and play M4B, MP3, FLAC. Progress and stats sync across iOS and Android.",
+      "breadcrumb": "Direct SMB",
+      "h1": "Read and listen from your SMB network share",
+      "intro": "Connect a folder on your NAS or file server over SMB and browse it as a bookshelf on iPhone, iPad, Vision Pro and Android. BiblioFuse indexes supported ebooks, comics and audio, streams them from the share and keeps reading and listening progress and stats in sync across devices.",
+      "pills": [
+        "iPhone, iPad, Vision Pro and Android",
+        "SMB needs BiblioFuse Pro",
+        "Progress and stats sync across iOS and Android"
+      ],
+      "setupTitle": "Add your SMB folder",
+      "setup": [
+        {
+          "title": "iPhone, iPad and Vision Pro",
+          "list": [
+            "First connect to the SMB server in the <strong>Files</strong> app: <strong>Browse › ••• › Connect to Server</strong>.",
+            "In BiblioFuse, open <strong>Library</strong> (or <strong>Audio</strong>), tap <strong>Add › Add SMB Folder</strong>, or go to <strong>Settings › SMB › Add Folder</strong>.",
+            "Choose the mounted share or folder. BiblioFuse keeps a security-scoped bookmark so it can reconnect later.",
+            "If access expires after changing networks, choose <strong>Reconnect</strong> and grant the same folder again."
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "Open <strong>Library › Locations › Add SMB Folder</strong>, or <strong>Settings › Remote Library</strong>.",
+            "Enter the server address and port (445 unless your share uses another port), then sign in or choose <strong>Connect as Guest</strong> for a public share.",
+            "Pick the shared folder. It appears in Library, and audio appears in the Audio tab."
+          ]
+        }
+      ],
+      "featuresTitle": "What you can do",
+      "features": [
+        {
+          "title": "Ebooks, comics and audiobooks",
+          "items": [
+            "Ebooks and comics: EPUB, PDF, CBZ, CBR, ZIP, RAR and TXT",
+            "Audio: M4B, MP3, M4A, AAC, FLAC, WAV and Opus; AIFF and CAF on iOS, OGG, MKA and AMR on Android",
+            "Read Aloud with text-to-speech for EPUB and TXT",
+            "Highlights, notes, bookmarks, reading direction and page controls"
+          ]
+        },
+        {
+          "title": "Browse, stream and keep offline",
+          "items": [
+            "Folder-as-library browsing with covers, ratings, tags and filters",
+            "Stream books, comics and audio directly from the SMB share",
+            "Download & sync books, folders and audio for offline use",
+            "Copy books from your device to a writable SMB folder (Pro)"
+          ]
+        },
+        {
+          "title": "Sync across iOS and Android",
+          "items": [
+            "Reading progress, bookmarks, highlights and notes sync beside the book in the share",
+            "Reading stats sync through the shared statistics sidecar across iOS and Android",
+            "Listening progress syncs per track and per book across iOS and Android",
+            "Conflicting edits prompt you to choose which version to keep"
+          ]
+        }
+      ],
+      "limitsTitle": "Good to know",
+      "limits": [
+        "Direct SMB connections are on iPhone, iPad, Vision Pro and Android. SMB needs BiblioFuse Pro.",
+        "Progress, annotations, audio lists and stats sync through sidecar files in the share. The share must be writable for changes to sync back; read-only shares stay readable.",
+        "Audio formats depend on your device's decoder: iOS plays AIFF, CAF and Opus (iOS 18.4+); Android adds OGG, MKA and AMR.",
+        "On iOS the Files app must be able to reach the SMB server. If a share stops working, reconnect it in Files and choose Reconnect in BiblioFuse."
+      ],
+      "faqTitle": "Common questions",
+      "faq": [
+        {
+          "q": "How do I connect my NAS over SMB?",
+          "a": "On iPhone, iPad or Vision Pro connect to the server in the Files app (Browse › ••• › Connect to Server), then in BiblioFuse choose Library or Audio › Add › Add SMB Folder and pick the share. On Android open Library › Locations › Add SMB Folder, enter the server address and port, sign in and pick the folder."
+        },
+        {
+          "q": "Does progress sync between iPhone and Android?",
+          "a": "Yes when the share is writable. Reading progress, bookmarks, highlights, notes, audio progress and reading stats sync through shared sidecar files beside your books across iOS and Android. Conflicting edits prompt you to choose which version to keep."
+        },
+        {
+          "q": "Can I stream books and audiobooks without downloading?",
+          "a": "Yes. BiblioFuse reads supported pages and streams audio from the SMB share on demand, with the next numbered track buffered ahead. Download & sync keeps a copy on the device when you want to be offline."
+        },
+        {
+          "q": "Which formats work over SMB?",
+          "a": "Ebooks and comics: EPUB, PDF, CBZ, CBR, ZIP, RAR and TXT. Audio: M4B, MP3, M4A, AAC, FLAC, WAV and Opus on both platforms, plus AIFF and CAF on iOS and OGG, MKA and AMR on Android."
+        },
+        {
+          "q": "Can I listen to audiobooks over SMB?",
+          "a": "Yes on iPhone, iPad and Android. Tap a file to play, or play a numbered folder as one audiobook queue. Speed, chapters, sleep timer, smart rewind and track-end modes work with SMB streaming."
+        },
+        {
+          "q": "Is there a read-only option?",
+          "a": "A read-only share can be browsed and read, but progress, annotations, audio lists and stats cannot be written back until you grant write access. Books already downloaded stay readable."
+        },
+        {
+          "q": "Is SMB free to use?",
+          "a": "BiblioFuse is free to download. Connecting an SMB share needs BiblioFuse Pro, sold monthly or yearly with a one-time lifetime option on Apple devices."
+        }
+      ],
+      "getApp": "Get BiblioFuse",
+      "getAppNote": "Free to download. SMB connections need BiblioFuse Pro.",
+      "syncLink": "What syncs with each kind of source",
+      "featuresLink": "All BiblioFuse features",
+      "aside": {
+        "title": "Direct SMB",
+        "subtitle": "Direct cloud library in BiblioFuse",
+        "ebooksLabel": "Ebooks & comics",
+        "ebooks": "EPUB · PDF · CBZ · CBR · ZIP · RAR · TXT",
+        "audioLabel": "Audio",
+        "audio": "M4B · MP3 · M4A · AAC · FLAC · WAV · Opus",
+        "syncLabel": "Cross-device sync",
+        "sync": "Reading progress, audio progress & stats across iOS and Android",
+        "note": "Writable share for sync back; read-only shares stay readable."
+      },
+      "disclaimer": "BiblioFuse is an independent app. SMB is a networking protocol name; no third-party endorsement is implied."
+    },
+    "audiobookshelfPage": {
+      "seoTitle": "Audiobookshelf app for iPhone & Android",
+      "seoDesc": "Stream your Audiobookshelf library on iPhone, iPad and Android. Progress sync, listening stats, playlists and offline downloads. Needs BiblioFuse Pro.",
+      "breadcrumb": "Audiobookshelf",
+      "h1": "An Audiobookshelf app for iPhone, iPad and Android",
+      "intro": "BiblioFuse connects straight to your Audiobookshelf server, so your audiobooks stream in a native player and your listening progress stays in step with every device signed in to the same server.",
+      "pills": [
+        "Free to download",
+        "Audiobookshelf connection needs BiblioFuse Pro",
+        "iPhone, iPad and Android"
+      ],
+      "setupTitle": "Add your Audiobookshelf server",
+      "setup": [
+        {
+          "title": "iPhone and iPad",
+          "list": [
+            "Open <strong>Audio</strong>, tap <strong>+</strong> and choose <strong>Add Audiobookshelf</strong>, or go to <strong>Settings › Audiobookshelf › Add Server</strong>.",
+            "Enter your server address, for example <code>https://audiobookshelf.example.com</code>. The app adds <code>/api</code> itself.",
+            "Paste your API key, or choose username and password sign-in. Create a user on your Audiobookshelf server and copy the API key from its Settings.",
+            "Test the connection, then save. The server appears in the Audio tab's Locations."
+          ]
+        },
+        {
+          "title": "Android",
+          "list": [
+            "Open the Audio tab's Locations sheet and choose <strong>Add Audiobookshelf</strong>, or go to <strong>Settings › Remote Library › Audiobookshelf</strong>.",
+            "Enter the server URL, an optional name, then paste an API token or sign in with username and password.",
+            "Tap <strong>Connect</strong>. Your Audiobookshelf libraries appear in the Audio tab and on Home."
+          ]
+        }
+      ],
+      "shotAlt": "BiblioFuse Audio tab on iPhone showing audiobooks, listening progress and playback controls",
+      "shotCaption": "The Audio tab on iPhone",
+      "featuresTitle": "What you can do",
+      "features": [
+        {
+          "title": "Browse and play",
+          "items": [
+            "Libraries, series, collections, playlists and personalized shelves",
+            "Stream multi-track books directly from your server",
+            "Search and sort your Audiobookshelf library",
+            "All, Recently added, Explore, Series, Collections and Playlists views (iPhone, iPad, Android)"
+          ]
+        },
+        {
+          "title": "Listen your way",
+          "items": [
+            "Chapters, skip ±15/30 seconds, 0.5–2.0× speed and a sleep timer",
+            "Smart rewind, interruption recovery, lock-screen controls and a floating mini player",
+            "Server bookmarks and chapter navigation",
+            "Now Playing support and background audio"
+          ]
+        },
+        {
+          "title": "Offline listening",
+          "items": [
+            "Download books from the server for offline listening",
+            "Offline listening syncs back when the server is reachable",
+            "A conflict prompt lets you choose Device or Server when progress moved elsewhere"
+          ]
+        },
+        {
+          "title": "Sync, stats and lists",
+          "items": [
+            "Listening progress syncs with the Audiobookshelf server every 15 seconds and on pause or seek",
+            "Listening stats: activity heatmap, listened time, active days, longest streak, authors, narrators and genres",
+            "Add and remove books in Audiobookshelf playlists and collections (iPhone, iPad, Android)",
+            "Progress stays aligned across every device signed in to the same server"
+          ]
+        }
+      ],
+      "limitsTitle": "What it doesn't do",
+      "limits": [
+        "Audiobookshelf playback and downloads are on iPhone, iPad and Android. BiblioFuse for Mac, Apple TV, Vision Pro and Windows cannot connect to Audiobookshelf.",
+        "Series are read-only and come from your server metadata. Playlists and collections are managed on the server.",
+        "Podcast libraries are hidden; BiblioFuse focuses on audiobooks.",
+        "If a file's codec cannot be decoded on your device (for example OGG Vorbis on iOS), playback depends on the server's HLS transcode being enabled."
+      ],
+      "faqTitle": "Common questions",
+      "faq": [
+        {
+          "q": "Is BiblioFuse free to use with Audiobookshelf?",
+          "a": "The app is free to download. Connecting to Audiobookshelf needs BiblioFuse Pro, sold monthly or yearly, with a one-time lifetime option on Apple devices. Books you already downloaded stay playable."
+        },
+        {
+          "q": "What do I need on my Audiobookshelf server?",
+          "a": "A user account and either its API key (copied from the server's Settings) or a username and password. Your device must be able to reach the server on your network or through HTTPS or a VPN such as Tailscale."
+        },
+        {
+          "q": "Which audio formats does it support?",
+          "a": "On iPhone and iPad: M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF and Opus on iOS 18.4 or later. On Android: MP3, M4B, M4A, AAC, FLAC, WAV, OGG, Opus, MKA and AMR. Undecodable direct files fall back to the server's HLS transcode when available."
+        },
+        {
+          "q": "Do my listening progress and stats sync?",
+          "a": "Yes. Progress syncs with your Audiobookshelf server every 15 seconds of listening and on pause or seek, then resumes at the server's saved position on any device signed in to the same account. Listening stats come from the server's activity and session history."
+        },
+        {
+          "q": "Can I listen offline?",
+          "a": "Yes. Download a book from its details or long-press menu. Offline listening is logged and sent to the server when it becomes reachable, with a Device or Server choice if the server moved on."
+        },
+        {
+          "q": "Can I manage playlists and collections?",
+          "a": "Yes on iPhone, iPad and Android. Add or remove books in existing playlists and collections. Series stay read-only because the server derives them from book metadata."
+        },
+        {
+          "q": "Does it work away from home?",
+          "a": "Yes if your device can reach the server. Use a VPN such as Tailscale or a public HTTPS address. Treat your API key like a password and never expose an unprotected server to the internet."
+        },
+        {
+          "q": "Why are my podcasts missing?",
+          "a": "BiblioFuse shows Audiobookshelf book libraries and hides podcast libraries so the Audio tab focuses on audiobooks."
+        }
+      ],
+      "getApp": "Get BiblioFuse",
+      "getAppNote": "Free to download. Audiobookshelf connection needs BiblioFuse Pro.",
+      "syncLink": "What syncs with each kind of source",
+      "featuresLink": "All BiblioFuse features",
+      "disclaimer": "BiblioFuse is an independent app, not affiliated with or endorsed by the Audiobookshelf project.",
+      "shotWidth": 600,
+      "shotHeight": 1304
     }
   },
   "featureMatrix": {
@@ -3092,7 +3766,7 @@
       },
       "smb-onedrive": {
         "label": "Direct SMB & OneDrive libraries",
-        "note": "Browse SMB and OneDrive folders. Supported reading data syncs beside the book."
+        "note": "Browse SMB and OneDrive folders for ebooks, comics and audio. Reading data and audio progress sync beside the files through sidecars."
       },
       "folder-download-sync": {
         "label": "Folder downloads & Downloaded filter",
@@ -3100,7 +3774,7 @@
       },
       "library-fast-scroll": {
         "label": "Library fast scroll",
-        "note": "Drag the scroll handle to move through large libraries across content sources."
+        "note": "Drag the scroll handle to move through large libraries across content sources, with a Go to Top button."
       },
       "calibre-qr-password": {
         "label": "Calibre password import by QR",
@@ -3159,7 +3833,7 @@
       },
       "opds": {
         "label": "OPDS 1.x + OPDS-PSE streaming",
-        "note": "Comics a page at a time. OPDS 2.0 is not supported."
+        "note": "Comics and audio in the Library and Audio tabs; catalogs split by tab. OPDS 2.0 is not supported."
       },
       "kavita-sync": {
         "label": "Kavita position, bookmark & annotation (highlight/note) sync",
@@ -3303,7 +3977,7 @@
       },
       "home-dashboard": {
         "label": "Home dashboard",
-        "note": "Continue reading, recently modified books, recent highlights and reading progress for the bookshelf you pick. This device is free; other bookshelves need Pro."
+        "note": "Continue reading, continue listening, recently modified books, recent highlights and progress for the bookshelf you pick. This device is free; other bookshelves need Pro."
       },
       "kavita-reading-stats": {
         "label": "Kavita reading stats on Home",
@@ -3320,6 +3994,66 @@
       "convert-to-epub": {
         "label": "Convert comics to EPUB",
         "note": "Turn PDF, CBZ, ZIP, CBR and RAR comics into EPUB 2 or EPUB 3."
+      },
+      "audio-tab-player": {
+        "label": "Audio tab & audiobook player",
+        "note": "Dedicated Audio tab with local, iCloud, SMB, OneDrive, OPDS and Audiobookshelf playback: chapters, speed, sleep timer, smart rewind, offline copies and a floating now-playing player."
+      },
+      "format-audio": {
+        "label": "Audiobook & audio formats",
+        "note": "M4B, MP3, M4A, AAC, FLAC, WAV and Opus; iOS adds AIFF and CAF, Android adds OGG, MKA and AMR. OGG Vorbis is not indexed on iOS."
+      },
+      "audiobookshelf": {
+        "label": "Audiobookshelf server",
+        "note": "Connect an Audiobookshelf server to browse libraries, series, collections and playlists, stream with progress sync, chapters, speed, sleep timer, smart rewind and offline downloads."
+      },
+      "smb-audio-streaming": {
+        "label": "Stream SMB & OneDrive audio",
+        "note": "Stream audio directly from Pro SMB and OneDrive folders, with next-track buffering, seekable SMB reads and per-track progress sidecars shared between iOS and Android."
+      },
+      "opds-audio": {
+        "label": "OPDS audio",
+        "note": "Audio-only OPDS publications play in the Audio tab while mixed publications appear in both tabs. Catalogs split by tab; the demo catalog is free, other catalogs need Pro."
+      },
+      "audio-lists": {
+        "label": "Audio playlists & collections",
+        "note": "Source-scoped playlists and collections for connected audio folders, with sidecar sync for SMB and OneDrive. Local-device lists stay on the device."
+      },
+      "abs-lists": {
+        "label": "Audiobookshelf playlists & collections",
+        "note": "Browse server playlists and collections, and add or remove books from them."
+      },
+      "audio-playback-modes": {
+        "label": "Track-end playback modes",
+        "note": "Choose auto next, repeat folder, repeat track or stop after track for local, SMB and OneDrive audio sequences."
+      },
+      "listening-stats": {
+        "label": "Audiobookshelf listening stats",
+        "note": "Listening activity heatmap, listened time, active days, longest streak and interests by author, narrator and genre."
+      },
+      "consumption-stats": {
+        "label": "Reading & listening stats per source",
+        "note": "Per-source reading and listening activity: time read, pages read, listening time, heatmaps and streaks, with sidecar sync for connected folders and hosts."
+      },
+      "premium-themes": {
+        "label": "Pro app themes",
+        "note": "Six Pro themes — Parchment, Nocturne, Ocean Glass, Sage Clay, Amber Keys and Dusk Neon — restyle the tab bar, Home shelf, covers and stats. Standard stays free."
+      },
+      "reader-look": {
+        "label": "Reader Look: colours, fonts & layout",
+        "note": "Page colours (Auto, Light, Sepia, Dark free; Pro presets and custom slots), fonts including CJK faces, margins, alignment, hyphenation and page-coloured reader bars."
+      },
+      "demo-catalog": {
+        "label": "Free demo catalog",
+        "note": "Official BiblioFuse OPDS demo catalog with CBZ, EPUB and M4B samples, free without Pro from onboarding, Settings and Locations."
+      },
+      "themed-covers": {
+        "label": "Generated covers for coverless books",
+        "note": "Themed cover art for books and audio files without cover images."
+      },
+      "rebuild-thumbnails": {
+        "label": "Rebuild folder thumbnails",
+        "note": "Clear cached folder thumbnails and rebuild covers, including four-cover folder mosaics."
       }
     },
     "specs": {
@@ -3343,11 +4077,11 @@
       "library-sources": {
         "label": "Library sources",
         "values": {
-          "ios": "Local · iCloud · SMB · OneDrive · a BiblioFuse host",
+          "ios": "Local · iCloud · SMB · OneDrive · a BiblioFuse host · Audiobookshelf",
           "macos": "Local · iCloud · SMB / NAS",
           "visionos": "Local · iCloud · SMB · OneDrive · a BiblioFuse host",
           "tvos": "A BiblioFuse host only",
-          "android": "Local · external folders · SMB · OneDrive · a BiblioFuse host",
+          "android": "Local · external folders · SMB · OneDrive · a BiblioFuse host · Audiobookshelf",
           "androidtv": "A BiblioFuse host only",
           "windows": "Local · iCloud · SMB / NAS",
           "nas": "Its own attached or network storage"
@@ -3400,6 +4134,18 @@
         "notes": {
           "android": "Adds German",
           "androidtv": "Adds German"
+        }
+      },
+      "audio-formats": {
+        "label": "Audio formats",
+        "note": null,
+        "values": {
+          "ios": "M4B · MP3 · M4A · AAC · FLAC · WAV · AIFF · CAF · Opus",
+          "android": "MP3 · M4B · M4A · AAC · FLAC · WAV · OGG · Opus · MKA · AMR"
+        },
+        "notes": {
+          "ios": "Opus needs iOS 18.4 or later",
+          "android": "Audio tab on iPhone, iPad and Android"
         }
       }
     }
