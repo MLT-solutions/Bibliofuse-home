@@ -2039,6 +2039,16 @@
             "Reading progress syncs with Komga for CBZ, CBR, EPUB and PDF",
             "An EPUB resumes at the passage you stopped at, not only the chapter"
           ]
+        },
+        {
+          "title": "Manage from the long-press menu",
+          "items": [
+            "Long-press a series to mark all read or unread, or choose Add to Collection…",
+            "Long-press a book for Mark as Read, Mark as Unread, Reset Progress or Read Again, and Add to Reading List…",
+            "Create new collections and reading lists while adding or from the manage screen, then rename or delete them from their long-press menu",
+            "Inside a collection or reading list, long-press an item to remove it",
+            "Select mode downloads or removes several books at once"
+          ]
         }
       ],
       "limitsTitle": "What it doesn't do",
@@ -2156,6 +2166,16 @@
           "items": [
             "Reading progress and bookmarks for CBZ, CBR, EPUB and PDF",
             "EPUB highlights and notes, both ways, in your server's highlight colours"
+          ]
+        },
+        {
+          "title": "Manage from the long-press menu",
+          "items": [
+            "Long-press a series to add or remove it from Want to Read, add it to a Collection or Reading List, or mark the whole series read or unread",
+            "Long-press a book for Mark as Read, Mark as Unread, Reset Progress or Read Again, and Add to Reading List…",
+            "Create new collections and reading lists while adding or from the manage screen, then rename or delete them from their long-press menu",
+            "Inside a collection or reading list, long-press an item to remove it",
+            "Select mode downloads or removes several books at once"
           ]
         }
       ],
@@ -2277,6 +2297,15 @@
             "Reading progress and bookmarks for TXT, EPUB, CBZ and CBR",
             "Highlights and notes for TXT and EPUB"
           ]
+        },
+        {
+          "title": "Manage offline copies from the long-press menu",
+          "items": [
+            "Long-press a book to Download for Offline, Cancel Download, Retry a failed download or Remove Download",
+            "Long-press a folder for Download & Sync, or Stop Syncing Folder once synced (removes its offline copies)",
+            "Use selection mode to download or remove several books at once, then filter the shelf to Downloaded",
+            "Calibre stays read-only for server lists: there are no collection, reading-list or Want to Read actions on its catalog"
+          ]
         }
       ],
       "limits": [
@@ -2385,6 +2414,15 @@
           "items": [
             "Download books to read without a connection",
             "Download and sync a whole catalog folder (iPhone, iPad, Android)"
+          ]
+        },
+        {
+          "title": "Manage offline copies from the long-press menu",
+          "items": [
+            "Long-press a book to Download for Offline, Cancel Download, Retry a failed download or Remove Download",
+            "Long-press a folder for Download & Sync, or Stop Syncing Folder once synced (removes its offline copies)",
+            "Use selection mode to download or remove several books at once, then filter the shelf to Downloaded",
+            "Standard OPDS is read-only for server lists: collections, reading lists and Want to Read are not part of the protocol"
           ]
         }
       ],
@@ -3278,6 +3316,16 @@
             "Your books and sidecar data stay in your own iCloud account",
             "No BiblioFuse account or upload server"
           ]
+        },
+        {
+          "title": "Long-press actions",
+          "items": [
+            "Long-press a book for Open, Share, Rename, Edit metadata (rating and tags), Copy to Remote…, Analyze file size…, Download or Remove Download, and Delete",
+            "Long-press a folder for Download & Sync, or Stop Syncing Folder once synced (removes its offline copies)",
+            "Long-press an audio folder for Play folder as audiobook, or a track for Details and Download (iPhone, iPad)",
+            "Selection mode edits tags and rating, shares or deletes several books at once",
+            "iCloud has no server-side collections, reading lists or Want to Read; use tags and ratings to organise the shelf"
+          ]
         }
       ],
       "limitsTitle": "Good to know",
@@ -3394,6 +3442,17 @@
             "Reading stats sync through the shared statistics sidecar across iOS and Android",
             "Listening progress syncs per track and per book across iOS and Android",
             "Conflicting edits prompt you to choose which version to keep"
+          ]
+        },
+        {
+          "title": "Long-press actions",
+          "items": [
+            "Long-press a book for Open, Share, Edit metadata (rating and tags), Analyze file size…, Download or Remove Download, and Delete",
+            "Rename sets a local display title on iPhone and iPad; the OneDrive file keeps its name",
+            "Long-press a folder for Download & Sync, or Stop Syncing Folder once synced (removes its offline copies)",
+            "Select mode downloads or removes several books and folders at once",
+            "Audio on Android: long-press a track or folder for Add to playlist… or Add to collection…, create new playlists and collections, remove entries, and delete a list from its header",
+            "OneDrive has no reading lists or Want to Read; audio playlists and collections on Android are stored in OneDrive"
           ]
         }
       ],
@@ -3630,12 +3689,22 @@
           ]
         },
         {
-          "title": "Sync, stats and lists",
+          "title": "Sync & stats",
           "items": [
             "Listening progress syncs with the Audiobookshelf server every 15 seconds and on pause or seek",
             "Listening stats: activity heatmap, listened time, active days, longest streak, authors, narrators and genres",
-            "Add and remove books in Audiobookshelf playlists and collections (iPhone, iPad, Android)",
+            "Playlists and collections stay in sync with your Audiobookshelf server",
             "Progress stays aligned across every device signed in to the same server"
+          ]
+        },
+        {
+          "title": "Manage playlists & collections",
+          "items": [
+            "Long-press a book for Details, Add to playlist…, Add to collection…, Download or Remove Download",
+            "The picker shows a checkmark on lists that already hold the book; tap to add or remove it",
+            "Long-press a playlist or collection to delete it, or use Select to remove several books at once (Android)",
+            "Create a new playlist or collection with the book included from the picker (Android)",
+            "On Android, the long-press menu also shows Remove from playlist/collection · name for each list the book is in"
           ]
         }
       ],

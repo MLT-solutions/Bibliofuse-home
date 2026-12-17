@@ -2523,6 +2523,16 @@
             "O progresso de leitura sincroniza com o Komga em CBZ, CBR, EPUB e PDF",
             "Um EPUB continua no trecho em que você parou, não apenas no capítulo"
           ]
+        },
+        {
+          "title": "Gerir a partir do menu de toque longo",
+          "items": [
+            "Toque sem soltar numa série para marcar tudo como lido ou não lido, ou escolha Adicionar à coleção…",
+            "Toque sem soltar num livro para Marcar como lido, Marcar como não lido, Repor progresso ou Ler novamente, e Adicionar à lista de leitura…",
+            "Crie novas coleções e listas de leitura ao adicionar ou no ecrã de gestão, e depois renomeie-as ou elimine-as a partir do respetivo menu de toque longo",
+            "Dentro de uma coleção ou lista de leitura, toque sem soltar num item para o remover",
+            "O modo de seleção transfere ou remove vários livros de uma vez"
+          ]
         }
       ],
       "limitsTitle": "O que ele não faz",
@@ -2640,6 +2650,16 @@
           "items": [
             "Progresso de leitura e marcadores em CBZ, CBR, EPUB e PDF",
             "Destaques e notas em EPUB, nos dois sentidos, com as cores do seu servidor"
+          ]
+        },
+        {
+          "title": "Gerir a partir do menu de toque longo",
+          "items": [
+            "Toque sem soltar numa série para a adicionar a Quero ler ou remover de lá, adicioná-la a uma coleção ou lista de leitura, ou marcar a série inteira como lida ou não lida",
+            "Toque sem soltar num livro para Marcar como lido, Marcar como não lido, Repor progresso ou Ler novamente, e Adicionar à lista de leitura…",
+            "Crie novas coleções e listas de leitura ao adicionar ou no ecrã de gestão, e depois renomeie-as ou elimine-as a partir do respetivo menu de toque longo",
+            "Dentro de uma coleção ou lista de leitura, toque sem soltar num item para o remover",
+            "O modo de seleção transfere ou remove vários livros de uma vez"
           ]
         }
       ],
@@ -2761,6 +2781,15 @@
             "Progresso de leitura e marcadores em TXT, EPUB, CBZ e CBR",
             "Destaques e notas em TXT e EPUB"
           ]
+        },
+        {
+          "title": "Gerir cópias offline a partir do menu de toque longo",
+          "items": [
+            "Toque sem soltar num livro para Transferir para uso offline, Cancelar transferência, Repetir uma transferência falhada ou Remover transferência",
+            "Toque sem soltar numa pasta para Transferir e sincronizar, ou Parar de sincronizar pasta depois de sincronizada (remove as respetivas cópias offline)",
+            "Use o modo de seleção para transferir ou remover vários livros de uma vez e, em seguida, filtre a estante para Transferidos",
+            "O Calibre continua só de leitura para listas do servidor: não há ações de coleções, listas de leitura ou Quero ler no seu catálogo"
+          ]
         }
       ],
       "limits": [
@@ -2869,6 +2898,15 @@
           "items": [
             "Baixe livros para ler sem conexão",
             "Baixe e sincronize uma pasta inteira do catálogo (iPhone, iPad, Android)"
+          ]
+        },
+        {
+          "title": "Gerir cópias offline a partir do menu de toque longo",
+          "items": [
+            "Toque sem soltar num livro para Transferir para uso offline, Cancelar transferência, Repetir uma transferência falhada ou Remover transferência",
+            "Toque sem soltar numa pasta para Transferir e sincronizar, ou Parar de sincronizar pasta depois de sincronizada (remove as respetivas cópias offline)",
+            "Use o modo de seleção para transferir ou remover vários livros de uma vez e, em seguida, filtre a estante para Transferidos",
+            "O OPDS padrão é só de leitura para listas do servidor: coleções, listas de leitura e Quero ler não fazem parte do protocolo"
           ]
         }
       ],
@@ -3286,6 +3324,16 @@
             "Os seus livros e dados sidecar ficam na sua própria conta iCloud",
             "Sem conta BiblioFuse nem servidor de envio"
           ]
+        },
+        {
+          "title": "Ações de toque longo",
+          "items": [
+            "Toque sem soltar num livro para Abrir, Partilhar, Renomear, Editar metadados (classificação e etiquetas), Copiar para remoto…, Analisar tamanho do ficheiro…, Transferir ou Remover transferência, e Eliminar",
+            "Toque sem soltar numa pasta para Transferir e sincronizar, ou Parar de sincronizar pasta depois de sincronizada (remove as respetivas cópias offline)",
+            "Toque sem soltar numa pasta de áudio para Reproduzir pasta como audiolivro, ou numa faixa para Detalhes e Transferir (iPhone, iPad)",
+            "O modo de seleção edita etiquetas e classificação, partilha ou elimina vários livros de uma vez",
+            "O iCloud não tem coleções, listas de leitura ou Quero ler do lado do servidor; use etiquetas e classificações para organizar a estante"
+          ]
         }
       ],
       "limitsTitle": "Convém saber",
@@ -3402,6 +3450,17 @@
             "As estatísticas de leitura são sincronizadas por meio do sidecar compartilhado de estatísticas entre iOS e Android",
             "O progresso de audição é sincronizado por faixa e por livro entre iOS e Android",
             "Edições em conflito solicitam que você escolha qual versão manter"
+          ]
+        },
+        {
+          "title": "Ações de toque longo",
+          "items": [
+            "Toque sem soltar num livro para Abrir, Partilhar, Editar metadados (classificação e etiquetas), Analisar tamanho do ficheiro…, Transferir ou Remover transferência, e Eliminar",
+            "Renomear define um título de apresentação local no iPhone e iPad; o ficheiro do OneDrive mantém o nome",
+            "Toque sem soltar numa pasta para Transferir e sincronizar, ou Parar de sincronizar pasta depois de sincronizada (remove as respetivas cópias offline)",
+            "O modo de seleção transfere ou remove vários livros e pastas de uma vez",
+            "Áudio no Android: toque sem soltar numa faixa ou pasta para Adicionar à lista de reprodução… ou Adicionar à coleção…, crie novas listas de reprodução e coleções, remova entradas e elimine uma lista a partir do cabeçalho",
+            "O OneDrive não tem listas de leitura nem Quero ler; as listas de reprodução e coleções de áudio no Android são guardadas no OneDrive"
           ]
         }
       ],
@@ -3638,12 +3697,22 @@
           ]
         },
         {
-          "title": "Sincronização, estatísticas e listas",
+          "title": "Sincronização e estatísticas",
           "items": [
             "O progresso de audição sincroniza com o servidor Audiobookshelf a cada 15 segundos e ao pausar ou avançar",
             "Estatísticas de audição: mapa de calor de atividade, tempo ouvido, dias ativos, maior sequência, autores, narradores e géneros",
-            "Adicione e remova livros em listas de reprodução e coleções do Audiobookshelf (iPhone, iPad, Android)",
+            "As listas de reprodução e coleções mantêm-se sincronizadas com o seu servidor Audiobookshelf",
             "O progresso mantém-se alinhado em todos os dispositivos com sessão iniciada no mesmo servidor"
+          ]
+        },
+        {
+          "title": "Gerir listas de reprodução e coleções",
+          "items": [
+            "Toque sem soltar num livro para Detalhes, Adicionar à lista de reprodução…, Adicionar à coleção…, Transferir ou Remover transferência",
+            "O seletor mostra uma marca de verificação nas listas que já contêm o livro; toque para o adicionar ou remover",
+            "Toque sem soltar numa lista de reprodução ou coleção para a eliminar, ou use Selecionar para remover vários livros de uma vez (Android)",
+            "Crie uma nova lista de reprodução ou coleção com o livro incluído a partir do seletor (Android)",
+            "No Android, o menu de toque longo também mostra Remover da lista de reprodução/coleção · nome para cada lista em que o livro está"
           ]
         }
       ],

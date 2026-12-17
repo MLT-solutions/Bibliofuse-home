@@ -2523,6 +2523,16 @@
             "El progreso de lectura se sincroniza con Komga en CBZ, CBR, EPUB y PDF",
             "Un EPUB continúa en el pasaje donde lo dejaste, no solo en el capítulo"
           ]
+        },
+        {
+          "title": "Gestiona desde el menú de pulsación larga",
+          "items": [
+            "Mantén pulsada una serie para marcarla entera como leída o no leída, o elige Añadir a colección…",
+            "Mantén pulsado un libro para Marcar como leído, Marcar como no leído, Restablecer progreso o Leer de nuevo, y Añadir a lista de lectura…",
+            "Crea colecciones y listas de lectura nuevas al añadir o desde la pantalla de gestión, y luego renómbralas o elimínalas desde su menú de pulsación larga",
+            "Dentro de una colección o lista de lectura, mantén pulsado un elemento para quitarlo",
+            "El modo de selección descarga o elimina varios libros a la vez"
+          ]
         }
       ],
       "limitsTitle": "Lo que no hace",
@@ -2640,6 +2650,16 @@
           "items": [
             "Progreso de lectura y marcadores en CBZ, CBR, EPUB y PDF",
             "Resaltados y notas de EPUB, en ambos sentidos, con los colores de tu servidor"
+          ]
+        },
+        {
+          "title": "Gestiona desde el menú de pulsación larga",
+          "items": [
+            "Mantén pulsada una serie para añadirla o quitarla de Quiero leer, añadirla a una colección o lista de lectura, o marcarla entera como leída o no leída",
+            "Mantén pulsado un libro para Marcar como leído, Marcar como no leído, Restablecer progreso o Leer de nuevo, y Añadir a lista de lectura…",
+            "Crea colecciones y listas de lectura nuevas al añadir o desde la pantalla de gestión, y luego renómbralas o elimínalas desde su menú de pulsación larga",
+            "Dentro de una colección o lista de lectura, mantén pulsado un elemento para quitarlo",
+            "El modo de selección descarga o elimina varios libros a la vez"
           ]
         }
       ],
@@ -2761,6 +2781,15 @@
             "Progreso de lectura y marcadores en TXT, EPUB, CBZ y CBR",
             "Resaltados y notas en TXT y EPUB"
           ]
+        },
+        {
+          "title": "Gestiona las copias sin conexión desde el menú de pulsación larga",
+          "items": [
+            "Mantén pulsado un libro para Descargar para uso sin conexión, Cancelar descarga, Reintentar una descarga fallida o Eliminar descarga",
+            "Mantén pulsada una carpeta para Descargar y sincronizar, o Dejar de sincronizar carpeta una vez sincronizada (elimina sus copias sin conexión)",
+            "Usa el modo de selección para descargar o eliminar varios libros a la vez y filtra después la estantería por Descargado",
+            "Calibre sigue siendo de solo lectura para las listas del servidor: no hay acciones de colección, lista de lectura ni Quiero leer en su catálogo"
+          ]
         }
       ],
       "limits": [
@@ -2869,6 +2898,15 @@
           "items": [
             "Descarga libros para leerlos sin conexión",
             "Descarga y sincroniza una carpeta entera del catálogo (iPhone, iPad, Android)"
+          ]
+        },
+        {
+          "title": "Gestiona las copias sin conexión desde el menú de pulsación larga",
+          "items": [
+            "Mantén pulsado un libro para Descargar para uso sin conexión, Cancelar descarga, Reintentar una descarga fallida o Eliminar descarga",
+            "Mantén pulsada una carpeta para Descargar y sincronizar, o Dejar de sincronizar carpeta una vez sincronizada (elimina sus copias sin conexión)",
+            "Usa el modo de selección para descargar o eliminar varios libros a la vez y filtra después la estantería por Descargado",
+            "El OPDS estándar es de solo lectura para las listas del servidor: las colecciones, las listas de lectura y Quiero leer no forman parte del protocolo"
           ]
         }
       ],
@@ -3286,6 +3324,16 @@
             "Tus libros y datos auxiliares permanecen en tu propia cuenta de iCloud",
             "Sin cuenta de BiblioFuse ni servidor de carga"
           ]
+        },
+        {
+          "title": "Acciones de pulsación larga",
+          "items": [
+            "Mantén pulsado un libro para Abrir, Compartir, Renombrar, Editar metadatos (valoración y etiquetas), Copiar a remoto…, Analizar tamaño del archivo…, Descargar o Eliminar descarga, y Eliminar",
+            "Mantén pulsada una carpeta para Descargar y sincronizar, o Dejar de sincronizar carpeta una vez sincronizada (elimina sus copias sin conexión)",
+            "Mantén pulsada una carpeta de audio para Reproducir carpeta como audiolibro, o una pista para Detalles y Descargar (iPhone, iPad)",
+            "El modo de selección edita etiquetas y valoración, comparte o elimina varios libros a la vez",
+            "iCloud no tiene colecciones, listas de lectura ni Quiero leer en el servidor; usa etiquetas y valoraciones para organizar la estantería"
+          ]
         }
       ],
       "limitsTitle": "Conviene saber",
@@ -3402,6 +3450,17 @@
             "Las estadísticas de lectura se sincronizan mediante el archivo auxiliar de estadísticas compartido entre iOS y Android",
             "El progreso de escucha se sincroniza por pista y por libro entre iOS y Android",
             "Si hay ediciones en conflicto, la app te pide que elijas qué versión conservar"
+          ]
+        },
+        {
+          "title": "Acciones de pulsación larga",
+          "items": [
+            "Mantén pulsado un libro para Abrir, Compartir, Editar metadatos (valoración y etiquetas), Analizar tamaño del archivo…, Descargar o Eliminar descarga, y Eliminar",
+            "Renombrar establece un título de visualización local en iPhone y iPad; el archivo de OneDrive conserva su nombre",
+            "Mantén pulsada una carpeta para Descargar y sincronizar, o Dejar de sincronizar carpeta una vez sincronizada (elimina sus copias sin conexión)",
+            "El modo de selección descarga o elimina varios libros y carpetas a la vez",
+            "Audio en Android: mantén pulsada una pista o carpeta para Añadir a lista de reproducción… o Añadir a colección…, crea listas de reproducción y colecciones nuevas, elimina entradas y elimina una lista desde su encabezado",
+            "OneDrive no tiene listas de lectura ni Quiero leer; las listas de reproducción y colecciones de audio en Android se guardan en OneDrive"
           ]
         }
       ],
@@ -3638,12 +3697,22 @@
           ]
         },
         {
-          "title": "Sincronización, estadísticas y listas",
+          "title": "Sincronización y estadísticas",
           "items": [
             "El progreso de escucha se sincroniza con el servidor Audiobookshelf cada 15 segundos y al pausar o buscar",
             "Estadísticas de escucha: mapa de calor de actividad, tiempo escuchado, días activos, racha más larga, autores, narradores y géneros",
-            "Añade y quita libros en listas de reproducción y colecciones de Audiobookshelf (iPhone, iPad, Android)",
+            "Las listas de reproducción y colecciones se mantienen sincronizadas con tu servidor Audiobookshelf",
             "El progreso se mantiene alineado en todos los dispositivos conectados al mismo servidor"
+          ]
+        },
+        {
+          "title": "Gestiona listas de reproducción y colecciones",
+          "items": [
+            "Mantén pulsado un libro para Detalles, Añadir a lista de reproducción…, Añadir a colección…, Descargar o Eliminar descarga",
+            "El selector muestra una marca de verificación en las listas que ya contienen el libro; toca para añadirlo o quitarlo",
+            "Mantén pulsada una lista de reproducción o colección para eliminarla, o usa Seleccionar para quitar varios libros a la vez (Android)",
+            "Crea una lista de reproducción o colección nueva con el libro incluido desde el selector (Android)",
+            "En Android, el menú de pulsación larga también muestra Eliminar de lista de reproducción/colección · nombre para cada lista en la que está el libro"
           ]
         }
       ],

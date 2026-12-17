@@ -140,7 +140,19 @@ across iOS and Android through shared sidecars for SMB/OneDrive while iCloud sta
 Apple devices. The Audiobookshelf page uses the localized ASC 05-audio screenshot
 (`add-server-ios*.jpg`, 600×1304) and `shotWidth`/`shotHeight` on `audiobookshelfPage`.
 `ServerReaderPage` also emits `HowTo` JSON-LD built from `p.setup` alongside the FAQ
-schema. NAS setup guides (`NasSetupPage.jsx`) now render a "What you can do"
+schema. Each source's "What you can do" `features` list must include the long-press /
+context-menu management actions enabled for that source in the iOS and Android code
+(2026-12-17): Komga (Mark read/unread/reset/read again, Add to Collection for series,
+Add to Reading List for books, create/rename/delete collections & reading lists, remove
+inside a list), Kavita (the same plus Want to Read on series and series-level reading
+list adds), Audiobookshelf (Add to playlist/collection picker with checkmarks, Details,
+Download/Remove Download; create/delete lists and multi-select removal on Android),
+iCloud and OneDrive (open, share, rename, edit metadata/rating/tags, analyze file size,
+copy to Remote on iCloud, download/remove download, folder Download & Sync, audio
+long-press actions; Android OneDrive audio adds playlist/collection creation and
+removal), and Calibre/OPDS (managed offline download actions and folder sync only,
+read-only server lists). SMB and Docker pages are excluded because their right-click
+context menus are not enabled. NAS setup guides (`NasSetupPage.jsx`) now render a "What you can do"
 `featuresTitle`/`features` grid between the screenshots and FAQ, mirroring Kavita.
 
 Translated in all 11 locales, like the NAS setup pages. A translated setup step must use the

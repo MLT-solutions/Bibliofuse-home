@@ -2523,6 +2523,16 @@
             "Kemajuan bacaan disegerakkan dengan Komga untuk CBZ, CBR, EPUB dan PDF",
             "EPUB disambung pada petikan tempat anda berhenti, bukan sekadar awal bab"
           ]
+        },
+        {
+          "title": "Urus dari menu tekan lama",
+          "items": [
+            "Tekan lama siri untuk menanda semua sebagai dibaca atau belum dibaca, atau pilih Tambah ke Koleksi…",
+            "Tekan lama buku untuk Tanda sebagai Dibaca, Tanda sebagai Belum Dibaca, Set Semula Kemajuan atau Baca Semula, serta Tambah ke Senarai Bacaan…",
+            "Cipta koleksi dan senarai bacaan baharu semasa menambah atau daripada skrin urus, kemudian namakan semula atau padam daripadanya melalui menu tekan lama",
+            "Dalam koleksi atau senarai bacaan, tekan lama item untuk membuangnya",
+            "Mod pilih memuat turun atau membuang beberapa buku sekaligus"
+          ]
         }
       ],
       "limitsTitle": "Apa yang tidak disokong",
@@ -2640,6 +2650,16 @@
           "items": [
             "Kemajuan bacaan dan penanda buku untuk CBZ, CBR, EPUB dan PDF",
             "Serlahan dan nota EPUB, dua hala, dalam warna serlahan pelayan anda"
+          ]
+        },
+        {
+          "title": "Urus dari menu tekan lama",
+          "items": [
+            "Tekan lama siri untuk menambah atau membuangnya daripada Ingin Dibaca, menambahkannya ke Koleksi atau Senarai Bacaan, atau menanda keseluruhan siri sebagai dibaca atau belum dibaca",
+            "Tekan lama buku untuk Tanda sebagai Dibaca, Tanda sebagai Belum Dibaca, Set Semula Kemajuan atau Baca Semula, serta Tambah ke Senarai Bacaan…",
+            "Cipta koleksi dan senarai bacaan baharu semasa menambah atau daripada skrin urus, kemudian namakan semula atau padam daripadanya melalui menu tekan lama",
+            "Dalam koleksi atau senarai bacaan, tekan lama item untuk membuangnya",
+            "Mod pilih memuat turun atau membuang beberapa buku sekaligus"
           ]
         }
       ],
@@ -2761,6 +2781,15 @@
             "Kemajuan bacaan dan penanda buku untuk TXT, EPUB, CBZ dan CBR",
             "Serlahan dan nota untuk TXT dan EPUB"
           ]
+        },
+        {
+          "title": "Urus salinan luar talian dari menu tekan lama",
+          "items": [
+            "Tekan lama buku untuk Muat Turun untuk Luar Talian, Batal Muat Turun, Cuba semula muat turun yang gagal atau Buang Muat Turun",
+            "Tekan lama folder untuk Muat Turun & Segerak, atau Hentikan Penyegerakan Folder selepas disegerakkan (membuang salinan luar taliannya)",
+            "Guna mod pilih untuk memuat turun atau membuang beberapa buku sekaligus, kemudian tapis rak kepada Dimuat Turun",
+            "Calibre kekal baca sahaja untuk senarai pelayan: tiada tindakan koleksi, senarai bacaan atau Ingin Dibaca pada katalognya"
+          ]
         }
       ],
       "limits": [
@@ -2869,6 +2898,15 @@
           "items": [
             "Muat turun buku untuk dibaca tanpa sambungan",
             "Muat turun dan segerakkan seluruh folder katalog (iPhone, iPad, Android)"
+          ]
+        },
+        {
+          "title": "Urus salinan luar talian dari menu tekan lama",
+          "items": [
+            "Tekan lama buku untuk Muat Turun untuk Luar Talian, Batal Muat Turun, Cuba semula muat turun yang gagal atau Buang Muat Turun",
+            "Tekan lama folder untuk Muat Turun & Segerak, atau Hentikan Penyegerakan Folder selepas disegerakkan (membuang salinan luar taliannya)",
+            "Guna mod pilih untuk memuat turun atau membuang beberapa buku sekaligus, kemudian tapis rak kepada Dimuat Turun",
+            "OPDS piawai adalah baca sahaja untuk senarai pelayan: koleksi, senarai bacaan dan Ingin Dibaca bukan sebahagian daripada protokol"
           ]
         }
       ],
@@ -3286,6 +3324,16 @@
             "Buku dan data sidecar anda kekal dalam akaun iCloud anda sendiri",
             "Tiada akaun BiblioFuse atau pelayan muat naik"
           ]
+        },
+        {
+          "title": "Tindakan tekan lama",
+          "items": [
+            "Tekan lama buku untuk Buka, Kongsi, Namakan Semula, Edit metadata (penarafan dan tag), Salin ke Jauh…, Analisis saiz fail…, Muat Turun atau Buang Muat Turun, dan Padam",
+            "Tekan lama folder untuk Muat Turun & Segerak, atau Hentikan Penyegerakan Folder selepas disegerakkan (membuang salinan luar taliannya)",
+            "Tekan lama folder audio untuk Mainkan folder sebagai buku audio, atau trek untuk Butiran dan Muat Turun (iPhone, iPad)",
+            "Mod pilihan menyunting tag dan penarafan, berkongsi atau memadam beberapa buku sekaligus",
+            "iCloud tiada koleksi sisi pelayan, senarai bacaan atau Ingin Dibaca; guna tag dan penarafan untuk menyusun rak"
+          ]
         }
       ],
       "limitsTitle": "Perlu diketahui",
@@ -3402,6 +3450,17 @@
             "Statistik bacaan disegerakkan melalui sidecar statistik kongsi merentas iOS dan Android",
             "Kemajuan mendengar disegerakkan setiap trek dan setiap buku merentas iOS dan Android",
             "Suntingan bercanggah menggesa anda memilih versi yang hendak disimpan"
+          ]
+        },
+        {
+          "title": "Tindakan tekan lama",
+          "items": [
+            "Tekan lama buku untuk Buka, Kongsi, Edit metadata (penarafan dan tag), Analisis saiz fail…, Muat Turun atau Buang Muat Turun, dan Padam",
+            "Namakan Semula menetapkan tajuk paparan tempatan pada iPhone dan iPad; fail OneDrive kekal dengan namanya",
+            "Tekan lama folder untuk Muat Turun & Segerak, atau Hentikan Penyegerakan Folder selepas disegerakkan (membuang salinan luar taliannya)",
+            "Mod pilih memuat turun atau membuang beberapa buku dan folder sekaligus",
+            "Audio pada Android: tekan lama trek atau folder untuk Tambah ke senarai main… atau Tambah ke koleksi…, cipta senarai main dan koleksi baharu, buang entri, dan padam senarai daripada tajuknya",
+            "OneDrive tiada senarai bacaan atau Ingin Dibaca; senarai main dan koleksi audio pada Android disimpan dalam OneDrive"
           ]
         }
       ],
@@ -3638,12 +3697,22 @@
           ]
         },
         {
-          "title": "Segerak, statistik dan senarai",
+          "title": "Segerak & statistik",
           "items": [
             "Kemajuan mendengar disegerakkan dengan pelayan Audiobookshelf setiap 15 saat dan semasa jeda atau mencari",
             "Statistik mendengar: peta haba aktiviti, masa mendengar, hari aktif, rentetan terpanjang, pengarang, jurucerita dan genre",
-            "Tambah dan buang buku dalam senarai main dan koleksi Audiobookshelf (iPhone, iPad, Android)",
+            "Senarai main dan koleksi kekal disegerakkan dengan pelayan Audiobookshelf anda",
             "Kemajuan kekal selari merentas setiap peranti yang log masuk ke pelayan yang sama"
+          ]
+        },
+        {
+          "title": "Urus senarai main & koleksi",
+          "items": [
+            "Tekan lama buku untuk Butiran, Tambah ke senarai main…, Tambah ke koleksi…, Muat Turun atau Buang Muat Turun",
+            "Pemilih menunjukkan tanda semak pada senarai yang sudah mengandungi buku; ketik untuk menambah atau membuangnya",
+            "Tekan lama senarai main atau koleksi untuk memadamnya, atau guna Pilih untuk membuang beberapa buku sekaligus (Android)",
+            "Cipta senarai main atau koleksi baharu dengan buku disertakan daripada pemilih (Android)",
+            "Pada Android, menu tekan lama turut memaparkan Buang daripada senarai main/koleksi · nama untuk setiap senarai yang mengandungi buku"
           ]
         }
       ],

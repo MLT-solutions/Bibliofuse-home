@@ -2523,6 +2523,16 @@
             "La progression de lecture se synchronise avec Komga pour CBZ, CBR, EPUB et PDF",
             "Un EPUB reprend au passage où vous vous êtes arrêté, pas seulement au chapitre"
           ]
+        },
+        {
+          "title": "Gérez depuis le menu d’appui long",
+          "items": [
+            "Appuyez longuement sur une série pour la marquer entière comme lue ou non lue, ou choisissez Ajouter à la collection…",
+            "Appuyez longuement sur un livre pour Marquer comme lu, Marquer comme non lu, Réinitialiser la progression ou Relire, et Ajouter à la liste de lecture…",
+            "Créez de nouvelles collections et listes de lecture pendant l’ajout ou depuis l’écran de gestion, puis renommez-les ou supprimez-les depuis leur menu d’appui long",
+            "Dans une collection ou une liste de lecture, appuyez longuement sur un élément pour le retirer",
+            "Le mode Sélection télécharge ou retire plusieurs livres à la fois"
+          ]
         }
       ],
       "limitsTitle": "Ce qu’il ne fait pas",
@@ -2640,6 +2650,16 @@
           "items": [
             "Progression de lecture et signets pour CBZ, CBR, EPUB et PDF",
             "Surlignages et notes EPUB, dans les deux sens, avec les couleurs de votre serveur"
+          ]
+        },
+        {
+          "title": "Gérez depuis le menu d’appui long",
+          "items": [
+            "Appuyez longuement sur une série pour l’ajouter à À lire ou l’en retirer, l’ajouter à une collection ou une liste de lecture, ou marquer toute la série comme lue ou non lue",
+            "Appuyez longuement sur un livre pour Marquer comme lu, Marquer comme non lu, Réinitialiser la progression ou Relire, et Ajouter à la liste de lecture…",
+            "Créez de nouvelles collections et listes de lecture pendant l’ajout ou depuis l’écran de gestion, puis renommez-les ou supprimez-les depuis leur menu d’appui long",
+            "Dans une collection ou une liste de lecture, appuyez longuement sur un élément pour le retirer",
+            "Le mode Sélection télécharge ou retire plusieurs livres à la fois"
           ]
         }
       ],
@@ -2761,6 +2781,15 @@
             "Progression de lecture et signets pour TXT, EPUB, CBZ et CBR",
             "Surlignages et notes pour TXT et EPUB"
           ]
+        },
+        {
+          "title": "Gérez les copies hors ligne depuis le menu d’appui long",
+          "items": [
+            "Appuyez longuement sur un livre pour Télécharger pour lire hors ligne, Annuler le téléchargement, Réessayer un téléchargement échoué ou Supprimer le téléchargement",
+            "Appuyez longuement sur un dossier pour Télécharger et synchroniser, ou Arrêter la synchronisation du dossier une fois synchronisé (cela supprime ses copies hors ligne)",
+            "Utilisez le mode Sélection pour télécharger ou retirer plusieurs livres à la fois, puis filtrez l’étagère sur Téléchargé",
+            "Calibre reste en lecture seule pour les listes du serveur : aucune action de collection, de liste de lecture ou de À lire n’est proposée sur son catalogue"
+          ]
         }
       ],
       "limits": [
@@ -2869,6 +2898,15 @@
           "items": [
             "Téléchargez des livres pour les lire sans connexion",
             "Téléchargez et synchronisez un dossier entier du catalogue (iPhone, iPad, Android)"
+          ]
+        },
+        {
+          "title": "Gérez les copies hors ligne depuis le menu d’appui long",
+          "items": [
+            "Appuyez longuement sur un livre pour Télécharger pour lire hors ligne, Annuler le téléchargement, Réessayer un téléchargement échoué ou Supprimer le téléchargement",
+            "Appuyez longuement sur un dossier pour Télécharger et synchroniser, ou Arrêter la synchronisation du dossier une fois synchronisé (cela supprime ses copies hors ligne)",
+            "Utilisez le mode Sélection pour télécharger ou retirer plusieurs livres à la fois, puis filtrez l’étagère sur Téléchargé",
+            "OPDS standard est en lecture seule pour les listes du serveur : les collections, les listes de lecture et À lire ne font pas partie du protocole"
           ]
         }
       ],
@@ -3286,6 +3324,16 @@
             "Vos livres et données associées restent dans votre propre compte iCloud",
             "Aucun compte BiblioFuse ni serveur d'envoi"
           ]
+        },
+        {
+          "title": "Actions par appui long",
+          "items": [
+            "Appuyez longuement sur un livre pour Ouvrir, Partager, Renommer, Modifier les métadonnées (note et tags), Copier vers un emplacement distant…, Analyser la taille du fichier…, Télécharger ou Supprimer le téléchargement, et Supprimer",
+            "Appuyez longuement sur un dossier pour Télécharger et synchroniser, ou Arrêter la synchronisation du dossier une fois synchronisé (cela supprime ses copies hors ligne)",
+            "Appuyez longuement sur un dossier audio pour Lire le dossier comme livre audio, ou sur une piste pour Détails et Télécharger (iPhone, iPad)",
+            "Le mode Sélection modifie les tags et la note, partage ou supprime plusieurs livres à la fois",
+            "iCloud n’a pas de collections, de listes de lecture ni de À lire côté serveur ; utilisez les tags et les notes pour organiser l’étagère"
+          ]
         }
       ],
       "limitsTitle": "Bon à savoir",
@@ -3402,6 +3450,17 @@
             "Les statistiques de lecture se synchronisent via le fichier annexe de statistiques partagé entre iOS et Android",
             "La progression d'écoute se synchronise par piste et par livre entre iOS et Android",
             "En cas de modifications contradictoires, l'app vous demande de choisir quelle version conserver"
+          ]
+        },
+        {
+          "title": "Actions par appui long",
+          "items": [
+            "Appuyez longuement sur un livre pour Ouvrir, Partager, Modifier les métadonnées (note et tags), Analyser la taille du fichier…, Télécharger ou Supprimer le téléchargement, et Supprimer",
+            "Renommer définit un titre d’affichage local sur iPhone et iPad ; le fichier OneDrive garde son nom",
+            "Appuyez longuement sur un dossier pour Télécharger et synchroniser, ou Arrêter la synchronisation du dossier une fois synchronisé (cela supprime ses copies hors ligne)",
+            "Le mode Sélection télécharge ou retire plusieurs livres et dossiers à la fois",
+            "Audio sur Android : appuyez longuement sur une piste ou un dossier pour Ajouter à la playlist… ou Ajouter à la collection…, créez de nouvelles playlists et collections, retirez des entrées et supprimez une liste depuis son en-tête",
+            "OneDrive n’a pas de listes de lecture ni de À lire ; les playlists et collections audio sur Android sont stockées dans OneDrive"
           ]
         }
       ],
@@ -3638,12 +3697,22 @@
           ]
         },
         {
-          "title": "Synchro, stats et listes",
+          "title": "Synchro et stats",
           "items": [
             "La progression d'écoute se synchronise avec le serveur Audiobookshelf toutes les 15 secondes et à la pause ou au déplacement",
             "Stats d'écoute : carte de chaleur d'activité, temps écouté, jours actifs, plus longue série, auteurs, narrateurs et genres",
-            "Ajoutez et retirez des livres dans les playlists et collections Audiobookshelf (iPhone, iPad, Android)",
+            "Les playlists et collections restent synchronisées avec votre serveur Audiobookshelf",
             "La progression reste alignée sur tous les appareils connectés au même serveur"
+          ]
+        },
+        {
+          "title": "Gérez les playlists et collections",
+          "items": [
+            "Appuyez longuement sur un livre pour Détails, Ajouter à la playlist…, Ajouter à la collection…, Télécharger ou Supprimer le téléchargement",
+            "Le sélecteur affiche une coche sur les listes qui contiennent déjà le livre ; touchez pour l’ajouter ou le retirer",
+            "Appuyez longuement sur une playlist ou une collection pour la supprimer, ou utilisez Sélectionner pour retirer plusieurs livres à la fois (Android)",
+            "Créez une nouvelle playlist ou collection incluant le livre depuis le sélecteur (Android)",
+            "Sur Android, le menu d’appui long affiche aussi Retirer de la playlist/collection · nom pour chaque liste contenant le livre"
           ]
         }
       ],

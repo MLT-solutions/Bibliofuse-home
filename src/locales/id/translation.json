@@ -2523,6 +2523,16 @@
             "Progres membaca tersinkron dengan Komga untuk CBZ, CBR, EPUB, dan PDF",
             "EPUB dilanjutkan di bagian tempat Anda berhenti, bukan hanya di awal bab"
           ]
+        },
+        {
+          "title": "Kelola dari menu tekan lama",
+          "items": [
+            "Tekan lama seri untuk menandai semua sudah atau belum dibaca, atau pilih Tambah ke Koleksi…",
+            "Tekan lama buku untuk Tandai Sudah Dibaca, Tandai Belum Dibaca, Atur Ulang Progres atau Baca Lagi, serta Tambah ke Daftar Baca…",
+            "Buat koleksi dan daftar baca baru saat menambahkan atau dari layar kelola, lalu ganti nama atau hapus dari menu tekan lamanya",
+            "Di dalam koleksi atau daftar baca, tekan lama item untuk menghapusnya",
+            "Mode pilih mengunduh atau menghapus beberapa buku sekaligus"
+          ]
         }
       ],
       "limitsTitle": "Yang tidak bisa",
@@ -2640,6 +2650,16 @@
           "items": [
             "Progres membaca dan penanda untuk CBZ, CBR, EPUB, dan PDF",
             "Sorotan dan catatan EPUB, dua arah, dengan warna sorotan server Anda"
+          ]
+        },
+        {
+          "title": "Kelola dari menu tekan lama",
+          "items": [
+            "Tekan lama seri untuk menambah atau menghapusnya dari Ingin Dibaca, menambahkannya ke Koleksi atau Daftar Baca, atau menandai seluruh seri sudah atau belum dibaca",
+            "Tekan lama buku untuk Tandai Sudah Dibaca, Tandai Belum Dibaca, Atur Ulang Progres atau Baca Lagi, serta Tambah ke Daftar Baca…",
+            "Buat koleksi dan daftar baca baru saat menambahkan atau dari layar kelola, lalu ganti nama atau hapus dari menu tekan lamanya",
+            "Di dalam koleksi atau daftar baca, tekan lama item untuk menghapusnya",
+            "Mode pilih mengunduh atau menghapus beberapa buku sekaligus"
           ]
         }
       ],
@@ -2761,6 +2781,15 @@
             "Progres membaca dan penanda untuk TXT, EPUB, CBZ, dan CBR",
             "Sorotan dan catatan untuk TXT dan EPUB"
           ]
+        },
+        {
+          "title": "Kelola salinan offline dari menu tekan lama",
+          "items": [
+            "Tekan lama buku untuk Unduh untuk Offline, Batalkan Unduhan, Coba lagi unduhan yang gagal, atau Hapus Unduhan",
+            "Tekan lama folder untuk Unduh & Sinkronkan, atau Hentikan Sinkronisasi Folder setelah tersinkron (menghapus salinan offline-nya)",
+            "Gunakan mode pilih untuk mengunduh atau menghapus beberapa buku sekaligus, lalu filter rak ke Diunduh",
+            "Calibre tetap baca-saja untuk daftar server: tidak ada tindakan koleksi, daftar baca, atau Ingin Dibaca pada katalognya"
+          ]
         }
       ],
       "limits": [
@@ -2869,6 +2898,15 @@
           "items": [
             "Unduh buku untuk dibaca tanpa koneksi",
             "Unduh dan sinkronkan satu folder katalog penuh (iPhone, iPad, Android)"
+          ]
+        },
+        {
+          "title": "Kelola salinan offline dari menu tekan lama",
+          "items": [
+            "Tekan lama buku untuk Unduh untuk Offline, Batalkan Unduhan, Coba lagi unduhan yang gagal, atau Hapus Unduhan",
+            "Tekan lama folder untuk Unduh & Sinkronkan, atau Hentikan Sinkronisasi Folder setelah tersinkron (menghapus salinan offline-nya)",
+            "Gunakan mode pilih untuk mengunduh atau menghapus beberapa buku sekaligus, lalu filter rak ke Diunduh",
+            "OPDS standar bersifat baca-saja untuk daftar server: koleksi, daftar baca, dan Ingin Dibaca bukan bagian dari protokol"
           ]
         }
       ],
@@ -3286,6 +3324,16 @@
             "Buku dan data sidecar Anda tetap di akun iCloud Anda sendiri",
             "Tanpa akun BiblioFuse atau server unggah"
           ]
+        },
+        {
+          "title": "Tindakan tekan lama",
+          "items": [
+            "Tekan lama buku untuk Buka, Bagikan, Ganti Nama, Edit metadata (rating dan tag), Salin ke Jarak Jauh…, Analisis ukuran berkas…, Unduh atau Hapus Unduhan, dan Hapus",
+            "Tekan lama folder untuk Unduh & Sinkronkan, atau Hentikan Sinkronisasi Folder setelah tersinkron (menghapus salinan offline-nya)",
+            "Tekan lama folder audio untuk Putar folder sebagai buku audio, atau trek untuk Detail dan Unduh (iPhone, iPad)",
+            "Mode pilihan mengedit tag dan rating, membagikan, atau menghapus beberapa buku sekaligus",
+            "iCloud tidak memiliki koleksi sisi server, daftar baca, atau Ingin Dibaca; gunakan tag dan rating untuk menata rak"
+          ]
         }
       ],
       "limitsTitle": "Perlu diketahui",
@@ -3402,6 +3450,17 @@
             "Statistik membaca disinkronkan melalui sidecar statistik bersama di iOS dan Android",
             "Progres mendengarkan disinkronkan per trek dan per buku di iOS dan Android",
             "Edit yang bertentangan meminta Anda memilih versi yang akan disimpan"
+          ]
+        },
+        {
+          "title": "Tindakan tekan lama",
+          "items": [
+            "Tekan lama buku untuk Buka, Bagikan, Edit metadata (rating dan tag), Analisis ukuran berkas…, Unduh atau Hapus Unduhan, dan Hapus",
+            "Ganti Nama menetapkan judul tampilan lokal di iPhone dan iPad; berkas di OneDrive tetap memakai namanya",
+            "Tekan lama folder untuk Unduh & Sinkronkan, atau Hentikan Sinkronisasi Folder setelah tersinkron (menghapus salinan offline-nya)",
+            "Mode pilih mengunduh atau menghapus beberapa buku dan folder sekaligus",
+            "Audio di Android: tekan lama trek atau folder untuk Tambah ke daftar putar… atau Tambah ke koleksi…, buat daftar putar dan koleksi baru, hapus entri, dan hapus daftar dari judulnya",
+            "OneDrive tidak memiliki daftar baca atau Ingin Dibaca; daftar putar dan koleksi audio di Android disimpan di OneDrive"
           ]
         }
       ],
@@ -3638,12 +3697,22 @@
           ]
         },
         {
-          "title": "Sinkron, statistik, dan daftar",
+          "title": "Sinkron & statistik",
           "items": [
             "Progres mendengarkan tersinkron dengan server Audiobookshelf setiap 15 detik dan saat jeda atau mencari",
             "Statistik mendengarkan: peta panas aktivitas, waktu mendengarkan, hari aktif, rentetan terpanjang, penulis, narator, dan genre",
-            "Tambahkan dan hapus buku di daftar putar dan koleksi Audiobookshelf (iPhone, iPad, Android)",
+            "Daftar putar dan koleksi tetap tersinkron dengan server Audiobookshelf Anda",
             "Progres tetap selaras di setiap perangkat yang masuk ke server yang sama"
+          ]
+        },
+        {
+          "title": "Kelola daftar putar & koleksi",
+          "items": [
+            "Tekan lama buku untuk Detail, Tambah ke daftar putar…, Tambah ke koleksi…, Unduh atau Hapus Unduhan",
+            "Pemilih menampilkan tanda centang pada daftar yang sudah berisi buku; ketuk untuk menambah atau menghapusnya",
+            "Tekan lama daftar putar atau koleksi untuk menghapusnya, atau gunakan Pilih untuk menghapus beberapa buku sekaligus (Android)",
+            "Buat daftar putar atau koleksi baru dengan buku sudah disertakan dari pemilih (Android)",
+            "Di Android, menu tekan lama juga menampilkan Hapus dari daftar putar/koleksi · nama untuk setiap daftar tempat buku berada"
           ]
         }
       ],

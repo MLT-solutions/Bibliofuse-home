@@ -2523,6 +2523,16 @@
             "Leesvoortgang synchroniseert met Komga voor CBZ, CBR, EPUB en PDF",
             "Een EPUB gaat verder bij de passage waar je stopte, niet alleen bij het hoofdstuk"
           ]
+        },
+        {
+          "title": "Beheren via het menu bij lang indrukken",
+          "items": [
+            "Houd een serie ingedrukt om alles als gelezen of ongelezen te markeren, of kies Aan collectie toevoegen…",
+            "Houd een boek ingedrukt voor Als gelezen markeren, Als ongelezen markeren, Voortgang resetten of Opnieuw lezen, en Aan leeslijst toevoegen…",
+            "Maak tijdens het toevoegen of via het beheerscherm nieuwe collecties en leeslijsten aan, en hernoem of verwijder ze daarna via hun menu bij lang indrukken",
+            "Houd binnen een collectie of leeslijst een item ingedrukt om het te verwijderen",
+            "De selectiemodus downloadt of verwijdert meerdere boeken tegelijk"
+          ]
         }
       ],
       "limitsTitle": "Wat niet kan",
@@ -2640,6 +2650,16 @@
           "items": [
             "Leesvoortgang en bladwijzers voor CBZ, CBR, EPUB en PDF",
             "EPUB-markeringen en notities, in beide richtingen, in de markeerkleuren van je server"
+          ]
+        },
+        {
+          "title": "Beheren via het menu bij lang indrukken",
+          "items": [
+            "Houd een serie ingedrukt om deze aan Wil ik lezen toe te voegen of eruit te verwijderen, aan een collectie of leeslijst toe te voegen, of de hele serie als gelezen of ongelezen te markeren",
+            "Houd een boek ingedrukt voor Als gelezen markeren, Als ongelezen markeren, Voortgang resetten of Opnieuw lezen, en Aan leeslijst toevoegen…",
+            "Maak tijdens het toevoegen of via het beheerscherm nieuwe collecties en leeslijsten aan, en hernoem of verwijder ze daarna via hun menu bij lang indrukken",
+            "Houd binnen een collectie of leeslijst een item ingedrukt om het te verwijderen",
+            "De selectiemodus downloadt of verwijdert meerdere boeken tegelijk"
           ]
         }
       ],
@@ -2761,6 +2781,15 @@
             "Leesvoortgang en bladwijzers voor TXT, EPUB, CBZ en CBR",
             "Markeringen en notities voor TXT en EPUB"
           ]
+        },
+        {
+          "title": "Offline kopieën beheren via het menu bij lang indrukken",
+          "items": [
+            "Houd een boek ingedrukt voor Downloaden voor offline gebruik, Download annuleren, een mislukte download opnieuw proberen of Download verwijderen",
+            "Houd een map ingedrukt voor Downloaden en synchroniseren, of Map niet meer synchroniseren zodra deze is gesynchroniseerd (verwijdert de offline kopieën)",
+            "Gebruik de selectiemodus om meerdere boeken tegelijk te downloaden of te verwijderen, en filter de plank daarna op Gedownload",
+            "Calibre blijft alleen-lezen voor serverlijsten: er zijn geen acties voor collecties, leeslijsten of Wil ik lezen in de catalogus"
+          ]
         }
       ],
       "limits": [
@@ -2869,6 +2898,15 @@
           "items": [
             "Download boeken om zonder verbinding te lezen",
             "Download en synchroniseer een hele catalogusmap (iPhone, iPad, Android)"
+          ]
+        },
+        {
+          "title": "Offline kopieën beheren via het menu bij lang indrukken",
+          "items": [
+            "Houd een boek ingedrukt voor Downloaden voor offline gebruik, Download annuleren, een mislukte download opnieuw proberen of Download verwijderen",
+            "Houd een map ingedrukt voor Downloaden en synchroniseren, of Map niet meer synchroniseren zodra deze is gesynchroniseerd (verwijdert de offline kopieën)",
+            "Gebruik de selectiemodus om meerdere boeken tegelijk te downloaden of te verwijderen, en filter de plank daarna op Gedownload",
+            "Standaard OPDS is alleen-lezen voor serverlijsten: collecties, leeslijsten en Wil ik lezen maken geen deel uit van het protocol"
           ]
         }
       ],
@@ -3286,6 +3324,16 @@
             "Je boeken en sidecar-gegevens blijven in je eigen iCloud-account",
             "Geen BiblioFuse-account of uploadserver"
           ]
+        },
+        {
+          "title": "Acties bij lang indrukken",
+          "items": [
+            "Houd een boek ingedrukt voor Openen, Delen, Hernoemen, Metadata bewerken (beoordeling en tags), Naar externe locatie kopiëren…, Bestandsgrootte analyseren…, Downloaden of Download verwijderen, en Verwijderen",
+            "Houd een map ingedrukt voor Downloaden en synchroniseren, of Map niet meer synchroniseren zodra deze is gesynchroniseerd (verwijdert de offline kopieën)",
+            "Houd een audiomap ingedrukt om de map als luisterboek af te spelen, of een nummer voor Details en Downloaden (iPhone, iPad)",
+            "De selectiemodus bewerkt tags en beoordeling, deelt of verwijdert meerdere boeken tegelijk",
+            "iCloud heeft geen collecties, leeslijsten of Wil ik lezen aan de serverzijde; gebruik tags en beoordelingen om de plank te ordenen"
+          ]
         }
       ],
       "limitsTitle": "Goed om te weten",
@@ -3402,6 +3450,17 @@
             "Leesstatistieken worden gesynchroniseerd via de gedeelde sidecar voor statistieken tussen iOS en Android",
             "Luistervoortgang wordt per nummer en per boek gesynchroniseerd tussen iOS en Android",
             "Bij conflicterende bewerkingen vraagt de app je te kiezen welke versie je wilt behouden"
+          ]
+        },
+        {
+          "title": "Acties bij lang indrukken",
+          "items": [
+            "Houd een boek ingedrukt voor Openen, Delen, Metadata bewerken (beoordeling en tags), Bestandsgrootte analyseren…, Downloaden of Download verwijderen, en Verwijderen",
+            "Hernoemen stelt op iPhone en iPad een lokale weergavetitel in; het OneDrive-bestand behoudt zijn naam",
+            "Houd een map ingedrukt voor Downloaden en synchroniseren, of Map niet meer synchroniseren zodra deze is gesynchroniseerd (verwijdert de offline kopieën)",
+            "De selectiemodus downloadt of verwijdert meerdere boeken en mappen tegelijk",
+            "Audio op Android: houd een nummer of map ingedrukt voor Toevoegen aan afspeellijst… of Toevoegen aan collectie…, maak nieuwe afspeellijsten en collecties aan, verwijder items en verwijder een lijst via de kop",
+            "OneDrive heeft geen leeslijsten of Wil ik lezen; audio-afspeellijsten en -collecties op Android worden in OneDrive opgeslagen"
           ]
         }
       ],
@@ -3638,12 +3697,22 @@
           ]
         },
         {
-          "title": "Sync, statistieken en lijsten",
+          "title": "Synchronisatie en statistieken",
           "items": [
             "Luistervoortgang synchroniseert elke 15 seconden met de Audiobookshelf-server en bij pauzeren of zoeken",
             "Luisterstatistieken: activiteitsheatmap, luistertijd, actieve dagen, langste reeks, auteurs, vertellers en genres",
-            "Boeken toevoegen aan en verwijderen uit Audiobookshelf-afspeellijsten en -collecties (iPhone, iPad, Android)",
+            "Afspeellijsten en collecties blijven gesynchroniseerd met je Audiobookshelf-server",
             "Voortgang blijft afgestemd op elk apparaat dat bij dezelfde server is aangemeld"
+          ]
+        },
+        {
+          "title": "Afspeellijsten en collecties beheren",
+          "items": [
+            "Houd een boek ingedrukt voor Details, Toevoegen aan afspeellijst…, Toevoegen aan collectie…, Downloaden of Download verwijderen",
+            "De kiezer toont een vinkje bij lijsten die het boek al bevatten; tik om het toe te voegen of te verwijderen",
+            "Houd een afspeellijst of collectie ingedrukt om deze te verwijderen, of gebruik Selecteren om meerdere boeken tegelijk te verwijderen (Android)",
+            "Maak vanuit de kiezer een nieuwe afspeellijst of collectie aan met het boek erin (Android)",
+            "Op Android toont het menu bij lang indrukken ook Verwijderen uit afspeellijst/collectie · naam voor elke lijst waarin het boek staat"
           ]
         }
       ],
