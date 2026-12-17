@@ -52,6 +52,7 @@ superseded — confirm current relevance before citing them as a source of truth
 | `src/data/changelog*.js` | Per-app changelog entries (multilingual title/desc objects) |
 | `src/components/` | Navigation, Footer, SEO (meta tags/helmet), StickyDownloadBar, DevicePills, ReaderFamilyGuide (platform/streaming picker on `/comicreader/`) |
 | `public/blog/<slug>/<lang>.md` | Blog post content, one file per language per post |
+| `public/fonts/`, `scripts/font-library/build_manifest.py` | Downloadable SIL OFL 1.1 font library: noindex catalog at `/fonts/`, v1 manifest/fonts/previews/licenses under `/fonts/v1/`, and reproducible manifest/preview/license/catalog builder — see `features/font-library.md` |
 | `public/privacy/<lang>.md` | Site-wide privacy policy content, one file per language |
 | `scripts/` | Build-time tooling: sitemap generation, static route generation, prerendering, and a large set of one-off translation/content-injection scripts (see `docs/architecture.md`) |
 | `docs/reader-family-data/` | Product-owner-reviewed CSVs backing `ReaderFamilyGuide.jsx`'s platform/host/client data — see its own `README.md` for the review workflow |
@@ -65,3 +66,4 @@ See `docs/features/`:
 - `changelog.md`
 - `privacy-pages.md`
 - `build-pipeline.md`
+- `font-library.md` — downloadable OFL 1.1 font library (`/fonts/`, manifest v1)

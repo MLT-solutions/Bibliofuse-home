@@ -12,6 +12,9 @@ const BASE_URL = 'https://bibliofuse.com';
 // of the sitemap; SEO.jsx also noindexes them by default.
 const INDEXED_LANGUAGES = ['en', 'es', 'fr', 'ja'];
 const ARTICLE_SLUGS = ['kavita-reader-app-progress-bookmark-annotation-sync', 'epub-reader-iphone-no-drm', 'cbz-cbr-rar-zip-which-format-best', 'best-comic-reader-iphone-ipad', 'how-to-read-manga-on-iphone', 'read-cbz-cbr-on-iphone', 'digital-comic-library-management-guide', 'cbz-vs-cbr-vs-epub-formats-explained', 'getting-started-with-bibliofuse', 'bibliofuse-tools-tab-guide'];
+// The /fonts/ downloadable font library (public/fonts/) is intentionally NOT in ROUTES:
+// its catalog, manifest, previews and license pages are noindex (see
+// docs/features/font-library.md) and must stay out of the sitemap.
 const ROUTES = [
     { path: '/', priority: '1.0', changefreq: 'weekly' },
     { path: '/comicreader/', priority: '0.8', changefreq: 'monthly' },

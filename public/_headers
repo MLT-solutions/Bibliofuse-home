@@ -67,3 +67,8 @@
 
 /opds/covers/*
   Cache-Control: public, max-age=86400
+
+# Downloadable font library (catalog, manifest, font files, previews, license pages).
+# Kept out of search indexes; the HTML pages also carry a meta robots noindex.
+/fonts/*
+  X-Robots-Tag: noindex, nofollow
