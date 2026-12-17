@@ -2389,7 +2389,7 @@
     "readerFamilyGuide": {
       "eyebrow": "すべてのデバイスに、ひとつのセットアップ",
       "title": "あなたに合ったセットアップを見つける",
-      "intro": "このアプリファミリーは現在、iPhone、iPad、Mac、Windows、visionOS、tvOS、Android、Docker、Synologyに対応し、さらにOPDS、Komga、Kavita、Calibreサーバーからも読み込めます。書庫をどこでホストし、どのデバイスで読みたいかを選ぶだけで、使うべきアプリと接続モードが正確にわかります。",
+      "intro": "このアプリファミリーはiPhone、iPad、Mac、Windows、visionOS、tvOS、Android、Docker、Synologyに幅広く対応し、ローカルファイル、SMB/NAS、iCloud、OneDrive、BiblioFuseホスト、OPDS/Kavita/Komga/Calibre、Audiobookshelfから読めます。本の種類、ホスト、読むデバイスを選ぶと、使うべきアプリと接続経路が正確にわかります。",
       "coverageToggle": "プラットフォーム対応表をすべて見る",
       "table": {
         "platformHeader": "プラットフォーム",
@@ -2404,10 +2404,12 @@
         },
         "contentCols": {
           "local": "ローカル",
-          "nas": "NAS",
+          "nas": "SMB / NAS",
           "icloud": "iCloud",
+          "oneDrive": "OneDrive",
           "host": "ホスト",
-          "opds": "OPDS / Kavita / Komga / Calibre"
+          "opds": "OPDS / Kavita / Komga / Calibre",
+          "audiobookshelf": "Audiobookshelf"
         },
         "streamCols": {
           "icloudTs": "iCloud + Tailscale",
@@ -2430,6 +2432,11 @@
           "canConnectVia": "この方法で接続可能（クライアント）",
           "supportedConnection": "対応する接続方式（ホスト）",
           "comingSoon": "近日対応予定"
+        },
+        "bookTypeHeader": "対応する本の種類",
+        "bookTypeCols": {
+          "ebook": "電子書籍",
+          "audiobook": "オーディオブック"
         }
       },
       "hostQuestion": "書庫はどこでホストしていますか？",
@@ -2456,7 +2463,22 @@
         },
         "opds": {
           "label": "OPDS / Kavita / Komga / Calibre",
-          "note": "OPDS カタログや Komga、Kavita、Calibre Content Server のライブラリにも直接接続できます。"
+          "note": "OPDSカタログやKomga、Kavita、Calibre Content Serverのライブラリに直接接続できます。電子書籍/コミックの同期はサーバーによって異なります。オーディオブックは、音声を公開しているOPDSカタログから再生できます。"
+        },
+        "smb": {
+          "label": "SMB / NAS共有に直接接続",
+          "note": "NASやパソコンの共有フォルダをアプリから直接接続します。BiblioFuse Proが必要です。",
+          "appLinkLabel": "SMB直接接続の設定 →"
+        },
+        "onedrive": {
+          "label": "OneDrive",
+          "note": "Microsoftアカウントでサインインし、OneDriveフォルダをピン留めします。インターネットにつながっていればどこでも使えます。BiblioFuse Proが必要です。",
+          "appLinkLabel": "OneDriveの設定 →"
+        },
+        "audiobookshelf": {
+          "label": "Audiobookshelf",
+          "note": "自分専用のオーディオブックサーバー——音声専用で、APIキーまたはユーザー名とパスワードで接続します。BiblioFuse Proが必要です。",
+          "appLinkLabel": "Audiobookshelfの設定 →"
         }
       },
       "clients": {
@@ -2503,7 +2525,7 @@
         "opdsStep3": "{{clientLabel}}アプリで<strong>設定 → OPDS</strong>を開き、サーバーを追加します。",
         "opdsStep3Detail": "スマートフォンでURL、ユーザー名、パスワードを入力するのは手間がかかります——代わりにパソコンでQRコードを生成し、それをスキャンしましょう。",
         "opdsQrCta": "QRログインコードを作成 →",
-        "opdsAwayNote": "<strong>外出先で読む場合：</strong>アプリ側で選ぶ項目はありません——これは接続モードではなくネットワーク設定の話です。読書用デバイスとサーバーのホストを同じVPNに接続するか、両方にTailscaleをインストールしたうえでホスト側でサブネットルーティングを有効にし、デバイスがどこからでもサーバーのローカルアドレスにアクセスできるようにしてください。",
+        "opdsAwayNote": "<strong>外出先で読む場合：</strong>同じOPDS接続をそのまま使います——アプリ側で選ぶ項目はありません。これはネットワーク設定の話です。読書用デバイスとサーバーのホストを同じVPNに接続するか、両方にTailscaleをインストールしてホスト側でサブネットルーティングを有効にし、デバイスがどこからでもサーバーのローカルアドレスにアクセスできるようにしてください。",
         "opdsHomeNote": "<strong>自宅で読む場合：</strong>アプリ側で選ぶ項目はありません——3つの接続モードはいずれもサードパーティ製サーバーには適用されません。読書用デバイスをOPDS、Komga、Kavita、Calibreサーバーと同じWi-Fiネットワークに接続しておくだけで構いません。",
         "cantStream": "<strong>{{clientLabel}}</strong>はまだホストからのストリーミングに対応していません——{{clientNote}} それまでの間は、{{clientLabel}}でBiblioFuseアプリを使い、ローカルでのスタンドアロン閲覧をご利用ください。",
         "unsupportedHost": "<strong>{{hostLabel}}</strong>から<strong>{{clientLabel}}</strong>へのネイティブアプリのストリーミングは、現在公開中のアプリではまだ対応していません。今すぐ{{hostLabel}}に書庫をホストし、代わりに無料の内蔵ブラウザリーダーで読むことができます——この機能はすでに利用可能で、どのデバイスでもアプリ不要で動作します。",
@@ -2511,8 +2533,37 @@
         "step2": "<strong>{{clientLabel}}</strong>で読みます。",
         "step3": "{{clientLabel}}アプリの接続設定で<strong>{{modeLabel}}</strong>を選択します。",
         "cappedByHost": "注：{{hostLabel}}はまだ外出先でのストリーミングに対応していないため、「自宅でも外出先でも」を選択した場合でも、現時点ではこの組み合わせはローカルWi-Fiのみとなります。",
-        "cappedByClient": "注：{{clientLabel}}は仕様上ローカルWi-Fiのみに対応しています——このデバイスはiCloudにもTailscaleにも対応していません——そのため「自宅でも外出先でも」を選択した場合でも、この組み合わせは自宅でのみ利用できます。"
-      }
+        "cappedByClient": "注：{{clientLabel}}は仕様上ローカルWi-Fiのみに対応しています——このデバイスはiCloudにもTailscaleにも対応していません——そのため「自宅でも外出先でも」を選択した場合でも、この組み合わせは自宅でのみ利用できます。",
+        "cantAudio": "<strong>{{clientLabel}}</strong>はオーディオブックを再生できません——オーディオタブはiPhone、iPad、Androidスマートフォンで利用できます。それらのデバイスに切り替えるか、電子書籍とコミックには{{clientLabel}}を使い続けてください。",
+        "cantHostAudio": "<strong>{{hostLabel}}</strong>はまだオーディオブックをストリーミングできません。オーディオブックにはOneDrive、SMB直接接続、Audiobookshelf、またはOPDSのオーディオカタログを選んでください——{{hostLabel}}の書庫は引き続き電子書籍とコミックに使えます。",
+        "cantHostEbook": "<strong>{{hostLabel}}</strong>はオーディオブック専用サーバーで、電子書籍ライブラリはありません。電子書籍とコミックにはMac、Windows、Synology、Docker、OPDS/Kavita/Komga/Calibre、OneDrive、SMB直接接続を選ぶか、本の種類を「オーディオブック」に切り替えてください。",
+        "cantConnectSmb": "<strong>{{clientLabel}}</strong>はSMB共有に直接接続できません——SMBライブラリはiPhone、iPad、Vision Pro、Androidスマートフォンで利用できます。{{clientLabel}}には代わりにBiblioFuseホストを使ってください。",
+        "cantConnectOneDrive": "<strong>{{clientLabel}}</strong>はOneDriveに直接接続できません——直接OneDriveはiPhone、iPad、Vision Pro、Androidスマートフォンで利用できます。{{clientLabel}}には代わりにBiblioFuseホストを使ってください。",
+        "cantConnectAbs": "<strong>{{clientLabel}}</strong>はAudiobookshelfに接続できません——オーディオタブで対応しているのはiPhone、iPad、Androidスマートフォンのみです。",
+        "smbStep1": "NASやパソコンから<strong>SMB</strong>で書庫フォルダを共有します。",
+        "smbStep2": "<strong>{{clientLabel}}</strong>では、iPhone、iPad、Vision Proは<strong>ファイル → ブラウズ → ••• → サーバに接続</strong>から接続し、Androidは<strong>設定 → リモートライブラリ → SMB</strong>を開きます。",
+        "smbStep3": "電子書籍とコミックは<strong>ライブラリ → 場所 → SMBフォルダを追加</strong>、オーディオブックは<strong>オーディオ → SMBフォルダを追加</strong>からフォルダを追加します。SMBにはBiblioFuse Proが必要です。",
+        "smbHomeNote": "<strong>自宅で読む場合：</strong>{{clientLabel}}を共有と同じWi-Fiに接続しておいてください——接続モードを選ぶ必要はありません。",
+        "smbAwayNote": "<strong>外出先で読む場合：</strong>SMBはローカル共有のため、これはネットワーク設定の話です——{{clientLabel}}とNAS/パソコンの両方にTailscaleをインストールし、ホスト側でサブネットルーティングを有効にする（またはVPNを使う）と、どこからでもSMBアドレスにアクセスできます。",
+        "oneDriveStep1": "本とオーディオブックを<strong>OneDrive</strong>フォルダに入れます。",
+        "oneDriveStep2": "<strong>{{clientLabel}}</strong>では、Microsoftアカウントでサインインしてフォルダをピン留めします。iPhone、iPad、Vision Proは<strong>ライブラリ → 場所 → OneDriveフォルダを追加</strong>、Androidは<strong>設定 → リモートライブラリ → OneDrive</strong>を開きます。",
+        "oneDriveStep3": "電子書籍/コミックは<strong>ライブラリ</strong>、オーディオブックは<strong>オーディオ</strong>タブでOneDriveの本棚を開きます。OneDriveにはBiblioFuse Proが必要です。",
+        "oneDriveNote": "<strong>自宅でも外出先でも：</strong>OneDriveはクラウドストレージなので、{{clientLabel}}がインターネットに接続していれば、TailscaleやVPNの設定は不要です。",
+        "absStep1": "オーディオブックの書庫を入れた<strong>Audiobookshelf</strong>サーバーを実行します。",
+        "absStep2": "<strong>{{clientLabel}}</strong>で聴きます。",
+        "absStep3": "アプリで<strong>オーディオ → + → Audiobookshelfを追加</strong>（iPhone、iPad）または<strong>設定 → リモートライブラリ → Audiobookshelf</strong>（Android）を開き、サーバーのURLとAPIキー、またはユーザー名/パスワードを入力します。AudiobookshelfにはBiblioFuse Proが必要です。",
+        "absHomeNote": "<strong>自宅で聴く場合：</strong>同じWi-Fi上でサーバーのLANアドレスを使います——接続モードを選ぶ必要はありません。",
+        "absAwayNote": "<strong>外出先で聴く場合：</strong>これはネットワーク設定の話です——{{clientLabel}}とAudiobookshelfのホストの両方にTailscaleをインストールするか、HTTPSアドレスを使うと、どこからでもサーバーにアクセスできます。",
+        "opdsAudioNote": "オーディオブックには音声を公開しているOPDSカタログを使ってください。オーディオの出版物は<strong>オーディオ</strong>タブで再生できます。Komga、Kavita、Calibreのライブラリは電子書籍/コミック専用です。"
+      },
+      "mediaQuestion": "本の種類は？",
+      "mediaTypes": {
+        "ebook": "電子書籍",
+        "audiobook": "オーディオブック",
+        "both": "両方"
+      },
+      "bothHint": "電子書籍/コミックとオーディオブックは、BiblioFuseでは別々のライブラリとタブを使います。両方に同じソースを用意する必要はありません——ライブラリには電子書籍/コミックのソース、オーディオにはオーディオブック専用のソースを選んでください。",
+      "bothAudioClientHint": "オーディオブックの再生はiPhone/iPadとAndroidスマートフォンで利用できます。{{clientLabel}}は電子書籍/コミック側に対応しています。"
     },
     "komgaPage": {
       "seoTitle": "Komgaリーダー（iPhone・iPad・Android）",

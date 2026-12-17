@@ -443,11 +443,24 @@ real questions with self-contained answers.
 
 ### Reader-family platform picker (`/comicreader/`, added 2026-07-20)
 `src/components/ReaderFamilyGuide.jsx`, rendered after `UsageGuide` on
-`/comicreader/`: a 9-row platform coverage matrix (role / content source support /
-streaming connection modes, sticky first column, collapsed by default behind a "See
-the full platform coverage table" toggle since 2026-07-24) plus an interactive
-picker — pick what hosts your library and what you want to read on, get back the
-specific host app, client app, and connection mode to use. Its eyebrow used to read
+`/comicreader/`: a 9-row platform coverage matrix now split into four switchable
+column groups — Role, Content source support, Book type supported (E-Book / Audio
+Book), and Streaming connection modes — with a sticky platform column. Clicking a
+group header opens that group and hides the others (default Role); the table still
+sits behind the "See the full platform coverage table" toggle (since 2026-07-24).
+Content source columns are Local, SMB / NAS, iCloud, OneDrive, Host, OPDS / Kavita /
+Komga / Calibre and Audiobookshelf; SMB/NAS is ticked for iPhone/iPad, visionOS and
+Android phone (direct SMB), and Audiobookshelf for iPhone/iPad and Android. OneDrive
+is ticked for iPhone/iPad, visionOS and Android; Audio Book is ticked only for
+iPhone/iPad and Android phone. The interactive picker below adds a Book type question
+(E-Book / Audio Book / Both; Both shows a note that ebook/comic and audiobook sources
+stay separate), adds Direct SMB / NAS, OneDrive and Audiobookshelf hosts, and resolves
+media-type/client/host combinations with explicit can't-do panels (e.g. TV clients
+cannot play audiobooks; BiblioFuse host has no audio streaming; Audiobookshelf is
+audio-only). SMB and Audiobookshelf away-from-home guidance reuses the Tailscale/VPN
+network-setup framing from OPDS; OneDrive works anywhere with internet. It picks what
+hosts your library and what you want to read on, and returns the specific host app,
+client app, and connection mode to use. Its eyebrow used to read
 "Nine surfaces, one setup"; the hardcoded count was dropped on 2026-09-10 ("Every
 surface, one setup"). It needed editing on every launch and already disagreed with the
 sentence under it — the matrix has nine rows, that sentence lists nine names by merging
@@ -884,6 +897,24 @@ errors": read the coverage table's full rendered content and five distinct
 `Recommendation` branches (OPDS-capable away/home, OPDS-incapable client, a capped
 Mac-to-Apple-TV pairing, and a normal PC-to-Android pairing) before and after, all
 character-for-character the same.
+
+## Reader-family coverage and picker expanded (2026-12-17)
+
+- Coverage matrix content columns now include SMB / NAS ticks for iPhone/iPad,
+  visionOS and Android phone (direct SMB/Connected Files), plus new OneDrive and
+  Audiobookshelf columns. A new Book type supported group (E-Book / Audio Book)
+  sits beside Content source support; Audio Book is iPhone/iPad and Android phone
+  only (visionOS/macOS/Windows/TV/hosts have no Audio tab or host audio).
+- The matrix's top header groups are collapsible tabs: clicking a group opens its
+  sub-columns and hides the other groups, keeping the wide table usable on mobile.
+- Picker: added Book type question, Direct SMB / NAS, OneDrive and Audiobookshelf
+  host options, and recommendation branches for SMB, OneDrive and Audiobookshelf.
+  All host/client/book-type/where combinations return guidance; unsupported pairs
+  get explicit notices. Away-from-home SMB and Audiobookshelf copy explains the
+  Tailscale/VPN network setup; OneDrive notes cloud access works at home and away.
+- Hosts/clients now carry media and direct/ABS capability flags in JS; all new copy
+  and changed strings are localized in `redesign.readerFamilyGuide` across the 11
+  locales.
 
 ## Third hero trimmed of duplicated OPDS/Komga/Kavita content (2026-09-13)
 

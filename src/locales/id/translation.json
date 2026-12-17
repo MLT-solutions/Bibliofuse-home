@@ -2389,7 +2389,7 @@
     "readerFamilyGuide": {
       "eyebrow": "Semua perangkat, satu pengaturan",
       "title": "Temukan pengaturan Anda",
-      "intro": "Keluarga aplikasi ini kini mencakup iPhone, iPad, Mac, Windows, visionOS, tvOS, Android, Docker, dan Synology — dan juga dapat membaca dari server OPDS, Komga, Kavita, atau Calibre mana pun. Pilih tempat menyimpan (host) koleksi buku Anda dan perangkat yang ingin Anda gunakan untuk membaca, lalu lihat dengan tepat aplikasi dan mode koneksi mana yang harus digunakan.",
+      "intro": "Keluarga aplikasi ini mencakup iPhone, iPad, Mac, Windows, visionOS, tvOS, Android, Docker, dan Synology — serta dapat membaca dari berkas lokal, SMB/NAS, iCloud, OneDrive, Host BiblioFuse, OPDS/Kavita/Komga/Calibre, dan Audiobookshelf. Pilih jenis buku, host, dan perangkat baca Anda untuk melihat persisnya aplikasi dan jalur koneksi yang harus digunakan.",
       "coverageToggle": "Lihat tabel cakupan platform lengkap",
       "table": {
         "platformHeader": "Platform",
@@ -2404,10 +2404,12 @@
         },
         "contentCols": {
           "local": "Lokal",
-          "nas": "NAS",
+          "nas": "SMB / NAS",
           "icloud": "iCloud",
+          "oneDrive": "OneDrive",
           "host": "Host",
-          "opds": "OPDS / Kavita / Komga / Calibre"
+          "opds": "OPDS / Kavita / Komga / Calibre",
+          "audiobookshelf": "Audiobookshelf"
         },
         "streamCols": {
           "icloudTs": "iCloud + Tailscale",
@@ -2430,6 +2432,11 @@
           "canConnectVia": "Dapat terhubung lewat (klien)",
           "supportedConnection": "Koneksi yang didukung (host)",
           "comingSoon": "Segera hadir"
+        },
+        "bookTypeHeader": "Jenis buku yang didukung",
+        "bookTypeCols": {
+          "ebook": "E-Book",
+          "audiobook": "Buku Audio"
         }
       },
       "hostQuestion": "Di mana koleksi buku Anda di-hosting?",
@@ -2456,7 +2463,22 @@
         },
         "opds": {
           "label": "OPDS / Kavita / Komga / Calibre",
-          "note": "Anda juga dapat terhubung langsung ke katalog OPDS atau pustaka Komga, Kavita, atau Calibre Content Server."
+          "note": "Hubungkan langsung ke katalog OPDS atau pustaka Komga, Kavita, atau Calibre Content Server. Sinkronisasi e-book/komik bergantung pada server; buku audio diputar dari katalog OPDS yang menyediakan audio."
+        },
+        "smb": {
+          "label": "Berbagi SMB / NAS langsung",
+          "note": "Hubungkan folder berbagi dari NAS atau komputer Anda langsung di aplikasi. Memerlukan BiblioFuse Pro.",
+          "appLinkLabel": "Penyiapan SMB langsung →"
+        },
+        "onedrive": {
+          "label": "OneDrive",
+          "note": "Masuk dengan Microsoft dan sematkan folder OneDrive. Berfungsi di mana saja selama ada internet. Memerlukan BiblioFuse Pro.",
+          "appLinkLabel": "Penyiapan OneDrive →"
+        },
+        "audiobookshelf": {
+          "label": "Audiobookshelf",
+          "note": "Server buku audio Anda sendiri — khusus audio, terhubung dengan kunci API atau nama pengguna dan kata sandi. Memerlukan BiblioFuse Pro.",
+          "appLinkLabel": "Penyiapan Audiobookshelf →"
         }
       },
       "clients": {
@@ -2503,7 +2525,7 @@
         "opdsStep3": "Di aplikasi {{clientLabel}}, buka <strong>Pengaturan → OPDS</strong> lalu tambahkan server.",
         "opdsStep3Detail": "Mengetik URL, nama pengguna, dan kata sandi di ponsel memakan waktu — buat saja kode QR di komputer Anda lalu pindai.",
         "opdsQrCta": "Buat kode QR login →",
-        "opdsAwayNote": "<strong>Membaca saat bepergian:</strong> tidak ada yang perlu dipilih di aplikasi — ini adalah pengaturan jaringan, bukan mode koneksi. Hubungkan perangkat baca dan host server ke VPN yang sama, atau pasang Tailscale di keduanya dan aktifkan subnet routing di host agar perangkat dapat menjangkau alamat lokal server dari mana saja.",
+        "opdsAwayNote": "<strong>Membaca saat bepergian:</strong> tetap gunakan koneksi OPDS yang sama — tidak ada yang perlu dipilih di aplikasi; ini pengaturan jaringan. Letakkan perangkat baca dan host server pada VPN yang sama, atau pasang Tailscale di keduanya dan aktifkan subnet routing di host agar perangkat dapat menjangkau alamat lokal server dari mana saja.",
         "opdsHomeNote": "<strong>Membaca di rumah:</strong> tidak ada yang perlu dipilih di aplikasi — tidak satu pun dari ketiga mode koneksi berlaku untuk server pihak ketiga. Cukup pastikan perangkat baca berada di jaringan Wi-Fi yang sama dengan server OPDS, Komga, Kavita, atau Calibre Anda.",
         "cantStream": "<strong>{{clientLabel}}</strong> belum dapat melakukan streaming dari sebuah host — {{clientNote}} Untuk sementara, gunakan aplikasi BiblioFuse di {{clientLabel}} untuk membaca secara lokal dan mandiri.",
         "unsupportedHost": "Streaming aplikasi native dari <strong>{{hostLabel}}</strong> ke <strong>{{clientLabel}}</strong> belum didukung di aplikasi yang sudah dirilis. Hosting koleksi buku Anda di {{hostLabel}} sekarang, lalu baca lewat pembaca browser bawaan yang gratis — bagian ini sudah berfungsi sekarang, di perangkat apa pun, tanpa perlu aplikasi.",
@@ -2511,8 +2533,37 @@
         "step2": "Baca di <strong>{{clientLabel}}</strong>.",
         "step3": "Di pengaturan koneksi aplikasi {{clientLabel}}, pilih <strong>{{modeLabel}}</strong>.",
         "cappedByHost": "Catatan: {{hostLabel}} belum mendukung streaming saat bepergian, jadi kombinasi ini untuk saat ini hanya berfungsi lewat Wi-Fi lokal, meskipun Anda memilih keduanya.",
-        "cappedByClient": "Catatan: {{clientLabel}} memang dirancang hanya untuk Wi-Fi lokal — perangkat ini tidak mendukung iCloud atau Tailscale — sehingga kombinasi ini hanya berfungsi di rumah, meskipun Anda memilih keduanya."
-      }
+        "cappedByClient": "Catatan: {{clientLabel}} memang dirancang hanya untuk Wi-Fi lokal — perangkat ini tidak mendukung iCloud atau Tailscale — sehingga kombinasi ini hanya berfungsi di rumah, meskipun Anda memilih keduanya.",
+        "cantAudio": "<strong>{{clientLabel}}</strong> tidak dapat memutar buku audio — tab Audio tersedia di iPhone, iPad, dan ponsel Android. Beralihlah ke salah satu perangkat tersebut, atau tetap gunakan {{clientLabel}} untuk e-book dan komik.",
+        "cantHostAudio": "<strong>{{hostLabel}}</strong> belum melakukan streaming buku audio. Untuk buku audio, pilih OneDrive, SMB Langsung, Audiobookshelf, atau katalog audio OPDS — pustaka {{hostLabel}} Anda tetap dapat menyajikan e-book dan komik.",
+        "cantHostEbook": "<strong>{{hostLabel}}</strong> adalah server khusus buku audio dan tidak memiliki pustaka e-book. Pilih Mac, Windows, Synology, Docker, OPDS/Kavita/Komga/Calibre, OneDrive, atau SMB Langsung untuk e-book dan komik — atau ubah Jenis buku ke Buku Audio.",
+        "cantConnectSmb": "<strong>{{clientLabel}}</strong> tidak dapat terhubung ke berbagi SMB langsung — pustaka SMB tersedia di iPhone, iPad, Vision Pro, dan ponsel Android. Gunakan host BiblioFuse untuk {{clientLabel}} sebagai gantinya.",
+        "cantConnectOneDrive": "<strong>{{clientLabel}}</strong> tidak dapat terhubung ke OneDrive secara langsung — OneDrive langsung tersedia di iPhone, iPad, Vision Pro, dan ponsel Android. Gunakan host BiblioFuse untuk {{clientLabel}} sebagai gantinya.",
+        "cantConnectAbs": "<strong>{{clientLabel}}</strong> tidak dapat terhubung ke Audiobookshelf — tab Audio mendukungnya hanya di iPhone, iPad, dan ponsel Android.",
+        "smbStep1": "Bagikan folder pustaka Anda melalui <strong>SMB</strong> dari NAS atau komputer.",
+        "smbStep2": "Di <strong>{{clientLabel}}</strong>, sambungkan melalui <strong>Files → Jelajahi → ••• → Hubungkan ke Server</strong> di iPhone, iPad, dan Vision Pro, atau buka <strong>Pengaturan → Pustaka Jarak Jauh → SMB</strong> di Android.",
+        "smbStep3": "Tambahkan folder di <strong>Pustaka → Lokasi → Tambah Folder SMB</strong> untuk e-book dan komik, atau <strong>Audio → Tambah Folder SMB</strong> untuk buku audio. SMB memerlukan BiblioFuse Pro.",
+        "smbHomeNote": "<strong>Membaca di rumah:</strong> pertahankan {{clientLabel}} di Wi-Fi yang sama dengan berbagi — tidak ada mode koneksi yang perlu dipilih.",
+        "smbAwayNote": "<strong>Membaca saat bepergian:</strong> SMB adalah berbagi lokal, jadi ini pengaturan jaringan — pasang Tailscale di {{clientLabel}} dan NAS/komputer, lalu aktifkan subnet routing di host (atau gunakan VPN) agar alamat SMB dapat dijangkau dari mana saja.",
+        "oneDriveStep1": "Simpan buku dan buku audio Anda di folder <strong>OneDrive</strong>.",
+        "oneDriveStep2": "Di <strong>{{clientLabel}}</strong>, masuk dengan Microsoft dan sematkan folder: <strong>Pustaka → Lokasi → Tambah Folder OneDrive</strong> di iPhone, iPad, dan Vision Pro, atau <strong>Pengaturan → Pustaka Jarak Jauh → OneDrive</strong> di Android.",
+        "oneDriveStep3": "Buka rak OneDrive di <strong>Pustaka</strong> untuk e-book/komik atau di tab <strong>Audio</strong> untuk buku audio. OneDrive memerlukan BiblioFuse Pro.",
+        "oneDriveNote": "<strong>Berfungsi di rumah maupun saat bepergian:</strong> OneDrive adalah penyimpanan cloud — selama {{clientLabel}} memiliki koneksi internet, tidak perlu penyiapan Tailscale atau VPN.",
+        "absStep1": "Jalankan server <strong>Audiobookshelf</strong> dengan pustaka buku audio Anda.",
+        "absStep2": "Dengarkan di <strong>{{clientLabel}}</strong>.",
+        "absStep3": "Di aplikasi, buka <strong>Audio → + → Tambah Audiobookshelf</strong> (iPhone, iPad) atau <strong>Pengaturan → Pustaka Jarak Jauh → Audiobookshelf</strong> (Android), lalu masukkan URL server dan kunci API atau nama pengguna/kata sandi. Audiobookshelf memerlukan BiblioFuse Pro.",
+        "absHomeNote": "<strong>Mendengarkan di rumah:</strong> gunakan alamat LAN server di Wi-Fi yang sama — tidak ada mode koneksi yang perlu dipilih.",
+        "absAwayNote": "<strong>Mendengarkan saat bepergian:</strong> ini pengaturan jaringan — pasang Tailscale di {{clientLabel}} dan host Audiobookshelf, atau gunakan alamat HTTPS, agar server dapat dijangkau dari mana saja.",
+        "opdsAudioNote": "Untuk buku audio, gunakan katalog OPDS yang menyediakan audio; publikasi audio diputar di tab <strong>Audio</strong>. Pustaka Komga, Kavita, dan Calibre hanya untuk e-book/komik."
+      },
+      "mediaQuestion": "Jenis buku apa?",
+      "mediaTypes": {
+        "ebook": "E-Book",
+        "audiobook": "Buku Audio",
+        "both": "Keduanya"
+      },
+      "bothHint": "E-book/komik dan buku audio menggunakan pustaka serta tab terpisah di BiblioFuse. Anda tidak perlu satu sumber untuk keduanya — pilih sumber e-book/komik untuk Pustaka dan sumber buku audio terpisah untuk Audio.",
+      "bothAudioClientHint": "Pemutaran buku audio tersedia di iPhone/iPad dan ponsel Android; {{clientLabel}} mencakup sisi e-book/komik."
     },
     "komgaPage": {
       "seoTitle": "Pembaca Komga untuk iPhone, iPad, Android",

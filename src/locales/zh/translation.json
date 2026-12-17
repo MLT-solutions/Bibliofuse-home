@@ -2389,7 +2389,7 @@
     "readerFamilyGuide": {
       "eyebrow": "覆盖所有设备，一套设置",
       "title": "找到你的专属设置",
-      "intro": "该系列应用现已覆盖 iPhone、iPad、Mac、Windows、visionOS、tvOS、Android、Docker 和 Synology——并且还能读取任何 OPDS、Komga、Kavita 或 Calibre 服务器上的内容。选择你的书库托管方式和阅读设备，即可准确了解应使用哪个应用及连接模式。",
+      "intro": "该系列应用覆盖 iPhone、iPad、Mac、Windows、visionOS、tvOS、Android、Docker 和 Synology——并可从本地文件、SMB/NAS、iCloud、OneDrive、BiblioFuse 主机、OPDS/Kavita/Komga/Calibre 和 Audiobookshelf 读取内容。选择图书类型、主机和阅读设备，即可准确了解应使用哪个应用及连接路径。",
       "coverageToggle": "查看完整的平台支持对照表",
       "table": {
         "platformHeader": "平台",
@@ -2404,10 +2404,12 @@
         },
         "contentCols": {
           "local": "本地",
-          "nas": "NAS",
+          "nas": "SMB / NAS",
           "icloud": "iCloud",
+          "oneDrive": "OneDrive",
           "host": "主机",
-          "opds": "OPDS / Kavita / Komga / Calibre"
+          "opds": "OPDS / Kavita / Komga / Calibre",
+          "audiobookshelf": "Audiobookshelf"
         },
         "streamCols": {
           "icloudTs": "iCloud + Tailscale",
@@ -2430,6 +2432,11 @@
           "canConnectVia": "可通过此方式连接（客户端）",
           "supportedConnection": "支持的连接方式（主机）",
           "comingSoon": "即将推出"
+        },
+        "bookTypeHeader": "支持的图书类型",
+        "bookTypeCols": {
+          "ebook": "电子书",
+          "audiobook": "有声书"
         }
       },
       "hostQuestion": "你的书库托管在哪里？",
@@ -2456,7 +2463,22 @@
         },
         "opds": {
           "label": "OPDS / Kavita / Komga / Calibre",
-          "note": "你也可以直接连接 OPDS 目录或 Komga、Kavita、Calibre Content Server 书库。"
+          "note": "直接连接 OPDS 目录或 Komga、Kavita 或 Calibre Content Server 书库。电子书/漫画同步因服务器而异；有声书可从发布音频的 OPDS 目录播放。"
+        },
+        "smb": {
+          "label": "直连 SMB / NAS 共享",
+          "note": "直接在应用中连接你 NAS 或电脑上的共享文件夹。需要 BiblioFuse Pro。",
+          "appLinkLabel": "直连 SMB 设置 →"
+        },
+        "onedrive": {
+          "label": "OneDrive",
+          "note": "使用 Microsoft 登录并固定一个 OneDrive 文件夹。只要有网络即可随处使用。需要 BiblioFuse Pro。",
+          "appLinkLabel": "OneDrive 设置 →"
+        },
+        "audiobookshelf": {
+          "label": "Audiobookshelf",
+          "note": "你自己的有声书服务器——仅音频，通过 API 密钥或用户名和密码连接。需要 BiblioFuse Pro。",
+          "appLinkLabel": "Audiobookshelf 设置 →"
         }
       },
       "clients": {
@@ -2503,7 +2525,7 @@
         "opdsStep3": "在 {{clientLabel}} 应用中，打开 <strong>设置 → OPDS</strong> 并添加服务器。",
         "opdsStep3Detail": "在手机上输入网址、用户名和密码比较繁琐——不如在电脑上生成二维码，然后扫码添加。",
         "opdsQrCta": "生成二维码登录 →",
-        "opdsAwayNote": "<strong>在外阅读：</strong>应用中无需选择任何选项——这属于网络设置，而非连接模式。请将阅读设备和服务器主机接入同一个 VPN，或在两者上都安装 Tailscale，并在主机上开启子网路由，这样设备就能从任何地方访问服务器的本地地址。",
+        "opdsAwayNote": "<strong>在外阅读：</strong>继续使用同一个 OPDS 连接——应用中无需选择任何选项，这属于网络设置。将阅读设备和服务器主机接入同一个 VPN，或在两者上都安装 Tailscale，并在主机上开启子网路由，这样设备就能从任何地方访问服务器的本地地址。",
         "opdsHomeNote": "<strong>在家阅读：</strong>应用中无需选择任何选项——上述三种连接模式均不适用于第三方服务器。只需让阅读设备与你的 OPDS、Komga、Kavita 或 Calibre 服务器处于同一 Wi-Fi 网络即可。",
         "cantStream": "<strong>{{clientLabel}}</strong> 目前还无法从主机进行流式传输——{{clientNote}} 在此之前，可在 {{clientLabel}} 上使用 BiblioFuse 应用进行本地独立阅读。",
         "unsupportedHost": "目前已发布的应用尚不支持从 <strong>{{hostLabel}}</strong> 到 <strong>{{clientLabel}}</strong> 的原生应用流式传输。你现在就可以将书库托管在 {{hostLabel}} 上，并改用其免费的内置浏览器阅读器阅读——这项功能现已可用，支持任何设备，无需安装应用。",
@@ -2511,8 +2533,37 @@
         "step2": "在 <strong>{{clientLabel}}</strong> 上阅读。",
         "step3": "在 {{clientLabel}} 应用的连接设置中，选择 <strong>{{modeLabel}}</strong>。",
         "cappedByHost": "注意：{{hostLabel}} 目前还不支持外出流式传输，因此即使你选择了「在家和外出时」，这一组合目前也仅支持本地 Wi-Fi。",
-        "cappedByClient": "注意：{{clientLabel}} 在设计上仅支持本地 Wi-Fi——该设备不支持 iCloud 或 Tailscale——因此即使你选择了「在家和外出时」，这一组合也仅能在家中使用。"
-      }
+        "cappedByClient": "注意：{{clientLabel}} 在设计上仅支持本地 Wi-Fi——该设备不支持 iCloud 或 Tailscale——因此即使你选择了「在家和外出时」，这一组合也仅能在家中使用。",
+        "cantAudio": "<strong>{{clientLabel}}</strong> 无法播放有声书——音频标签页仅在 iPhone、iPad 和 Android 手机上可用。请改用这些设备之一，或继续用 {{clientLabel}} 阅读电子书和漫画。",
+        "cantHostAudio": "<strong>{{hostLabel}}</strong> 暂不支持串流有声书。如需有声书，请选择 OneDrive、直连 SMB、Audiobookshelf 或 OPDS 音频目录——你的 {{hostLabel}} 书库仍可用于电子书和漫画。",
+        "cantHostEbook": "<strong>{{hostLabel}}</strong> 是纯有声书服务器，没有电子书库。如需电子书和漫画，请选择 Mac、Windows、Synology、Docker、OPDS/Kavita/Komga/Calibre、OneDrive 或直连 SMB——或将图书类型切换为有声书。",
+        "cantConnectSmb": "<strong>{{clientLabel}}</strong> 无法连接直连 SMB 共享——SMB 书库仅支持 iPhone、iPad、Vision Pro 和 Android 手机。请改为让 {{clientLabel}} 连接 BiblioFuse 主机。",
+        "cantConnectOneDrive": "<strong>{{clientLabel}}</strong> 无法直接连接 OneDrive——直连 OneDrive 仅支持 iPhone、iPad、Vision Pro 和 Android 手机。请改为让 {{clientLabel}} 连接 BiblioFuse 主机。",
+        "cantConnectAbs": "<strong>{{clientLabel}}</strong> 无法连接 Audiobookshelf——音频标签页仅在 iPhone、iPad 和 Android 手机上支持它。",
+        "smbStep1": "在你的 NAS 或电脑上通过 <strong>SMB</strong> 共享书库文件夹。",
+        "smbStep2": "在 <strong>{{clientLabel}}</strong> 上，在 iPhone、iPad 和 Vision Pro 上通过<strong>文件 → 浏览 → ••• → 连接服务器</strong>连接，或在 Android 上打开<strong>设置 → 远程书库 → SMB</strong>。",
+        "smbStep3": "在 <strong>书库 → 位置 → 添加 SMB 文件夹</strong> 中添加文件夹以阅读电子书和漫画，或在 <strong>音频 → 添加 SMB 文件夹</strong> 中添加以收听有声书。SMB 需要 BiblioFuse Pro。",
+        "smbHomeNote": "<strong>在家阅读：</strong>让 {{clientLabel}} 与共享文件夹处于同一 Wi-Fi 网络——无需选择连接模式。",
+        "smbAwayNote": "<strong>在外阅读：</strong>SMB 是本地共享，因此这属于网络设置——在 {{clientLabel}} 和 NAS/电脑上安装 Tailscale，并在主机上开启子网路由（或使用 VPN），这样才能从任何地方访问 SMB 地址。",
+        "oneDriveStep1": "将电子书和有声书放入 <strong>OneDrive</strong> 文件夹。",
+        "oneDriveStep2": "在 <strong>{{clientLabel}}</strong> 上，使用 Microsoft 登录并固定文件夹：在 iPhone、iPad 和 Vision Pro 上使用<strong>书库 → 位置 → 添加 OneDrive 文件夹</strong>，或在 Android 上打开<strong>设置 → 远程书库 → OneDrive</strong>。",
+        "oneDriveStep3": "在 <strong>书库</strong> 中打开 OneDrive 书架阅读电子书/漫画，或在 <strong>音频</strong> 标签页中收听有声书。OneDrive 需要 BiblioFuse Pro。",
+        "oneDriveNote": "<strong>在家和外出都能用：</strong>OneDrive 是云存储——只要 {{clientLabel}} 连接互联网，就无需设置 Tailscale 或 VPN。",
+        "absStep1": "运行装有你有声书库的 <strong>Audiobookshelf</strong> 服务器。",
+        "absStep2": "在 <strong>{{clientLabel}}</strong> 上收听。",
+        "absStep3": "在应用中打开 <strong>音频 → + → 添加 Audiobookshelf</strong>（iPhone、iPad）或 <strong>设置 → 远程书库 → Audiobookshelf</strong>（Android），然后输入服务器 URL 和 API 密钥或用户名/密码。Audiobookshelf 需要 BiblioFuse Pro。",
+        "absHomeNote": "<strong>在家收听：</strong>在同一 Wi-Fi 下使用服务器的局域网地址——无需选择连接模式。",
+        "absAwayNote": "<strong>在外收听：</strong>这属于网络设置——在 {{clientLabel}} 和 Audiobookshelf 主机上安装 Tailscale，或使用 HTTPS 地址，这样才能从任何地方访问服务器。",
+        "opdsAudioNote": "收听有声书时，请使用发布音频的 OPDS 目录；音频出版物会在 <strong>音频</strong> 标签页中播放。Komga、Kavita 和 Calibre 书库仅支持电子书/漫画。"
+      },
+      "mediaQuestion": "图书类型？",
+      "mediaTypes": {
+        "ebook": "电子书",
+        "audiobook": "有声书",
+        "both": "两者都要"
+      },
+      "bothHint": "电子书/漫画和有声书在 BiblioFuse 中使用独立的书库和标签页。你不需要为两者使用同一个来源——请为书库选择电子书/漫画来源，为音频选择单独的有声书来源。",
+      "bothAudioClientHint": "有声书播放支持 iPhone/iPad 和 Android 手机；{{clientLabel}} 涵盖电子书/漫画部分。"
     },
     "komgaPage": {
       "seoTitle": "Komga 阅读器：iPhone、iPad 和 Android",

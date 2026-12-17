@@ -2389,7 +2389,7 @@
     "readerFamilyGuide": {
       "eyebrow": "Elk apparaat, één configuratie",
       "title": "Vind jouw configuratie",
-      "intro": "De familie omvat nu iPhone, iPad, Mac, Windows, visionOS, tvOS, Android, Docker en Synology — en leest ook van elke OPDS-, Komga-, Kavita- of Calibre-server. Kies wat je boeken host en waarop je wilt lezen, en zie precies welke app en verbindingsmodus je moet gebruiken.",
+      "intro": "De familie omvat iPhone, iPad, Mac, Windows, visionOS, tvOS, Android, Docker en Synology — en leest van lokale bestanden, SMB/NAS, iCloud, OneDrive, BiblioFuse Host, OPDS/Kavita/Komga/Calibre en Audiobookshelf. Kies je boektype, host en leesapparaat om precies te zien welke app en verbindingsroute je moet gebruiken.",
       "coverageToggle": "Bekijk de volledige platformcompatibiliteitstabel",
       "table": {
         "platformHeader": "Platform",
@@ -2404,10 +2404,12 @@
         },
         "contentCols": {
           "local": "Lokaal",
-          "nas": "NAS",
+          "nas": "SMB / NAS",
           "icloud": "iCloud",
+          "oneDrive": "OneDrive",
           "host": "Host",
-          "opds": "OPDS / Kavita / Komga / Calibre"
+          "opds": "OPDS / Kavita / Komga / Calibre",
+          "audiobookshelf": "Audiobookshelf"
         },
         "streamCols": {
           "icloudTs": "iCloud + Tailscale",
@@ -2430,6 +2432,11 @@
           "canConnectVia": "Kan verbinden via (client)",
           "supportedConnection": "Ondersteunde verbinding (host)",
           "comingSoon": "Binnenkort beschikbaar"
+        },
+        "bookTypeHeader": "Ondersteund boektype",
+        "bookTypeCols": {
+          "ebook": "E-book",
+          "audiobook": "Luisterboek"
         }
       },
       "hostQuestion": "Wat host je bibliotheek?",
@@ -2456,7 +2463,22 @@
         },
         "opds": {
           "label": "OPDS / Kavita / Komga / Calibre",
-          "note": "Je kunt ook rechtstreeks verbinding maken met een OPDS-catalogus of een bibliotheek op Komga, Kavita of Calibre Content Server."
+          "note": "Maak rechtstreeks verbinding met een OPDS-catalogus of een bibliotheek op Komga, Kavita of Calibre Content Server. E-book-/stripsynchronisatie verschilt per server; audioboeken spelen af vanuit OPDS-catalogi die audio aanbieden."
+        },
+        "smb": {
+          "label": "Directe SMB / NAS-share",
+          "note": "Verbind een gedeelde map van je NAS of computer rechtstreeks in de app. Vereist BiblioFuse Pro.",
+          "appLinkLabel": "Directe SMB instellen →"
+        },
+        "onedrive": {
+          "label": "OneDrive",
+          "note": "Meld je aan met Microsoft en pin een OneDrive-map. Werkt overal met internet. Vereist BiblioFuse Pro.",
+          "appLinkLabel": "OneDrive instellen →"
+        },
+        "audiobookshelf": {
+          "label": "Audiobookshelf",
+          "note": "Je eigen audioboekserver — alleen audio, verbonden met een API-sleutel of gebruikersnaam en wachtwoord. Vereist BiblioFuse Pro.",
+          "appLinkLabel": "Audiobookshelf instellen →"
         }
       },
       "clients": {
@@ -2503,7 +2525,7 @@
         "opdsStep3": "Open in de {{clientLabel}}-app <strong>Instellingen → OPDS</strong> en voeg de server toe.",
         "opdsStep3Detail": "Een URL, gebruikersnaam en wachtwoord intypen op een telefoon is het trage deel — genereer in plaats daarvan een QR-code op je computer en scan die.",
         "opdsQrCta": "Maak een QR-inlogcode →",
-        "opdsAwayNote": "<strong>Onderweg lezen:</strong> niets te kiezen in de app — dit is een netwerkinstelling, geen verbindingsmodus. Zet zowel het leesapparaat als de host van de server op dezelfde VPN, of installeer Tailscale op beide en schakel subnet routing in op de host, zodat het apparaat overal vandaan het lokale adres van de server kan bereiken.",
+        "opdsAwayNote": "<strong>Onderweg lezen:</strong> blijf dezelfde OPDS-verbinding gebruiken — er valt niets te kiezen in de app; dit is een netwerkinstelling. Zet zowel het leesapparaat als de host van de server op dezelfde VPN, of installeer Tailscale op beide en schakel subnet routing in op de host, zodat het apparaat overal vandaan het lokale adres van de server kan bereiken.",
         "opdsHomeNote": "<strong>Thuis lezen:</strong> niets te kiezen in de app — geen van de drie verbindingsmodi is van toepassing op een externe server. Houd het leesapparaat gewoon op hetzelfde wifinetwerk als je OPDS-, Komga-, Kavita- of Calibre-server.",
         "cantStream": "<strong>{{clientLabel}}</strong> kan nog niet streamen vanaf een host — {{clientNote}} Gebruik ondertussen de BiblioFuse-app op {{clientLabel}} voor lokaal, standalone lezen.",
         "unsupportedHost": "Streamen via de native app van <strong>{{hostLabel}}</strong> naar <strong>{{clientLabel}}</strong> wordt nog niet ondersteund in de uitgebrachte apps. Host je bibliotheek vandaag al op {{hostLabel}} en lees hem in plaats daarvan in de gratis ingebouwde browserlezer — dat deel werkt nu al, op elk apparaat, zonder app nodig.",
@@ -2511,8 +2533,37 @@
         "step2": "Lees op <strong>{{clientLabel}}</strong>.",
         "step3": "Kies in de verbindingsinstellingen van de {{clientLabel}}-app <strong>{{modeLabel}}</strong>.",
         "cappedByHost": "Let op: {{hostLabel}} ondersteunt nog geen streaming van buitenshuis, dus deze combinatie is voorlopig alleen lokale wifi, ook al vroeg je om beide.",
-        "cappedByClient": "Let op: {{clientLabel}} is met opzet alleen lokale wifi — geen ondersteuning voor iCloud of Tailscale op dit apparaat — dus deze combinatie werkt alleen thuis, ook al vroeg je om beide."
-      }
+        "cappedByClient": "Let op: {{clientLabel}} is met opzet alleen lokale wifi — geen ondersteuning voor iCloud of Tailscale op dit apparaat — dus deze combinatie werkt alleen thuis, ook al vroeg je om beide.",
+        "cantAudio": "<strong>{{clientLabel}}</strong> kan geen audioboeken afspelen — het tabblad Audio is beschikbaar op iPhone, iPad en Android-telefoon. Schakel over naar een van die apparaten, of houd {{clientLabel}} voor e-books en strips.",
+        "cantHostAudio": "<strong>{{hostLabel}}</strong> streamt nog geen audioboeken. Kies voor audioboeken OneDrive, Directe SMB, Audiobookshelf of een OPDS-audiocatalogus — je {{hostLabel}}-bibliotheek kan nog steeds e-books en strips leveren.",
+        "cantHostEbook": "<strong>{{hostLabel}}</strong> is een server voor alleen audioboeken en heeft geen e-bookbibliotheek. Kies Mac, Windows, Synology, Docker, OPDS/Kavita/Komga/Calibre, OneDrive of Directe SMB voor e-books en strips — of zet Boektype op Luisterboek.",
+        "cantConnectSmb": "<strong>{{clientLabel}}</strong> kan geen verbinding maken met een directe SMB-share — SMB-bibliotheken staan op iPhone, iPad, Vision Pro en Android-telefoon. Gebruik in plaats daarvan een BiblioFuse-host voor {{clientLabel}}.",
+        "cantConnectOneDrive": "<strong>{{clientLabel}}</strong> kan niet rechtstreeks verbinding maken met OneDrive — directe OneDrive staat op iPhone, iPad, Vision Pro en Android-telefoon. Gebruik in plaats daarvan een BiblioFuse-host voor {{clientLabel}}.",
+        "cantConnectAbs": "<strong>{{clientLabel}}</strong> kan geen verbinding maken met Audiobookshelf — het tabblad Audio ondersteunt dit alleen op iPhone, iPad en Android-telefoon.",
+        "smbStep1": "Deel je bibliotheekmap via <strong>SMB</strong> vanaf je NAS of computer.",
+        "smbStep2": "Op <strong>{{clientLabel}}</strong>: iPhone, iPad en Vision Pro verbinden via <strong>Bestanden → Bladeren → ••• → Verbinding maken met server</strong>; Android opent <strong>Instellingen → Externe bibliotheek → SMB</strong>.",
+        "smbStep3": "Voeg de map toe via <strong>Bibliotheek → Locaties → SMB-map toevoegen</strong> voor e-books en strips, of <strong>Audio → SMB-map toevoegen</strong> voor audioboeken. SMB vereist BiblioFuse Pro.",
+        "smbHomeNote": "<strong>Thuis lezen:</strong> houd {{clientLabel}} op dezelfde wifi als de share — er is geen verbindingsmodus om te kiezen.",
+        "smbAwayNote": "<strong>Onderweg lezen:</strong> SMB is een lokale share, dus dit is een netwerkinstelling — installeer Tailscale op {{clientLabel}} en de NAS/computer en schakel subnet routing in op de host (of gebruik een VPN), zodat het SMB-adres overal vandaan bereikbaar is.",
+        "oneDriveStep1": "Zet je boeken en audioboeken in een <strong>OneDrive</strong>-map.",
+        "oneDriveStep2": "Op <strong>{{clientLabel}}</strong>: Meld je aan met Microsoft en pin de map via <strong>Bibliotheek → Locaties → OneDrive-map toevoegen</strong> op iPhone, iPad en Vision Pro, of <strong>Instellingen → Externe bibliotheek → OneDrive</strong> op Android.",
+        "oneDriveStep3": "Open de OneDrive-plank in <strong>Bibliotheek</strong> voor e-books/strips of in het tabblad <strong>Audio</strong> voor audioboeken. OneDrive vereist BiblioFuse Pro.",
+        "oneDriveNote": "<strong>Werkt thuis en onderweg:</strong> OneDrive is cloudopslag — zolang {{clientLabel}} een internetverbinding heeft, is er geen Tailscale- of VPN-installatie nodig.",
+        "absStep1": "Draai een <strong>Audiobookshelf</strong>-server met je audioboekbibliotheek.",
+        "absStep2": "Luister op <strong>{{clientLabel}}</strong>.",
+        "absStep3": "Open in de app <strong>Audio → + → Audiobookshelf toevoegen</strong> (iPhone, iPad) of <strong>Instellingen → Externe bibliotheek → Audiobookshelf</strong> (Android), en voer de server-URL en API-sleutel of gebruikersnaam/wachtwoord in. Audiobookshelf vereist BiblioFuse Pro.",
+        "absHomeNote": "<strong>Thuis luisteren:</strong> gebruik het LAN-adres van de server op dezelfde wifi — geen verbindingsmodus om te kiezen.",
+        "absAwayNote": "<strong>Onderweg luisteren:</strong> dit is een netwerkinstelling — installeer Tailscale op {{clientLabel}} en de Audiobookshelf-host, of gebruik een HTTPS-adres, zodat de server overal vandaan bereikbaar is.",
+        "opdsAudioNote": "Gebruik voor audioboeken een OPDS-catalogus die audio aanbiedt; audiopublicaties spelen in het tabblad <strong>Audio</strong>. Komga-, Kavita- en Calibre-bibliotheken zijn alleen voor e-books/strips."
+      },
+      "mediaQuestion": "Welk type boeken?",
+      "mediaTypes": {
+        "ebook": "E-book",
+        "audiobook": "Luisterboek",
+        "both": "Beide"
+      },
+      "bothHint": "E-books/strips en audioboeken gebruiken aparte bibliotheken en tabbladen in BiblioFuse. Je hebt niet één bron voor beide nodig — kies een e-book-/stripbron voor Bibliotheek en een aparte audiobron voor Audio.",
+      "bothAudioClientHint": "Afspelen van audioboeken is beschikbaar op iPhone/iPad en Android-telefoon; {{clientLabel}} dekt de e-book-/stripkant."
     },
     "komgaPage": {
       "seoTitle": "Komga-reader voor iPhone, iPad en Android",

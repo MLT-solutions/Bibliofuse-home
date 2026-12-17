@@ -145,14 +145,28 @@ const HOSTS = {
     sitePage: '/nas/docker/',
   },
   opds: { kind: 'opds', tailscaleCapable: false, icloudRelay: false },
+  smb: { kind: 'smb', sitePage: '/direct-cloud/smb/' },
+  onedrive: { kind: 'onedrive', sitePage: '/direct-cloud/onedrive/' },
+  audiobookshelf: { kind: 'abs', sitePage: '/audiobookshelf-reader/' },
 };
 
 const CLIENTS = {
-  iphone_ipad: { canStream: true, isAppleICloud: true, opdsCapable: true },
-  visionpro: { canStream: true, isAppleICloud: true, opdsCapable: true },
-  appletv: { canStream: true, lanOnly: true },
-  androidphone: { canStream: true, opdsCapable: true },
-  androidtv: { canStream: true, lanOnly: true },
+  iphone_ipad: { canStream: true, isAppleICloud: true, opdsCapable: true, directCapable: true, absCapable: true, supportsAudio: true },
+  visionpro: { canStream: true, isAppleICloud: true, opdsCapable: true, directCapable: true, absCapable: false, supportsAudio: false },
+  appletv: { canStream: true, lanOnly: true, directCapable: false, absCapable: false, supportsAudio: false },
+  androidphone: { canStream: true, opdsCapable: true, directCapable: true, absCapable: true, supportsAudio: true },
+  androidtv: { canStream: true, lanOnly: true, directCapable: false, absCapable: false, supportsAudio: false },
+};
+
+const HOST_MEDIA = {
+  mac: { ebook: true, audiobook: false },
+  windows: { ebook: true, audiobook: false },
+  synology: { ebook: true, audiobook: false },
+  docker: { ebook: true, audiobook: false },
+  opds: { ebook: true, audiobook: true },
+  smb: { ebook: true, audiobook: true },
+  onedrive: { ebook: true, audiobook: true },
+  audiobookshelf: { ebook: false, audiobook: true },
 };
 
 // Matrix data reviewed and supplied by the product owner, 2026-07-20 (fourth
@@ -167,63 +181,74 @@ const MATRIX_ROWS = [
     platformKey: 'docker', kind: 'host',
     role: { hosting: true, browser: true },
     content: { nas: true },
+    bookType: { ebook: true },
     streaming: { localWifi: true },
   },
   {
     platformKey: 'synology', kind: 'host',
     role: { hosting: true, browser: true },
     content: { nas: true },
+    bookType: { ebook: true },
     streaming: { localWifi: true, manualTs: true },
   },
   {
     platformKey: 'macos', kind: 'host',
     role: { hosting: true, standaloneNo: true },
     content: { local: true, nas: true, icloud: true },
+    bookType: { ebook: true },
     streaming: { icloudTs: true, localWifi: true, manualTs: true },
   },
   {
     platformKey: 'windows', kind: 'host',
     role: { hosting: true, standaloneNo: true },
     content: { local: true, nas: true, icloud: true },
+    bookType: { ebook: true },
     streaming: { icloudTs: true, localWifi: true, manualTs: true },
   },
   {
     platformKey: 'iphoneIpad', kind: 'client',
     role: { standaloneHave: true },
-    content: { local: true, icloud: true, host: true, opds: true },
+    content: { local: true, nas: true, icloud: true, oneDrive: true, host: true, opds: true, audiobookshelf: true },
+    bookType: { ebook: true, audiobook: true },
     streaming: { icloudTs: true, localWifi: true, manualTs: true },
   },
   {
     platformKey: 'visionos', kind: 'client',
     role: { standaloneHave: true },
-    content: { local: true, icloud: true, host: true, opds: true },
+    content: { local: true, nas: true, icloud: true, oneDrive: true, host: true, opds: true },
+    bookType: { ebook: true },
     streaming: { icloudTs: true, localWifi: true, manualTs: true },
   },
   {
     platformKey: 'androidPhone', kind: 'client',
     role: { standaloneHave: true },
-    content: { local: true, host: true, opds: true },
+    content: { local: true, nas: true, oneDrive: true, host: true, opds: true, audiobookshelf: true },
+    bookType: { ebook: true, audiobook: true },
     streaming: { localWifi: true, manualTs: true },
   },
   {
     platformKey: 'tvos', kind: 'client',
     role: {},
     content: { host: true },
+    bookType: { ebook: true },
     streaming: { localWifi: true },
   },
   {
     platformKey: 'androidtv', kind: 'client',
     role: {},
     content: { host: true },
+    bookType: { ebook: true },
     streaming: { localWifi: true },
   },
 ];
 
 const ROLE_KEYS = ['hosting', 'browser', 'standaloneNo', 'standaloneHave'];
-const CONTENT_KEYS = ['local', 'nas', 'icloud', 'host', 'opds'];
+const CONTENT_KEYS = ['local', 'nas', 'icloud', 'oneDrive', 'host', 'opds', 'audiobookshelf'];
+const BOOK_TYPE_KEYS = ['ebook', 'audiobook'];
 const STREAM_KEYS = ['icloudTs', 'localWifi', 'manualTs'];
+const MEDIA_KEY_ORDER = ['ebook', 'audiobook', 'both'];
 const CLIENT_KEY_ORDER = ['iphone_ipad', 'visionpro', 'appletv', 'androidphone', 'androidtv'];
-const HOST_KEY_ORDER = ['mac', 'windows', 'synology', 'docker', 'opds'];
+const HOST_KEY_ORDER = ['mac', 'windows', 'synology', 'docker', 'opds', 'smb', 'onedrive', 'audiobookshelf'];
 
 function CheckCell({ value, comingSoonLabel, supportedLabel }) {
   if (!value) return <td className="px-3 py-2.5 text-center"></td>;
@@ -245,28 +270,57 @@ function StreamCell({ value, kind, comingSoonLabel, hostLabel, clientLabel }) {
 
 function CoverageTable({ rfg }) {
   const tbl = rfg.table;
+  const [openGroup, setOpenGroup] = useState('role');
+  const groups = [
+    {
+      id: 'role', keys: ROLE_KEYS, header: tbl.roleHeader, cols: tbl.roleCols,
+      active: 'bg-blue-600 text-white shadow-sm', sub: 'bg-blue-50/70 text-blue-700',
+    },
+    {
+      id: 'content', keys: CONTENT_KEYS, header: tbl.contentHeader, cols: tbl.contentCols,
+      active: 'bg-emerald-600 text-white shadow-sm', sub: 'bg-emerald-50/70 text-emerald-700',
+    },
+    {
+      id: 'bookType', keys: BOOK_TYPE_KEYS, header: tbl.bookTypeHeader, cols: tbl.bookTypeCols,
+      active: 'bg-violet-600 text-white shadow-sm', sub: 'bg-violet-50/70 text-violet-700',
+    },
+    {
+      id: 'streaming', keys: STREAM_KEYS, header: tbl.streamHeader, cols: tbl.streamCols,
+      active: 'bg-slate-700 text-white shadow-sm', sub: 'bg-slate-100 text-slate-600',
+      isStream: true,
+    },
+  ];
+  const active = groups.find((group) => group.id === openGroup) ?? groups[0];
+  const minWidth = active.id === 'content' ? 'min-w-[980px]' : active.keys.length <= 3 ? 'min-w-[560px]' : 'min-w-[700px]';
+
   return (
     <div className="overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
+      <div className="flex flex-wrap items-stretch gap-1.5 border-b border-slate-200 bg-slate-100 p-1.5" role="tablist" aria-label={tbl.platformHeader}>
+        {groups.map((group) => {
+          const selected = active.id === group.id;
+          return (
+            <button
+              key={group.id}
+              type="button"
+              role="tab"
+              aria-selected={selected}
+              onClick={() => setOpenGroup(group.id)}
+              className={`flex-1 rounded-xl px-3 py-2 text-center text-[11px] font-black uppercase tracking-wider transition ${selected ? group.active : 'text-slate-500 hover:bg-white/80 hover:text-slate-800'}`}
+            >
+              {group.header}
+            </button>
+          );
+        })}
+      </div>
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[1000px] border-collapse text-sm">
+        <table className={`w-full ${minWidth} border-collapse text-sm`}>
           <thead>
             <tr>
-              <th rowSpan={2} className="sticky left-0 z-20 border-b border-r border-slate-200 bg-slate-900 px-4 py-2.5 text-left text-xs font-bold uppercase tracking-wider text-white">
+              <th scope="col" className="sticky left-0 z-20 border-b border-r border-slate-200 bg-slate-900 px-4 py-2.5 text-left text-xs font-bold uppercase tracking-wider text-white">
                 {tbl.platformHeader}
               </th>
-              <th colSpan={ROLE_KEYS.length} className="border-b border-blue-200 bg-blue-50 px-3 py-1.5 text-center text-[11px] font-black uppercase tracking-wider text-blue-700">{tbl.roleHeader}</th>
-              <th colSpan={CONTENT_KEYS.length} className="border-b border-emerald-200 bg-emerald-50 px-3 py-1.5 text-center text-[11px] font-black uppercase tracking-wider text-emerald-700">{tbl.contentHeader}</th>
-              <th colSpan={STREAM_KEYS.length} className="border-b border-slate-300 bg-slate-100 px-3 py-1.5 text-center text-[11px] font-black uppercase tracking-wider text-slate-600">{tbl.streamHeader}</th>
-            </tr>
-            <tr>
-              {ROLE_KEYS.map((k) => (
-                <th key={k} className="border-b border-blue-100 bg-blue-50/60 px-2 py-2 text-center text-[10.5px] font-semibold leading-tight text-blue-700">{tbl.roleCols[k]}</th>
-              ))}
-              {CONTENT_KEYS.map((k) => (
-                <th key={k} className="border-b border-emerald-100 bg-emerald-50/60 px-2 py-2 text-center text-[10.5px] font-semibold leading-tight text-emerald-700">{tbl.contentCols[k]}</th>
-              ))}
-              {STREAM_KEYS.map((k) => (
-                <th key={k} className="border-b border-slate-200 bg-slate-50 px-2 py-2 text-center text-[10.5px] font-semibold leading-tight text-slate-600">{tbl.streamCols[k]}</th>
+              {active.keys.map((k) => (
+                <th key={k} scope="col" className={`border-b border-slate-200 px-2 py-2 text-center text-[10.5px] font-semibold leading-tight ${active.sub}`}>{active.cols[k]}</th>
               ))}
             </tr>
           </thead>
@@ -275,10 +329,13 @@ function CoverageTable({ rfg }) {
               const rowBg = i % 2 === 1 ? 'bg-slate-50' : 'bg-white';
               return (
                 <tr key={row.platformKey} className="border-t border-slate-100">
-                  <td className={`sticky left-0 z-10 border-r border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-950 ${rowBg}`}>{tbl.platforms[row.platformKey]}</td>
-                  {ROLE_KEYS.map((k) => <CheckCell key={k} value={row.role[k]} comingSoonLabel={tbl.legend.comingSoon} supportedLabel={tbl.legend.supported} />)}
-                  {CONTENT_KEYS.map((k) => <CheckCell key={k} value={row.content[k]} comingSoonLabel={tbl.legend.comingSoon} supportedLabel={tbl.legend.supported} />)}
-                  {STREAM_KEYS.map((k) => <StreamCell key={k} value={row.streaming[k]} kind={row.kind} comingSoonLabel={tbl.legend.comingSoon} hostLabel={tbl.legend.supportedConnection} clientLabel={tbl.legend.canConnectVia} />)}
+                  <th scope="row" className={`sticky left-0 z-10 border-r border-slate-200 px-4 py-2.5 text-left text-sm font-bold text-slate-950 ${rowBg}`}>{tbl.platforms[row.platformKey]}</th>
+                  {active.keys.map((k) => {
+                    const value = (row[active.id] ?? {})[k];
+                    return active.isStream
+                      ? <StreamCell key={k} value={value} kind={row.kind} comingSoonLabel={tbl.legend.comingSoon} hostLabel={tbl.legend.supportedConnection} clientLabel={tbl.legend.canConnectVia} />
+                      : <CheckCell key={k} value={value} comingSoonLabel={tbl.legend.comingSoon} supportedLabel={tbl.legend.supported} />;
+                  })}
                 </tr>
               );
             })}
@@ -330,31 +387,51 @@ function Html({ html, className }) {
   return <span className={className} dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
-function Recommendation({ hostKey, clientKey, wantsAway, lang, rfg }) {
+function Recommendation({ hostKey, clientKey, wantsAway, mediaType, lang, rfg }) {
   const host = HOSTS[hostKey];
   const client = CLIENTS[clientKey];
   const hostLabel = rfg.hosts[hostKey]?.label;
   const clientLabel = rfg.clients[clientKey]?.label;
   const clientNote = rfg.clients[clientKey]?.note;
   const r = rfg.recommendation;
+  const wantsAudio = mediaType !== 'ebook';
+  const support = HOST_MEDIA[hostKey] ?? {};
+  const primaryAudio = mediaType === 'audiobook' || (mediaType === 'both' && !support.ebook && support.audiobook);
 
-  // A third-party catalogue is not a BiblioFuse host: the app speaks OPDS or the
-  // Komga/Kavita API straight to it, so none of MODE_INFO's three connection
-  // modes are involved and there is nothing to pick. Reaching it from outside
-  // the house is the user's own network problem, which is why this branch talks
-  // about VPN/subnet routing instead of recommending a mode.
+  const notice = (tone, body) => {
+    const tones = {
+      slate: 'border-slate-200 bg-slate-50 text-slate-500',
+      amber: 'border-amber-200 bg-amber-50/60 text-amber-700',
+    };
+    return (
+      <div className={`rounded-2xl border p-6 ${tones[tone] ?? tones.slate}`}>
+        <div className="mb-1 text-xs font-bold uppercase tracking-wider">{r.heading}</div>
+        <p className="text-sm leading-relaxed text-slate-800">{body}</p>
+      </div>
+    );
+  };
+
+  if (primaryAudio && !client.supportsAudio) {
+    return notice('slate', <Html html={fill(r.cantAudio, { clientLabel })} />);
+  }
+  if (!primaryAudio && !support.ebook) {
+    return notice('slate', <Html html={fill(r.cantHostEbook, { hostLabel })} />);
+  }
+  if (primaryAudio && !support.audiobook) {
+    return (
+      <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-6">
+        <div className="mb-1 text-xs font-bold uppercase tracking-wider text-amber-700">{r.heading}</div>
+        <p className="text-sm leading-relaxed text-slate-800">
+          <Html html={fill(r.cantHostAudio, { hostLabel })} />
+        </p>
+      </div>
+    );
+  }
+
   if (host.kind === 'opds') {
     if (!client.opdsCapable) {
-      return (
-        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
-          <div className="mb-1 text-xs font-bold uppercase tracking-wider text-slate-500">{r.heading}</div>
-          <p className="text-sm leading-relaxed text-slate-700">
-            <Html html={fill(r.cantConnectOpds, { clientLabel })} />
-          </p>
-        </div>
-      );
+      return notice('slate', <Html html={fill(r.cantConnectOpds, { clientLabel })} />);
     }
-
     return (
       <div className="rounded-2xl border border-blue-200 bg-blue-50/40 p-6">
         <div className="mb-1 text-xs font-bold uppercase tracking-wider text-blue-700">{r.heading}</div>
@@ -387,6 +464,11 @@ function Recommendation({ hostKey, clientKey, wantsAway, lang, rfg }) {
             </span>
           </li>
         </ul>
+        {wantsAudio && (
+          <p className="mt-4 rounded-lg bg-white/70 px-3.5 py-2.5 text-xs leading-relaxed text-slate-600">
+            <Html html={r.opdsAudioNote} />
+          </p>
+        )}
         <p className="mt-4 rounded-lg bg-white/70 px-3.5 py-2.5 text-xs leading-relaxed text-slate-600">
           <Html html={wantsAway ? r.opdsAwayNote : r.opdsHomeNote} />
         </p>
@@ -394,15 +476,92 @@ function Recommendation({ hostKey, clientKey, wantsAway, lang, rfg }) {
     );
   }
 
-  if (!client.canStream) {
+  if (host.kind === 'smb') {
+    if (!client.directCapable) {
+      return notice('slate', <Html html={fill(r.cantConnectSmb, { clientLabel })} />);
+    }
+    const note = fill(wantsAway ? r.smbAwayNote : r.smbHomeNote, { clientLabel });
     return (
-      <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
-        <div className="mb-1 text-xs font-bold uppercase tracking-wider text-slate-500">{r.heading}</div>
-        <p className="text-sm leading-relaxed text-slate-700">
-          <Html html={fill(r.cantStream, { clientLabel, clientNote })} />
+      <div className="rounded-2xl border border-blue-200 bg-blue-50/40 p-6">
+        <div className="mb-1 text-xs font-bold uppercase tracking-wider text-blue-700">{r.heading}</div>
+        <ul className="mt-3 space-y-3 text-sm text-slate-800">
+          <li className="flex gap-2.5"><span className="mt-0.5 font-black text-blue-600">1.</span><span><Html html={r.smbStep1} /></span></li>
+          <li className="flex gap-2.5"><span className="mt-0.5 font-black text-blue-600">2.</span><span><Html html={fill(r.smbStep2, { clientLabel })} /></span></li>
+          <li className="flex gap-2.5">
+            <span className="mt-0.5 font-black text-blue-600">3.</span>
+            <span>
+              <Html html={r.smbStep3} />
+              <Link to={`/${lang}${host.sitePage}`} className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-blue-900">
+                {rfg.hosts[hostKey].appLinkLabel}
+              </Link>
+            </span>
+          </li>
+        </ul>
+        <p className="mt-4 rounded-lg bg-white/70 px-3.5 py-2.5 text-xs leading-relaxed text-slate-600">
+          <Html html={note} />
         </p>
       </div>
     );
+  }
+
+  if (host.kind === 'onedrive') {
+    if (!client.directCapable) {
+      return notice('slate', <Html html={fill(r.cantConnectOneDrive, { clientLabel })} />);
+    }
+    const note = fill(r.oneDriveNote, { clientLabel });
+    return (
+      <div className="rounded-2xl border border-blue-200 bg-blue-50/40 p-6">
+        <div className="mb-1 text-xs font-bold uppercase tracking-wider text-blue-700">{r.heading}</div>
+        <ul className="mt-3 space-y-3 text-sm text-slate-800">
+          <li className="flex gap-2.5"><span className="mt-0.5 font-black text-blue-600">1.</span><span><Html html={r.oneDriveStep1} /></span></li>
+          <li className="flex gap-2.5"><span className="mt-0.5 font-black text-blue-600">2.</span><span><Html html={fill(r.oneDriveStep2, { clientLabel })} /></span></li>
+          <li className="flex gap-2.5">
+            <span className="mt-0.5 font-black text-blue-600">3.</span>
+            <span>
+              <Html html={r.oneDriveStep3} />
+              <Link to={`/${lang}${host.sitePage}`} className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-blue-900">
+                {rfg.hosts[hostKey].appLinkLabel}
+              </Link>
+            </span>
+          </li>
+        </ul>
+        <p className="mt-4 rounded-lg bg-white/70 px-3.5 py-2.5 text-xs leading-relaxed text-slate-600">
+          <Html html={note} />
+        </p>
+      </div>
+    );
+  }
+
+  if (host.kind === 'abs') {
+    if (!client.absCapable) {
+      return notice('slate', <Html html={fill(r.cantConnectAbs, { clientLabel })} />);
+    }
+    const note = fill(wantsAway ? r.absAwayNote : r.absHomeNote, { clientLabel });
+    return (
+      <div className="rounded-2xl border border-blue-200 bg-blue-50/40 p-6">
+        <div className="mb-1 text-xs font-bold uppercase tracking-wider text-blue-700">{r.heading}</div>
+        <ul className="mt-3 space-y-3 text-sm text-slate-800">
+          <li className="flex gap-2.5"><span className="mt-0.5 font-black text-blue-600">1.</span><span><Html html={r.absStep1} /></span></li>
+          <li className="flex gap-2.5"><span className="mt-0.5 font-black text-blue-600">2.</span><span><Html html={fill(r.absStep2, { clientLabel })} /></span></li>
+          <li className="flex gap-2.5">
+            <span className="mt-0.5 font-black text-blue-600">3.</span>
+            <span>
+              <Html html={r.absStep3} />
+              <Link to={`/${lang}${host.sitePage}`} className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-blue-900">
+                {rfg.hosts[hostKey].appLinkLabel}
+              </Link>
+            </span>
+          </li>
+        </ul>
+        <p className="mt-4 rounded-lg bg-white/70 px-3.5 py-2.5 text-xs leading-relaxed text-slate-600">
+          <Html html={note} />
+        </p>
+      </div>
+    );
+  }
+
+  if (!client.canStream) {
+    return notice('slate', <Html html={fill(r.cantStream, { clientLabel, clientNote })} />);
   }
 
   if (host.nativeStreaming === 'unsupported') {
@@ -474,6 +633,7 @@ function Recommendation({ hostKey, clientKey, wantsAway, lang, rfg }) {
 
 function ReaderFamilyGuide({ lang = 'en' }) {
   const rfg = useRfg();
+  const [mediaType, setMediaType] = useState('ebook');
   const [hostKey, setHostKey] = useState('mac');
   const [clientKey, setClientKey] = useState('iphone_ipad');
   const [wantsAway, setWantsAway] = useState(true);
@@ -482,8 +642,8 @@ function ReaderFamilyGuide({ lang = 'en' }) {
   const clientLabels = useMemo(() => Object.fromEntries(CLIENT_KEY_ORDER.map((k) => [k, rfg.clients[k]?.label])), [rfg]);
 
   const recommendation = useMemo(
-    () => <Recommendation hostKey={hostKey} clientKey={clientKey} wantsAway={wantsAway} lang={lang} rfg={rfg} />,
-    [hostKey, clientKey, wantsAway, lang, rfg]
+    () => <Recommendation hostKey={hostKey} clientKey={clientKey} wantsAway={wantsAway} mediaType={mediaType} lang={lang} rfg={rfg} />,
+    [hostKey, clientKey, wantsAway, mediaType, lang, rfg]
   );
 
   return (
@@ -519,7 +679,16 @@ function ReaderFamilyGuide({ lang = 'en' }) {
         </details>
 
         <div className="rounded-3xl border border-slate-200 bg-[#f5f8ff] p-6 sm:p-8">
-          <div className="grid gap-6 sm:grid-cols-2">
+          <OptionGroup label={rfg.mediaQuestion} keys={MEDIA_KEY_ORDER} labels={rfg.mediaTypes} value={mediaType} onChange={setMediaType} />
+          {mediaType === 'both' && (
+            <div className="mt-4 rounded-2xl border border-violet-200 bg-violet-50/70 px-4 py-3 text-xs leading-relaxed text-slate-700">
+              <p>{rfg.bothHint}</p>
+              {!CLIENTS[clientKey].supportsAudio && (
+                <p className="mt-2 font-semibold text-violet-900">{fill(rfg.bothAudioClientHint, { clientLabel: clientLabels[clientKey] })}</p>
+              )}
+            </div>
+          )}
+          <div className="mt-6 grid gap-6 sm:grid-cols-2">
             <OptionGroup label={rfg.hostQuestion} keys={HOST_KEY_ORDER} labels={hostLabels} value={hostKey} onChange={setHostKey} />
             <OptionGroup label={rfg.clientQuestion} keys={CLIENT_KEY_ORDER} labels={clientLabels} value={clientKey} onChange={setClientKey} />
           </div>

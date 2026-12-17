@@ -3205,7 +3205,7 @@
     "readerFamilyGuide": {
       "eyebrow": "Every surface, one setup",
       "title": "Find your setup",
-      "intro": "The family now spans iPhone, iPad, Mac, Windows, visionOS, tvOS, Android, Docker, and Synology — and reads from any OPDS, Komga, Kavita or Calibre server too. Pick what hosts your books and what you want to read on, and see exactly which app and connection mode to use.",
+      "intro": "The family spans iPhone, iPad, Mac, Windows, visionOS, tvOS, Android, Docker and Synology — and reads from local files, SMB/NAS, iCloud, OneDrive, BiblioFuse Host, OPDS/Kavita/Komga/Calibre and Audiobookshelf. Pick your book type, host and reading device to see exactly which app and connection path to use.",
       "coverageToggle": "See the full platform coverage table",
       "table": {
         "platformHeader": "Platform",
@@ -3220,10 +3220,12 @@
         },
         "contentCols": {
           "local": "Local",
-          "nas": "NAS",
+          "nas": "SMB / NAS",
           "icloud": "iCloud",
+          "oneDrive": "OneDrive",
           "host": "Host",
-          "opds": "OPDS / Kavita / Komga / Calibre"
+          "opds": "OPDS / Kavita / Komga / Calibre",
+          "audiobookshelf": "Audiobookshelf"
         },
         "streamCols": {
           "icloudTs": "iCloud + Tailscale",
@@ -3246,6 +3248,11 @@
           "canConnectVia": "Can connect via (client)",
           "supportedConnection": "Supported connection (host)",
           "comingSoon": "Coming soon"
+        },
+        "bookTypeHeader": "Book type supported",
+        "bookTypeCols": {
+          "ebook": "E-Book",
+          "audiobook": "Audio Book"
         }
       },
       "hostQuestion": "What hosts your library?",
@@ -3272,7 +3279,22 @@
         },
         "opds": {
           "label": "OPDS / Kavita / Komga / Calibre",
-          "note": "You can also connect directly to an OPDS catalogue or a Komga, Kavita, or Calibre Content Server library."
+          "note": "Connect directly to an OPDS catalogue or a Komga, Kavita or Calibre Content Server library. E-book/comic sync varies by server; audiobooks play from OPDS catalogs that publish audio."
+        },
+        "smb": {
+          "label": "Direct SMB / NAS share",
+          "note": "Connect a shared folder from your NAS or computer straight in the app. Needs BiblioFuse Pro.",
+          "appLinkLabel": "Direct SMB setup →"
+        },
+        "onedrive": {
+          "label": "OneDrive",
+          "note": "Sign in with Microsoft and pin a OneDrive folder. Works anywhere with internet. Needs BiblioFuse Pro.",
+          "appLinkLabel": "OneDrive setup →"
+        },
+        "audiobookshelf": {
+          "label": "Audiobookshelf",
+          "note": "Your own audiobook server — audio only, connected with an API key or username and password. Needs BiblioFuse Pro.",
+          "appLinkLabel": "Audiobookshelf setup →"
         }
       },
       "clients": {
@@ -3319,7 +3341,7 @@
         "opdsStep3": "In the {{clientLabel}} app, open <strong>Settings → OPDS</strong> and add the server.",
         "opdsStep3Detail": "Typing a URL, username and password on a phone is the slow part — generate a QR code on your computer and scan it instead.",
         "opdsQrCta": "Make a QR login code →",
-        "opdsAwayNote": "<strong>Reading away from home:</strong> nothing to choose in the app — this is a network setup, not a connection mode. Put both the reading device and the server’s host on the same VPN, or install Tailscale on both and turn on subnet routing on the host so the device can reach the server’s local address from anywhere.",
+        "opdsAwayNote": "<strong>Reading away from home:</strong> keep using the same OPDS connection — there is nothing to choose in the app; this is a network setup. Put both the reading device and the server’s host on the same VPN, or install Tailscale on both and turn on subnet routing on the host so the device can reach the server’s local address from anywhere.",
         "opdsHomeNote": "<strong>Reading at home:</strong> nothing to choose in the app — none of the three connection modes apply to a third-party server. Just keep the reading device on the same Wi-Fi network as your OPDS, Komga, Kavita or Calibre server.",
         "cantStream": "<strong>{{clientLabel}}</strong> can’t stream from a host yet — {{clientNote}} Use the BiblioFuse app on {{clientLabel}} for local, standalone reading in the meantime.",
         "unsupportedHost": "Native app streaming from <strong>{{hostLabel}}</strong> to <strong>{{clientLabel}}</strong> isn’t supported yet in the released apps. Host your library on {{hostLabel}} today and read it in its free built-in browser reader instead — that part works now, on any device, no app required.",
@@ -3327,8 +3349,37 @@
         "step2": "Read on <strong>{{clientLabel}}</strong>.",
         "step3": "In the {{clientLabel}} app’s connection settings, choose <strong>{{modeLabel}}</strong>.",
         "cappedByHost": "Note: {{hostLabel}} doesn’t support away-from-home streaming yet, so this pairing is Local Wi-Fi only for now, even though you asked for both.",
-        "cappedByClient": "Note: {{clientLabel}} is Local Wi-Fi only by design — no iCloud or Tailscale support on this device — so this pairing works at home only, even though you asked for both."
-      }
+        "cappedByClient": "Note: {{clientLabel}} is Local Wi-Fi only by design — no iCloud or Tailscale support on this device — so this pairing works at home only, even though you asked for both.",
+        "cantAudio": "<strong>{{clientLabel}}</strong> can’t play audiobooks — the Audio tab is available on iPhone, iPad and Android phone. Switch to one of those devices, or keep {{clientLabel}} for e-books and comics.",
+        "cantHostAudio": "<strong>{{hostLabel}}</strong> doesn’t stream audiobooks yet. For audiobooks choose OneDrive, Direct SMB, Audiobookshelf or an OPDS audio catalog — your {{hostLabel}} library can still serve e-books and comics.",
+        "cantHostEbook": "<strong>{{hostLabel}}</strong> is an audiobook-only server and has no e-book library. Choose Mac, Windows, Synology, Docker, OPDS/Kavita/Komga/Calibre, OneDrive or Direct SMB for e-books and comics — or switch Book type to Audio Book.",
+        "cantConnectSmb": "<strong>{{clientLabel}}</strong> can’t connect to a direct SMB share — SMB libraries are on iPhone, iPad, Vision Pro and Android phone. Use a BiblioFuse host for {{clientLabel}} instead.",
+        "cantConnectOneDrive": "<strong>{{clientLabel}}</strong> can’t connect to OneDrive directly — direct OneDrive lives on iPhone, iPad, Vision Pro and Android phone. Use a BiblioFuse host for {{clientLabel}} instead.",
+        "cantConnectAbs": "<strong>{{clientLabel}}</strong> can’t connect to Audiobookshelf — the Audio tab supports it on iPhone, iPad and Android phone only.",
+        "smbStep1": "Share your library folder over <strong>SMB</strong> from your NAS or computer.",
+        "smbStep2": "On <strong>{{clientLabel}}</strong>, connect in <strong>Files → Browse → ••• → Connect to Server</strong> on iPhone, iPad and Vision Pro, or open <strong>Settings → Remote Library → SMB</strong> on Android.",
+        "smbStep3": "Add the folder in <strong>Library → Locations → Add SMB Folder</strong> for e-books and comics, or <strong>Audio → Add SMB Folder</strong> for audiobooks. SMB needs BiblioFuse Pro.",
+        "smbHomeNote": "<strong>Reading at home:</strong> keep {{clientLabel}} on the same Wi-Fi as the share — there is no connection mode to pick.",
+        "smbAwayNote": "<strong>Reading away from home:</strong> SMB is a local share, so this is a network setup — install Tailscale on {{clientLabel}} and the NAS/computer, and enable subnet routing on the host (or use a VPN) so the SMB address is reachable from anywhere.",
+        "oneDriveStep1": "Put your books and audiobooks in a <strong>OneDrive</strong> folder.",
+        "oneDriveStep2": "On <strong>{{clientLabel}}</strong>, sign in with Microsoft and pin the folder: <strong>Library → Locations → Add OneDrive Folder</strong> on iPhone, iPad and Vision Pro, or <strong>Settings → Remote Library → OneDrive</strong> on Android.",
+        "oneDriveStep3": "Open the OneDrive shelf in <strong>Library</strong> for e-books/comics or in the <strong>Audio</strong> tab for audiobooks. OneDrive needs BiblioFuse Pro.",
+        "oneDriveNote": "<strong>Works at home and away:</strong> OneDrive is cloud storage — as long as {{clientLabel}} has an internet connection, no Tailscale or VPN setup is needed.",
+        "absStep1": "Run an <strong>Audiobookshelf</strong> server with your audiobook library.",
+        "absStep2": "Listen on <strong>{{clientLabel}}</strong>.",
+        "absStep3": "In the app open <strong>Audio → + → Add Audiobookshelf</strong> (iPhone, iPad) or <strong>Settings → Remote Library → Audiobookshelf</strong> (Android), then enter the server URL and API key or username/password. Audiobookshelf needs BiblioFuse Pro.",
+        "absHomeNote": "<strong>Listening at home:</strong> use the server’s LAN address on the same Wi-Fi — no connection mode to pick.",
+        "absAwayNote": "<strong>Listening away from home:</strong> this is a network setup — install Tailscale on {{clientLabel}} and the Audiobookshelf host, or use an HTTPS address, so the server is reachable from anywhere.",
+        "opdsAudioNote": "For audiobooks, use an OPDS catalog that publishes audio; audio publications play in the <strong>Audio</strong> tab. Komga, Kavita and Calibre libraries are e-book/comic only."
+      },
+      "mediaQuestion": "What type of books?",
+      "mediaTypes": {
+        "ebook": "E-Book",
+        "audiobook": "Audio Book",
+        "both": "Both"
+      },
+      "bothHint": "E-books/comics and audiobooks use separate libraries and tabs in BiblioFuse. You do not need one source for both — pick an e-book/comic source for Library and a separate audiobook source for Audio.",
+      "bothAudioClientHint": "Audiobook playback is available on iPhone/iPad and Android phone; {{clientLabel}} covers the e-book/comic side."
     },
     "icloudPage": {
       "seoTitle": "iCloud Drive reader for iPhone, iPad and Mac",

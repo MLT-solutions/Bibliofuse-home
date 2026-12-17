@@ -2389,7 +2389,7 @@
     "readerFamilyGuide": {
       "eyebrow": "Cada dispositivo, una sola configuración",
       "title": "Encuentra tu configuración",
-      "intro": "La familia ahora abarca iPhone, iPad, Mac, Windows, visionOS, tvOS, Android, Docker y Synology — y también lee desde cualquier servidor OPDS, Komga, Kavita o Calibre. Elige qué aloja tus libros y en qué quieres leer, y descubre exactamente qué app y qué modo de conexión usar.",
+      "intro": "La familia abarca iPhone, iPad, Mac, Windows, visionOS, tvOS, Android, Docker y Synology — y lee desde archivos locales, SMB/NAS, iCloud, OneDrive, Host BiblioFuse, OPDS/Kavita/Komga/Calibre y Audiobookshelf. Elige el tipo de libro, el alojamiento y el dispositivo de lectura para ver exactamente qué app y qué ruta de conexión usar.",
       "coverageToggle": "Ver la tabla completa de compatibilidad por plataforma",
       "table": {
         "platformHeader": "Plataforma",
@@ -2404,10 +2404,12 @@
         },
         "contentCols": {
           "local": "Local",
-          "nas": "NAS",
+          "nas": "SMB / NAS",
           "icloud": "iCloud",
+          "oneDrive": "OneDrive",
           "host": "Host",
-          "opds": "OPDS / Kavita / Komga / Calibre"
+          "opds": "OPDS / Kavita / Komga / Calibre",
+          "audiobookshelf": "Audiobookshelf"
         },
         "streamCols": {
           "icloudTs": "iCloud + Tailscale",
@@ -2430,6 +2432,11 @@
           "canConnectVia": "Puede conectarse mediante (cliente)",
           "supportedConnection": "Conexión compatible (host)",
           "comingSoon": "Próximamente"
+        },
+        "bookTypeHeader": "Tipo de libro compatible",
+        "bookTypeCols": {
+          "ebook": "E-book",
+          "audiobook": "Audiolibro"
         }
       },
       "hostQuestion": "¿Qué aloja tu biblioteca?",
@@ -2456,7 +2463,22 @@
         },
         "opds": {
           "label": "OPDS / Kavita / Komga / Calibre",
-          "note": "También puedes conectarte directamente a un catálogo OPDS o a una biblioteca de Komga, Kavita o Calibre Content Server."
+          "note": "Conéctate directamente a un catálogo OPDS o a una biblioteca de Komga, Kavita o Calibre Content Server. La sincronización de e-books/cómics varía según el servidor; los audiolibros se reproducen desde catálogos OPDS que publican audio."
+        },
+        "smb": {
+          "label": "Recurso compartido SMB / NAS directo",
+          "note": "Conecta una carpeta compartida de tu NAS u ordenador directamente en la app. Requiere BiblioFuse Pro.",
+          "appLinkLabel": "Configurar SMB directo →"
+        },
+        "onedrive": {
+          "label": "OneDrive",
+          "note": "Inicia sesión con Microsoft y fija una carpeta de OneDrive. Funciona en cualquier lugar con internet. Requiere BiblioFuse Pro.",
+          "appLinkLabel": "Configurar OneDrive →"
+        },
+        "audiobookshelf": {
+          "label": "Audiobookshelf",
+          "note": "Tu propio servidor de audiolibros — solo audio, conectado con una clave API o nombre de usuario y contraseña. Requiere BiblioFuse Pro.",
+          "appLinkLabel": "Configurar Audiobookshelf →"
         }
       },
       "clients": {
@@ -2503,7 +2525,7 @@
         "opdsStep3": "En la app de {{clientLabel}}, abre <strong>Ajustes → OPDS</strong> y añade el servidor.",
         "opdsStep3Detail": "Escribir una URL, un nombre de usuario y una contraseña en el teléfono es la parte lenta — genera un código QR en tu ordenador y escanéalo en su lugar.",
         "opdsQrCta": "Crear un código QR de inicio de sesión →",
-        "opdsAwayNote": "<strong>Leer fuera de casa:</strong> no hay nada que elegir en la app — esto es una configuración de red, no un modo de conexión. Pon tanto el dispositivo de lectura como el host del servidor en la misma VPN, o instala Tailscale en ambos y activa el enrutamiento de subred en el host para que el dispositivo pueda llegar a la dirección local del servidor desde cualquier lugar.",
+        "opdsAwayNote": "<strong>Leer fuera de casa:</strong> sigue usando la misma conexión OPDS — no hay nada que elegir en la app; esto es una configuración de red. Pon tanto el dispositivo de lectura como el host del servidor en la misma VPN, o instala Tailscale en ambos y activa el enrutamiento de subred en el host para que el dispositivo pueda llegar a la dirección local del servidor desde cualquier lugar.",
         "opdsHomeNote": "<strong>Leer en casa:</strong> no hay nada que elegir en la app — ninguno de los tres modos de conexión se aplica a un servidor de terceros. Solo mantén el dispositivo de lectura en la misma red Wi-Fi que tu servidor OPDS, Komga, Kavita o Calibre.",
         "cantStream": "<strong>{{clientLabel}}</strong> todavía no puede hacer streaming desde un host — {{clientNote}} Mientras tanto, usa la app de BiblioFuse en {{clientLabel}} para lectura local e independiente.",
         "unsupportedHost": "El streaming por app nativa desde <strong>{{hostLabel}}</strong> hasta <strong>{{clientLabel}}</strong> todavía no es compatible en las apps publicadas. Aloja tu biblioteca en {{hostLabel}} desde ya y léela en su lector de navegador integrado y gratuito — esa parte ya funciona, en cualquier dispositivo, sin necesidad de ninguna app.",
@@ -2511,8 +2533,37 @@
         "step2": "Lee en <strong>{{clientLabel}}</strong>.",
         "step3": "En los ajustes de conexión de la app de {{clientLabel}}, elige <strong>{{modeLabel}}</strong>.",
         "cappedByHost": "Nota: {{hostLabel}} todavía no admite streaming fuera de casa, así que por ahora esta combinación es solo Wi-Fi local, aunque hayas pedido ambas opciones.",
-        "cappedByClient": "Nota: {{clientLabel}} es solo Wi-Fi local por diseño — sin compatibilidad con iCloud ni Tailscale en este dispositivo — así que esta combinación solo funciona en casa, aunque hayas pedido ambas opciones."
-      }
+        "cappedByClient": "Nota: {{clientLabel}} es solo Wi-Fi local por diseño — sin compatibilidad con iCloud ni Tailscale en este dispositivo — así que esta combinación solo funciona en casa, aunque hayas pedido ambas opciones.",
+        "cantAudio": "<strong>{{clientLabel}}</strong> no puede reproducir audiolibros — la pestaña Audio está disponible en iPhone, iPad y teléfono Android. Cambia a uno de esos dispositivos o conserva {{clientLabel}} para e-books y cómics.",
+        "cantHostAudio": "<strong>{{hostLabel}}</strong> aún no transmite audiolibros. Para audiolibros elige OneDrive, SMB directo, Audiobookshelf o un catálogo OPDS de audio — tu biblioteca {{hostLabel}} sigue sirviendo e-books y cómics.",
+        "cantHostEbook": "<strong>{{hostLabel}}</strong> es un servidor solo de audiolibros y no tiene biblioteca de e-books. Elige Mac, Windows, Synology, Docker, OPDS/Kavita/Komga/Calibre, OneDrive o SMB directo para e-books y cómics — o cambia Tipo de libro a Audiolibro.",
+        "cantConnectSmb": "<strong>{{clientLabel}}</strong> no puede conectarse a un recurso compartido SMB directo — las bibliotecas SMB están en iPhone, iPad, Vision Pro y teléfono Android. Usa un host de BiblioFuse para {{clientLabel}} en su lugar.",
+        "cantConnectOneDrive": "<strong>{{clientLabel}}</strong> no puede conectarse a OneDrive directamente — OneDrive directo está en iPhone, iPad, Vision Pro y teléfono Android. Usa un host de BiblioFuse para {{clientLabel}} en su lugar.",
+        "cantConnectAbs": "<strong>{{clientLabel}}</strong> no puede conectarse a Audiobookshelf — la pestaña Audio lo admite solo en iPhone, iPad y teléfono Android.",
+        "smbStep1": "Comparte tu carpeta de biblioteca mediante <strong>SMB</strong> desde tu NAS u ordenador.",
+        "smbStep2": "En <strong>{{clientLabel}}</strong>, conéctate en <strong>Archivos → Explorar → ••• → Conectar al servidor</strong> en iPhone, iPad y Vision Pro, o abre <strong>Ajustes → Biblioteca remota → SMB</strong> en Android.",
+        "smbStep3": "Añade la carpeta en <strong>Biblioteca → Ubicaciones → Añadir carpeta SMB</strong> para e-books y cómics, o en <strong>Audio → Añadir carpeta SMB</strong> para audiolibros. SMB requiere BiblioFuse Pro.",
+        "smbHomeNote": "<strong>Leer en casa:</strong> mantén {{clientLabel}} en la misma Wi-Fi que el recurso compartido — no hay modo de conexión que elegir.",
+        "smbAwayNote": "<strong>Leer fuera de casa:</strong> SMB es un recurso compartido local, así que esto es una configuración de red — instala Tailscale en {{clientLabel}} y en el NAS/ordenador, y activa el enrutamiento de subred en el host (o usa una VPN) para que la dirección SMB sea accesible desde cualquier lugar.",
+        "oneDriveStep1": "Coloca tus libros y audiolibros en una carpeta de <strong>OneDrive</strong>.",
+        "oneDriveStep2": "En <strong>{{clientLabel}}</strong>, inicia sesión con Microsoft y fija la carpeta: <strong>Biblioteca → Ubicaciones → Añadir carpeta de OneDrive</strong> en iPhone, iPad y Vision Pro, o <strong>Ajustes → Biblioteca remota → OneDrive</strong> en Android.",
+        "oneDriveStep3": "Abre la estantería de OneDrive en <strong>Biblioteca</strong> para e-books/cómics o en la pestaña <strong>Audio</strong> para audiolibros. OneDrive requiere BiblioFuse Pro.",
+        "oneDriveNote": "<strong>Funciona en casa y fuera:</strong> OneDrive es almacenamiento en la nube — mientras {{clientLabel}} tenga conexión a internet, no se necesita configurar Tailscale ni una VPN.",
+        "absStep1": "Ejecuta un servidor <strong>Audiobookshelf</strong> con tu biblioteca de audiolibros.",
+        "absStep2": "Escucha en <strong>{{clientLabel}}</strong>.",
+        "absStep3": "En la app abre <strong>Audio → + → Añadir Audiobookshelf</strong> (iPhone, iPad) o <strong>Ajustes → Biblioteca remota → Audiobookshelf</strong> (Android), luego introduce la URL del servidor y la clave API o el nombre de usuario/contraseña. Audiobookshelf requiere BiblioFuse Pro.",
+        "absHomeNote": "<strong>Escuchar en casa:</strong> usa la dirección LAN del servidor en la misma Wi-Fi — no hay modo de conexión que elegir.",
+        "absAwayNote": "<strong>Escuchar fuera de casa:</strong> esto es una configuración de red — instala Tailscale en {{clientLabel}} y en el host de Audiobookshelf, o usa una dirección HTTPS, para que el servidor sea accesible desde cualquier lugar.",
+        "opdsAudioNote": "Para audiolibros, usa un catálogo OPDS que publique audio; las publicaciones de audio se reproducen en la pestaña <strong>Audio</strong>. Las bibliotecas de Komga, Kavita y Calibre son solo de e-books/cómics."
+      },
+      "mediaQuestion": "¿Qué tipo de libros?",
+      "mediaTypes": {
+        "ebook": "E-book",
+        "audiobook": "Audiolibro",
+        "both": "Ambos"
+      },
+      "bothHint": "Los e-books/cómics y los audiolibros usan bibliotecas y pestañas separadas en BiblioFuse. No necesitas una sola fuente para ambos — elige una fuente de e-books/cómics para Biblioteca y una fuente de audiolibros distinta para Audio.",
+      "bothAudioClientHint": "La reproducción de audiolibros está disponible en iPhone/iPad y teléfono Android; {{clientLabel}} cubre el lado de e-books/cómics."
     },
     "komgaPage": {
       "seoTitle": "Lector de Komga para iPhone, iPad y Android",
