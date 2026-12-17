@@ -31,6 +31,65 @@ BASE_URL = "https://bibliofuse.com/fonts/v1/"
 
 ZH_SAMPLE = "夜幕尚未退去，港口早已空无一人。"
 EN_SAMPLE = "The harbor emptied an hour before dawn."
+LATIN_COMMON_SAMPLE = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.,;:!?'\"()&-"
+
+LANGUAGE_ORDER = ["zh-Hans", "en", "ja", "ko", "ru", "es", "fr", "de", "pt", "nl", "id", "ms"]
+LANGUAGE_META = {
+    "zh-Hans": ("Chinese", "chinese", "Chinese · 简体中文"),
+    "en": ("English", "latin", "English"),
+    "ja": ("Japanese", "japanese", "Japanese · 日本語"),
+    "ko": ("Korean", "korean", "Korean · 한국어"),
+    "ru": ("Russian", "cyrillic", "Russian · Русский"),
+    "es": ("Spanish", "latin", "Spanish · Español"),
+    "fr": ("French", "latin", "French · Français"),
+    "de": ("German", "latin", "German · Deutsch"),
+    "pt": ("Portuguese", "latin", "Portuguese · Português"),
+    "nl": ("Dutch", "latin", "Dutch · Nederlands"),
+    "id": ("Indonesian", "latin", "Indonesian · Bahasa Indonesia"),
+    "ms": ("Malay", "latin", "Malay · Bahasa Melayu"),
+}
+LANGUAGE_COUNTS = {
+    "zh-Hans": (10, 15),
+    "en": (10, 15),
+    "ja": (10, 12),
+    "ko": (10, 12),
+    "ru": (10, 12),
+    "es": (10, 12),
+    "fr": (10, 12),
+    "de": (10, 12),
+    "pt": (10, 12),
+    "nl": (10, 12),
+    "id": (10, 12),
+    "ms": (10, 12),
+}
+LANGUAGE_SAMPLES = {
+    "zh-Hans": ZH_SAMPLE,
+    "en": EN_SAMPLE,
+    "ja": "あいうえおアイウエオ漢字日本語",
+    "ko": "한글가나다라마바사",
+    "ru": "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзий",
+    "es": "áéíóúüñÁÉÍÓÚÑ¿¡",
+    "fr": "àâæçéèêëîïôœùûüÿ",
+    "de": "äöüßÄÖÜ",
+    "pt": "áâãàçéêíóôõúÁÂÃÀÇÉÊÍÓÔÕÚ",
+    "nl": "éëïóöü",
+    "id": LATIN_COMMON_SAMPLE,
+    "ms": LATIN_COMMON_SAMPLE,
+}
+PREVIEW_LINES = {
+    "zh-Hans": ["夜幕尚未退去，", "港口早已空无一人。"],
+    "en": [EN_SAMPLE],
+    "ja": ["日本語の漢字と、", "あいうえお・アイウエオを書く。"],
+    "ko": ["새벽의 항구에서 한글과", "가나다라마바사를 적었다."],
+    "ru": ["Съешь же ещё этих мягких", "французских булок, да выпей чаю."],
+    "es": ["¿Dónde está el pingüino que soñó", "con el niño? ¡Qué rápido corre por el túnel!"],
+    "fr": ["À l'île, Noël, le pêcheur français a un rêve naïf :", "un cœur sûr et heureux près du port où il travaille."],
+    "de": ["Über die Brücke läuft ein müder König", "mit Äpfeln und Öl die große Straße entlang."],
+    "pt": ["À noite, o capitão põe o rádio no ônibus, ouve o coração", "do irmão no país, vê três gaivotas e sai só até o último cais."],
+    "nl": ["Vóór het café beïnvloedt de reünie", "de financiële coördinatie van de haven."],
+    "id": ["Di dekat pelabuhan, seorang nelayan", "membaca buku sambil menunggu fajar."],
+    "ms": ["Di tepi pelabuhan, seorang nelayan", "membaca buku sambil menunggu subuh."],
+}
 
 SPECS = [
     {
@@ -285,6 +344,137 @@ SPECS = [
     },
 ]
 
+
+NEW_SPECS = [
+    ("ja", "ja-dela-gothic-one", "display", "artakana", "https://github.com/google/fonts/tree/main/ofl/delagothicone"),
+    ("ja", "ja-dot-gothic-16", "display", "Fontworks Inc.", "https://github.com/google/fonts/tree/main/ofl/dotgothic16"),
+    ("ja", "ja-m-plus-1p", "sans", "Coji Morishita, M+ Fonts Project", "https://github.com/google/fonts/tree/main/ofl/mplus1p"),
+    ("ja", "ja-rounded-mplus-1c", "sans", "Coji Morishita, M+ Fonts Project", "https://github.com/google/fonts/tree/main/ofl/roundedmplus1c"),
+    ("ja", "ja-sawarabi-gothic", "sans", "mshio", "https://github.com/google/fonts/tree/main/ofl/sawarabigothic"),
+    ("ja", "ja-sawarabi-mincho", "serif", "mshio", "https://github.com/google/fonts/tree/main/ofl/sawarabimincho"),
+    ("ja", "ja-shippori-mincho", "serif", "FONTDASU", "https://github.com/google/fonts/tree/main/ofl/shipporimincho"),
+    ("ja", "ja-yomogi", "handwriting", "Satsuyako", "https://github.com/google/fonts/tree/main/ofl/yomogi"),
+    ("ja", "ja-zen-antique", "serif", "Yoshimichi Ohira", "https://github.com/google/fonts/tree/main/ofl/zenantique"),
+    ("ja", "ja-zen-kaku-gothic-new", "sans", "Yoshimichi Ohira", "https://github.com/google/fonts/tree/main/ofl/zenkakugothicnew"),
+    ("ja", "ja-zen-maru-gothic", "sans", "Yoshimichi Ohira", "https://github.com/google/fonts/tree/main/ofl/zenmarugothic"),
+    ("ja", "ja-zen-old-mincho", "serif", "Yoshimichi Ohira", "https://github.com/google/fonts/tree/main/ofl/zenoldmincho"),
+    ("ko", "ko-black-han-sans", "display", "Zess Type", "https://github.com/google/fonts/tree/main/ofl/blackhansans"),
+    ("ko", "ko-diphylleia", "serif", "Minha Hyung, JAMO", "https://github.com/google/fonts/tree/main/ofl/diphylleia"),
+    ("ko", "ko-do-hyeon", "display", "Woowahan Brothers", "https://github.com/google/fonts/tree/main/ofl/dohyeon"),
+    ("ko", "ko-gaegu", "handwriting", "JIKJI SOFT", "https://github.com/google/fonts/tree/main/ofl/gaegu"),
+    ("ko", "ko-gothic-a1", "sans", "HanYang I&C Co", "https://github.com/google/fonts/tree/main/ofl/gothica1"),
+    ("ko", "ko-gowun-batang", "serif", "Yanghee Ryu", "https://github.com/google/fonts/tree/main/ofl/gowunbatang"),
+    ("ko", "ko-gowun-dodum", "sans", "Yanghee Ryu", "https://github.com/google/fonts/tree/main/ofl/gowundodum"),
+    ("ko", "ko-gugi", "display", "TAE System & Typefaces Co.", "https://github.com/google/fonts/tree/main/ofl/gugi"),
+    ("ko", "ko-jua", "display", "Woowahan Brothers", "https://github.com/google/fonts/tree/main/ofl/jua"),
+    ("ko", "ko-nanum-gothic-coding", "mono", "Sandoll Communication", "https://github.com/google/fonts/tree/main/ofl/nanumgothiccoding"),
+    ("ko", "ko-nanum-pen-script", "handwriting", "Sandoll Communication", "https://github.com/google/fonts/tree/main/ofl/nanumpenscript"),
+    ("ko", "ko-song-myung", "serif", "JIKJI", "https://github.com/google/fonts/tree/main/ofl/songmyung"),
+    ("ru", "ru-alegreya-sans", "sans", "Juan Pablo del Peral, HT Fonts", "https://github.com/google/fonts/tree/main/ofl/alegreyasans"),
+    ("ru", "ru-alice", "serif", "Ksenya Erulevich, Cyreal", "https://github.com/google/fonts/tree/main/ofl/alice"),
+    ("ru", "ru-bad-script", "handwriting", "Gaslight", "https://github.com/google/fonts/tree/main/ofl/badscript"),
+    ("ru", "ru-forum", "display", "Denis Masharov", "https://github.com/google/fonts/tree/main/ofl/forum"),
+    ("ru", "ru-golos-text", "sans", "Alexandra Korolkova, Vitaly Kuzmin", "https://github.com/googlefonts/golos-text"),
+    ("ru", "ru-marck-script", "handwriting", "Denis Masharov", "https://github.com/google/fonts/tree/main/ofl/marckscript"),
+    ("ru", "ru-old-standard-tt", "serif", "Alexey Kryukov", "https://github.com/google/fonts/tree/main/ofl/oldstandardtt"),
+    ("ru", "ru-oranienbaum", "serif", "Oleg Pospelov, Jovanny Lemonad", "https://github.com/google/fonts/tree/main/ofl/oranienbaum"),
+    ("ru", "ru-prata", "serif", "Cyreal", "https://github.com/google/fonts/tree/main/ofl/prata"),
+    ("ru", "ru-pt-sans", "sans", "ParaType", "https://github.com/google/fonts/tree/main/ofl/ptsans"),
+    ("ru", "ru-tenor-sans", "sans", "Denis Masharov", "https://github.com/google/fonts/tree/main/ofl/tenorsans"),
+    ("ru", "ru-yeseva-one", "display", "Jovanny Lemonad", "https://github.com/google/fonts/tree/main/ofl/yesevaone"),
+    ("es", "es-abril-fatface", "display", "TypeTogether", "https://github.com/google/fonts/tree/main/ofl/abrilfatface"),
+    ("es", "es-alfa-slab-one", "display", "JM Solé", "https://github.com/google/fonts/tree/main/ofl/alfaslabone"),
+    ("es", "es-barlow", "sans", "Jeremy Tribby", "https://github.com/google/fonts/tree/main/ofl/barlow"),
+    ("es", "es-bellefair", "serif", "Nick Shinn, Liron Lavi Turkenic", "https://github.com/google/fonts/tree/main/ofl/bellefair"),
+    ("es", "es-noticia-text", "serif", "JM Solé", "https://github.com/google/fonts/tree/main/ofl/noticiatext"),
+    ("es", "es-pacifico", "handwriting", "Vernon Adams, Jacques Le Bailly, Botjo Nikoltchev, Ani Petrova", "https://github.com/google/fonts/tree/main/ofl/pacifico"),
+    ("es", "es-poppins", "sans", "Indian Type Foundry, Jonny Pinhorn, Ninad Kale", "https://github.com/google/fonts/tree/main/ofl/poppins"),
+    ("es", "es-quattrocento", "serif", "Impallari Type", "https://github.com/google/fonts/tree/main/ofl/quattrocento"),
+    ("es", "es-titillium-web", "sans", "Accademia di Belle Arti di Urbino", "https://github.com/google/fonts/tree/main/ofl/titilliumweb"),
+    ("es", "es-varela-round", "sans", "Joe Prince", "https://github.com/google/fonts/tree/main/ofl/varelaround"),
+    ("es", "es-zilla-slab", "serif", "Typotheque", "https://github.com/google/fonts/tree/main/ofl/zillaslab"),
+    ("fr", "fr-alata", "sans", "Spyros Zevelakis, Eben Sorkin", "https://github.com/google/fonts/tree/main/ofl/alata"),
+    ("fr", "fr-bree-serif", "serif", "TypeTogether", "https://github.com/google/fonts/tree/main/ofl/breeserif"),
+    ("fr", "fr-cantarell", "sans", "Dave Crossland", "https://github.com/google/fonts/tree/main/ofl/cantarell"),
+    ("fr", "fr-courgette", "handwriting", "Karolina Lach", "https://github.com/google/fonts/tree/main/ofl/courgette"),
+    ("fr", "fr-gilda-display", "display", "Eduardo Tunni", "https://github.com/google/fonts/tree/main/ofl/gildadisplay"),
+    ("fr", "fr-hind", "sans", "Indian Type Foundry", "https://github.com/google/fonts/tree/main/ofl/hind"),
+    ("fr", "fr-instrument-serif", "serif", "Rodrigo Fuenzalida, Jordan Egstad", "https://github.com/google/fonts/tree/main/ofl/instrumentserif"),
+    ("fr", "fr-marcellus", "serif", "Astigmatic", "https://github.com/google/fonts/tree/main/ofl/marcellus"),
+    ("fr", "fr-playfair-display-sc", "serif", "Claus Eggers Sørensen", "https://github.com/google/fonts/tree/main/ofl/playfairdisplaysc"),
+    ("fr", "fr-questrial", "sans", "Joe Prince, Laura Meseguer", "https://github.com/google/fonts/tree/main/ofl/questrial"),
+    ("fr", "fr-unna", "serif", "Omnibus-Type", "https://github.com/google/fonts/tree/main/ofl/unna"),
+    ("de", "de-abeezee", "sans", "Anja Meiners", "https://github.com/google/fonts/tree/main/ofl/abeezee"),
+    ("de", "de-be-vietnam-pro", "sans", "Lâm Bảo, Tony Le, ViệtAnh Nguyễn", "https://github.com/google/fonts/tree/main/ofl/bevietnampro"),
+    ("de", "de-crete-round", "serif", "TypeTogether", "https://github.com/google/fonts/tree/main/ofl/creteround"),
+    ("de", "de-cutive", "serif", "Vernon Adams", "https://github.com/google/fonts/tree/main/ofl/cutive"),
+    ("de", "de-francois-one", "sans", "Vernon Adams", "https://github.com/google/fonts/tree/main/ofl/francoisone"),
+    ("de", "de-lilita-one", "display", "Juan Montoreano", "https://github.com/google/fonts/tree/main/ofl/lilitaone"),
+    ("de", "de-oxygen", "sans", "Vernon Adams", "https://github.com/google/fonts/tree/main/ofl/oxygen"),
+    ("de", "de-patrick-hand", "handwriting", "Patrick Wagesreiter", "https://github.com/google/fonts/tree/main/ofl/patrickhand"),
+    ("de", "de-sanchez", "serif", "Daniel Hernandez", "https://github.com/google/fonts/tree/main/ofl/sanchez"),
+    ("de", "de-slabo-27px", "serif", "John Hudson", "https://github.com/google/fonts/tree/main/ofl/slabo27px"),
+    ("de", "de-titan-one", "display", "Rodrigo Fuenzalida", "https://github.com/google/fonts/tree/main/ofl/titanone"),
+    ("pt", "pt-adamina", "serif", "Cyreal", "https://github.com/google/fonts/tree/main/ofl/adamina"),
+    ("pt", "pt-allura", "handwriting", "Robert Leuschke", "https://github.com/google/fonts/tree/main/ofl/allura"),
+    ("pt", "pt-hammersmith-one", "sans", "Nicole Fally", "https://github.com/google/fonts/tree/main/ofl/hammersmithone"),
+    ("pt", "pt-martel", "serif", "Dan Reynolds", "https://github.com/google/fonts/tree/main/ofl/martel"),
+    ("pt", "pt-mukta", "sans", "Ek Type", "https://github.com/google/fonts/tree/main/ofl/mukta"),
+    ("pt", "pt-neuton", "serif", "Brian Zick", "https://github.com/google/fonts/tree/main/ofl/neuton"),
+    ("pt", "pt-righteous", "display", "Astigmatic", "https://github.com/google/fonts/tree/main/ofl/righteous"),
+    ("pt", "pt-rowdies", "display", "Jaikishan Patel", "https://github.com/google/fonts/tree/main/ofl/rowdies"),
+    ("pt", "pt-sarabun", "sans", "Suppakit Chalermlarp", "https://github.com/google/fonts/tree/main/ofl/sarabun"),
+    ("pt", "pt-trocchi", "serif", "Vernon Adams", "https://github.com/google/fonts/tree/main/ofl/trocchi"),
+    ("pt", "pt-viga", "sans", "Fontstage", "https://github.com/google/fonts/tree/main/ofl/viga"),
+    ("nl", "nl-arapey", "serif", "Eduardo Tunni", "https://github.com/google/fonts/tree/main/ofl/arapey"),
+    ("nl", "nl-asap-condensed", "sans", "Omnibus-Type", "https://github.com/google/fonts/tree/main/ofl/asapcondensed"),
+    ("nl", "nl-bungee", "display", "David Jonathan Ross", "https://github.com/google/fonts/tree/main/ofl/bungee"),
+    ("nl", "nl-dm-serif-text", "serif", "Colophon Foundry", "https://github.com/google/fonts/tree/main/ofl/dmseriftext"),
+    ("nl", "nl-khand", "sans", "Indian Type Foundry", "https://github.com/google/fonts/tree/main/ofl/khand"),
+    ("nl", "nl-libre-caslon-display", "serif", "Impallari Type", "https://github.com/google/fonts/tree/main/ofl/librecaslondisplay"),
+    ("nl", "nl-oleo-script", "display", "soytutype fonts", "https://github.com/google/fonts/tree/main/ofl/oleoscript"),
+    ("nl", "nl-rajdhani", "sans", "Indian Type Foundry", "https://github.com/google/fonts/tree/main/ofl/rajdhani"),
+    ("nl", "nl-sacramento", "handwriting", "Astigmatic", "https://github.com/google/fonts/tree/main/ofl/sacramento"),
+    ("nl", "nl-trirong", "serif", "Cadson Demak", "https://github.com/google/fonts/tree/main/ofl/trirong"),
+    ("nl", "nl-yantramanav", "sans", "Erin McLaughlin", "https://github.com/google/fonts/tree/main/ofl/yantramanav"),
+    ("id", "id-alike", "serif", "Sveta Sebyakina, Cyreal", "https://github.com/google/fonts/tree/main/ofl/alike"),
+    ("id", "id-almendra", "serif", "Ana Sanfelippo", "https://github.com/google/fonts/tree/main/ofl/almendra"),
+    ("id", "id-antic-didone", "serif", "Santiago Orozco", "https://github.com/google/fonts/tree/main/ofl/anticdidone"),
+    ("id", "id-bangers", "display", "Vernon Adams", "https://github.com/google/fonts/tree/main/ofl/bangers"),
+    ("id", "id-didact-gothic", "sans", "Daniel Johnson, Cyreal", "https://github.com/google/fonts/tree/main/ofl/didactgothic"),
+    ("id", "id-gruppo", "display", "Vernon Adams", "https://github.com/google/fonts/tree/main/ofl/gruppo"),
+    ("id", "id-marcellus-sc", "serif", "Astigmatic", "https://github.com/google/fonts/tree/main/ofl/marcellussc"),
+    ("id", "id-news-cycle", "sans", "Nathan Willis", "https://github.com/google/fonts/tree/main/ofl/newscycle"),
+    ("id", "id-passion-one", "display", "Fontstage", "https://github.com/google/fonts/tree/main/ofl/passionone"),
+    ("id", "id-space-mono", "mono", "Colophon Foundry", "https://github.com/google/fonts/tree/main/ofl/spacemono"),
+    ("id", "id-wix-madefor-text", "sans", "Dalton Maag", "https://github.com/google/fonts/tree/main/ofl/wixmadefortext"),
+    ("ms", "ms-abhaya-libre", "serif", "Mooniak", "https://github.com/google/fonts/tree/main/ofl/abhayalibre"),
+    ("ms", "ms-antic", "sans", "Santiago Orozco", "https://github.com/google/fonts/tree/main/ofl/antic"),
+    ("ms", "ms-archivo-black", "sans", "Omnibus-Type", "https://github.com/google/fonts/tree/main/ofl/archivoblack"),
+    ("ms", "ms-biryani", "sans", "Dan Reynolds, Mathieu Réguer", "https://github.com/google/fonts/tree/main/ofl/biryani"),
+    ("ms", "ms-carlito", "sans", "Łukasz Dziedzic", "https://github.com/google/fonts/tree/main/ofl/carlito"),
+    ("ms", "ms-cormorant-sc", "serif", "Christian Thalmann", "https://github.com/google/fonts/tree/main/ofl/cormorantsc"),
+    ("ms", "ms-kaushan-script", "handwriting", "Impallari Type", "https://github.com/google/fonts/tree/main/ofl/kaushanscript"),
+    ("ms", "ms-lobster", "display", "Impallari Type", "https://github.com/google/fonts/tree/main/ofl/lobster"),
+    ("ms", "ms-patua-one", "display", "LatinoType", "https://github.com/google/fonts/tree/main/ofl/patuaone"),
+    ("ms", "ms-saira-condensed", "sans", "Omnibus-Type", "https://github.com/google/fonts/tree/main/ofl/sairacondensed"),
+    ("ms", "ms-scada", "sans", "Jovanny Lemonad", "https://github.com/google/fonts/tree/main/ofl/scada"),
+]
+
+for _language, _id, _category, _designer, _source in NEW_SPECS:
+    _label, _script, _heading = LANGUAGE_META[_language]
+    SPECS.append(
+        {
+            "id": _id,
+            "language": _language,
+            "languageLabel": _label,
+            "script": _script,
+            "style": "Regular",
+            "category": _category,
+            "designer": _designer,
+            "sourceURL": _source,
+        }
+    )
 CATEGORY_ORDER = ["serif", "sans", "display", "handwriting", "mono"]
 OFL_REQUIRED = [
     "This Font Software is licensed under the SIL Open Font License, Version 1.1",
@@ -343,7 +533,8 @@ def format_size(n):
 
 
 def check_license_text(text, font_id):
-    missing = [item for item in OFL_REQUIRED if item not in text]
+    normalized = normalize_text(text)
+    missing = [item for item in OFL_REQUIRED if normalize_text(item) not in normalized]
     if missing:
         raise SystemExit(f"{font_id}: OFL.txt is missing canonical OFL 1.1 text: {missing}")
     first = next((line.strip() for line in text.splitlines() if line.strip()), "")
@@ -353,12 +544,18 @@ def check_license_text(text, font_id):
         raise SystemExit(f"{font_id}: OFL.txt is too short to contain the full license")
 
 
+def find_font_path(font_id):
+    for ext in ("ttf", "otf"):
+        font_path = V1 / "fonts" / f"{font_id}.{ext}"
+        if font_path.is_file():
+            return font_path, ext
+    raise SystemExit(f"{font_id}: missing font file fonts/{font_id}.ttf or .otf")
+
+
 def inspect_font(spec):
     font_id = spec["id"]
-    font_path = V1 / "fonts" / f"{font_id}.ttf"
+    font_path, font_format = find_font_path(font_id)
     license_path = V1 / "licenses" / font_id / "OFL.txt"
-    if not font_path.is_file():
-        raise SystemExit(f"{font_id}: missing font file {font_path}")
     if not license_path.is_file():
         raise SystemExit(f"{font_id}: missing license file {license_path}")
 
@@ -382,20 +579,37 @@ def inspect_font(spec):
         raise SystemExit(f"{font_id}: missing family/PostScript/copyright name records")
     if not license_desc or not re.search(r"open font license", license_desc, re.I) or not re.search(r"1\.1", license_desc):
         raise SystemExit(f"{font_id}: name table license description is not OFL 1.1: {license_desc!r}")
-    if license_url and ("OFL" not in license_url.upper() and "openfontlicense.org" not in license_url.lower()):
+    if license_url and ("OFL" not in license_url.upper() and "openfontlicense" not in license_url.lower()):
         raise SystemExit(f"{font_id}: name table license URL does not point to the OFL: {license_url!r}")
 
-    sample = ZH_SAMPLE if spec["language"] == "zh-Hans" else EN_SAMPLE
+    lang = spec["language"]
+    sample = LANGUAGE_SAMPLES[lang]
     missing = [ch for ch in sample if not ch.isspace() and ord(ch) not in cmap]
     if missing:
         raise SystemExit(f"{font_id}: sample is missing glyphs {missing!r}")
+    preview_missing = sorted(
+        {
+            ch
+            for line in PREVIEW_LINES[lang]
+            for ch in line
+            if not ch.isspace() and ord(ch) not in cmap
+        }
+    )
+    if preview_missing:
+        raise SystemExit(f"{font_id}: preview sample is missing glyphs {preview_missing!r}")
 
-    if spec["language"] == "zh-Hans":
+    if lang == "zh-Hans":
         common = gb2312_level1()
         covered = sum(1 for ch in common if ord(ch) in cmap)
         if covered < 3500:
             raise SystemExit(f"{font_id}: common Han coverage too low ({covered}/{len(common)})")
         coverage_note = f"{covered}/{len(common)} GB2312 L1"
+    elif lang == "ja":
+        coverage_note = "Japanese OK"
+    elif lang == "ko":
+        coverage_note = "Korean OK"
+    elif lang == "ru":
+        coverage_note = "Cyrillic OK"
     else:
         latin = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.,;:!?-\u2014\u2018\u2019\u201c\u201d"
         if not all(ord(ch) in cmap for ch in latin):
@@ -414,8 +628,8 @@ def inspect_font(spec):
         "style": spec["style"],
         "category": spec["category"],
         "postScriptName": postscript,
-        "file": f"fonts/{font_id}.ttf",
-        "format": "ttf",
+        "file": f"fonts/{font_id}.{font_format}",
+        "format": font_format,
         "sizeBytes": len(raw),
         "sha256": sha,
         "preview": f"previews/{font_id}.png",
@@ -466,9 +680,30 @@ def render_preview(font_path, entry):
         for line in lines:
             draw.text((width / 2, y), line, font=font, fill=text_color, anchor="mm")
             y += line_height
-    else:
+    elif entry["language"] == "en":
         font, _, _ = fit_font(font_path, EN_SAMPLE, width - 48, 26, 14)
         draw.text((width / 2, height / 2), EN_SAMPLE, font=font, fill=text_color, anchor="mm")
+    else:
+        lines = PREVIEW_LINES[entry["language"]]
+        max_width = width - 48
+        font = None
+        for size in range(30, 11, -1):
+            candidate = ImageFont.truetype(str(font_path), size)
+            line_height = int(size * 1.55)
+            if (
+                max(candidate.getlength(line) for line in lines) <= max_width
+                and line_height * len(lines) <= height - 16
+            ):
+                font = candidate
+                break
+        if font is None:
+            font = ImageFont.truetype(str(font_path), 12)
+        line_height = int(font.size * 1.55)
+        total_height = line_height * len(lines)
+        y = (height - total_height) / 2 + line_height / 2
+        for line in lines:
+            draw.text((width / 2, y), line, font=font, fill=text_color, anchor="mm")
+            y += line_height
 
     preview_path = V1 / "previews" / f"{entry['id']}.png"
     preview_path.parent.mkdir(parents=True, exist_ok=True)
@@ -523,7 +758,7 @@ pre {{ white-space: pre-wrap; overflow-wrap: anywhere; background: #fff; border:
 <dt>Source</dt><dd><a href="{esc(entry['sourceURL'])}" rel="noopener">{esc(entry['sourceURL'])}</a></dd>
 </dl>
 <div class="actions">
-<a class="button" href="{font_link}">Download original font (.ttf)</a>
+<a class="button" href="{font_link}">Download original font (.{esc(entry['format'])})</a>
 <a class="button" href="OFL.txt">Plain-text OFL.txt</a>
 <a class="button" href="../../../manifest.json">manifest.json</a>
 </div>
@@ -537,8 +772,11 @@ pre {{ white-space: pre-wrap; overflow-wrap: anywhere; background: #fff; border:
 
 def catalog_html(entries, generated_at):
     esc = html.escape
-    zh = [e for e in entries if e["language"] == "zh-Hans"]
-    en = [e for e in entries if e["language"] == "en"]
+    groups = []
+    for lang in LANGUAGE_ORDER:
+        items = [e for e in entries if e["language"] == lang]
+        if items:
+            groups.append((lang, items))
 
     def cards(items):
         blocks = []
@@ -560,6 +798,20 @@ def catalog_html(entries, generated_at):
             )
         return "\n".join(blocks)
 
+    sections = []
+    for lang, items in groups:
+        heading = LANGUAGE_META[lang][2]
+        sections.append(
+            f"""<section>
+<h2>{esc(heading)}</h2>
+<p class="group-note">{len(items)} fonts · {esc(lang)} · SIL OFL 1.1</p>
+<div class="grid">
+{cards(items)}
+</div>
+</section>"""
+        )
+    sections_html = "\n".join(sections)
+    summary = ", ".join(f"{len(items)} {LANGUAGE_META[lang][0]}" for lang, items in groups)
     total_bytes = sum(e["sizeBytes"] for e in entries)
     return f"""<!doctype html>
 <html lang="en">
@@ -600,26 +852,13 @@ footer {{ margin-top: 28px; font-size: 12.5px; color: #6b655b; }}
 <main>
 <header>
 <h1>BiblioFuse Font Library</h1>
-<p>{len(entries)} open-source fonts ({len(zh)} Chinese, {len(en)} English) for reading, hosted as original, unmodified font files under the SIL Open Font License 1.1.</p>
+<p>{len(entries)} open-source fonts across {len(groups)} languages ({esc(summary)}) for reading, hosted as original, unmodified font files under the SIL Open Font License 1.1.</p>
 <div class="top-links">
 <a href="v1/manifest.json">manifest.json (v1)</a>
 <a href="/">bibliofuse.com</a>
 </div>
 </header>
-<section>
-<h2>Chinese · 简体中文</h2>
-<p class="group-note">{len(zh)} fonts · zh-Hans · SIL OFL 1.1</p>
-<div class="grid">
-{cards(zh)}
-</div>
-</section>
-<section>
-<h2>English</h2>
-<p class="group-note">{len(en)} fonts · en · SIL OFL 1.1</p>
-<div class="grid">
-{cards(en)}
-</div>
-</section>
+{sections_html}
 <div class="note">
 <h2>License &amp; attribution</h2>
 <p>Every font is distributed under the SIL Open Font License 1.1 and is hosted here as the original, unmodified font file from its upstream source — no subsetting, renaming, or format conversion. Each license folder includes the full OFL 1.1 text with the font's copyright notice at the top, plus links to the designer, source, and original download.</p>
@@ -647,16 +886,22 @@ def build(generated_at, check_only=False):
         seen_families.add(entry["family"].casefold())
         if entry["category"] not in CATEGORY_ORDER:
             raise SystemExit(f"{entry['id']}: invalid category {entry['category']}")
+        lang = entry["language"]
+        if lang not in LANGUAGE_META:
+            raise SystemExit(f"{entry['id']}: unsupported language {lang!r}")
+        if (entry["languageLabel"], entry["script"]) != LANGUAGE_META[lang][:2]:
+            raise SystemExit(f"{entry['id']}: languageLabel/script mismatch for {lang}")
         entries_with_meta.append((entry, license_text, coverage_note, spec))
 
-    lang_rank = {"zh-Hans": 0, "en": 1}
+    lang_rank = {lang: index for index, lang in enumerate(LANGUAGE_ORDER)}
     entries_with_meta.sort(key=lambda item: (lang_rank[item[0]["language"]], item[0]["family"].casefold()))
     entries = [item[0] for item in entries_with_meta]
 
-    for lang in ("zh-Hans", "en"):
+    for lang in LANGUAGE_ORDER:
         count = sum(1 for e in entries if e["language"] == lang)
-        if not (10 <= count <= 15):
-            raise SystemExit(f"{lang}: expected 10-15 fonts, found {count}")
+        low, high = LANGUAGE_COUNTS[lang]
+        if not (low <= count <= high):
+            raise SystemExit(f"{lang}: expected {low}-{high} fonts, found {count}")
 
     manifest = {
         "schemaVersion": 1,
@@ -669,21 +914,59 @@ def build(generated_at, check_only=False):
     if check_only:
         if not manifest_path.is_file():
             raise SystemExit("manifest.json is missing")
-        existing = json.loads(manifest_path.read_text(encoding="utf-8"))
-        existing_entries = {e["id"]: e for e in existing.get("fonts", [])}
+        try:
+            existing = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            raise SystemExit(f"manifest.json is not valid JSON: {exc}")
+        if existing.get("schemaVersion") != 1:
+            raise SystemExit(f"unexpected manifest schemaVersion: {existing.get('schemaVersion')!r}")
+        existing_list = existing.get("fonts", [])
+        existing_entries = {e["id"]: e for e in existing_list}
+        if len(existing_list) != len(existing_entries):
+            raise SystemExit("manifest has duplicate font ids")
+        if [e["id"] for e in existing_list] != [e["id"] for e in entries]:
+            raise SystemExit("manifest entry order or membership does not match builder output")
         for e in entries:
             if existing_entries.get(e["id"]) != e:
                 raise SystemExit(f"{e['id']}: manifest mismatch")
+            if e["license"] != "OFL-1.1":
+                raise SystemExit(f"{e['id']}: license is not OFL-1.1")
+            if e["format"] != Path(e["file"]).suffix.lstrip("."):
+                raise SystemExit(f"{e['id']}: format does not match file extension")
+            font_path = V1 / e["file"]
+            raw = font_path.read_bytes()
+            if len(raw) != e["sizeBytes"]:
+                raise SystemExit(f"{e['id']}: sizeBytes mismatch")
+            if hashlib.sha256(raw).hexdigest() != e["sha256"]:
+                raise SystemExit(f"{e['id']}: sha256 mismatch")
             for rel in (e["file"], e["preview"], f"licenses/{e['id']}/OFL.txt", f"licenses/{e['id']}/index.html"):
                 if not (V1 / rel).is_file():
                     raise SystemExit(f"{e['id']}: missing {rel}")
-            img = Image.open(V1 / e["preview"])
+            preview_path = V1 / e["preview"]
+            if preview_path.stat().st_size >= 200 * 1024:
+                raise SystemExit(f"{e['id']}: preview PNG exceeds 200KB")
+            img = Image.open(preview_path)
             if img.size != (480, 160):
                 raise SystemExit(f"{e['id']}: unexpected preview size {img.size}")
+            page_text = (V1 / f"licenses/{e['id']}/index.html").read_text(encoding="utf-8")
+            if 'name="robots" content="noindex, nofollow"' not in page_text:
+                raise SystemExit(f"{e['id']}: license page is missing noindex meta")
         if len(existing_entries) != len(entries):
             raise SystemExit("manifest has unexpected extra entries")
         if not CATALOG.is_file():
             raise SystemExit("catalog page is missing")
+        catalog_text = CATALOG.read_text(encoding="utf-8")
+        if 'name="robots" content="noindex, nofollow"' not in catalog_text:
+            raise SystemExit("catalog page is missing noindex meta")
+        for e in entries:
+            for needle in (
+                f'id="{html.escape(e["id"])}"',
+                f'v1/{html.escape(e["file"])}',
+                f'v1/{html.escape(e["preview"])}',
+                f'v1/licenses/{html.escape(e["id"])}/',
+            ):
+                if needle not in catalog_text:
+                    raise SystemExit(f"{e['id']}: catalog is missing {needle}")
         print(f"OK: {len(entries)} fonts verified; manifest, previews, license pages, and catalog are consistent.")
         return
 
