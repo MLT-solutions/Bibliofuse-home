@@ -812,6 +812,7 @@ const ComicReader = () => {
         storeLinks={[appStoreUrl, playStoreUrl, bibliofusePcUrl]}
         featureList={[
           t('redesign.readerSection.features.library.title'),
+          t('redesign.readerSection.features.stats.title'),
           t('redesign.readerSection.features.reading.title'),
           t('redesign.readerSection.features.streaming.title'),
           t('redesign.toolsHighlight.title'),
@@ -903,6 +904,7 @@ const ComicReader = () => {
                 title: t('redesign.readerSection.features.library.connectedTitle'),
                 body: t('redesign.readerSection.features.library.connectedBody'),
               },
+              { title: t('redesign.readerSection.features.library.audioTitle'), body: t('redesign.readerSection.features.library.audioBody') },
               { title: t('redesign.readerSection.features.library.bullet4Title'), body: t('redesign.readerSection.features.library.bullet4Body') },
               { title: t('redesign.readerSection.features.library.bullet5Title'), body: t('redesign.readerSection.features.library.bullet5Body') },
             ]}
@@ -916,6 +918,20 @@ const ComicReader = () => {
 
           <ReaderFeatureRow
             reverse
+            eyebrow={t('redesign.readerSection.features.stats.eyebrow')}
+            title={t('redesign.readerSection.features.stats.title')}
+            desc={t('redesign.readerSection.features.stats.desc')}
+            bullets={[
+              { title: t('redesign.readerSection.features.stats.bullet1Title'), body: t('redesign.readerSection.features.stats.bullet1Body') },
+              { title: t('redesign.readerSection.features.stats.bullet2Title'), body: t('redesign.readerSection.features.stats.bullet2Body') },
+              { title: t('redesign.readerSection.features.stats.bullet3Title'), body: t('redesign.readerSection.features.stats.bullet3Body') },
+            ]}
+            image={`${featureMediaBase}/reading-stats.jpg`}
+            alt={t('redesign.readerSection.features.stats.imageAlt')}
+            accent="violet"
+          />
+
+          <ReaderFeatureRow
             eyebrow={t('redesign.readerSection.features.reading.eyebrow')}
             title={t('redesign.readerSection.features.reading.title')}
             desc={t('redesign.readerSection.features.reading.desc')}
@@ -934,6 +950,7 @@ const ComicReader = () => {
           />
 
           <ReaderFeatureRow
+            reverse
             eyebrow={t('redesign.readerSection.features.streaming.eyebrow')}
             title={t('redesign.readerSection.features.streaming.title')}
             badge={t('redesign.readerSection.features.streaming.badge')}
@@ -951,7 +968,6 @@ const ComicReader = () => {
           />
 
           <ReaderFeatureRow
-            reverse
             eyebrow={manage.eyebrow}
             title={manage.title}
             desc={manage.desc}

@@ -561,20 +561,22 @@
         "library": {
           "eyebrow": "Library",
           "title": "One shelf for every format.",
-          "desc": "EPUB, PDF, CBZ, CBR, RAR, ZIP and TXT - read in a single library with folders, search and recent books. Cover thumbnails help CBZ, CBR, EPUB and PDF libraries stay visual without using real copyrighted covers in the site screenshots. Import from Files, document picker, or your iCloud Drive.",
+          "desc": "EPUB, PDF, CBZ, CBR, RAR, ZIP and TXT — plus audiobooks in M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF and Opus — in one library with folders, search, tags, ratings and recent books. Import from Files, document picker or your iCloud Drive.",
           "bullet1Title": "Tags & ratings",
           "bullet1Body": "organize without folders if you want to.",
           "bullet2Title": "Reading progress",
           "bullet2Body": "every book remembers where you left off.",
           "bullet3Title": "iCloud cross-device",
-          "bullet3Body": "pick up on iPhone where you stopped on iPad.",
+          "bullet3Body": "reading progress, bookmarks and stats sync across iPhone, iPad, Mac and Vision Pro.",
           "connectedTitle": "Direct SMB & OneDrive access",
-          "connectedBody": "Browse shared SMB folders and OneDrive directly on iPhone and iPad. Open books from the source or download selected titles for offline reading. Supported reading data syncs beside the book. Pro.",
-          "imageAlt": "BiblioFuse library with tags, ratings and reading progress",
+          "connectedBody": "Browse shared SMB folders and OneDrive on iPhone, iPad, Vision Pro and Android — e-books, comics and audio. Open from the source or keep titles offline; reading data and audio progress sync beside the files. Pro.",
+          "imageAlt": "BiblioFuse Home screen showing ebooks, comics and audiobooks with Pro themes",
           "bullet4Title": "Komga, Kavita & Calibre Content Server",
-          "bullet4Body": "Connect directly to your server (Pro). Komga syncs reading progress. Kavita and Calibre also sync bookmarks, highlights, and notes where the format supports them. Calibre sync requires an account on your server.",
+          "bullet4Body": "Connect directly to your server (Pro) for e-books and comics. Komga syncs reading progress. Kavita and Calibre also sync bookmarks, highlights and notes where the format supports them. Calibre sync requires an account on your server.",
           "bullet5Title": "Any OPDS catalogue",
-          "bullet5Body": "OPDS 1.x with OPDS-PSE page streaming, so comics arrive a page at a time from Calibre-Web, COPS, Ubooquity or anything else that speaks it. Pro."
+          "bullet5Body": "OPDS 1.x with OPDS-PSE page streaming for comics, plus audio publications in the Audio tab — from Calibre-Web, COPS, Ubooquity or anything else that speaks it. Pro.",
+          "audioTitle": "Audio tab & audiobooks",
+          "audioBody": "M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF and Opus on iPhone and iPad; OGG, MKA and AMR on Android. Listen from this device, iCloud, SMB, OneDrive, OPDS catalogs and Audiobookshelf — with chapters, speed, sleep timer, smart rewind and offline downloads."
         },
         "reading": {
           "eyebrow": "Read your way",
@@ -624,6 +626,18 @@
           "footnote": "Remote access needs Tailscale on both the host and your device. iPhone, iPad and Vision Pro can find a Mac or PC automatically through iCloud. For a NAS, or on Android, enter the host's Tailscale address once while you are still at home.",
           "bullet5Title": "Progress, bookmarks & annotations in sync",
           "bullet5Body": "reading position, bookmarks, highlights and notes follow you between devices for CBZ, CBR, PDF, EPUB and TXT."
+        },
+        "stats": {
+          "eyebrow": "Reading & listening stats",
+          "title": "Know your reading and listening stats.",
+          "desc": "See time read, pages read, listening time, daily activity, streaks and interests for each source — in one stats view beside the books and audiobooks you already use.",
+          "bullet1Title": "Kavita & BiblioFuse Host — e-book stats",
+          "bullet1Body": "Activity, time read, pages read, streaks and interests for Kavita and BiblioFuse Host libraries. NAS host tracking is live; PC and Mac host tracking is in progress.",
+          "bullet2Title": "iCloud, OneDrive & SMB — e-books & audiobooks",
+          "bullet2Body": "Reading and listening stats sync with cross-device progress on iOS and Android. OneDrive and SMB sync between iPhone, iPad and Android; iCloud syncs stats across Apple devices.",
+          "bullet3Title": "Activity, streaks & interests",
+          "bullet3Body": "Yearly heatmap, time read, pages read, listening time, longest streak, authors, narrators and genres — stored beside your library so no account is needed.",
+          "imageAlt": "BiblioFuse Reading stats screen showing Activity and Interests tabs, time read, pages read and a yearly activity heatmap"
         }
       },
       "cta": "Download BiblioFuse Reader",

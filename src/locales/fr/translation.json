@@ -425,20 +425,22 @@
         "library": {
           "eyebrow": "Bibliothèque",
           "title": "Une étagère pour chaque format.",
-          "desc": "EPUB, PDF, CBZ, CBR, RAR, ZIP et TXT : lisez tout dans une seule bibliothèque avec dossiers, recherche et livres récents. Les miniatures de couverture rendent les bibliothèques CBZ, CBR, EPUB et PDF plus visuelles sans utiliser de vraies couvertures protégées dans les captures du site. Importez depuis Fichiers, le sélecteur de documents ou iCloud Drive.",
+          "desc": "EPUB, PDF, CBZ, CBR, RAR, ZIP et TXT — ainsi que des livres audio en M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF et Opus — dans une seule bibliothèque avec dossiers, recherche, étiquettes, notes et livres récents. Importez depuis Fichiers, le sélecteur de documents ou votre iCloud Drive.",
           "bullet1Title": "Étiquettes et notes",
           "bullet1Body": "organisez sans dossiers si vous préférez.",
           "bullet2Title": "Progression de lecture",
           "bullet2Body": "chaque livre se souvient où vous vous êtes arrêté.",
           "bullet3Title": "iCloud multi-appareils",
-          "bullet3Body": "reprenez sur iPhone là où vous avez arrêté sur iPad.",
-          "imageAlt": "Bibliothèque BiblioFuse avec étiquettes, notes et progression",
+          "bullet3Body": "la progression de lecture, les signets et les stats se synchronisent entre iPhone, iPad, Mac et Vision Pro.",
+          "imageAlt": "Écran d'accueil de BiblioFuse affichant des ebooks, des BD et des livres audio avec des thèmes Pro",
           "bullet4Title": "Komga, Kavita et Calibre Content Server",
-          "bullet4Body": "Connectez-vous directement à votre serveur (Pro). Komga synchronise la progression. Kavita et Calibre synchronisent aussi les signets, surlignages et notes pour les formats compatibles. La synchronisation avec Calibre exige un compte sur votre serveur.",
+          "bullet4Body": "Connectez-vous directement à votre serveur (Pro) pour les ebooks et les BD. Komga synchronise la progression de lecture. Kavita et Calibre synchronisent aussi les signets, surlignages et notes lorsque le format les prend en charge. La synchronisation avec Calibre exige un compte sur votre serveur.",
           "bullet5Title": "N'importe quel catalogue OPDS",
-          "bullet5Body": "OPDS 1.x avec diffusion de pages OPDS-PSE, pour que les bandes dessinées arrivent page par page depuis Calibre-Web, COPS, Ubooquity ou tout autre serveur compatible. Pro.",
+          "bullet5Body": "OPDS 1.x avec diffusion de pages OPDS-PSE pour les BD, plus des publications audio dans l'onglet Audio — depuis Calibre-Web, COPS, Ubooquity ou tout autre serveur qui parle le protocole. Pro.",
           "connectedTitle": "Accès direct à SMB et OneDrive",
-          "connectedBody": "Parcourez les dossiers SMB partagés et OneDrive sur iPhone et iPad. Ouvrez les livres depuis la source ou téléchargez-les pour les lire hors ligne. Les données compatibles sont synchronisées à côté du livre. Pro."
+          "connectedBody": "Parcourez les dossiers SMB partagés et OneDrive sur iPhone, iPad, Vision Pro et Android — ebooks, BD et audio. Ouvrez les titres depuis la source ou gardez-les hors ligne ; les données de lecture et la progression audio se synchronisent à côté des fichiers. Pro.",
+          "audioTitle": "Onglet Audio et livres audio",
+          "audioBody": "M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF et Opus sur iPhone et iPad ; OGG, MKA et AMR sur Android. Écoutez depuis cet appareil, iCloud, SMB, OneDrive, les catalogues OPDS et Audiobookshelf — avec chapitres, vitesse, minuteur de sommeil, retour arrière intelligent et téléchargements hors ligne."
         },
         "reading": {
           "eyebrow": "Lisez à votre façon",
@@ -488,6 +490,18 @@
           "footnote": "L’accès distant nécessite Tailscale sur l’hôte et sur votre appareil. L’iPhone, l’iPad et le Vision Pro peuvent trouver un Mac ou un PC automatiquement via iCloud. Pour un NAS, ou sur Android, saisissez une fois l’adresse Tailscale de l’hôte pendant que vous êtes encore chez vous.",
           "bullet5Title": "Progression, signets et annotations synchronisés",
           "bullet5Body": "la position de lecture, les signets, les surlignages et les notes vous suivent d’un appareil à l’autre pour les CBZ, CBR, PDF, EPUB et TXT."
+        },
+        "stats": {
+          "eyebrow": "Stats de lecture et d'écoute",
+          "title": "Connaissez vos stats de lecture et d'écoute.",
+          "desc": "Consultez le temps de lecture, les pages lues, le temps d'écoute, l'activité quotidienne, les séries et les centres d'intérêt de chaque source — dans une seule vue de stats, à côté des livres et livres audio que vous utilisez déjà.",
+          "bullet1Title": "Kavita et BiblioFuse Host — stats des ebooks",
+          "bullet1Body": "Activité, temps de lecture, pages lues, séries et centres d'intérêt pour les bibliothèques Kavita et BiblioFuse Host. Le suivi de l'hôte NAS est actif ; le suivi de l'hôte PC et Mac est en cours.",
+          "bullet2Title": "iCloud, OneDrive et SMB — ebooks et livres audio",
+          "bullet2Body": "Les stats de lecture et d'écoute se synchronisent avec la progression entre appareils sur iOS et Android. OneDrive et SMB se synchronisent entre iPhone, iPad et Android ; iCloud synchronise les stats sur les appareils Apple.",
+          "bullet3Title": "Activité, séries et centres d'intérêt",
+          "bullet3Body": "Carte de chaleur annuelle, temps de lecture, pages lues, temps d'écoute, plus longue série, auteurs, narrateurs et genres — stockés à côté de votre bibliothèque, sans aucun compte nécessaire.",
+          "imageAlt": "Écran de stats de lecture BiblioFuse affichant les onglets Activité et Centres d'intérêt, le temps de lecture, les pages lues et une carte de chaleur d'activité annuelle"
         }
       },
       "cta": "Télécharger BiblioFuse Reader",

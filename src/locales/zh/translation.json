@@ -425,20 +425,22 @@
         "library": {
           "eyebrow": "图书馆",
           "title": "每种格式一个书架。",
-          "desc": "EPUB、PDF、CBZ、CBR、RAR、ZIP 和 TXT，都可以在一个书库中阅读，并支持文件夹、搜索和最近阅读。封面缩略图让 CBZ、CBR、EPUB 和 PDF 书库更直观，同时网站截图不使用真实的受版权保护书封。可从“文件”、文档选择器或 iCloud Drive 导入。",
+          "desc": "EPUB、PDF、CBZ、CBR、RAR、ZIP 和 TXT — 以及 M4B、MP3、M4A、AAC、FLAC、WAV、AIFF、CAF 和 Opus 格式的有声书 — 汇聚在一个书库中，支持文件夹、搜索、标签、评分和最近阅读。可从“文件”、文档选择器或 iCloud Drive 导入。",
           "bullet1Title": "标签与评分",
           "bullet1Body": "无需文件夹即可整理。",
           "bullet2Title": "阅读进度",
           "bullet2Body": "每本书都会记住你读到哪了。",
           "bullet3Title": "iCloud 跨设备",
-          "bullet3Body": "在 iPhone 上从 iPad 停下的地方继续。",
-          "imageAlt": "BiblioFuse 图书馆，包含标签、评分和阅读进度",
+          "bullet3Body": "阅读进度、书签和统计会在 iPhone、iPad、Mac 和 Vision Pro 之间同步。",
+          "imageAlt": "BiblioFuse 主屏幕，显示电子书、漫画、有声书以及 Pro 主题",
           "bullet4Title": "Komga、Kavita 和 Calibre Content Server",
-          "bullet4Body": "使用 Pro 直接连接服务器。Komga 可同步阅读进度。Kavita 和 Calibre 还可在支持的格式中同步书签、高亮和笔记。Calibre 同步需要服务器账户。",
+          "bullet4Body": "直接连接你的服务器（Pro）阅读电子书和漫画。Komga 可同步阅读进度。Kavita 和 Calibre 还可在格式支持的情况下同步书签、高亮和笔记。Calibre 同步需要服务器账户。",
           "bullet5Title": "任意 OPDS 目录",
-          "bullet5Body": "支持 OPDS 1.x 与 OPDS-PSE 分页流式传输，让漫画从 Calibre-Web、COPS、Ubooquity 或其他任何兼容服务器逐页加载。Pro。",
+          "bullet5Body": "支持 OPDS 1.x 与 OPDS-PSE 分页流式传输，适用于漫画，并在音频标签页中提供音频出版物——来自 Calibre-Web、COPS、Ubooquity 或任何其他支持该协议的来源。Pro。",
           "connectedTitle": "直连 SMB 和 OneDrive",
-          "connectedBody": "使用 Pro 在 iPhone 和 iPad 上直接浏览 SMB 共享文件夹和 OneDrive。直接从来源打开图书，或下载选定的图书离线阅读。受支持的阅读数据会同步到图书旁。"
+          "connectedBody": "在 iPhone、iPad、Vision Pro 和 Android 上浏览共享 SMB 文件夹和 OneDrive——电子书、漫画和音频。可直接从来源打开，也可将内容保留在离线状态；阅读数据和音频进度会与文件一同同步。Pro。",
+          "audioTitle": "音频标签页与有声书",
+          "audioBody": "iPhone 和 iPad 支持 M4B、MP3、M4A、AAC、FLAC、WAV、AIFF、CAF 和 Opus；Android 支持 OGG、MKA 和 AMR。可从本机、iCloud、SMB、OneDrive、OPDS 目录和 Audiobookshelf 收听——支持章节、速度、睡眠定时器、智能回退和离线下载。"
         },
         "reading": {
           "eyebrow": "随心阅读",
@@ -488,6 +490,18 @@
           "footnote": "远程访问需要主机和您的设备都开启 Tailscale。iPhone、iPad 和 Vision Pro 可通过 iCloud 自动找到 Mac 或 PC。对于 NAS，或在 Android 上，请在离家前输入一次主机的 Tailscale 地址。",
           "bullet5Title": "进度、书签与批注同步",
           "bullet5Body": "阅读位置、书签、高亮和笔记会在设备之间跟随你，支持 CBZ、CBR、PDF、EPUB 和 TXT。"
+        },
+        "stats": {
+          "eyebrow": "阅读与收听统计",
+          "title": "了解你的阅读与收听统计。",
+          "desc": "查看每个来源的阅读时间、阅读页数、收听时间、每日活动、连续天数和兴趣——就在一个统计视图中，与你已经在用的图书和有声书并排。",
+          "bullet1Title": "Kavita 和 BiblioFuse Host — 电子书统计",
+          "bullet1Body": "Kavita 和 BiblioFuse Host 书库的活动、阅读时间、阅读页数、连续天数和兴趣。NAS 主机追踪已上线；PC 和 Mac 主机追踪正在开发中。",
+          "bullet2Title": "iCloud、OneDrive 和 SMB — 电子书和有声书",
+          "bullet2Body": "阅读和收听统计会在 iOS 和 Android 上与跨设备进度同步。OneDrive 和 SMB 在 iPhone、iPad 和 Android 之间同步；iCloud 在 Apple 设备之间同步统计。",
+          "bullet3Title": "活动、连续天数和兴趣",
+          "bullet3Body": "年度热力图、阅读时间、阅读页数、收听时间、最长连续天数、作者、旁白和类型——存储在书库旁，无需账户。",
+          "imageAlt": "BiblioFuse 阅读统计屏幕，显示活动和兴趣标签页、阅读时间、阅读页数以及年度活动热力图"
         }
       },
       "cta": "下载BiblioFuse Reader",

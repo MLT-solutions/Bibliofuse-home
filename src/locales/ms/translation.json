@@ -425,20 +425,22 @@
         "library": {
           "eyebrow": "Perpustakaan",
           "title": "Satu rak untuk setiap format.",
-          "desc": "EPUB, PDF, CBZ, CBR, RAR, ZIP dan TXT - baca dalam satu pustaka dengan folder, carian dan buku terkini. Thumbnail kulit membantu pustaka CBZ, CBR, EPUB dan PDF kekal visual tanpa menggunakan kulit buku sebenar yang berhak cipta dalam tangkapan skrin laman. Import daripada Files, pemilih dokumen atau iCloud Drive.",
+          "desc": "EPUB, PDF, CBZ, CBR, RAR, ZIP dan TXT — serta buku audio dalam M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF dan Opus — dalam satu pustaka dengan folder, carian, tag, penilaian dan buku terkini. Import daripada Files, pemilih dokumen atau iCloud Drive anda.",
           "bullet1Title": "Tag & penilaian",
           "bullet1Body": "susun tanpa folder jika anda mahu.",
           "bullet2Title": "Kemajuan membaca",
           "bullet2Body": "setiap buku mengingati di mana anda berhenti.",
           "bullet3Title": "iCloud merentas peranti",
-          "bullet3Body": "sambung pada iPhone dari tempat anda berhenti pada iPad.",
-          "imageAlt": "Perpustakaan BiblioFuse dengan tag, penilaian dan kemajuan membaca",
+          "bullet3Body": "kemajuan membaca, penanda buku dan statistik disegerakkan merentas iPhone, iPad, Mac dan Vision Pro.",
+          "imageAlt": "Skrin Utama BiblioFuse menunjukkan e-buku, komik dan buku audio dengan tema Pro",
           "bullet4Title": "Komga, Kavita dan Calibre Content Server",
-          "bullet4Body": "Sambung terus ke pelayan anda (Pro). Komga menyegerakkan kemajuan bacaan. Kavita dan Calibre turut menyegerakkan penanda buku, serlahan dan nota dalam format yang disokong. Penyegerakan Calibre memerlukan akaun pada pelayan anda.",
+          "bullet4Body": "Sambung terus ke pelayan anda (Pro) untuk e-buku dan komik. Komga menyegerakkan kemajuan bacaan. Kavita dan Calibre turut menyegerakkan penanda buku, serlahan dan nota dalam format yang disokong. Penyegerakan Calibre memerlukan akaun pada pelayan anda.",
           "bullet5Title": "Mana-mana katalog OPDS",
-          "bullet5Body": "OPDS 1.x dengan strim halaman OPDS-PSE, supaya komik tiba satu halaman pada satu masa daripada Calibre-Web, COPS, Ubooquity atau mana-mana pelayan lain yang menyokongnya. Pro.",
+          "bullet5Body": "OPDS 1.x dengan strim halaman OPDS-PSE untuk komik, ditambah penerbitan audio di tab Audio — daripada Calibre-Web, COPS, Ubooquity atau apa-apa sahaja yang menyokongnya. Pro.",
           "connectedTitle": "Akses terus SMB dan OneDrive",
-          "connectedBody": "Layari folder kongsi SMB dan OneDrive terus pada iPhone dan iPad dengan Pro. Buka buku daripada sumber atau muat turun judul pilihan untuk bacaan luar talian. Data bacaan yang disokong disegerakkan di lokasi yang sama dengan buku."
+          "connectedBody": "Layari folder kongsi SMB dan OneDrive pada iPhone, iPad, Vision Pro dan Android — e-buku, komik dan audio. Buka daripada sumber atau simpan judul untuk luar talian; data bacaan dan kemajuan audio disegerakkan di samping fail. Pro.",
+          "audioTitle": "Tab Audio & buku audio",
+          "audioBody": "M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF dan Opus di iPhone dan iPad; OGG, MKA dan AMR di Android. Dengarkan dari peranti ini, iCloud, SMB, OneDrive, katalog OPDS dan Audiobookshelf — dengan bab, kelajuan, pemasa tidur, gulung semula pintar dan muat turun luar talian."
         },
         "reading": {
           "eyebrow": "Baca mengikut cara anda",
@@ -488,6 +490,18 @@
           "footnote": "Akses jauh memerlukan Tailscale pada hos dan peranti anda. iPhone, iPad dan Vision Pro boleh mencari Mac atau PC secara automatik melalui iCloud. Untuk NAS, atau pada Android, masukkan alamat Tailscale hos sekali sahaja semasa anda masih di rumah.",
           "bullet5Title": "Kemajuan, penanda buku & anotasi diselaraskan",
           "bullet5Body": "kedudukan bacaan, penanda buku, serlahan dan nota mengikuti anda antara peranti untuk CBZ, CBR, PDF, EPUB dan TXT."
+        },
+        "stats": {
+          "eyebrow": "Statistik bacaan & mendengar",
+          "title": "Kenali statistik bacaan dan mendengar anda.",
+          "desc": "Lihat masa membaca, halaman dibaca, masa mendengar, aktiviti harian, rentetan dan minat untuk setiap sumber — dalam satu paparan statistik di samping buku dan buku audio yang sudah anda gunakan.",
+          "bullet1Title": "Kavita & BiblioFuse Host — statistik e-buku",
+          "bullet1Body": "Aktiviti, masa membaca, halaman dibaca, rentetan dan minat untuk pustaka Kavita dan BiblioFuse Host. Penjejakan hos NAS sudah aktif; penjejakan hos PC dan Mac sedang dalam proses.",
+          "bullet2Title": "iCloud, OneDrive & SMB — e-buku & buku audio",
+          "bullet2Body": "Statistik bacaan dan mendengar disegerakkan dengan kemajuan merentas peranti pada iOS dan Android. OneDrive dan SMB disegerakkan antara iPhone, iPad dan Android; iCloud menyegerakkan statistik merentas peranti Apple.",
+          "bullet3Title": "Aktiviti, rentetan & minat",
+          "bullet3Body": "Peta haba tahunan, masa membaca, halaman dibaca, masa mendengar, rentetan terpanjang, pengarang, jurucerita dan genre — disimpan di samping pustaka anda supaya tiada akaun diperlukan.",
+          "imageAlt": "Skrin statistik Bacaan BiblioFuse menunjukkan tab Aktiviti dan Minat, masa membaca, halaman dibaca dan peta haba aktiviti tahunan"
         }
       },
       "cta": "Muat Turun BiblioFuse Reader",

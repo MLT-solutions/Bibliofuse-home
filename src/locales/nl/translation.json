@@ -425,20 +425,22 @@
         "library": {
           "eyebrow": "Bibliotheek",
           "title": "Eén plank voor elk formaat.",
-          "desc": "EPUB, PDF, CBZ, CBR, RAR, ZIP en TXT - lees alles in één bibliotheek met mappen, zoeken en recente boeken. Omslagminiaturen houden CBZ-, CBR-, EPUB- en PDF-bibliotheken visueel zonder echte auteursrechtelijk beschermde covers in de sitescreenshots te gebruiken. Importeer vanuit Bestanden, de documentkiezer of iCloud Drive.",
+          "desc": "EPUB, PDF, CBZ, CBR, RAR, ZIP en TXT — plus audioboeken in M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF en Opus — in één bibliotheek met mappen, zoeken, tags, beoordelingen en recente boeken. Importeer vanuit Bestanden, de documentkiezer of je iCloud Drive.",
           "bullet1Title": "Tags en beoordelingen",
           "bullet1Body": "organiseer zonder mappen als je dat wilt.",
           "bullet2Title": "Leesvoortgang",
           "bullet2Body": "elk boek onthoudt waar je was gebleven.",
           "bullet3Title": "iCloud cross-device",
-          "bullet3Body": "ga verder op iPhone waar je stopte op iPad.",
-          "imageAlt": "BiblioFuse-bibliotheek met tags, beoordelingen en leesvoortgang",
+          "bullet3Body": "leesvoortgang, bladwijzers en statistieken synchroniseren tussen iPhone, iPad, Mac en Vision Pro.",
+          "imageAlt": "BiblioFuse-startscherm met ebooks, strips en audioboeken en Pro-thema's",
           "bullet4Title": "Komga, Kavita en Calibre Content Server",
-          "bullet4Body": "Maak rechtstreeks verbinding met je server (Pro). Komga synchroniseert je leesvoortgang. Kavita en Calibre synchroniseren ook bladwijzers, markeringen en notities in ondersteunde indelingen. Voor Calibre-synchronisatie heb je een serveraccount nodig.",
+          "bullet4Body": "Maak rechtstreeks verbinding met je server (Pro) voor e-books en strips. Komga synchroniseert je leesvoortgang. Kavita en Calibre synchroniseren ook bladwijzers, markeringen en notities als de indeling ze ondersteunt. Voor Calibre-synchronisatie heb je een account op je server nodig.",
           "bullet5Title": "Elke OPDS-catalogus",
-          "bullet5Body": "OPDS 1.x met OPDS-PSE-paginastreaming, zodat strips pagina voor pagina binnenkomen vanuit Calibre-Web, COPS, Ubooquity of alles wat het protocol spreekt. Pro.",
+          "bullet5Body": "OPDS 1.x met OPDS-PSE-paginastreaming voor strips, plus audiopublicaties in het tabblad Audio — vanuit Calibre-Web, COPS, Ubooquity of alles wat het protocol spreekt. Pro.",
           "connectedTitle": "Directe toegang tot SMB en OneDrive",
-          "connectedBody": "Blader door gedeelde SMB-mappen en OneDrive op iPhone en iPad. Open boeken vanaf de bron of download ze voor offline gebruik. Ondersteunde gegevens synchroniseren naast het boek. Pro."
+          "connectedBody": "Blader door gedeelde SMB-mappen en OneDrive op iPhone, iPad, Vision Pro en Android — e-books, strips en audio. Open titels vanaf de bron of bewaar ze offline; leesgegevens en audiovoortgang synchroniseren naast de bestanden. Pro.",
+          "audioTitle": "Audiotab en luisterboeken",
+          "audioBody": "M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF en Opus op iPhone en iPad; OGG, MKA en AMR op Android. Luister vanaf dit apparaat, iCloud, SMB, OneDrive, OPDS-catalogi en Audiobookshelf — met hoofdstukken, snelheid, slaaptimer, slim terugspoelen en offline downloads."
         },
         "reading": {
           "eyebrow": "Lees op jouw manier",
@@ -488,6 +490,18 @@
           "footnote": "Voor externe toegang is Tailscale nodig op zowel de host als je apparaat. iPhone, iPad en Vision Pro kunnen een Mac of pc automatisch vinden via iCloud. Voor een NAS, of op Android, voer je eenmalig het Tailscale-adres van de host in terwijl je nog thuis bent.",
           "bullet5Title": "Voortgang, bladwijzers en annotaties gesynchroniseerd",
           "bullet5Body": "leespositie, bladwijzers, markeringen en notities gaan met je mee tussen apparaten voor CBZ, CBR, PDF, EPUB en TXT."
+        },
+        "stats": {
+          "eyebrow": "Lees- & luisterstatistieken",
+          "title": "Ken je lees- en luisterstatistieken.",
+          "desc": "Bekijk leestijd, gelezen pagina's, luistertijd, dagelijkse activiteit, reeksen en interesses per bron — in één statistiekenoverzicht naast de boeken en audioboeken die je al gebruikt.",
+          "bullet1Title": "Kavita & BiblioFuse Host — e-bookstatistieken",
+          "bullet1Body": "Activiteit, leestijd, gelezen pagina's, reeksen en interesses voor bibliotheken van Kavita en BiblioFuse Host. Bijhouden op een NAS-host is live; bijhouden op PC- en Mac-hosts is in ontwikkeling.",
+          "bullet2Title": "iCloud, OneDrive & SMB — e-books & audioboeken",
+          "bullet2Body": "Lees- en luisterstatistieken synchroniseren met voortgang tussen apparaten op iOS en Android. OneDrive en SMB synchroniseren tussen iPhone, iPad en Android; iCloud synchroniseert statistieken op Apple-apparaten.",
+          "bullet3Title": "Activiteit, reeksen & interesses",
+          "bullet3Body": "Jaarlijkse heatmap, leestijd, gelezen pagina's, luistertijd, langste reeks, auteurs, vertellers en genres — opgeslagen naast je bibliotheek, dus er is geen account nodig.",
+          "imageAlt": "BiblioFuse-scherm met leesstatistieken en de tabbladen Activiteit en Interesses, leestijd, gelezen pagina's en een jaarlijkse activiteitsheatmap"
         }
       },
       "cta": "BiblioFuse Reader downloaden",

@@ -425,20 +425,22 @@
         "library": {
           "eyebrow": "ライブラリ",
           "title": "あらゆるフォーマットに対応する一つの本棚。",
-          "desc": "EPUB、PDF、CBZ、CBR、RAR、ZIP、TXTを、フォルダ、検索、最近読んだ本を備えた1つのライブラリで読めます。表紙サムネイルにより、CBZ、CBR、EPUB、PDFライブラリを視覚的に整理できます。サイトのスクリーンショットでは、著作権のある実在の表紙は使用していません。ファイル、ドキュメントピッカー、iCloud Driveからインポートできます。",
+          "desc": "EPUB、PDF、CBZ、CBR、RAR、ZIP、TXTに加え、M4B、MP3、M4A、AAC、FLAC、WAV、AIFF、CAF、Opusのオーディオブックも、フォルダ、検索、タグ、評価、最近読んだ本を備えた1つのライブラリで管理できます。ファイル、ドキュメントピッカー、iCloud Driveからインポートできます。",
           "bullet1Title": "タグと評価",
           "bullet1Body": "必要に応じてフォルダなしで整理。",
           "bullet2Title": "読書の進捗",
           "bullet2Body": "各書籍が中断箇所を記憶。",
           "bullet3Title": "iCloud クロスデバイス",
-          "bullet3Body": "iPad で中断した箇所を iPhone で再開。",
-          "imageAlt": "タグ、評価、読書進捗のある BiblioFuse ライブラリ",
+          "bullet3Body": "読書の進捗、しおり、統計が iPhone、iPad、Mac、Vision Pro 間で同期します。",
+          "imageAlt": "電子書籍、コミック、オーディオブックと Pro テーマを表示する BiblioFuse ホーム画面",
           "bullet4Title": "Komga、Kavita、Calibre Content Server",
-          "bullet4Body": "Pro でサーバーに直接接続できます。Komga は読書位置を同期します。Kavita と Calibre は対応形式でしおり、ハイライト、メモも同期します。Calibre の同期にはサーバーのアカウントが必要です。",
+          "bullet4Body": "電子書籍とコミックのためにサーバーへ直接接続できます（Pro）。Komga は読書位置を同期します。Kavita と Calibre は、対応形式でしおり、ハイライト、メモも同期します。Calibre の同期にはサーバーのアカウントが必要です。",
           "bullet5Title": "任意のOPDSカタログ",
-          "bullet5Body": "OPDS 1.xとOPDS-PSEのページストリーミングに対応し、Calibre-Web、COPS、Ubooquityなど対応するサーバーからページ単位でコミックが読み込まれます。Pro。",
+          "bullet5Body": "コミック向けの OPDS-PSE ページストリーミングを備えた OPDS 1.x に加え、オーディオタブではオーディオ出版物にも対応——Calibre-Web、COPS、Ubooquity など、対応するサーバーから利用できます。Pro。",
           "connectedTitle": "SMB・OneDrive への直接アクセス",
-          "connectedBody": "Pro なら iPhone と iPad で共有 SMB フォルダと OneDrive を直接参照できます。接続先から直接開くことも、選んだ書籍をダウンロードしてオフラインで読むこともできます。対応する読書データは書籍と同じ場所に同期されます。"
+          "connectedBody": "iPhone、iPad、Vision Pro、Android で共有 SMB フォルダと OneDrive を参照——電子書籍、コミック、オーディオ。接続先から直接開くことも、タイトルをオフライン用に保存することもできます。読書データとオーディオの進捗はファイルと同じ場所に同期されます。Pro。",
+          "audioTitle": "オーディオタブとオーディオブック",
+          "audioBody": "iPhone と iPad で M4B、MP3、M4A、AAC、FLAC、WAV、AIFF、CAF、Opus に対応。Android では OGG、MKA、AMR に対応。このデバイス、iCloud、SMB、OneDrive、OPDS カタログ、Audiobookshelf から再生でき、チャプター、再生速度、スリープタイマー、スマート巻き戻し、オフラインダウンロードに対応します。"
         },
         "reading": {
           "eyebrow": "あなたの読み方で",
@@ -488,6 +490,18 @@
           "footnote": "リモートアクセスには、ホストとお使いのデバイスの両方でTailscaleが必要です。iPhone、iPad、Vision ProはiCloud経由でMacやPCを自動的に見つけられます。NASの場合やAndroidでは、自宅にいるうちにホストのTailscaleアドレスを一度入力してください。",
           "bullet5Title": "進捗・ブックマーク・注釈を同期",
           "bullet5Body": "読書位置、ブックマーク、ハイライト、メモが、CBZ、CBR、PDF、EPUB、TXTでデバイス間に引き継がれます。"
+        },
+        "stats": {
+          "eyebrow": "読書・リスニングの統計",
+          "title": "読書とリスニングの統計を把握。",
+          "desc": "ソースごとの読書時間、読んだページ数、リスニング時間、日々のアクティビティ、連続記録、興味を、普段お使いの書籍とオーディオブックのそばにある1つの統計ビューで確認できます。",
+          "bullet1Title": "Kavita と BiblioFuse Host — 電子書籍の統計",
+          "bullet1Body": "Kavita と BiblioFuse Host ライブラリのアクティビティ、読書時間、読んだページ数、連続記録、興味。NAS ホストの追跡は提供中、PC と Mac ホストの追跡は開発中です。",
+          "bullet2Title": "iCloud、OneDrive、SMB — 電子書籍とオーディオブック",
+          "bullet2Body": "読書とリスニングの統計は、iOS と Android のクロスデバイス進捗と同期します。OneDrive と SMB は iPhone、iPad、Android 間で同期し、iCloud は Apple デバイス間で統計を同期します。",
+          "bullet3Title": "アクティビティ、連続記録、興味",
+          "bullet3Body": "年間ヒートマップ、読書時間、読んだページ数、リスニング時間、最長の連続記録、著者、ナレーター、ジャンル——ライブラリと同じ場所に保存されるため、アカウントは不要です。",
+          "imageAlt": "アクティビティと興味タブ、読書時間、読んだページ数、年間アクティビティヒートマップを表示する BiblioFuse 読書統計画面"
         }
       },
       "cta": "BiblioFuse Readerをダウンロード",

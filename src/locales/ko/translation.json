@@ -425,20 +425,22 @@
         "library": {
           "eyebrow": "라이브러리",
           "title": "모든 형식을 위한 하나의 책장.",
-          "desc": "EPUB, PDF, CBZ, CBR, RAR, ZIP, TXT를 폴더, 검색, 최근 책이 있는 하나의 라이브러리에서 읽을 수 있습니다. 표지 썸네일은 실제 저작권 표지를 사이트 스크린샷에 사용하지 않으면서도 CBZ, CBR, EPUB, PDF 라이브러리를 시각적으로 정리해 줍니다. 파일 앱, 문서 선택기 또는 iCloud Drive에서 가져올 수 있습니다.",
+          "desc": "EPUB, PDF, CBZ, CBR, RAR, ZIP, TXT — 그리고 M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF, Opus 오디오북까지 — 폴더, 검색, 태그, 평점, 최근 책이 있는 하나의 라이브러리에서 이용할 수 있습니다. 파일 앱, 문서 선택기 또는 iCloud Drive에서 가져올 수 있습니다.",
           "bullet1Title": "태그 및 평점",
           "bullet1Body": "원하는 경우 폴더 없이 정리.",
           "bullet2Title": "읽기 진행률",
           "bullet2Body": "각 책이 중단 위치를 기억.",
           "bullet3Title": "iCloud 크로스 디바이스",
-          "bullet3Body": "iPad에서 중단한 곳을 iPhone에서 이어서.",
-          "imageAlt": "태그, 평점, 읽기 진행률이 있는 BiblioFuse 라이브러리",
+          "bullet3Body": "읽기 진행률, 책갈피, 통계가 iPhone, iPad, Mac, Vision Pro 간에 동기화됩니다.",
+          "imageAlt": "전자책, 만화, 오디오북과 Pro 테마를 보여주는 BiblioFuse 홈 화면",
           "bullet4Title": "Komga, Kavita 및 Calibre Content Server",
-          "bullet4Body": "Pro를 사용하면 서버에 직접 연결할 수 있습니다. Komga는 읽기 진행률을 동기화합니다. Kavita와 Calibre는 지원되는 형식에서 책갈피, 하이라이트, 메모도 동기화합니다. Calibre 동기화에는 서버 계정이 필요합니다.",
+          "bullet4Body": "전자책과 만화를 위해 서버에 직접 연결하세요(Pro). Komga는 읽기 진행률을 동기화합니다. Kavita와 Calibre는 형식이 지원하는 경우 책갈피, 하이라이트, 메모도 동기화합니다. Calibre 동기화에는 서버 계정이 필요합니다.",
           "bullet5Title": "모든 OPDS 카탈로그",
-          "bullet5Body": "OPDS 1.x와 OPDS-PSE 페이지 스트리밍을 지원해, Calibre-Web, COPS, Ubooquity 등 지원 서버에서 만화를 한 페이지씩 불러옵니다. Pro.",
+          "bullet5Body": "만화를 위한 OPDS-PSE 페이지 스트리밍을 포함한 OPDS 1.x와, 오디오 탭의 오디오 출간물을 지원합니다 — Calibre-Web, COPS, Ubooquity 또는 해당 프로토콜을 지원하는 모든 서버에서. Pro.",
           "connectedTitle": "SMB 및 OneDrive 직접 연결",
-          "connectedBody": "Pro를 사용하면 iPhone과 iPad에서 공유 SMB 폴더와 OneDrive를 바로 탐색할 수 있습니다. 소스에서 책을 바로 열거나 원하는 책을 다운로드해 오프라인에서 읽을 수 있습니다. 지원되는 독서 데이터는 책과 같은 위치에 동기화됩니다."
+          "connectedBody": "iPhone, iPad, Vision Pro, Android에서 공유 SMB 폴더와 OneDrive를 탐색하세요 — 전자책, 만화, 오디오. 소스에서 바로 열거나 오프라인용으로 제목을 보관할 수 있으며, 독서 데이터와 오디오 진행률이 파일 옆에 동기화됩니다. Pro.",
+          "audioTitle": "오디오 탭 및 오디오북",
+          "audioBody": "iPhone과 iPad에서 M4B, MP3, M4A, AAC, FLAC, WAV, AIFF, CAF, Opus; Android에서 OGG, MKA, AMR을 지원합니다. 이 기기, iCloud, SMB, OneDrive, OPDS 카탈로그, Audiobookshelf에서 재생할 수 있으며 챕터, 속도, 수면 타이머, 스마트 되감기, 오프라인 다운로드를 지원합니다."
         },
         "reading": {
           "eyebrow": "당신의 방식으로 읽기",
@@ -488,6 +490,18 @@
           "footnote": "원격 접근에는 호스트와 사용하는 기기 모두에 Tailscale이 필요합니다. iPhone, iPad, Vision Pro는 iCloud를 통해 Mac이나 PC를 자동으로 찾을 수 있습니다. NAS이거나 Android를 사용한다면 집에 있을 때 호스트의 Tailscale 주소를 한 번 입력하세요.",
           "bullet5Title": "진행 상황·북마크·주석 동기화",
           "bullet5Body": "읽기 위치, 북마크, 하이라이트, 메모가 CBZ, CBR, PDF, EPUB, TXT에서 기기 간에 이어집니다."
+        },
+        "stats": {
+          "eyebrow": "읽기 및 듣기 통계",
+          "title": "당신의 읽기와 듣기 통계를 확인하세요.",
+          "desc": "각 소스의 읽은 시간, 읽은 페이지, 듣기 시간, 일별 활동, 연속 기록, 관심사를 이미 사용 중인 책과 오디오북 옆에 있는 하나의 통계 화면에서 확인하세요.",
+          "bullet1Title": "Kavita 및 BiblioFuse Host — 전자책 통계",
+          "bullet1Body": "Kavita 및 BiblioFuse Host 라이브러리의 활동, 읽은 시간, 읽은 페이지, 연속 기록, 관심사. NAS 호스트 추적은 제공 중이며 PC 및 Mac 호스트 추적은 개발 중입니다.",
+          "bullet2Title": "iCloud, OneDrive 및 SMB — 전자책 및 오디오북",
+          "bullet2Body": "읽기 및 듣기 통계가 iOS와 Android의 크로스 디바이스 진행률과 동기화됩니다. OneDrive와 SMB는 iPhone, iPad, Android 간에 동기화되고, iCloud는 Apple 기기 간에 통계를 동기화합니다.",
+          "bullet3Title": "활동, 연속 기록 및 관심사",
+          "bullet3Body": "연간 히트맵, 읽은 시간, 읽은 페이지, 듣기 시간, 최장 연속 기록, 저자, 낭독자, 장르 — 계정이 필요 없도록 라이브러리 옆에 저장됩니다.",
+          "imageAlt": "활동 및 관심사 탭, 읽은 시간, 읽은 페이지, 연간 활동 히트맵을 보여주는 BiblioFuse 읽기 통계 화면"
         }
       },
       "cta": "BiblioFuse Reader 다운로드",

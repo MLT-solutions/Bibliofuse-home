@@ -257,11 +257,17 @@ those two stand-ins — the footer already carries both links. Only the two reti
 sister-app stubs (`/smartdecrypt`, `/contentcue`) still opt out.
 
 ### Reader feature media (`/comicreader/`)
-The comic-reader hero and first two feature rows use mixed-aspect marketing media
+The comic-reader hero and feature rows use mixed-aspect marketing media
 under `public/image/comicreader/feature-summary/`: a transparent 4:3 all-device
-hero, a portrait library/shelf image, and a 16:9 navigation demo. The hero and video
-stay in open, transparency-friendly frames; the portrait image uses a constrained
-poster frame so its baked-in heading stays legible without dominating the copy.
+hero, a portrait library/shelf image (replaced 2026-12-18 with the localized new-Home
+render from `image/home/hero-formats-en.jpg`, 828×1800), a 16:9 navigation demo, and a
+portrait reading/listening stats image (`reading-stats.jpg`, 828×1800, from the
+2026-12-18 stats screenshot). The hero and video stay in open, transparency-friendly
+frames; portrait images use a constrained poster frame so their baked-in headings stay
+legible without dominating the copy. The "One shelf for every format" row now covers
+audiobooks (Audio tab, audio formats and audio sources), and the new "Know your reading
+and listening stats" row sits right after it, with alternating sides maintained for the
+following rows.
 The ten-second navigation loop shows the minimap, continuous reading, page curl,
 and Panel Navigation on four screens side by side.
 
