@@ -261,6 +261,16 @@ Changelog/Privacy link row plus a "Back to home" button. The exclusion is gone a
 those two stand-ins — the footer already carries both links. Only the two retired
 sister-app stubs (`/smartdecrypt`, `/contentcue`) still opt out.
 
+### Storage quick-links banner and hero formats (2026-12-18)
+`src/components/StorageQuickLinks.jsx` renders a slim banner directly below the first
+hero on both `/` (`Home.jsx`) and `/comicreader/` (`ComicReader.jsx`). Copy lives in
+`redesign.storageQuickLinks` and links grouped because their content support differs:
+E-books & audiobooks (OneDrive, SMB, iCloud direct-cloud pages), E-book servers
+(Standard OPDS, Kavita, Komga, Calibre, BiblioFuse Host linking to
+`/comicreader/#setup-guide`), and Audiobook server (Audiobookshelf). Home's hero format
+strip now has a second **Listens** row after Reads with M4B, MP3, M4A, AAC, FLAC, WAV,
+AIFF, CAF, Opus, OGG, MKA and AMR (`redesign.home.hero.listens`).
+
 ### Reader feature media (`/comicreader/`)
 The comic-reader hero and feature rows use mixed-aspect marketing media
 under `public/image/comicreader/feature-summary/`: a transparent 4:3 all-device

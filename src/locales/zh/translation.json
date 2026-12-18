@@ -264,7 +264,8 @@
         "chipD": "免提阅读",
         "reads": "阅读",
         "languages": "应用界面：英语 · 西班牙语 · 法语 · 荷兰语 · 葡萄牙语 · 俄语 · 简体中文 · 日语 · 韩语 · 印度尼西亚语 · 马来语",
-        "readerCta": "了解 BiblioFuse Reader"
+        "readerCta": "了解 BiblioFuse Reader",
+        "listens": "收听"
       },
       "faq": {
         "eyebrow": "FAQ",
@@ -3927,6 +3928,28 @@
       ],
       "imageAlt": "BiblioFuse 阅读统计屏幕，显示阅读时间、阅读页数和年度活动热力图",
       "caption": "阅读统计针对 Kavita 书库显示；阅读和收听时间追踪同样适用于 iCloud、OneDrive 和 SMB 书库。"
+    },
+    "storageQuickLinks": {
+      "ariaLabel": "按图书存储位置查看快速链接",
+      "eyebrow": "快速链接",
+      "title": "你的书存放在哪里？",
+      "desc": "按存储来源查看设置与功能指南。",
+      "groups": {
+        "direct": "电子书与有声书",
+        "servers": "电子书服务器",
+        "audio": "有声书服务器"
+      },
+      "links": {
+        "onedrive": "OneDrive",
+        "smb": "SMB",
+        "icloud": "iCloud",
+        "opds": "标准 OPDS",
+        "kavita": "Kavita",
+        "komga": "Komga",
+        "calibre": "Calibre",
+        "host": "BiblioFuse 主机（NAS、PC、Mac）",
+        "audiobookshelf": "Audiobookshelf"
+      }
     }
   },
   "featureMatrix": {

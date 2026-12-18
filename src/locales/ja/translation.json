@@ -264,7 +264,8 @@
         "chipD": "ハンズフリー読書",
         "reads": "読む",
         "languages": "アプリUI：英語 · スペイン語 · フランス語 · オランダ語 · ポルトガル語 · ロシア語 · 簡体字中国語 · 日本語 · 韓国語 · インドネシア語 · マレー語",
-        "readerCta": "BiblioFuse Reader を見る"
+        "readerCta": "BiblioFuse Reader を見る",
+        "listens": "聴く"
       },
       "faq": {
         "eyebrow": "FAQ",
@@ -3927,6 +3928,28 @@
       ],
       "imageAlt": "読書時間、読んだページ数、年間アクティビティヒートマップを表示する BiblioFuse 読書統計画面",
       "caption": "読書統計は Kavita ライブラリ向けに表示されています。読書とリスニングの時間追跡は iCloud、OneDrive、SMB ライブラリでも動作します。"
+    },
+    "storageQuickLinks": {
+      "ariaLabel": "本の保存先別のクイックリンク",
+      "eyebrow": "クイックリンク",
+      "title": "本はどこに保存していますか？",
+      "desc": "保存先ごとのセットアップと機能ガイド。",
+      "groups": {
+        "direct": "電子書籍とオーディオブック",
+        "servers": "電子書籍サーバー",
+        "audio": "オーディオブックサーバー"
+      },
+      "links": {
+        "onedrive": "OneDrive",
+        "smb": "SMB",
+        "icloud": "iCloud",
+        "opds": "標準 OPDS",
+        "kavita": "Kavita",
+        "komga": "Komga",
+        "calibre": "Calibre",
+        "host": "BiblioFuse ホスト（NAS、PC、Mac）",
+        "audiobookshelf": "Audiobookshelf"
+      }
     }
   },
   "featureMatrix": {

@@ -264,7 +264,8 @@
         "chipD": "Bacaan tanpa tangan",
         "reads": "Membaca",
         "languages": "UI Apl: Inggeris · Sepanyol · Perancis · Belanda · Portugis · Rusia · Cina Ringkas · Jepun · Korea · Indonesia · Melayu",
-        "readerCta": "Lihat BiblioFuse Reader"
+        "readerCta": "Lihat BiblioFuse Reader",
+        "listens": "Mendengar"
       },
       "faq": {
         "eyebrow": "FAQ",
@@ -3927,6 +3928,28 @@
       ],
       "imageAlt": "Skrin statistik Bacaan BiblioFuse menunjukkan masa membaca, halaman dibaca dan peta haba aktiviti tahunan",
       "caption": "Statistik membaca ditunjukkan untuk pustaka Kavita; penjejakan masa membaca dan mendengar turut berfungsi dengan pustaka iCloud, OneDrive dan SMB."
+    },
+    "storageQuickLinks": {
+      "ariaLabel": "Pautan pantas mengikut tempat anda menyimpan buku",
+      "eyebrow": "Pautan pantas",
+      "title": "Di mana anda menyimpan buku?",
+      "desc": "Panduan tetapan dan ciri mengikut sumber storan.",
+      "groups": {
+        "direct": "E-buku & buku audio",
+        "servers": "Pelayan e-buku",
+        "audio": "Pelayan buku audio"
+      },
+      "links": {
+        "onedrive": "OneDrive",
+        "smb": "SMB",
+        "icloud": "iCloud",
+        "opds": "OPDS standard",
+        "kavita": "Kavita",
+        "komga": "Komga",
+        "calibre": "Calibre",
+        "host": "Hos BiblioFuse (NAS, PC, Mac)",
+        "audiobookshelf": "Audiobookshelf"
+      }
     }
   },
   "featureMatrix": {

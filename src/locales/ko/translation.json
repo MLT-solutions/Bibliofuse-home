@@ -264,7 +264,8 @@
         "chipD": "핸즈프리 읽기",
         "reads": "읽기",
         "languages": "앱 UI: 영어 · 스페인어 · 프랑스어 · 네덜란드어 · 포르투갈어 · 러시아어 · 중국어 간체 · 일본어 · 한국어 · 인도네시아어 · 말레이어",
-        "readerCta": "BiblioFuse Reader 보기"
+        "readerCta": "BiblioFuse Reader 보기",
+        "listens": "듣기"
       },
       "faq": {
         "eyebrow": "FAQ",
@@ -3927,6 +3928,28 @@
       ],
       "imageAlt": "읽은 시간, 읽은 페이지, 연간 활동 히트맵을 보여주는 BiblioFuse 읽기 통계 화면",
       "caption": "Kavita 라이브러리에 표시되는 읽기 통계입니다. 읽기 및 듣기 시간 추적은 iCloud, OneDrive, SMB 라이브러리에서도 작동합니다."
+    },
+    "storageQuickLinks": {
+      "ariaLabel": "책을 보관하는 위치별 빠른 링크",
+      "eyebrow": "빠른 링크",
+      "title": "책을 어디에 보관하나요?",
+      "desc": "보관 위치별 설정 및 기능 안내.",
+      "groups": {
+        "direct": "전자책 및 오디오북",
+        "servers": "전자책 서버",
+        "audio": "오디오북 서버"
+      },
+      "links": {
+        "onedrive": "OneDrive",
+        "smb": "SMB",
+        "icloud": "iCloud",
+        "opds": "표준 OPDS",
+        "kavita": "Kavita",
+        "komga": "Komga",
+        "calibre": "Calibre",
+        "host": "BiblioFuse 호스트 (NAS, PC, Mac)",
+        "audiobookshelf": "Audiobookshelf"
+      }
     }
   },
   "featureMatrix": {

@@ -5,6 +5,7 @@ import SEO from '../components/SEO';
 import StickyDownloadBar from '../components/StickyDownloadBar';
 import DevicePills from '../components/DevicePills';
 import ReaderFamilyGuide from '../components/ReaderFamilyGuide';
+import StorageQuickLinks from '../components/StorageQuickLinks';
 
 const appStoreUrl = 'https://apps.apple.com/app/bibliofuse-reader-compress/id6758330093';
 const playStoreUrl = 'https://play.google.com/store/apps/details?id=com.MLOGICTECH.bibliofusereader&hl=en-US&ah=423jBOeRoug68zOF2xwCeFuKVQQ';
@@ -889,6 +890,8 @@ const ComicReader = () => {
           </div>
         </div>
       </section>
+
+      <StorageQuickLinks lang={lang} />
 
       <section className="bg-white py-20 sm:py-24">
         <div className="mx-auto max-w-7xl space-y-24 px-4 sm:px-6 lg:space-y-32 lg:px-8">

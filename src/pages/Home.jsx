@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import logo from '../assets/logo.png';
 import SEO from '../components/SEO';
 import DevicePills from '../components/DevicePills';
+import StorageQuickLinks from '../components/StorageQuickLinks';
 import { TOOLS } from '../data/tools';
 
 // Mirrors the card accents in src/pages/tools/ToolsHub.jsx
@@ -171,11 +172,19 @@ function Hero({ lang }) {
         </div>
       </div>
 
-      <div className="relative mx-auto mt-14 flex max-w-7xl flex-wrap items-center gap-x-8 gap-y-3 px-4 text-slate-500 sm:px-6 lg:px-8">
-        <span className="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">{t('redesign.home.hero.reads')}</span>
-        {['EPUB', 'PDF', 'CBZ', 'CBR', 'RAR', 'ZIP', 'TXT'].map((format) => (
-          <span key={format} className="text-base font-black tracking-tight text-slate-700 sm:text-lg">{format}</span>
-        ))}
+      <div className="relative mx-auto mt-14 max-w-7xl space-y-3 px-4 text-slate-500 sm:px-6 lg:px-8">
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-2">
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">{t('redesign.home.hero.reads')}</span>
+          {['EPUB', 'PDF', 'CBZ', 'CBR', 'RAR', 'ZIP', 'TXT'].map((format) => (
+            <span key={format} className="text-base font-black tracking-tight text-slate-700 sm:text-lg">{format}</span>
+          ))}
+        </div>
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-2">
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">{t('redesign.home.hero.listens')}</span>
+          {['M4B', 'MP3', 'M4A', 'AAC', 'FLAC', 'WAV', 'AIFF', 'CAF', 'Opus', 'OGG', 'MKA', 'AMR'].map((format) => (
+            <span key={format} className="text-base font-black tracking-tight text-slate-700 sm:text-lg">{format}</span>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -752,6 +761,7 @@ const Home = () => {
         faqItems={faqItems}
       />
       <Hero lang={lang} />
+      <StorageQuickLinks lang={lang} />
       <SecondHero lang={lang} />
       <ThirdHero lang={lang} />
       <AudioHero lang={lang} />

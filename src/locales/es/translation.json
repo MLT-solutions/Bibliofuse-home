@@ -264,7 +264,8 @@
         "chipD": "Lectura manos libres",
         "reads": "Lee",
         "languages": "UI de la app: Inglés · Español · Francés · Neerlandés · Portugués · Ruso · Chino simplificado · Japonés · Coreano · Indonesio · Malayo",
-        "readerCta": "Ver BiblioFuse Reader"
+        "readerCta": "Ver BiblioFuse Reader",
+        "listens": "Escucha"
       },
       "faq": {
         "eyebrow": "FAQ",
@@ -3927,6 +3928,28 @@
       ],
       "imageAlt": "Pantalla de estadísticas de lectura de BiblioFuse con tiempo de lectura, páginas leídas y un mapa de calor de actividad anual",
       "caption": "Estadísticas de lectura mostradas para una biblioteca de Kavita; el seguimiento del tiempo de lectura y escucha también funciona con bibliotecas de iCloud, OneDrive y SMB."
+    },
+    "storageQuickLinks": {
+      "ariaLabel": "Enlaces rápidos según dónde guardas tus libros",
+      "eyebrow": "Enlaces rápidos",
+      "title": "¿Dónde guardas tus libros?",
+      "desc": "Guías de configuración y funciones por fuente de almacenamiento.",
+      "groups": {
+        "direct": "E-books y audiolibros",
+        "servers": "Servidores de e-books",
+        "audio": "Servidor de audiolibros"
+      },
+      "links": {
+        "onedrive": "OneDrive",
+        "smb": "SMB",
+        "icloud": "iCloud",
+        "opds": "OPDS estándar",
+        "kavita": "Kavita",
+        "komga": "Komga",
+        "calibre": "Calibre",
+        "host": "Host BiblioFuse (NAS, PC, Mac)",
+        "audiobookshelf": "Audiobookshelf"
+      }
     }
   },
   "featureMatrix": {

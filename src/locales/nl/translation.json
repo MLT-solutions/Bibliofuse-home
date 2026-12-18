@@ -264,7 +264,8 @@
         "chipD": "Handsfree lezen",
         "reads": "Leest",
         "languages": "App-taal: Engels · Spaans · Frans · Nederlands · Portugees · Russisch · Vereenvoudigd Chinees · Japans · Koreaans · Indonesisch · Maleis",
-        "readerCta": "Bekijk BiblioFuse Reader"
+        "readerCta": "Bekijk BiblioFuse Reader",
+        "listens": "Luistert"
       },
       "faq": {
         "eyebrow": "FAQ",
@@ -3927,6 +3928,28 @@
       ],
       "imageAlt": "BiblioFuse-scherm met leesstatistieken, leestijd, gelezen pagina's en een jaarlijkse activiteitsheatmap",
       "caption": "Leesstatistieken getoond voor een Kavita-bibliotheek; het bijhouden van lees- en luistertijd werkt ook met iCloud-, OneDrive- en SMB-bibliotheken."
+    },
+    "storageQuickLinks": {
+      "ariaLabel": "Snelkoppelingen op basis van waar je je boeken bewaart",
+      "eyebrow": "Snelkoppelingen",
+      "title": "Waar bewaar je je boeken?",
+      "desc": "Installatie- en functiegidsen per opslagbron.",
+      "groups": {
+        "direct": "E-books en luisterboeken",
+        "servers": "E-bookservers",
+        "audio": "Luisterboekenserver"
+      },
+      "links": {
+        "onedrive": "OneDrive",
+        "smb": "SMB",
+        "icloud": "iCloud",
+        "opds": "Standaard-OPDS",
+        "kavita": "Kavita",
+        "komga": "Komga",
+        "calibre": "Calibre",
+        "host": "BiblioFuse-host (NAS, PC, Mac)",
+        "audiobookshelf": "Audiobookshelf"
+      }
     }
   },
   "featureMatrix": {
