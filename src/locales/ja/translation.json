@@ -3914,6 +3914,19 @@
       "disclaimer": "BiblioFuse は独立したアプリであり、Audiobookshelf プロジェクトとは提携も承認も受けていません。",
       "shotWidth": 600,
       "shotHeight": 1304
+    },
+    "directCloudStats": {
+      "eyebrow": "読書とリスニングの時間",
+      "title": "読書とリスニングの時間がどこに使われているか確認できます。",
+      "desc": "iCloud、OneDrive、SMB ライブラリの読書時間、読んだページ数、リスニング時間を追跡——日々のアクティビティ、連続記録、興味を1つの統計ビューで確認できます。",
+      "bullets": [
+        "電子書籍とコミック：読書時間、読んだページ数、日々のアクティビティ、最長の連続記録、興味",
+        "オーディオブック：リスニング時間、アクティブ日数、連続記録、著者、ナレーター、ジャンル",
+        "OneDrive と SMB は共有サイドカーファイルを通じて iPhone、iPad、Android 間で統計を同期し、iCloud は Apple デバイス間で統計を同期します",
+        "統計は書籍と同じ場所に保存——BiblioFuse アカウントは不要です"
+      ],
+      "imageAlt": "読書時間、読んだページ数、年間アクティビティヒートマップを表示する BiblioFuse 読書統計画面",
+      "caption": "読書統計は Kavita ライブラリ向けに表示されています。読書とリスニングの時間追跡は iCloud、OneDrive、SMB ライブラリでも動作します。"
     }
   },
   "featureMatrix": {

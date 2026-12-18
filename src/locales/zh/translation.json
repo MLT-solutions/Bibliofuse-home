@@ -3914,6 +3914,19 @@
       "disclaimer": "BiblioFuse 是一款独立应用，与 Audiobookshelf 项目无关联，也未获其认可。",
       "shotWidth": 600,
       "shotHeight": 1304
+    },
+    "directCloudStats": {
+      "eyebrow": "阅读与收听时长",
+      "title": "看看你的阅读和收听时间都花在哪里。",
+      "desc": "追踪你的 iCloud、OneDrive 和 SMB 书库的阅读时间、阅读页数和收听时间——每日活动、连续天数和兴趣尽在一个统计视图中。",
+      "bullets": [
+        "电子书和漫画：阅读时间、阅读页数、每日活动、最长连续天数和兴趣",
+        "有声书：收听时间、活跃天数、连续天数、作者、旁白和类型",
+        "OneDrive 和 SMB 通过共享的统计附属文件在 iPhone、iPad 和 Android 之间同步统计；iCloud 在 Apple 设备之间同步统计",
+        "统计存储在书籍旁边——无需 BiblioFuse 账户"
+      ],
+      "imageAlt": "BiblioFuse 阅读统计屏幕，显示阅读时间、阅读页数和年度活动热力图",
+      "caption": "阅读统计针对 Kavita 书库显示；阅读和收听时间追踪同样适用于 iCloud、OneDrive 和 SMB 书库。"
     }
   },
   "featureMatrix": {

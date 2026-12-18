@@ -3914,6 +3914,19 @@
       "disclaimer": "BiblioFuse adalah aplikasi independen, tidak berafiliasi dengan atau didukung oleh proyek Audiobookshelf.",
       "shotWidth": 600,
       "shotHeight": 1304
+    },
+    "directCloudStats": {
+      "eyebrow": "Waktu membaca & mendengarkan",
+      "title": "Lihat ke mana waktu membaca dan mendengarkan Anda pergi.",
+      "desc": "Lacak waktu membaca, halaman dibaca, dan waktu mendengarkan untuk pustaka iCloud, OneDrive, dan SMB Anda — dengan aktivitas harian, rentetan, dan minat dalam satu tampilan statistik.",
+      "bullets": [
+        "E-book dan komik: waktu membaca, halaman dibaca, aktivitas harian, rentetan terpanjang, dan minat",
+        "Buku audio: waktu mendengarkan, hari aktif, rentetan, penulis, narator, dan genre",
+        "OneDrive dan SMB menyinkronkan statistik di iPhone, iPad, dan Android melalui sidecar bersama; iCloud menyinkronkan statistik di seluruh perangkat Apple",
+        "Statistik disimpan di samping buku Anda — tidak perlu akun BiblioFuse"
+      ],
+      "imageAlt": "Layar statistik Membaca BiblioFuse menampilkan waktu membaca, halaman dibaca, dan peta panas aktivitas tahunan",
+      "caption": "Statistik membaca ditampilkan untuk pustaka Kavita; pelacakan waktu membaca dan mendengarkan juga berfungsi dengan pustaka iCloud, OneDrive, dan SMB."
     }
   },
   "featureMatrix": {

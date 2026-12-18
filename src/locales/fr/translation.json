@@ -3914,6 +3914,19 @@
       "disclaimer": "BiblioFuse est une application indépendante, non affiliée au projet Audiobookshelf ni approuvée par celui-ci.",
       "shotWidth": 600,
       "shotHeight": 1304
+    },
+    "directCloudStats": {
+      "eyebrow": "Temps de lecture et d'écoute",
+      "title": "Voyez où passe votre temps de lecture et d'écoute.",
+      "desc": "Suivez le temps de lecture, les pages lues et le temps d'écoute de vos bibliothèques iCloud, OneDrive et SMB — avec activité quotidienne, séries et centres d'intérêt dans une seule vue de stats.",
+      "bullets": [
+        "Ebooks et BD : temps de lecture, pages lues, activité quotidienne, plus longue série et centres d'intérêt",
+        "Livres audio : temps d'écoute, jours actifs, séries, auteurs, narrateurs et genres",
+        "OneDrive et SMB synchronisent les stats entre iPhone, iPad et Android via des fichiers annexes partagés ; iCloud synchronise les stats sur les appareils Apple",
+        "Les stats sont stockées à côté de vos livres — aucun compte BiblioFuse nécessaire"
+      ],
+      "imageAlt": "Écran de stats de lecture BiblioFuse affichant le temps de lecture, les pages lues et une carte de chaleur d'activité annuelle",
+      "caption": "Stats de lecture affichées pour une bibliothèque Kavita ; le suivi du temps de lecture et d'écoute fonctionne aussi avec les bibliothèques iCloud, OneDrive et SMB."
     }
   },
   "featureMatrix": {

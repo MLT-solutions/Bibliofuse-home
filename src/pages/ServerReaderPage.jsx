@@ -96,6 +96,39 @@ function CloudAside({ id, a }) {
     );
 }
 
+function StatsSubsection({ copy }) {
+    return (
+        <div className="mt-10 overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br from-blue-50 via-white to-teal-50 p-5 sm:p-7">
+            <div className="grid items-center gap-8 md:grid-cols-[1fr_230px]">
+                <div>
+                    <p className="text-xs font-black uppercase tracking-[0.16em] text-blue-700">{copy.eyebrow}</p>
+                    <h3 className="mt-2 text-xl font-black tracking-tight text-slate-950 sm:text-2xl">{copy.title}</h3>
+                    <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600">{copy.desc}</p>
+                    <ul className="mt-4 space-y-2 text-sm leading-relaxed text-slate-700">
+                        {copy.bullets.map((item) => (
+                            <li key={item} className="flex items-start gap-2.5">
+                                <svg className="mt-1 flex-shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7" /></svg>
+                                <span>{item}</span>
+                            </li>
+                        ))}
+                    </ul>
+                    <p className="mt-4 text-xs leading-relaxed text-slate-500">{copy.caption}</p>
+                </div>
+                <figure className="mx-auto w-full max-w-[230px]">
+                    <img
+                        src="/image/comicreader/feature-summary/reading-stats.jpg"
+                        alt={copy.imageAlt}
+                        width="828"
+                        height="1800"
+                        loading="lazy"
+                        className="w-full rounded-[1.7rem] border border-slate-200 shadow-lg"
+                    />
+                </figure>
+            </div>
+        </div>
+    );
+}
+
 export default function ServerReaderPage({ id, pages = SERVER_PAGES, variant = 'server' }) {
     const { t } = useTranslation();
     const { lang = 'en' } = useParams();
@@ -212,6 +245,7 @@ export default function ServerReaderPage({ id, pages = SERVER_PAGES, variant = '
                             </div>
                         ))}
                     </div>
+                    {isCloud && <StatsSubsection copy={t('redesign.directCloudStats', { returnObjects: true })} />}
                     <h2 className="mt-10 text-lg font-black tracking-tight">{p.limitsTitle}</h2>
                     <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-600">
                         {p.limits.map((item) => (

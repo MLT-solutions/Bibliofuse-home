@@ -3914,6 +3914,19 @@
       "disclaimer": "BiblioFuse is een onafhankelijke app en is niet gelieerd aan of goedgekeurd door het Audiobookshelf-project.",
       "shotWidth": 600,
       "shotHeight": 1304
+    },
+    "directCloudStats": {
+      "eyebrow": "Lees- & luistertijd",
+      "title": "Zie waar je leestijd en luistertijd naartoe gaan.",
+      "desc": "Volg leestijd, gelezen pagina's en luistertijd voor je iCloud-, OneDrive- en SMB-bibliotheken — met dagelijkse activiteit, reeksen en interesses in één statistiekenoverzicht.",
+      "bullets": [
+        "Ebooks en strips: leestijd, gelezen pagina's, dagelijkse activiteit, langste reeks en interesses",
+        "Audioboeken: luistertijd, actieve dagen, reeksen, auteurs, vertellers en genres",
+        "OneDrive en SMB synchroniseren statistieken tussen iPhone, iPad en Android via gedeelde sidecars; iCloud synchroniseert statistieken tussen Apple-apparaten",
+        "Statistieken worden naast je boeken opgeslagen — geen BiblioFuse-account nodig"
+      ],
+      "imageAlt": "BiblioFuse-scherm met leesstatistieken, leestijd, gelezen pagina's en een jaarlijkse activiteitsheatmap",
+      "caption": "Leesstatistieken getoond voor een Kavita-bibliotheek; het bijhouden van lees- en luistertijd werkt ook met iCloud-, OneDrive- en SMB-bibliotheken."
     }
   },
   "featureMatrix": {

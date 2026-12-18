@@ -145,7 +145,12 @@ match the iOS and Android apps; sync claims must match the matrix in
 `ReaderSyncCompatibility.jsx`. Pricing wording: lifetime Pro exists on Apple devices only.
 
 The direct-cloud pages render a generated side card (`p.aside`: source name, ebook/audio
-format lists, cross-device sync note) instead of a screenshot. They document iCloud Drive
+format lists, cross-device sync note) instead of a screenshot. Their "What you can do"
+section also includes a shared `StatsSubsection` (copy in `redesign.directCloudStats`,
+added 2026-12-18) with the reading/listening stats screenshot
+(`/image/comicreader/feature-summary/reading-stats.jpg`), explaining time read, pages
+read, listening time, streaks, interests and per-source sync for iCloud, OneDrive and
+SMB. They document iCloud Drive
 (Apple devices only), OneDrive and direct SMB, and state that progress and stats sync
 across iOS and Android through shared sidecars for SMB/OneDrive while iCloud stays on
 Apple devices. The Audiobookshelf page uses the localized ASC 05-audio screenshot
