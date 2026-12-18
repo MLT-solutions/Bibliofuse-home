@@ -4336,6 +4336,18 @@
       "icloud-audio-folders": {
         "label": "iCloud audio folders in Locations",
         "note": "Locations lists local and iCloud folders containing audio, including audio-only folders, with iCloud sibling tracks loading on demand."
+      },
+      "downloadable-fonts": {
+        "label": "Downloadable & custom fonts",
+        "note": "138 SIL OFL fonts in 12 languages with dynamic language filter, long-press zoom preview, one-time offline downloads and three custom TTF/OTF slots. Custom fonts take priority over downloadable fonts, which override the standard Font setting."
+      },
+      "custom-tts-voice": {
+        "label": "Custom OpenAI-compatible Read Aloud voice",
+        "note": "Optional OpenAI-compatible speech endpoint with your own server, model, voice and API key stored in Keychain/AndroidKeyStore; Test Connection, response-format and header options. Overrides system TTS while enabled; errors pause with retry."
+      },
+      "managed-audio-downloads": {
+        "label": "Managed audio downloads & shared Downloads",
+        "note": "Download audio offline from iCloud, SMB, OneDrive, OPDS and Audiobookshelf; the shared Downloads screen gets All/Ebook/Audio tabs, every-source filter and source shortcuts. Connected audio downloads sync resume positions and stats through sidecars; SMB/OneDrive audio still needs Pro."
       }
     },
     "specs": {

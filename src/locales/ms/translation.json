@@ -4344,6 +4344,18 @@
       "icloud-audio-folders": {
         "label": "Folder audio iCloud dalam Lokasi",
         "note": "Lokasi menyenaraikan folder setempat dan iCloud yang mengandungi audio, termasuk folder audio sahaja, dengan trek bersebelahan iCloud dimuatkan mengikut permintaan."
+      },
+      "downloadable-fonts": {
+        "label": "Fon boleh dimuat turun & fon tersuai",
+        "note": "138 fon SIL OFL dalam 12 bahasa dengan penapis bahasa dinamik, pratonton zum dengan tekan lama, muat turun luar talian sekali sahaja dan tiga slot TTF/OTF tersuai. Fon tersuai diutamakan berbanding fon boleh dimuat turun, dan fon boleh dimuat turun mengatasi tetapan Fon standard."
+      },
+      "custom-tts-voice": {
+        "label": "Suara Baca Lantang tersuai yang serasi dengan OpenAI",
+        "note": "Titik akhir pertuturan serasi OpenAI pilihan, menggunakan pelayan, model dan suara anda sendiri serta kunci API yang disimpan dalam Keychain/AndroidKeyStore; dilengkapi Uji sambungan, pilihan format respons dan pengepala. Mengatasi TTS sistem semasa didayakan; ralat akan menjeda dan boleh dicuba semula."
+      },
+      "managed-audio-downloads": {
+        "label": "Muat turun audio terurus & Downloads dikongsi",
+        "note": "Muat turun audio untuk kegunaan luar talian daripada iCloud, SMB, OneDrive, OPDS dan Audiobookshelf; skrin Downloads dikongsi kini mempunyai tab Semua/E-Buku/Audio, penapis semua sumber dan pintasan sumber. Muat turun audio yang disambungkan menyegerakkan kedudukan sambung semula dan statistik melalui sidecar; audio SMB/OneDrive masih memerlukan Pro."
       }
     },
     "specs": {

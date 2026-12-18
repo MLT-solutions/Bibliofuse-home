@@ -4344,6 +4344,18 @@
       "icloud-audio-folders": {
         "label": "Folder audio iCloud di Lokasi",
         "note": "Lokasi mencantumkan folder lokal dan iCloud yang berisi audio, termasuk folder khusus audio, dengan trek saudara iCloud dimuat sesuai permintaan."
+      },
+      "downloadable-fonts": {
+        "label": "Font yang dapat diunduh & font khusus",
+        "note": "138 font SIL OFL dalam 12 bahasa dengan filter bahasa dinamis, pratinjau zoom dengan tekan lama, unduhan offline sekali saja, dan tiga slot TTF/OTF khusus. Font khusus lebih diutamakan daripada font yang dapat diunduh, dan font yang dapat diunduh menggantikan pengaturan Font standar."
+      },
+      "custom-tts-voice": {
+        "label": "Suara Baca Nyaring khusus yang kompatibel dengan OpenAI",
+        "note": "Endpoint ucapan opsional yang kompatibel dengan OpenAI, menggunakan server, model, dan suara Anda sendiri serta kunci API yang disimpan di Keychain/AndroidKeyStore; tersedia Uji koneksi, opsi format respons, dan header. Menggantikan TTS sistem saat aktif; kesalahan akan menjeda dan dapat dicoba lagi."
+      },
+      "managed-audio-downloads": {
+        "label": "Unduhan audio terkelola & Downloads bersama",
+        "note": "Unduh audio untuk penggunaan offline dari iCloud, SMB, OneDrive, OPDS, dan Audiobookshelf; layar Downloads bersama kini memiliki tab Semua/E-Book/Audio, filter semua sumber, dan pintasan sumber. Unduhan audio yang terhubung menyinkronkan posisi tersimpan dan statistik melalui sidecar; audio SMB/OneDrive tetap memerlukan Pro."
       }
     },
     "specs": {

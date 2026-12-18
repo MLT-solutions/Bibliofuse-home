@@ -4344,6 +4344,18 @@
       "icloud-audio-folders": {
         "label": "Dossiers audio iCloud dans Emplacements",
         "note": "Emplacements liste les dossiers locaux et iCloud contenant de l’audio, y compris les dossiers audio uniquement, avec les pistes voisines iCloud chargées à la demande."
+      },
+      "downloadable-fonts": {
+        "label": "Polices téléchargeables et personnalisées",
+        "note": "138 polices SIL OFL dans 12 langues avec filtre de langue dynamique, aperçu avec zoom par appui long, téléchargements hors ligne effectués une seule fois et trois emplacements personnalisés TTF/OTF. Les polices personnalisées ont priorité sur les polices téléchargeables, qui remplacent elles-mêmes le réglage Police standard."
+      },
+      "custom-tts-voice": {
+        "label": "Voix personnalisée compatible OpenAI pour la lecture à voix haute",
+        "note": "Point de terminaison de synthèse vocale facultatif compatible OpenAI avec votre propre serveur, modèle, voix et clé API stockés dans Keychain/AndroidKeyStore ; options Tester la connexion, format de réponse et en-têtes. Remplace le TTS système tant qu’il est activé ; les erreurs mettent en pause avec une nouvelle tentative."
+      },
+      "managed-audio-downloads": {
+        "label": "Téléchargements audio gérés et écran Téléchargements partagé",
+        "note": "Téléchargez l’audio hors ligne depuis iCloud, SMB, OneDrive, OPDS et Audiobookshelf ; l’écran Téléchargements partagé inclut des onglets Tout/E-book/Audio, un filtre toutes sources et des raccourcis par source. Les téléchargements audio de sources connectées synchronisent positions de reprise et statistiques via des fichiers associés ; l’audio SMB/OneDrive nécessite toujours Pro."
       }
     },
     "specs": {

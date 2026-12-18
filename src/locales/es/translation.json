@@ -4344,6 +4344,18 @@
       "icloud-audio-folders": {
         "label": "Carpetas de audio de iCloud en Ubicaciones",
         "note": "Ubicaciones muestra carpetas locales y de iCloud con audio, incluidas las carpetas solo de audio, con pistas hermanas de iCloud que se cargan a pedido."
+      },
+      "downloadable-fonts": {
+        "label": "Fuentes descargables y personalizadas",
+        "note": "138 fuentes SIL OFL en 12 idiomas con filtro dinámico de idioma, vista previa de zoom con pulsación larga, descargas sin conexión realizadas una sola vez y tres ranuras personalizadas TTF/OTF. Las fuentes personalizadas tienen prioridad sobre las fuentes descargables, que a su vez anulan el ajuste estándar de Fuente."
+      },
+      "custom-tts-voice": {
+        "label": "Voz personalizada de lectura en voz alta compatible con OpenAI",
+        "note": "Punto de conexión de voz opcional compatible con OpenAI con tu propio servidor, modelo, voz y clave API almacenados en Keychain/AndroidKeyStore; opciones de Probar conexión, formato de respuesta y encabezados. Anula el TTS del sistema mientras está activado; los errores pausan con opción de reintentar."
+      },
+      "managed-audio-downloads": {
+        "label": "Descargas de audio gestionadas y pantalla compartida de Descargas",
+        "note": "Descarga audio sin conexión desde iCloud, SMB, OneDrive, OPDS y Audiobookshelf; la pantalla compartida de Descargas incluye pestañas Todos/E-book/Audio, filtro de todas las fuentes y accesos directos a fuentes. Las descargas de audio de fuentes conectadas sincronizan posiciones de reanudación y estadísticas mediante archivos auxiliares; el audio de SMB/OneDrive sigue requiriendo Pro."
       }
     },
     "specs": {

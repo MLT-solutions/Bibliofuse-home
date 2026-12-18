@@ -4344,6 +4344,18 @@
       "icloud-audio-folders": {
         "label": "iCloud-audiomappen in Locaties",
         "note": "Locaties toont lokale en iCloud-mappen met audio, inclusief alleen-audio-mappen, waarbij bijbehorende iCloud-nummers op aanvraag worden geladen."
+      },
+      "downloadable-fonts": {
+        "label": "Downloadbare en aangepaste lettertypen",
+        "note": "138 SIL OFL-lettertypen in 12 talen met dynamisch taalfilter, zoomvoorvertoning bij lang indrukken, eenmalige offline downloads en drie aangepaste TTF/OTF-slots. Aangepaste lettertypen hebben voorrang op downloadbare lettertypen, die op hun beurt de standaardinstelling Lettertype overschrijven."
+      },
+      "custom-tts-voice": {
+        "label": "Aangepaste OpenAI-compatibele stem voor Voorlezen",
+        "note": "Optioneel OpenAI-compatibel spraakeindpunt met je eigen server, model, stem en API-sleutel opgeslagen in Keychain/AndroidKeyStore; opties voor Test verbinding, antwoordformaat en headers. Vervangt systeem-TTS zolang het is ingeschakeld; bij fouten wordt gepauzeerd met opnieuw proberen."
+      },
+      "managed-audio-downloads": {
+        "label": "Beheerde audiodownloads & gedeeld Downloads-scherm",
+        "note": "Download audio offline van iCloud, SMB, OneDrive, OPDS en Audiobookshelf; het gedeelde Downloads-scherm krijgt tabbladen Alles/E-book/Audio, een filter voor alle bronnen en snelkoppelingen per bron. Gedownloade audio van verbonden bronnen synchroniseert hervatposities en statistieken via sidecars; SMB- en OneDrive-audio vereist nog steeds Pro."
       }
     },
     "specs": {

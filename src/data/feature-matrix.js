@@ -85,13 +85,13 @@
 // English (OPDS, RTL, tategaki, CBZ) whatever language the UI is in.
 
 export const PLATFORMS = [
-  { id: 'ios', label: 'iOS / iPadOS', version: '2.1.26', family: 'apple' },
+  { id: 'ios', label: 'iOS / iPadOS', version: '2.1.28', family: 'apple' },
   { id: 'watchos', label: 'Apple Watch', version: '2.1.16', family: 'apple' },
   { id: 'macos', label: 'macOS', version: '2.1.24', family: 'apple' },
   { id: 'visionos', label: 'visionOS', version: '2.1.24', family: 'apple' },
   { id: 'tvos', label: 'tvOS', version: '2.1.17', family: 'apple' },
-  { id: 'android', label: 'Android', version: '2.0.26', family: 'android' },
-  { id: 'androidtv', label: 'Android TV', version: '2.0.26', family: 'android' },
+  { id: 'android', label: 'Android', version: '2.0.28', family: 'android' },
+  { id: 'androidtv', label: 'Android TV', version: '2.0.28', family: 'android' },
   { id: 'windows', label: 'Windows', version: '1.0.21.0', family: 'desktop' },
   { id: 'nas', label: 'NAS', version: '0.1.20', family: 'server', sublabel: 'Docker / Synology' },
 ];
@@ -122,7 +122,7 @@ export const RELEASES = {
     ['2.1.17', '2026-11-01'], ['2.1.18', '2026-11-02'],
     ['2.1.19', '2026-11-07'], ['2.1.20', '2026-11-12'], ['2.1.21', '2026-11-13'],
     ['2.1.22', '2026-12-01'], ['2.1.23', '2026-12-08'],
-    ['2.1.24', '2026-12-11'], ['2.1.25', '2026-12-16'], ['2.1.26', '2026-12-17'],
+    ['2.1.24', '2026-12-11'], ['2.1.25', '2026-12-16'], ['2.1.26', '2026-12-17'], ['2.1.27', '2026-12-17'], ['2.1.28', '2026-12-18'],
   ],
   watchos: [['2.1.16', '2026-10-28']],
   macos: [
@@ -151,7 +151,7 @@ export const RELEASES = {
     ['2.0.17', '2026-11-11'], ['2.0.18', '2026-11-13'],
     ['2.0.19', '2026-11-20'], ['2.0.20', '2026-12-08'], ['2.0.21', '2026-12-08'],
     ['2.0.22', '2026-12-11'], ['2.0.23', '2026-12-11'],
-    ['2.0.24', '2026-12-15'], ['2.0.25', '2026-12-16'], ['2.0.26', '2026-12-17'],
+    ['2.0.24', '2026-12-15'], ['2.0.25', '2026-12-16'], ['2.0.26', '2026-12-17'], ['2.0.27', '2026-12-17'], ['2.0.28', '2026-12-18'],
   ],
   androidtv: [
     ['2.0.0', '2026-07-22'], ['2.0.3', '2026-07-23'], ['2.0.6', '2026-07-26'],
@@ -160,7 +160,7 @@ export const RELEASES = {
     ['2.0.17', '2026-11-11'], ['2.0.18', '2026-11-13'],
     ['2.0.19', '2026-11-20'], ['2.0.20', '2026-12-08'], ['2.0.21', '2026-12-08'],
     ['2.0.22', '2026-12-11'], ['2.0.23', '2026-12-11'],
-    ['2.0.24', '2026-12-15'], ['2.0.25', '2026-12-16'], ['2.0.26', '2026-12-17'],
+    ['2.0.24', '2026-12-15'], ['2.0.25', '2026-12-16'], ['2.0.26', '2026-12-17'], ['2.0.27', '2026-12-17'], ['2.0.28', '2026-12-18'],
   ],
   windows: [
     ['1.0.5.0', '2026-07-01'], ['1.0.6.0', '2026-07-02'], ['1.0.8.0', '2026-07-18'],
@@ -1498,6 +1498,33 @@ export const FEATURES = [
     pro: true,
     aliases: ['iCloud audio', 'folder picker', 'audio folders', 'locations', 'sibling tracks'],
     platforms: { ios: s('2026-12-17'), android: na },
+  },
+  {
+    id: 'downloadable-fonts',
+    group: 'reading',
+    label: 'Downloadable & custom fonts',
+    note: '138 SIL OFL fonts in 12 languages with dynamic language filter, long-press zoom preview, one-time offline downloads and three custom TTF/OTF slots. Custom fonts take priority over downloadable fonts, which override the standard Font setting.',
+    pro: false,
+    aliases: ['font', 'fonts', 'OFL', 'custom font', 'TTF', 'OTF', 'typography', 'downloadable font', 'language filter', 'font zoom'],
+    platforms: { ios: s('2026-12-17'), android: s('2026-12-17') },
+  },
+  {
+    id: 'custom-tts-voice',
+    group: 'reading',
+    label: 'Custom OpenAI-compatible Read Aloud voice',
+    note: 'Optional OpenAI-compatible speech endpoint with your own server, model, voice and API key stored in Keychain/AndroidKeyStore; Test Connection, response-format and header options. Overrides system TTS while enabled; errors pause with retry.',
+    pro: false,
+    aliases: ['TTS', 'Read Aloud', 'custom voice', 'OpenAI', 'speech endpoint', 'API key', 'voice', 'narration'],
+    platforms: { ios: s('2026-12-17'), android: s('2026-12-17') },
+  },
+  {
+    id: 'managed-audio-downloads',
+    group: 'libraries',
+    label: 'Managed audio downloads & shared Downloads',
+    note: 'Download audio offline from iCloud, SMB, OneDrive, OPDS and Audiobookshelf; the shared Downloads screen gets All/Ebook/Audio tabs, every-source filter and source shortcuts. Connected audio downloads sync resume positions and stats through sidecars; SMB/OneDrive audio still needs Pro.',
+    pro: false,
+    aliases: ['audio download', 'offline audio', 'Downloads', 'Downloads tabs', 'shared downloads', 'audio offline'],
+    platforms: { ios: s('2026-12-18'), android: s('2026-12-18') },
   },
 ];
 

@@ -710,7 +710,18 @@ The homepage FAQ is down to **four** top-level questions. The rest moved to `/gu
 reader page's own FAQ. The four that remain keep the FAQPage schema on the site's
 strongest page.
 
-### Feature matrix refresh (2026-12-17, latest submissions)
+### Feature matrix refresh (2026-12-18)
+`PLATFORMS` now lists iOS 2.1.28, Android/Android TV 2.0.28 and NAS 0.1.20; `RELEASES`
+adds iOS 2.1.27 (2026-12-17) and 2.1.28 (2026-12-18), Android/Android TV 2.0.27
+(2026-12-17) and 2.0.28 (2026-12-18). New `FEATURES` rows: Downloadable & custom fonts
+(2.1.27 / 2.0.27), Custom OpenAI-compatible Read Aloud voice (2.1.27 / 2.0.27) and
+Managed audio downloads & shared Downloads (2.1.28 / 2.0.28). Release commits are not
+fix-only — 2.1.27/2.0.27 shipped the font library, custom TTF/OTF slots and custom TTS
+endpoint, and 2.1.28/2.0.28 unified audio managed downloads and shared Downloads tabs.
+Fix-only changes (Read Aloud orb, page colour scope, Kavita PDF bookmark retry, EPUB CFI
+regex) need no extra matrix rows.
+
+### Feature matrix refresh (2026-12-17, second submissions)
 `PLATFORMS` now lists iOS 2.1.26, Android/Android TV 2.0.26 and NAS 0.1.20. `RELEASES`
 adds iOS 2.1.26 (2026-12-17) and Android/Android TV 2.0.26 (2026-12-17). Because the site
 treats submitted builds as released (product decision 2026-12-08), the 2.1.26 / 2.0.26

@@ -4344,6 +4344,18 @@
       "icloud-audio-folders": {
         "label": "位置中的 iCloud 音频文件夹",
         "note": "位置会列出包含音频的本地和 iCloud 文件夹，包括纯音频文件夹，并按需加载 iCloud 中的同级曲目。"
+      },
+      "downloadable-fonts": {
+        "label": "可下载字体与自定义字体",
+        "note": "12 种语言的 138 款 SIL OFL 字体，支持动态语言筛选、长按缩放预览、一次性离线下载和三个自定义 TTF/OTF 槽位。自定义字体优先于可下载字体，而可下载字体会覆盖标准的「字体」设置。"
+      },
+      "custom-tts-voice": {
+        "label": "自定义 OpenAI 兼容朗读语音",
+        "note": "可选的 OpenAI 兼容语音端点，可使用你自己的服务器、模型和声音，API 密钥存储在 Keychain/AndroidKeyStore 中；提供「测试连接」、响应格式和请求头选项。启用时会覆盖系统 TTS；出错时会暂停并允许重试。"
+      },
+      "managed-audio-downloads": {
+        "label": "音频下载管理与共享「下载」",
+        "note": "可从 iCloud、SMB、OneDrive、OPDS 和 Audiobookshelf 下载音频以供离线使用；共享的「下载」页面新增「全部」「电子书」「音频」标签页、所有来源筛选和来源快捷入口。已连接来源的音频下载通过附属文件同步续播位置和统计；SMB/OneDrive 音频仍需 Pro。"
       }
     },
     "specs": {

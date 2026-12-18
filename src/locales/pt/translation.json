@@ -4344,6 +4344,18 @@
       "icloud-audio-folders": {
         "label": "Pastas de áudio do iCloud em Localizações",
         "note": "Localizações lista pastas locais e do iCloud com áudio, incluindo pastas apenas de áudio, com faixas irmãs do iCloud carregadas a pedido."
+      },
+      "downloadable-fonts": {
+        "label": "Tipos de letra descarregáveis e personalizados",
+        "note": "138 tipos de letra SIL OFL em 12 idiomas com filtro dinâmico de idioma, pré-visualização com zoom por toque longo, transferências offline efetuadas uma única vez e três espaços personalizados TTF/OTF. Os tipos de letra personalizados têm prioridade sobre os descarregáveis, que, por sua vez, substituem a definição padrão de tipo de letra."
+      },
+      "custom-tts-voice": {
+        "label": "Voz personalizada compatível com OpenAI para leitura em voz alta",
+        "note": "Ponto de ligação de voz opcional compatível com OpenAI com o seu próprio servidor, modelo, voz e chave API guardados em Keychain/AndroidKeyStore; opções Testar conexão, formato de resposta e cabeçalhos. Substitui o TTS do sistema enquanto estiver ativo; em caso de erro, pausa com opção de tentar novamente."
+      },
+      "managed-audio-downloads": {
+        "label": "Transferências de áudio geridas e ecrã Transferências partilhado",
+        "note": "Transfira áudio offline de iCloud, SMB, OneDrive, OPDS e Audiobookshelf; o ecrã Transferências partilhado inclui separadores Todos/Ebook/Áudio, filtro de todas as fontes e atalhos por fonte. As transferências de áudio de fontes ligadas sincronizam posições de retoma e estatísticas através de sidecars; o áudio de SMB/OneDrive continua a exigir Pro."
       }
     },
     "specs": {
