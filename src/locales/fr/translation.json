@@ -501,7 +501,9 @@
           "bullet2Body": "Les stats de lecture et d'écoute se synchronisent avec la progression entre appareils sur iOS et Android. OneDrive et SMB se synchronisent entre iPhone, iPad et Android ; iCloud synchronise les stats sur les appareils Apple.",
           "bullet3Title": "Activité, séries et centres d'intérêt",
           "bullet3Body": "Carte de chaleur annuelle, temps de lecture, pages lues, temps d'écoute, plus longue série, auteurs, narrateurs et genres — stockés à côté de votre bibliothèque, sans aucun compte nécessaire.",
-          "imageAlt": "Écran de stats de lecture BiblioFuse affichant les onglets Activité et Centres d'intérêt, le temps de lecture, les pages lues et une carte de chaleur d'activité annuelle"
+          "imageAlt": "Écran de stats de lecture BiblioFuse affichant les onglets Activité et Centres d'intérêt, le temps de lecture, les pages lues et une carte de chaleur d'activité annuelle",
+          "absTitle": "Audiobookshelf Host — stats des livres audio",
+          "absBody": "Stats d'écoute côté serveur depuis vos bibliothèques Audiobookshelf : carte de chaleur d'activité, temps d'écoute, jours actifs, plus longue série, auteurs, narrateurs et genres — disponibles sur iPhone, iPad et Android."
         }
       },
       "cta": "Télécharger BiblioFuse Reader",

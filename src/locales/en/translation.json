@@ -637,7 +637,9 @@
           "bullet2Body": "Reading and listening stats sync with cross-device progress on iOS and Android. OneDrive and SMB sync between iPhone, iPad and Android; iCloud syncs stats across Apple devices.",
           "bullet3Title": "Activity, streaks & interests",
           "bullet3Body": "Yearly heatmap, time read, pages read, listening time, longest streak, authors, narrators and genres — stored beside your library so no account is needed.",
-          "imageAlt": "BiblioFuse Reading stats screen showing Activity and Interests tabs, time read, pages read and a yearly activity heatmap"
+          "imageAlt": "BiblioFuse Reading stats screen showing Activity and Interests tabs, time read, pages read and a yearly activity heatmap",
+          "absTitle": "Audiobookshelf Host — audiobook stats",
+          "absBody": "Server-side listening stats from your Audiobookshelf libraries: activity heatmap, listened time, active days, longest streak, authors, narrators and genres — available on iPhone, iPad and Android."
         }
       },
       "cta": "Download BiblioFuse Reader",

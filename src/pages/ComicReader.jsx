@@ -924,6 +924,7 @@ const ComicReader = () => {
             bullets={[
               { title: t('redesign.readerSection.features.stats.bullet1Title'), body: t('redesign.readerSection.features.stats.bullet1Body') },
               { title: t('redesign.readerSection.features.stats.bullet2Title'), body: t('redesign.readerSection.features.stats.bullet2Body') },
+              { title: t('redesign.readerSection.features.stats.absTitle'), body: t('redesign.readerSection.features.stats.absBody') },
               { title: t('redesign.readerSection.features.stats.bullet3Title'), body: t('redesign.readerSection.features.stats.bullet3Body') },
             ]}
             image={`${featureMediaBase}/reading-stats.jpg`}

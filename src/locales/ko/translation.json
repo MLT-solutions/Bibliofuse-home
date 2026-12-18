@@ -501,7 +501,9 @@
           "bullet2Body": "읽기 및 듣기 통계가 iOS와 Android의 크로스 디바이스 진행률과 동기화됩니다. OneDrive와 SMB는 iPhone, iPad, Android 간에 동기화되고, iCloud는 Apple 기기 간에 통계를 동기화합니다.",
           "bullet3Title": "활동, 연속 기록 및 관심사",
           "bullet3Body": "연간 히트맵, 읽은 시간, 읽은 페이지, 듣기 시간, 최장 연속 기록, 저자, 낭독자, 장르 — 계정이 필요 없도록 라이브러리 옆에 저장됩니다.",
-          "imageAlt": "활동 및 관심사 탭, 읽은 시간, 읽은 페이지, 연간 활동 히트맵을 보여주는 BiblioFuse 읽기 통계 화면"
+          "imageAlt": "활동 및 관심사 탭, 읽은 시간, 읽은 페이지, 연간 활동 히트맵을 보여주는 BiblioFuse 읽기 통계 화면",
+          "absTitle": "Audiobookshelf Host — 오디오북 통계",
+          "absBody": "Audiobookshelf 라이브러리의 서버 측 듣기 통계: 활동 히트맵, 듣기 시간, 활동 일수, 최장 연속 기록, 저자, 낭독자, 장르 — iPhone, iPad, Android에서 사용할 수 있습니다."
         }
       },
       "cta": "BiblioFuse Reader 다운로드",

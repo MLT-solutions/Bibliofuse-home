@@ -266,8 +266,10 @@ portrait reading/listening stats image (`reading-stats.jpg`, 828×1800, from the
 frames; portrait images use a constrained poster frame so their baked-in headings stay
 legible without dominating the copy. The "One shelf for every format" row now covers
 audiobooks (Audio tab, audio formats and audio sources), and the new "Know your reading
-and listening stats" row sits right after it, with alternating sides maintained for the
-following rows.
+and listening stats" row sits right after it (with bullets for Kavita / BiblioFuse Host
+e-book stats, iCloud / OneDrive / SMB e-book and audiobook stats, Audiobookshelf
+server-side listening stats, and activity/streaks/interests), with alternating sides
+maintained for the following rows.
 The ten-second navigation loop shows the minimap, continuous reading, page curl,
 and Panel Navigation on four screens side by side.
 
