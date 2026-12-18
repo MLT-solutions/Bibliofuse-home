@@ -266,8 +266,7 @@ sister-app stubs (`/smartdecrypt`, `/contentcue`) still opt out.
 hero on both `/` (`Home.jsx`) and `/comicreader/` (`ComicReader.jsx`). Copy lives in
 `redesign.storageQuickLinks` and links grouped because their content support differs:
 E-books & audiobooks (OneDrive, SMB, iCloud direct-cloud pages), E-book servers
-(Standard OPDS, Kavita, Komga, Calibre, BiblioFuse Host linking to
-`/comicreader/#setup-guide`), and Audiobook server (Audiobookshelf). Home's hero format
+(Standard OPDS, Kavita, Komga, Calibre, BiblioFuse Host (NAS) linking to `/${lang}/nas/synology/`), and Audiobook server (Audiobookshelf). Home's hero format
 strip now has a second **Listens** row after Reads with M4B, MP3, M4A, AAC, FLAC, WAV,
 AIFF, CAF, Opus, OGG, MKA and AMR (`redesign.home.hero.listens`).
 

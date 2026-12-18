@@ -18,7 +18,7 @@ const GROUPS = [
       ['kavita', '/kavita-reader/'],
       ['komga', '/komga-reader/'],
       ['calibre', '/calibre-reader/'],
-      ['host', '/comicreader/#setup-guide'],
+      ['host', '/nas/synology/'],
     ],
   },
   {
